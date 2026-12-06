@@ -1,0 +1,16 @@
+sequenceDiagram
+    actor User as Người phân tích
+    participant UI as Dashboard Streamlit
+    participant SQL as SQL Server
+    participant Analyse as Thành phần phân tích
+    User->>UI: Mở ứng dụng
+    UI->>SQL: Nạp review qua storage
+    SQL-->>UI: Dữ liệu review
+    User->>UI: Chọn trang và bộ lọc
+    UI->>Analyse: Cung cấp tập dữ liệu phù hợp
+    Analyse-->>UI: Bảng và kết quả tổng hợp
+    UI-->>User: Hiển thị kết quả cùng ngữ cảnh
+    opt Người dùng cần kiểm tra
+        User->>UI: Tra cứu review hoặc xuất dữ liệu
+        UI-->>User: Văn bản và thuộc tính liên quan
+    end

@@ -1,0 +1,13 @@
+flowchart TD
+    A(["Bắt đầu"]) --> B["Chọn nền tảng và sản phẩm"]
+    B --> C["Thu thập thông tin và review"]
+    C --> D["Chuẩn hóa trường và giữ payload"]
+    D --> E["Gộp và lưu raw CSV/JSON"]
+    E --> F{"Có cấu hình SQL?"}
+    F -- "Có" --> G["Lưu sản phẩm, review và trạng thái crawl"]
+    F -- "Không" --> H["Chạy pipeline trên dữ liệu raw"]
+    G --> H
+    H --> I["Tạo văn bản xử lý và cờ chất lượng"]
+    I --> J["Xuất processed và cập nhật theo luồng lưu trữ"]
+    J --> K["Đối chiếu nguồn và trạng thái: hạng mục cần hoàn thiện"]
+    K --> L(["Kết thúc luồng dữ liệu"])

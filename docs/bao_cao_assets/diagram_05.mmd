@@ -1,0 +1,13 @@
+flowchart TD
+    A(["Bắt đầu"]) --> B["Người gán đọc review"]
+    B --> C["Lưu nhãn thủ công"]
+    C --> D["Kiểm tra nguồn, định danh, nội dung và nhãn"]
+    D --> E{"Mẫu usable sau audit?"}
+    E -- "Không" --> F["Loại hoặc quarantine theo kết quả audit"]
+    E -- "Có" --> G["Tạo tập benchmark"]
+    G --> H["Repeated stratified CV so sánh ứng viên"]
+    H --> I["Nested CV cho quy trình chọn tham số LR"]
+    I --> J["Tổng hợp metric, lỗi theo lớp và artifact"]
+    F --> K["Ghi nhận giới hạn và mẫu cần kiểm tra"]
+    J --> K
+    K --> L(["Kết thúc thực nghiệm"])

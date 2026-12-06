@@ -1,0 +1,13 @@
+flowchart TB
+    Source["Nguồn review Tiki và Shopee"] --> Crawl["Crawler và chuẩn hóa trường nguồn"]
+    Crawl --> Raw["Raw CSV và JSON"]
+    Crawl --> Storage["Storage SQL Server"]
+    Raw --> Prep["Pipeline tiền xử lý tiếng Việt"]
+    Prep --> Processed["Processed CSV"]
+    Prep --> Storage
+    Storage --> Dash["Dashboard Streamlit"]
+    Dash --> Explore["Tổng quan, ABSA baseline, rủi ro và tra cứu"]
+    Dash --> Manual["Nhãn thủ công"]
+    Manual --> Audit["Audit chất lượng nhãn"]
+    Audit --> Bench["Benchmark sentiment"]
+    Bench --> Artifact["Kết quả đánh giá và mô hình ứng viên"]

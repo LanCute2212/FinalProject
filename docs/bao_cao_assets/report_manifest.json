@@ -1,0 +1,74 @@
+{
+  "compiled_on": "2026-12-06",
+  "experimental_snapshot_date": "2026-11-27",
+  "source_report": "bao_cao_nguon/BAO_CAO_NHOM_GOC_20261127.md",
+  "source_sha256": "66cfce84a157dba08b2e9f20eb9ea2322d8970e4b0cafc98d9665549a09fad76",
+  "output_sha256": "c2f2cc9280025cc1c51989fef0c89773b50f3838f3263f5276951fc746e93404",
+  "parts": [
+    {
+      "name": "00_phan_dau.md",
+      "whitespace_words": 3584
+    },
+    {
+      "name": "01_chuong_I.md",
+      "whitespace_words": 5592
+    },
+    {
+      "name": "02_chuong_II.md",
+      "whitespace_words": 10777
+    },
+    {
+      "name": "03_chuong_III.md",
+      "whitespace_words": 9954
+    },
+    {
+      "name": "04_chuong_IV.md",
+      "whitespace_words": 9391
+    },
+    {
+      "name": "05_ket_luan_tai_lieu_phu_luc.md",
+      "whitespace_words": 5174
+    }
+  ],
+  "whitespace_words": 46938,
+  "tables": 48,
+  "figures": 16,
+  "mermaid_diagrams": 9,
+  "numbered_equations": 17,
+  "reference_entries": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "placeholder_figures": 6,
+  "confusion_matrix": [
+    [
+      13,
+      4,
+      5
+    ],
+    [
+      5,
+      8,
+      9
+    ],
+    [
+      9,
+      29,
+      184
+    ]
+  ],
+  "original_numeric_table_rows_checked": 15,
+  "checks": "passed: source numbers, captions, numbering, references, image targets, fences, Unicode",
+  "page_count": null,
+  "page_count_note": "Markdown has no fixed pages; 80–110 pages remains a Word layout target."
+}

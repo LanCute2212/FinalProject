@@ -1,0 +1,14 @@
+erDiagram
+    PRODUCTS ||--o{ REVIEWS : "FK platform va product_id"
+    PRODUCTS {
+        unknown platform PK
+        unknown product_id PK
+    }
+    REVIEWS {
+        unknown platform PK, FK
+        unknown product_id PK, FK
+        unknown review_id PK
+    }
+    CRAWL_RUNS {
+        unknown run_id PK
+    }

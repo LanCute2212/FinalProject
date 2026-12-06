@@ -154,7 +154,16 @@ def save_manual_labels(labels, path: Path = MANUAL_LABELS_PATH) -> None:
 
 
 def cached_build_report(frame: pd.DataFrame, aspects: Dict[str, List[str]]) -> Tuple[pd.DataFrame, Dict]:
-    return build_report(frame, aspects)
+    # A bounded session cache avoids hashing samples of large DataFrames and
+    # preserves exact results when any review or aspect dictionary changes.
+    cached = st.session_state.get("_eda_report_cache")
+    if cached is not None:
+        previous_frame, previous_aspects, result = cached
+        if previous_aspects == aspects and previous_frame.equals(frame):
+            return result
+    result = build_report(frame, aspects)
+    st.session_state["_eda_report_cache"] = (frame.copy(deep=True), {key: list(value) for key, value in aspects.items()}, result)
+    return result
 
 
 def valid_rows(frame: pd.DataFrame) -> pd.DataFrame:
@@ -177,12 +186,18 @@ def manual_label_candidates(
         & candidates["platform"].astype(str).str.strip().ne("")
     ]
     if not show_labeled:
-        unlabeled_mask = candidates.apply(
-            lambda row: _find_manual_label(
-                manual_labels, row.get("platform", ""), row.get("review_id", "")
-            ) is None,
-            axis=1,
-        )
+        labeled_keys = {
+            _review_label_key(label.get("platform", ""), label.get("review_id", ""))
+            for label in manual_labels
+        }
+        legacy_ids = {review_id for platform, review_id in labeled_keys if not platform}
+        unlabeled_mask = [
+            (key not in labeled_keys and key[1] not in legacy_ids)
+            for key in (
+                _review_label_key(platform, review_id)
+                for platform, review_id in zip(candidates["platform"], candidates["review_id"])
+            )
+        ]
         candidates = candidates[unlabeled_mask]
     return candidates
 
@@ -499,6 +514,7 @@ def render_kpi(
     if delta:
         delta_class = f"kpi-delta-{delta_type}"
         delta_html = f'<span class="{delta_class}">{delta}</span>'
+    footer_html = f'<div class="kpi-footer">{delta_html}</div>' if delta_html else ""
     icon_html = f'<span class="kpi-icon">{icon}</span>' if icon else ""
 
     st.markdown(
@@ -508,7 +524,7 @@ def render_kpi(
         f'    {icon_html}'
         f'  </div>'
         f'  <div class="kpi-value">{value}</div>'
-        f'  <div class="kpi-footer">{delta_html}</div>'
+        f'  {footer_html}'
         f'</div>',
         unsafe_allow_html=True,
     )
@@ -835,6 +851,27 @@ def render_absa_matrix(view: pd.DataFrame, aspects: dict) -> None:
         if sent not in counts.columns:
             counts[sent] = 0
 
+    sentiment_order = ["Tiêu cực", "Trung tính", "Hỗn hợp", "Tích cực"]
+    summary_matrix = (
+        counts.reindex(columns=sentiment_order, fill_value=0)
+        .rename_axis("Khía cạnh")
+        .reset_index()
+        .rename(columns={
+            "Tiêu cực": "Tiêu cực",
+            "Trung tính": "Trung tính",
+            "Hỗn hợp": "Hỗn hợp",
+            "Tích cực": "Tích cực",
+        })
+    )
+    st.markdown("##### Ma trận tổng hợp theo khía cạnh")
+    st.caption("Mỗi ô là số nhận xét thuộc khía cạnh và sắc thái tương ứng.")
+    st.dataframe(
+        summary_matrix,
+        width="stretch",
+        hide_index=True,
+        height=min(380, 42 + 36 * (len(summary_matrix) + 1)),
+    )
+
     fig_matrix = charts.chart_absa_stacked_matrix(counts)
     charts.render_chart_card("Tương quan Cảm xúc theo từng Khía cạnh", "Biểu đồ thanh xếp chồng hiển thị số lượng và cơ cấu tỷ trọng %", fig_matrix)
 
@@ -872,7 +909,11 @@ def render_absa_matrix(view: pd.DataFrame, aspects: dict) -> None:
         "comment_text": st.column_config.TextColumn(label="Nội dung trích đoạn", width="large"),
     }
     show_cols = [c for c in ["Khía cạnh", "sentiment", "product_name", "category", "rating", "like_count", "matched_keywords", "comment_text"] if c in filtered_res.columns]
-    st.dataframe(filtered_res[show_cols], column_config=col_configs, width="stretch", hide_index=True)
+    if filtered_res.empty:
+        st.info("Không có nhận xét khớp với các bộ lọc khía cạnh và sắc thái đã chọn. Hãy xóa một hoặc cả hai bộ lọc để xem lại dữ liệu.")
+    else:
+        st.caption(f"Hiển thị {len(filtered_res):,} nhận xét khớp bộ lọc.")
+        st.dataframe(filtered_res[show_cols], column_config=col_configs, width="stretch", hide_index=True)
 
 
 def render_aspect_discovery(view: pd.DataFrame, aspects: dict) -> None:
@@ -1549,7 +1590,7 @@ def render_research_labeling(view: pd.DataFrame, aspects: dict) -> None:
         key="show_labeled_manual_reviews",
     )
     candidates = manual_label_candidates(view, manual_labels, show_labeled)
-    remaining_count = len(manual_label_candidates(view, manual_labels))
+    remaining_count = len(manual_label_candidates(view, manual_labels)) if show_labeled else len(candidates)
     st.caption(
         f"Còn {remaining_count:,} bình luận đã crawl chưa gán nhãn."
     )
@@ -1922,251 +1963,250 @@ def render_crawler(
         ":material/store: Crawl Tiki",
         ":material/shopping_bag: Crawl Shopee",
         ":material/history: Lịch sử & Tiến độ",
-    ])
+    ], key="page_tabs_0", on_change="rerun")
 
     # ── TAB CRAWL TIKI ──────────────────────────────────────────────────────
-    with tab_tiki:
-        st.markdown('<div class="card">', unsafe_allow_html=True)
-        st.markdown("#### Cấu hình sản phẩm Tiki")
-        st.caption("Nhập **Product ID** từ URL sản phẩm Tiki (vd: `https://tiki.vn/…-p**185076264**.html`).")
+    if tab_tiki.open:
+        with tab_tiki:
+            with st.container(border=True):
+                st.markdown("#### Cấu hình sản phẩm Tiki")
+                st.caption("Nhập **Product ID** từ URL sản phẩm Tiki (vd: `https://tiki.vn/…-p**185076264**.html`).")
 
-        col1, col2 = st.columns(2)
-        with col1:
-            tiki_pid  = st.text_input("Product ID (*bắt buộc*)", placeholder="185076264", key="tiki_pid")
-            tiki_name = st.text_input("Tên sản phẩm (tuỳ chọn)", placeholder="Tự động lấy từ Tiki", key="tiki_name")
-        with col2:
-            tiki_cat  = st.text_input("Danh mục (tuỳ chọn)", placeholder="Tự động phát hiện", key="tiki_cat")
-            tiki_max  = st.slider("Số đánh giá tối đa cần cào", 10, 500, 100, 10, key="tiki_max")
+                col1, col2 = st.columns(2)
+                with col1:
+                    tiki_pid  = st.text_input("Product ID (*bắt buộc*)", placeholder="185076264", key="tiki_pid")
+                    tiki_name = st.text_input("Tên sản phẩm (tuỳ chọn)", placeholder="Tự động lấy từ Tiki", key="tiki_name")
+                with col2:
+                    tiki_cat  = st.text_input("Danh mục (tuỳ chọn)", placeholder="Tự động phát hiện", key="tiki_cat")
+                    tiki_max  = st.slider("Số đánh giá tối đa cần cào", 10, 500, 100, 10, key="tiki_max")
 
-        tiki_preprocess = st.checkbox("Tự động chạy tiền xử lý sau khi cào xong", value=True, key="tiki_prep")
-        tiki_output     = str(ROOT / "data" / "raw")
+                tiki_preprocess = st.checkbox("Tự động chạy tiền xử lý sau khi cào xong", value=True, key="tiki_prep")
+                tiki_output     = str(ROOT / "data" / "raw")
 
-        st.markdown('</div>', unsafe_allow_html=True)
-
-        if st.button(":material/play_arrow: Bắt đầu Crawl Tiki", type="primary", key="btn_tiki"):
-            if not tiki_pid.strip():
-                st.error("Vui lòng nhập **Product ID** của sản phẩm Tiki.")
-            else:
-                # Khởi tạo session state cho Tiki
-                st.session_state["crawl_tiki_logs"]   = []
-                st.session_state["crawl_tiki_done"]   = False
-                st.session_state["crawl_tiki_queue"]  = queue.Queue()
-
-                t = threading.Thread(
-                    target=_crawl_worker,
-                    kwargs=dict(
-                        platform="tiki",
-                        product_id=tiki_pid.strip(),
-                        shop_id="auto",
-                        product_name=tiki_name.strip(),
-                        category=tiki_cat.strip(),
-                        max_reviews=tiki_max,
-                        output_dir=tiki_output,
-                        run_preprocess=tiki_preprocess,
-                        log_queue=st.session_state["crawl_tiki_queue"],
-                        sql_server=sql_server,
-                        database_name=database_name,
-                    ),
-                    daemon=True,
-                )
-                t.start()
-                st.session_state["crawl_tiki_thread"] = t
-                st.rerun()
-
-        # Hiển thị log live cho Tiki
-        if "crawl_tiki_queue" in st.session_state and not st.session_state.get("crawl_tiki_done", True):
-            q: queue.Queue = st.session_state["crawl_tiki_queue"]
-            while not q.empty():
-                msg = q.get_nowait()
-                if msg == "__DONE__":
-                    st.session_state["crawl_tiki_done"] = True
-                    st.cache_data.clear()
+            if st.button(":material/play_arrow: Bắt đầu Crawl Tiki", type="primary", key="btn_tiki"):
+                if not tiki_pid.strip():
+                    st.error("Vui lòng nhập **Product ID** của sản phẩm Tiki.")
                 else:
-                    st.session_state["crawl_tiki_logs"].append(msg)
+                    # Khởi tạo session state cho Tiki
+                    st.session_state["crawl_tiki_logs"]   = []
+                    st.session_state["crawl_tiki_done"]   = False
+                    st.session_state["crawl_tiki_queue"]  = queue.Queue()
 
-            log_text = "\n".join(st.session_state.get("crawl_tiki_logs", []))
-            st.code(log_text or "Đang khởi động…", language="text")
+                    t = threading.Thread(
+                        target=_crawl_worker,
+                        kwargs=dict(
+                            platform="tiki",
+                            product_id=tiki_pid.strip(),
+                            shop_id="auto",
+                            product_name=tiki_name.strip(),
+                            category=tiki_cat.strip(),
+                            max_reviews=tiki_max,
+                            output_dir=tiki_output,
+                            run_preprocess=tiki_preprocess,
+                            log_queue=st.session_state["crawl_tiki_queue"],
+                            sql_server=sql_server,
+                            database_name=database_name,
+                        ),
+                        daemon=True,
+                    )
+                    t.start()
+                    st.session_state["crawl_tiki_thread"] = t
+                    st.rerun()
 
-            if not st.session_state.get("crawl_tiki_done", True):
-                time.sleep(1)
-                st.rerun()
+            # Hiển thị log live cho Tiki
+            if "crawl_tiki_queue" in st.session_state and not st.session_state.get("crawl_tiki_done", True):
+                q: queue.Queue = st.session_state["crawl_tiki_queue"]
+                while not q.empty():
+                    msg = q.get_nowait()
+                    if msg == "__DONE__":
+                        st.session_state["crawl_tiki_done"] = True
+                        st.cache_data.clear()
+                    else:
+                        st.session_state["crawl_tiki_logs"].append(msg)
 
-        if st.session_state.get("crawl_tiki_done"):
-            log_text = "\n".join(st.session_state.get("crawl_tiki_logs", []))
-            st.code(log_text, language="text")
-            render_alert_card("low", "Crawl hoàn tất", "Nhấn **Làm mới bộ nhớ đệm** trong phần Cài đặt nâng cao để Dashboard hiển thị dữ liệu mới.")
+                log_text = "\n".join(st.session_state.get("crawl_tiki_logs", []))
+                st.code(log_text or "Đang khởi động…", language="text")
 
-            # Hiển thị preview dữ liệu raw vừa cào
-            raw_csv = Path(tiki_output) / "tiki_raw.csv"
-            if raw_csv.exists():
-                st.markdown("**Xem trước dữ liệu raw (50 dòng mới nhất):**")
-                preview_df = pd.read_csv(raw_csv, encoding="utf-8-sig").tail(50)
-                st.dataframe(preview_df, width="stretch")
+                if not st.session_state.get("crawl_tiki_done", True):
+                    time.sleep(1)
+                    st.rerun()
 
-                csv_bytes = preview_df.to_csv(index=False, encoding="utf-8-sig").encode("utf-8-sig")
-                st.download_button(
-                    ":material/download: Tải xuống raw CSV",
-                    csv_bytes,
-                    file_name="tiki_raw_preview.csv",
-                    mime="text/csv",
-                )
+            if st.session_state.get("crawl_tiki_done"):
+                log_text = "\n".join(st.session_state.get("crawl_tiki_logs", []))
+                st.code(log_text, language="text")
+                render_alert_card("low", "Crawl hoàn tất", "Nhấn **Làm mới bộ nhớ đệm** trong phần Cài đặt nâng cao để Dashboard hiển thị dữ liệu mới.")
 
-    # ── TAB CRAWL SHOPEE ─────────────────────────────────────────────────────
-    with tab_shopee:
-        st.markdown('<div class="card">', unsafe_allow_html=True)
-        st.markdown("#### Cấu hình sản phẩm Shopee")
-        st.caption("Shopee yêu cầu cả **Shop ID** lẫn **Item ID** (xem trong URL sản phẩm: `…i.**shopId**.**itemId**`).")
+                # Hiển thị preview dữ liệu raw vừa cào
+                raw_csv = Path(tiki_output) / "tiki_raw.csv"
+                if raw_csv.exists():
+                    st.markdown("**Xem trước dữ liệu raw (50 dòng mới nhất):**")
+                    preview_df = pd.read_csv(raw_csv, encoding="utf-8-sig").tail(50)
+                    st.dataframe(preview_df, width="stretch")
 
-        col1, col2 = st.columns(2)
-        with col1:
-            sp_pid   = st.text_input("Item ID (*bắt buộc*)",  placeholder="1234567890", key="sp_pid")
-            sp_sid   = st.text_input("Shop ID (*bắt buộc*)",  placeholder="98765432",   key="sp_sid")
-        with col2:
-            sp_name  = st.text_input("Tên sản phẩm (tuỳ chọn)", placeholder="Sản phẩm Shopee", key="sp_name")
-            sp_cat   = st.text_input("Danh mục (tuỳ chọn)",      placeholder="Thiết bị điện tử", key="sp_cat")
-
-        sp_max = st.slider("Số đánh giá tối đa cần cào", 10, 500, 100, 10, key="sp_max")
-        sp_preprocess = st.checkbox("Tự động chạy tiền xử lý sau khi cào xong", value=True, key="sp_prep")
-        sp_output = str(ROOT / "data" / "raw")
-
-        st.markdown('</div>', unsafe_allow_html=True)
-
-        render_alert_card(
-            "medium",
-            "Lưu ý về Shopee API",
-            "Shopee thường bật WAF / rate-limit cho các request không có cookie phiên. "
-            "Nếu gặp lỗi 403 / dữ liệu trống, hãy thử lại sau vài phút hoặc giảm số lượng review.",
-        )
-
-        if st.button(":material/play_arrow: Bắt đầu Crawl Shopee", type="primary", key="btn_shopee"):
-            if not sp_pid.strip() or not sp_sid.strip():
-                st.error("Vui lòng nhập đủ **Item ID** và **Shop ID** của sản phẩm Shopee.")
-            else:
-                st.session_state["crawl_sp_logs"]   = []
-                st.session_state["crawl_sp_done"]   = False
-                st.session_state["crawl_sp_queue"]  = queue.Queue()
-
-                t = threading.Thread(
-                    target=_crawl_worker,
-                    kwargs=dict(
-                        platform="shopee",
-                        product_id=sp_pid.strip(),
-                        shop_id=sp_sid.strip(),
-                        product_name=sp_name.strip(),
-                        category=sp_cat.strip(),
-                        max_reviews=sp_max,
-                        output_dir=sp_output,
-                        run_preprocess=sp_preprocess,
-                        log_queue=st.session_state["crawl_sp_queue"],
-                        sql_server=sql_server,
-                        database_name=database_name,
-                    ),
-                    daemon=True,
-                )
-                t.start()
-                st.session_state["crawl_sp_thread"] = t
-                st.rerun()
-
-        # Hiển thị log live cho Shopee
-        if "crawl_sp_queue" in st.session_state and not st.session_state.get("crawl_sp_done", True):
-            q: queue.Queue = st.session_state["crawl_sp_queue"]
-            while not q.empty():
-                msg = q.get_nowait()
-                if msg == "__DONE__":
-                    st.session_state["crawl_sp_done"] = True
-                    st.cache_data.clear()
-                else:
-                    st.session_state["crawl_sp_logs"].append(msg)
-
-            log_text = "\n".join(st.session_state.get("crawl_sp_logs", []))
-            st.code(log_text or "Đang khởi động…", language="text")
-
-            if not st.session_state.get("crawl_sp_done", True):
-                time.sleep(1)
-                st.rerun()
-
-        if st.session_state.get("crawl_sp_done"):
-            log_text = "\n".join(st.session_state.get("crawl_sp_logs", []))
-            st.code(log_text, language="text")
-            render_alert_card("low", "Crawl hoàn tất", "Nhấn **Làm mới bộ nhớ đệm** trong phần Cài đặt nâng cao để Dashboard hiển thị dữ liệu mới.")
-
-            raw_csv = Path(sp_output) / "shopee_raw.csv"
-            if raw_csv.exists():
-                st.markdown("**Xem trước dữ liệu raw (50 dòng mới nhất):**")
-                preview_df = pd.read_csv(raw_csv, encoding="utf-8-sig").tail(50)
-                st.dataframe(preview_df, width="stretch")
-
-                csv_bytes = preview_df.to_csv(index=False, encoding="utf-8-sig").encode("utf-8-sig")
-                st.download_button(
-                    ":material/download: Tải xuống raw CSV",
-                    csv_bytes,
-                    file_name="shopee_raw_preview.csv",
-                    mime="text/csv",
-                )
-
-    # ── TAB LỊCH SỬ & TIẾN ĐỘ ────────────────────────────────────────────────
-    with tab_history:
-        st.markdown("#### Dữ liệu raw hiện tại trong hệ thống")
-        raw_dir = ROOT / "data" / "raw"
-        raw_files = sorted(raw_dir.glob("*.csv")) if raw_dir.exists() else []
-
-        if not raw_files:
-            render_empty_state("Chưa có dữ liệu raw", "Hãy chạy Crawl Tiki hoặc Crawl Shopee để bắt đầu thu thập.", ":material/inbox:")
-        else:
-            overview_rows = []
-            for f in raw_files:
-                try:
-                    tmp = pd.read_csv(f, encoding="utf-8-sig")
-                    overview_rows.append({
-                        "Tệp"               : f.name,
-                        "Số đánh giá"       : len(tmp),
-                        "Sàn"               : tmp["platform"].iloc[0] if "platform" in tmp.columns else "—",
-                        "Lần cập nhật cuối" : datetime.fromtimestamp(f.stat().st_mtime).strftime("%d/%m/%Y %H:%M"),
-                        "Kích thước"        : f"{f.stat().st_size / 1024:.1f} KB",
-                    })
-                except Exception:
-                    pass
-
-            if overview_rows:
-                st.dataframe(pd.DataFrame(overview_rows), width="stretch")
-
-            # Nút tải từng file
-            st.markdown("**Tải xuống file raw:**")
-            dl_cols = st.columns(min(len(raw_files), 4))
-            for idx, rf in enumerate(raw_files):
-                with dl_cols[idx % 4]:
-                    raw_bytes = rf.read_bytes()
+                    csv_bytes = preview_df.to_csv(index=False, encoding="utf-8-sig").encode("utf-8-sig")
                     st.download_button(
-                        f":material/download: {rf.name}",
-                        raw_bytes,
-                        file_name=rf.name,
+                        ":material/download: Tải xuống raw CSV",
+                        csv_bytes,
+                        file_name="tiki_raw_preview.csv",
                         mime="text/csv",
-                        key=f"dl_raw_{rf.name}",
                     )
 
-        st.divider()
-        st.markdown("#### Dữ liệu đã xử lý (Processed)")
-        proc_csv = ROOT / "data" / "processed" / "reviews_processed.csv"
-        if proc_csv.exists():
-            proc_df = pd.read_csv(proc_csv, encoding="utf-8-sig")
-            col1, col2, col3 = st.columns(3)
-            with col1:
-                render_kpi("Tổng đánh giá đã xử lý", f"{len(proc_df):,}", ":material/check_circle:", "#10b981")
-            with col2:
-                plats = proc_df["platform"].nunique() if "platform" in proc_df.columns else 0
-                render_kpi("Số sàn TMĐT", str(plats), ":material/storefront:", "#2563eb")
-            with col3:
-                last_mod = datetime.fromtimestamp(proc_csv.stat().st_mtime).strftime("%d/%m/%Y %H:%M")
-                render_kpi("Cập nhật lần cuối", last_mod, ":material/update:", "#64748b")
+    # ── TAB CRAWL SHOPEE ─────────────────────────────────────────────────────
+    if tab_shopee.open:
+        with tab_shopee:
+            with st.container(border=True):
+                st.markdown("#### Cấu hình sản phẩm Shopee")
+                st.caption("Shopee yêu cầu cả **Shop ID** lẫn **Item ID** (xem trong URL sản phẩm: `…i.**shopId**.**itemId**`).")
 
-            st.markdown("**50 dòng cuối cùng của tập processed:**")
-            st.dataframe(proc_df.tail(50), width="stretch")
-        else:
-            render_empty_state(
-                "Chưa có dữ liệu đã xử lý",
-                "Sau khi crawl, hãy bật tùy chọn **Tự động chạy tiền xử lý** hoặc chạy `python scripts/run_preprocess.py` thủ công.",
-                ":material/hourglass_empty:",
+                col1, col2 = st.columns(2)
+                with col1:
+                    sp_pid   = st.text_input("Item ID (*bắt buộc*)",  placeholder="1234567890", key="sp_pid")
+                    sp_sid   = st.text_input("Shop ID (*bắt buộc*)",  placeholder="98765432",   key="sp_sid")
+                with col2:
+                    sp_name  = st.text_input("Tên sản phẩm (tuỳ chọn)", placeholder="Sản phẩm Shopee", key="sp_name")
+                    sp_cat   = st.text_input("Danh mục (tuỳ chọn)",      placeholder="Thiết bị điện tử", key="sp_cat")
+
+                sp_max = st.slider("Số đánh giá tối đa cần cào", 10, 500, 100, 10, key="sp_max")
+                sp_preprocess = st.checkbox("Tự động chạy tiền xử lý sau khi cào xong", value=True, key="sp_prep")
+                sp_output = str(ROOT / "data" / "raw")
+
+            render_alert_card(
+                "medium",
+                "Lưu ý về Shopee API",
+                "Shopee thường bật WAF / rate-limit cho các request không có cookie phiên. "
+                "Nếu gặp lỗi 403 / dữ liệu trống, hãy thử lại sau vài phút hoặc giảm số lượng review.",
             )
+
+            if st.button(":material/play_arrow: Bắt đầu Crawl Shopee", type="primary", key="btn_shopee"):
+                if not sp_pid.strip() or not sp_sid.strip():
+                    st.error("Vui lòng nhập đủ **Item ID** và **Shop ID** của sản phẩm Shopee.")
+                else:
+                    st.session_state["crawl_sp_logs"]   = []
+                    st.session_state["crawl_sp_done"]   = False
+                    st.session_state["crawl_sp_queue"]  = queue.Queue()
+
+                    t = threading.Thread(
+                        target=_crawl_worker,
+                        kwargs=dict(
+                            platform="shopee",
+                            product_id=sp_pid.strip(),
+                            shop_id=sp_sid.strip(),
+                            product_name=sp_name.strip(),
+                            category=sp_cat.strip(),
+                            max_reviews=sp_max,
+                            output_dir=sp_output,
+                            run_preprocess=sp_preprocess,
+                            log_queue=st.session_state["crawl_sp_queue"],
+                            sql_server=sql_server,
+                            database_name=database_name,
+                        ),
+                        daemon=True,
+                    )
+                    t.start()
+                    st.session_state["crawl_sp_thread"] = t
+                    st.rerun()
+
+            # Hiển thị log live cho Shopee
+            if "crawl_sp_queue" in st.session_state and not st.session_state.get("crawl_sp_done", True):
+                q: queue.Queue = st.session_state["crawl_sp_queue"]
+                while not q.empty():
+                    msg = q.get_nowait()
+                    if msg == "__DONE__":
+                        st.session_state["crawl_sp_done"] = True
+                        st.cache_data.clear()
+                    else:
+                        st.session_state["crawl_sp_logs"].append(msg)
+
+                log_text = "\n".join(st.session_state.get("crawl_sp_logs", []))
+                st.code(log_text or "Đang khởi động…", language="text")
+
+                if not st.session_state.get("crawl_sp_done", True):
+                    time.sleep(1)
+                    st.rerun()
+
+            if st.session_state.get("crawl_sp_done"):
+                log_text = "\n".join(st.session_state.get("crawl_sp_logs", []))
+                st.code(log_text, language="text")
+                render_alert_card("low", "Crawl hoàn tất", "Nhấn **Làm mới bộ nhớ đệm** trong phần Cài đặt nâng cao để Dashboard hiển thị dữ liệu mới.")
+
+                raw_csv = Path(sp_output) / "shopee_raw.csv"
+                if raw_csv.exists():
+                    st.markdown("**Xem trước dữ liệu raw (50 dòng mới nhất):**")
+                    preview_df = pd.read_csv(raw_csv, encoding="utf-8-sig").tail(50)
+                    st.dataframe(preview_df, width="stretch")
+
+                    csv_bytes = preview_df.to_csv(index=False, encoding="utf-8-sig").encode("utf-8-sig")
+                    st.download_button(
+                        ":material/download: Tải xuống raw CSV",
+                        csv_bytes,
+                        file_name="shopee_raw_preview.csv",
+                        mime="text/csv",
+                    )
+
+    # ── TAB LỊCH SỬ & TIẾN ĐỘ ────────────────────────────────────────────────
+    if tab_history.open:
+        with tab_history:
+            st.markdown("#### Dữ liệu raw hiện tại trong hệ thống")
+            raw_dir = ROOT / "data" / "raw"
+            raw_files = sorted(raw_dir.glob("*.csv")) if raw_dir.exists() else []
+
+            if not raw_files:
+                render_empty_state("Chưa có dữ liệu raw", "Hãy chạy Crawl Tiki hoặc Crawl Shopee để bắt đầu thu thập.", ":material/inbox:")
+            else:
+                overview_rows = []
+                for f in raw_files:
+                    try:
+                        tmp = pd.read_csv(f, encoding="utf-8-sig")
+                        overview_rows.append({
+                            "Tệp"               : f.name,
+                            "Số đánh giá"       : len(tmp),
+                            "Sàn"               : tmp["platform"].iloc[0] if "platform" in tmp.columns else "—",
+                            "Lần cập nhật cuối" : datetime.fromtimestamp(f.stat().st_mtime).strftime("%d/%m/%Y %H:%M"),
+                            "Kích thước"        : f"{f.stat().st_size / 1024:.1f} KB",
+                        })
+                    except Exception:
+                        pass
+
+                if overview_rows:
+                    st.dataframe(pd.DataFrame(overview_rows), width="stretch")
+
+                # Nút tải từng file
+                st.markdown("**Tải xuống file raw:**")
+                dl_cols = st.columns(min(len(raw_files), 4))
+                for idx, rf in enumerate(raw_files):
+                    with dl_cols[idx % 4]:
+                        raw_bytes = rf.read_bytes()
+                        st.download_button(
+                            f":material/download: {rf.name}",
+                            raw_bytes,
+                            file_name=rf.name,
+                            mime="text/csv",
+                            key=f"dl_raw_{rf.name}",
+                        )
+
+            st.divider()
+            st.markdown("#### Dữ liệu đã xử lý (Processed)")
+            proc_csv = ROOT / "data" / "processed" / "reviews_processed.csv"
+            if proc_csv.exists():
+                proc_df = pd.read_csv(proc_csv, encoding="utf-8-sig")
+                col1, col2, col3 = st.columns(3)
+                with col1:
+                    render_kpi("Tổng đánh giá đã xử lý", f"{len(proc_df):,}", ":material/check_circle:")
+                with col2:
+                    plats = proc_df["platform"].nunique() if "platform" in proc_df.columns else 0
+                    render_kpi("Số sàn TMĐT", str(plats), ":material/storefront:")
+                with col3:
+                    last_mod = datetime.fromtimestamp(proc_csv.stat().st_mtime).strftime("%d/%m/%Y %H:%M")
+                    render_kpi("Cập nhật lần cuối", last_mod, ":material/update:")
+
+                st.markdown("**50 dòng cuối cùng của tập processed:**")
+                st.dataframe(proc_df.tail(50), width="stretch")
+            else:
+                render_empty_state(
+                    "Chưa có dữ liệu đã xử lý",
+                    "Sau khi crawl, hãy bật tùy chọn **Tự động chạy tiền xử lý** hoặc chạy `python scripts/run_preprocess.py` thủ công.",
+                    ":material/hourglass_empty:",
+                )
 
 
 # ==============================================================================
@@ -2404,13 +2444,16 @@ def main() -> None:
             ":material/insights: Bức tranh toàn cảnh",
             ":material/category: Phân tích theo Ngành hàng",
             ":material/compare: So sánh Nền tảng Sàn",
-        ])
-        with tab1:
-            render_overview_landscape(view, valid, aspects)
-        with tab2:
-            render_overview_category(view, valid)
-        with tab3:
-            render_overview_platform(view, valid)
+        ], key="page_tabs_1", on_change="rerun")
+        if tab1.open:
+            with tab1:
+                render_overview_landscape(view, valid, aspects)
+        if tab2.open:
+            with tab2:
+                render_overview_category(view, valid)
+        if tab3.open:
+            with tab3:
+                render_overview_platform(view, valid)
 
     elif "Khía cạnh" in nav_page:
         tab1, tab2, tab3, tab4 = st.tabs([
@@ -2418,41 +2461,51 @@ def main() -> None:
             ":material/grid_view: Ma trận Khía cạnh & Sắc thái",
             ":material/terminal: Thử nghiệm Mô phỏng Đánh giá",
             ":material/quick_reference: Khám phá từ khóa Aspect",
-        ])
-        with tab1:
-            render_absa_product(view, aspects)
-        with tab2:
-            render_absa_matrix(view, aspects)
-        with tab3:
-            render_absa_simulator(aspects)
-        with tab4:
-            render_aspect_discovery(view, aspects)
+        ], key="page_tabs_2", on_change="rerun")
+        if tab1.open:
+            with tab1:
+                render_absa_product(view, aspects)
+        if tab2.open:
+            with tab2:
+                render_absa_matrix(view, aspects)
+        if tab3.open:
+            with tab3:
+                render_absa_simulator(aspects)
+        if tab4.open:
+            with tab4:
+                render_aspect_discovery(view, aspects)
 
     elif "Cảnh báo" in nav_page:
         tab1, tab2, tab3 = st.tabs([
             ":material/notification_important: Đánh giá Cần chú ý Khẩn cấp",
             ":material/shield: Trung tâm Cảnh báo Sớm",
             ":material/search: Tra cứu & Trích xuất Toàn văn",
-        ])
-        with tab1:
-            render_risk_attention(view, aspects)
-        with tab2:
-            render_risk_alerts(view, aspects)
-        with tab3:
-            render_risk_explorer(view)
+        ], key="page_tabs_3", on_change="rerun")
+        if tab1.open:
+            with tab1:
+                render_risk_attention(view, aspects)
+        if tab2.open:
+            with tab2:
+                render_risk_alerts(view, aspects)
+        if tab3.open:
+            with tab3:
+                render_risk_explorer(view)
 
     elif "Nghiên cứu" in nav_page:
         tab1, tab2, tab3 = st.tabs([
             ":material/psychology: Huấn luyện & Đánh giá Mô hình",
             ":material/edit_note: Công cụ Gán nhãn Thủ công",
             ":material/description: Báo cáo Khoa học Tổng hợp",
-        ])
-        with tab1:
-            render_research_lab(view)
-        with tab2:
-            render_research_labeling(view, aspects)
-        with tab3:
-            render_research_report(view, aspects)
+        ], key="page_tabs_4", on_change="rerun")
+        if tab1.open:
+            with tab1:
+                render_research_lab(view)
+        if tab2.open:
+            with tab2:
+                render_research_labeling(view, aspects)
+        if tab3.open:
+            with tab3:
+                render_research_report(view, aspects)
 
     elif "Crawler" in nav_page:
         render_crawler(
@@ -2465,13 +2518,16 @@ def main() -> None:
             ":material/psychology: Huấn luyện & Đánh giá Mô hình",
             ":material/edit_note: Công cụ Gán nhãn Thủ công",
             ":material/description: Báo cáo Khoa học Tổng hợp",
-        ])
-        with tab1:
-            render_research_lab(view)
-        with tab2:
-            render_research_labeling(view, aspects)
-        with tab3:
-            render_research_report(view, aspects)
+        ], key="page_tabs_5", on_change="rerun")
+        if tab1.open:
+            with tab1:
+                render_research_lab(view)
+        if tab2.open:
+            with tab2:
+                render_research_labeling(view, aspects)
+        if tab3.open:
+            with tab3:
+                render_research_report(view, aspects)
 
 
 if __name__ == "__main__":

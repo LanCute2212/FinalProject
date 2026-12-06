@@ -1,0 +1,50 @@
+{
+  "diagrams": [
+    {
+      "file": "diagram_01.mmd",
+      "diagramType": "flowchart-v2",
+      "valid": true
+    },
+    {
+      "file": "diagram_02.mmd",
+      "diagramType": "flowchart-v2",
+      "valid": true
+    },
+    {
+      "file": "diagram_03.mmd",
+      "diagramType": "flowchart-v2",
+      "valid": true
+    },
+    {
+      "file": "diagram_04.mmd",
+      "diagramType": "sequence",
+      "valid": true
+    },
+    {
+      "file": "diagram_05.mmd",
+      "diagramType": "flowchart-v2",
+      "valid": true
+    },
+    {
+      "file": "diagram_06.mmd",
+      "diagramType": "sequence",
+      "valid": true
+    },
+    {
+      "file": "diagram_07.mmd",
+      "diagramType": "flowchart-v2",
+      "valid": true
+    },
+    {
+      "file": "diagram_08.mmd",
+      "diagramType": "sequence",
+      "valid": true
+    },
+    {
+      "file": "diagram_09.mmd",
+      "diagramType": "er",
+      "valid": true
+    }
+  ],
+  "all_valid": true
+}

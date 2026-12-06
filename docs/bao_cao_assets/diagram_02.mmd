@@ -1,0 +1,29 @@
+flowchart LR
+    Op["Người thu thập và vận hành"]
+    Analyst["Nhà bán hàng hoặc người phân tích"]
+    Labeler["Người gán nhãn"]
+    Researcher["Người nghiên cứu mô hình"]
+    Platform["Nền tảng cung cấp review"]
+    subgraph System["Customer Voice Analytics"]
+        UC01(["UC-01 Thu thập review"])
+        UC02(["UC-02 Tiền xử lý review"])
+        UC03(["UC-03 Trao đổi dữ liệu lưu trữ"])
+        UC04(["UC-04 Xem tổng quan"])
+        UC05(["UC-05 Phân tích khía cạnh"])
+        UC06(["UC-06 Rà soát rủi ro"])
+        UC07(["UC-07 Tra cứu và xuất review"])
+        UC08(["UC-08 Gán nhãn thủ công"])
+        UC09(["UC-09 Audit nhãn"])
+        UC10(["UC-10 Đánh giá sentiment"])
+    end
+    Op --- UC01
+    Platform --- UC01
+    Op --- UC02
+    Op --- UC03
+    Analyst --- UC04
+    Analyst --- UC05
+    Analyst --- UC06
+    Analyst --- UC07
+    Labeler --- UC08
+    Researcher --- UC09
+    Researcher --- UC10

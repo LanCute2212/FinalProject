@@ -32,14 +32,14 @@ def apply_saas_theme(fig: go.Figure, height: int = 300) -> go.Figure:
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         height=height,
-        font=dict(family="Inter, -apple-system, sans-serif", size=12, color="#334155"),
+        font=dict(family="Inter, -apple-system, sans-serif", size=12, color="#344054"),
         margin=dict(t=25, r=20, l=20, b=25),
         hoverlabel=dict(
             bgcolor="#ffffff",
-            bordercolor="#e2e8f0",
+            bordercolor="#d0d5dd",
             font_size=12,
             font_family="Inter, sans-serif",
-            font_color="#0f172a",
+            font_color="#172033",
         ),
         legend=dict(
             orientation="h",
@@ -48,37 +48,37 @@ def apply_saas_theme(fig: go.Figure, height: int = 300) -> go.Figure:
             xanchor="right",
             x=1,
             title_text="",
-            font=dict(size=11, color="#64748b"),
+            font=dict(size=11, color="#667085"),
         ),
     )
     fig.update_xaxes(
         showline=False,
         zeroline=False,
-        gridcolor="#f1f5f9",
-        tickfont=dict(size=11, color="#64748b"),
-        title_font=dict(size=12, color="#475569"),
+        gridcolor="#eaecf0",
+        tickfont=dict(size=11, color="#667085"),
+        title_font=dict(size=12, color="#475467"),
     )
     fig.update_yaxes(
         showline=False,
         zeroline=False,
-        gridcolor="#f1f5f9",
-        tickfont=dict(size=11, color="#64748b"),
-        title_font=dict(size=12, color="#475569"),
+        gridcolor="#eaecf0",
+        tickfont=dict(size=11, color="#667085"),
+        title_font=dict(size=12, color="#475467"),
     )
     return fig
 
 
 def render_chart_card(title: str, subtitle: str, fig: go.Figure) -> None:
     """Đóng gói biểu đồ trong thẻ Card giao diện SaaS."""
-    st.markdown(
-        f'<div class="chart-card">'
-        f'<div class="chart-header">'
-        f'<div class="chart-title">{title}</div>'
-        f'<div class="chart-subtitle">{subtitle}</div>'
-        f'</div></div>',
-        unsafe_allow_html=True,
-    )
-    st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+    with st.container(border=True):
+        st.markdown(
+            f'<div class="chart-header">'
+            f'<div class="chart-title">{title}</div>'
+            f'<div class="chart-subtitle">{subtitle}</div>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
+        st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
 
 
 # ==============================================================================
