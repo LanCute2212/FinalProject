@@ -16,11 +16,15 @@ from src.modeling.sentiment_evaluation import (
     train_and_save_best_model,
     write_evaluation_artifacts,
 )
+from src.storage.manual_labels import load_shared_labels
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate sentiment models using audited manual labels.")
-    parser.add_argument("--labels", type=Path, default=ROOT / "data/processed/manual_labels.csv")
+    parser.add_argument(
+        "--labels", type=Path, default=None,
+        help="CSV ngoại tuyến tùy chọn; mặc định đọc nhãn mới nhất từ SQL Server.",
+    )
     parser.add_argument("--reference", type=Path, default=ROOT / "data/processed/manual_labels_test.csv")
     parser.add_argument("--processed", type=Path, default=ROOT / "data/processed/reviews_processed.csv")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "data/processed/evaluation")
@@ -34,7 +38,9 @@ def main() -> None:
     args = parser.parse_args()
 
     data, issues, audit_summary = load_audited_training_data(
-        args.labels, processed_path=args.processed, reference_path=args.reference
+        args.labels, processed_path=args.processed, reference_path=args.reference,
+        labels_frame=load_shared_labels() if args.labels is None else None,
+        labels_source="SQL Server / dbo.manual_labels" if args.labels is None else None,
     )
     evaluation = evaluate_models(
         data,

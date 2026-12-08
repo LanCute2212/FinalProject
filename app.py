@@ -41,6 +41,13 @@ from src.modeling.sentiment_evaluation import (
 )
 from src.preprocessing.pipeline import PreprocessingPipeline
 from src.storage.sql_server_store import DEFAULT_DATABASE_NAME, SQLServerStore
+from src.storage.sql_server_store import ManualLabelConflictError
+from src.storage.manual_labels import (
+    load_shared_labels,
+    save_shared_label,
+    sync_labels_from_csv,
+    sync_labels_from_frame,
+)
 
 # Import Design System & Chart Modules
 import ui.charts as charts
@@ -105,7 +112,9 @@ def load_data(
     return frame
 
 
-def load_manual_labels(path: Path = MANUAL_LABELS_PATH) -> pd.DataFrame:
+def load_manual_labels(path: Optional[Path] = None) -> pd.DataFrame:
+    if path is None:
+        return load_shared_labels()
     if not path.exists():
         return pd.DataFrame(columns=MANUAL_LABEL_COLUMNS)
     labels = pd.read_csv(path, dtype={"review_id": str, "platform": str})
@@ -1346,25 +1355,38 @@ def render_research_lab(view: pd.DataFrame, processed: Optional[pd.DataFrame] = 
     )
     del view, processed
 
-    if not MANUAL_LABELS_PATH.exists():
-        st.info("Chưa có nhãn thủ công. Hãy gán nhãn trong mục 'Công cụ Gán nhãn Thủ công' trước khi huấn luyện.")
+    try:
+        shared_labels = load_manual_labels()
+    except Exception as exc:
+        st.error(f"Không đọc được tập nhãn từ SQL Server: {exc}")
+        return
+    if shared_labels.empty:
+        st.info("DB chưa có nhãn thủ công. Vào mục Gán nhãn để nhập CSV đã gán trên máy này hoặc máy còn lại.")
         return
 
     try:
         data, audit_issues, audit_summary = load_audited_training_data(
-            MANUAL_LABELS_PATH,
             processed_path=DEFAULT_DATA if DEFAULT_DATA.exists() else None,
             reference_path=MANUAL_LABELS_REFERENCE_PATH if MANUAL_LABELS_REFERENCE_PATH.exists() else None,
+            labels_frame=shared_labels,
+            labels_source="SQL Server / dbo.manual_labels",
         )
     except (OSError, ValueError, KeyError) as exc:
         st.error(f"Không thể chuẩn bị dữ liệu huấn luyện sau audit: {exc}")
         return
 
     counts = data["label"].value_counts().reindex(["negative", "neutral", "positive"], fill_value=0)
+    goal = 2000
+    label_metrics = st.columns(3)
+    label_metrics[0].metric("Nhãn thủ công trong DB", f"{len(shared_labels):,}")
+    label_metrics[1].metric("Mẫu đủ điều kiện huấn luyện", f"{len(data):,}")
+    label_metrics[2].metric("Còn thiếu tới 2.000 mẫu hợp lệ", f"{max(0, goal - len(data)):,}")
+    st.progress(min(len(data) / goal, 1.0), text=f"Tiến độ tập huấn luyện sau audit: {len(data):,} / {goal:,}")
     st.caption(
-        f"Nguồn huấn luyện: {audit_summary['training_samples']:,} mẫu manual hợp lệ · "
+        f"Nguồn huấn luyện: SQL Server · {audit_summary['training_samples']:,} mẫu manual hợp lệ · "
         f"{audit_summary['audit_issue_rows']:,} dòng được ghi nhận trong audit"
     )
+    st.caption("Nhãn mới được đọc lại từ DB khi mở/chạy lại trang. Các nhãn trùng hoặc mâu thuẫn vẫn qua audit trước khi dùng huấn luyện.")
     st.dataframe(
         counts.rename(index={"negative": "Tiêu cực", "neutral": "Trung tính", "positive": "Tích cực"})
         .rename("Số mẫu")
@@ -1572,18 +1594,99 @@ def render_research_lab(view: pd.DataFrame, processed: Optional[pd.DataFrame] = 
 
 
 
+def render_label_sync_tools(labels_df: pd.DataFrame) -> None:
+    """Merge portable annotations without replacing another annotator's work."""
+    with st.expander("Đồng bộ nhãn giữa hai máy / Nhập CSV đã gán"):
+        server = os.getenv("SQLSERVER_SERVER") or "localhost"
+        database = os.getenv("SQLSERVER_DATABASE") or DEFAULT_DATABASE_NAME
+        st.caption(f"Đang kết nối: {server} · {database} · bảng dbo.manual_labels")
+        st.info(
+            "Nếu mỗi máy dùng localhost riêng, hãy xuất CSV nhãn từ máy đã gán rồi nhập vào máy còn lại. "
+            "Lặp lại theo cả hai chiều để hai bên có đủ nhãn. Để cùng cập nhật trực tiếp, "
+            "cả hai máy cần kết nối cùng một SQL Server và cùng database."
+        )
+        if MANUAL_LABELS_PATH.exists() and st.button("Gộp nhãn CSV cũ trên máy này vào DB", key="import_local_manual_labels"):
+            try:
+                report = sync_labels_from_csv(MANUAL_LABELS_PATH)
+            except Exception as exc:
+                st.error(f"Không nhập được nhãn CSV cũ: {exc}")
+            else:
+                st.session_state["manual_label_sync_report"] = report
+                st.session_state.pop("manual_label_form_snapshot", None)
+                st.rerun()
+
+        uploaded = st.file_uploader(
+            "Nhập file nhãn CSV từ máy còn lại",
+            type=["csv"],
+            key="manual_labels_import_file",
+            help="Dùng file xuất từ mục gán nhãn, gồm review_id, platform, text, sentiment_manual và sentiment_source=manual.",
+        )
+        if uploaded is not None:
+            preview_col, import_col = st.columns(2)
+            preview = preview_col.button("Kiểm tra trước khi gộp", key="preview_manual_labels_import")
+            import_clicked = import_col.button("Gộp nhãn vào DB", key="commit_manual_labels_import")
+            if preview or import_clicked:
+                try:
+                    imported = pd.read_csv(
+                        io.BytesIO(uploaded.getvalue()),
+                        encoding="utf-8-sig",
+                        dtype={"review_id": "string", "platform": "string"},
+                    )
+                    report = sync_labels_from_frame(imported, dry_run=preview, source=uploaded.name)
+                except Exception as exc:
+                    st.error(f"Không nhập được tập nhãn: {exc}")
+                else:
+                    st.session_state["manual_label_sync_report"] = report
+                    if import_clicked:
+                        st.session_state.pop("manual_label_form_snapshot", None)
+                        st.session_state.pop("model_lab_evaluation", None)
+                        st.rerun()
+
+        report = st.session_state.get("manual_label_sync_report")
+        if report:
+            is_preview = report.get("dry_run", False)
+            inserted = report.get("would_insert", 0) if is_preview else report.get("inserted", 0)
+            summary = (
+                f"{'Kiểm tra' if is_preview else 'Đã gộp'}: {inserted:,} nhãn "
+                f"{'có thể thêm' if is_preview else 'mới'} · "
+                f"{report.get('unchanged', 0):,} nhãn đã có · "
+                f"{len(report.get('conflicts', [])):,} mâu thuẫn · "
+                f"{len(report.get('invalid', [])):,} dòng không hợp lệ."
+            )
+            if report.get("conflicts") or report.get("invalid"):
+                st.warning(summary)
+                st.caption("Nhãn mâu thuẫn được giữ lại để đối chiếu, không tự ghi đè. Mở review tương ứng ở chế độ xem/sửa để thống nhất nhãn.")
+                st.json({"conflicts": report.get("conflicts", []), "invalid": report.get("invalid", [])}, expanded=False)
+            else:
+                st.success(summary)
+        if not labels_df.empty:
+            st.download_button(
+                "Xuất toàn bộ nhãn DB để gửi máy còn lại",
+                labels_df[MANUAL_LABEL_COLUMNS].to_csv(index=False).encode("utf-8-sig"),
+                "tap_nhan_vang_thu_cong.csv",
+                "text/csv",
+                key="download_shared_manual_labels",
+            )
+
+
 def render_research_labeling(view: pd.DataFrame, aspects: dict) -> None:
     render_page_header(
         title="Công cụ Gán nhãn Dữ liệu Thủ công (Active Labeling)",
         description="Gán nhãn cảm xúc cho đánh giá đã crawl từ sàn; các mẫu đã gán được ẩn theo mặc định.",
     )
-    if "manual_labels" not in st.session_state:
+    if st.button("Tải lại nhãn mới nhất từ DB", key="refresh_shared_manual_labels"):
+        st.session_state.pop("manual_label_form_snapshot", None)
+    if "manual_label_flash" in st.session_state:
+        st.success(st.session_state.pop("manual_label_flash"))
+    try:
         labels_df = load_manual_labels()
-        st.session_state.manual_labels = (
-            labels_df.to_dict(orient="records") if not labels_df.empty else []
-        )
-
-    manual_labels = st.session_state.manual_labels
+    except Exception as exc:
+        st.error(f"Không tải được nhãn từ SQL Server: {exc}")
+        return
+    manual_labels = labels_df.to_dict(orient="records")
+    st.caption(f"Tập nhãn trong DB: {len(labels_df):,} / 2.000 nhãn trước audit. Trang huấn luyện hiển thị riêng số mẫu đủ điều kiện.")
+    st.progress(min(len(labels_df) / 2000, 1.0))
+    render_label_sync_tools(labels_df)
     show_labeled = st.checkbox(
         "Hiện cả bình luận đã gán nhãn (để xem/sửa)",
         value=False,
@@ -1618,6 +1721,19 @@ def render_research_labeling(view: pd.DataFrame, aspects: dict) -> None:
         review_id = str(row.get("review_id", "")).strip()
         platform = str(row.get("platform", "")).strip()
         existing_label = _find_manual_label(manual_labels, platform, review_id)
+        current_revision = int(existing_label.get("revision", 0)) if existing_label else 0
+        snapshot_key = _review_label_key(platform, review_id)
+        snapshot = st.session_state.get("manual_label_form_snapshot")
+        if snapshot is None or tuple(snapshot["key"]) != snapshot_key:
+            snapshot = {
+                "key": snapshot_key,
+                "revision": current_revision,
+                "label": dict(existing_label) if existing_label else None,
+            }
+            st.session_state["manual_label_form_snapshot"] = snapshot
+        if snapshot["revision"] != current_revision:
+            st.warning("Review này vừa được cập nhật ở phiên khác. Bấm 'Tải lại nhãn mới nhất từ DB' để xem và sửa trên phiên bản mới.")
+        displayed_label = snapshot["label"]
 
         prod_name = row.get("product_name", "N/A")
         cat_name = row.get("category", "N/A")
@@ -1636,7 +1752,7 @@ def render_research_labeling(view: pd.DataFrame, aspects: dict) -> None:
 
         sentiment_options = ["Chọn nhãn", "Tiêu cực", "Trung tính", "Tích cực"]
         existing_sentiment = (
-            existing_label.get("sentiment_manual") if existing_label else None
+            displayed_label.get("sentiment_manual") if displayed_label else None
         )
         sentiment_index = (
             sentiment_options.index(existing_sentiment)
@@ -1644,7 +1760,7 @@ def render_research_labeling(view: pd.DataFrame, aspects: dict) -> None:
             else 0
         )
         existing_aspects_value = (
-            str(existing_label.get("aspects_manual", "")) if existing_label else ""
+            str(displayed_label.get("aspects_manual", "")) if displayed_label else ""
         )
         existing_aspects = [
             aspect.strip()
@@ -1652,7 +1768,7 @@ def render_research_labeling(view: pd.DataFrame, aspects: dict) -> None:
             if aspect.strip() in aspects
         ]
 
-        with st.form("manual_label_form"):
+        with st.form(f"manual_label_form_{platform}_{review_id}_{snapshot['revision']}"):
             sentiment = st.selectbox(
                 "Nhãn cảm xúc chuẩn xác:",
                 sentiment_options,
@@ -1665,7 +1781,7 @@ def render_research_labeling(view: pd.DataFrame, aspects: dict) -> None:
                 format_func=lambda value: value.title(),
             )
             submitted = st.form_submit_button(
-                "Cập nhật nhãn" if existing_label else "Lưu nhãn đánh giá này"
+                "Cập nhật nhãn" if displayed_label else "Lưu nhãn đánh giá này"
             )
 
         if submitted:
@@ -1689,23 +1805,24 @@ def render_research_labeling(view: pd.DataFrame, aspects: dict) -> None:
                 "sentiment_source": "manual",
                 "labelled_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             }
-            st.session_state.manual_labels = [
-                label for label in st.session_state.manual_labels
-                if _review_label_key(label.get("platform", ""), label.get("review_id", ""))
-                != _review_label_key(platform, review_id)
-            ]
-            st.session_state.manual_labels.append(record)
-            save_manual_labels(st.session_state.manual_labels)
-            st.session_state.pop("model_lab_evaluation", None)
-            st.success(f"Đã lưu nhãn cho đánh giá {review_id}!")
+            try:
+                save_shared_label(record, expected_revision=int(snapshot["revision"]))
+            except ManualLabelConflictError:
+                st.error("Người khác vừa gán/sửa nhãn này. Nhãn của họ vẫn được giữ nguyên; tải lại nhãn mới nhất rồi đối chiếu trước khi lưu.")
+            except Exception as exc:
+                st.error(f"Chưa lưu được nhãn vào DB: {exc}")
+            else:
+                st.session_state.pop("manual_label_form_snapshot", None)
+                st.session_state.pop("model_lab_evaluation", None)
+                st.session_state["manual_label_flash"] = f"Đã lưu nhãn đánh giá {review_id} vào DB và cập nhật nguồn tập huấn luyện."
+                st.rerun()
 
-    labels_df = pd.DataFrame(st.session_state.manual_labels)
     if not labels_df.empty:
-        st.markdown("##### Danh sách các mẫu đã gán nhãn trong phiên làm việc")
-        st.dataframe(labels_df, width="stretch", hide_index=True)
+        st.markdown("##### Tập nhãn thủ công hiện có trong DB")
+        st.dataframe(labels_df[MANUAL_LABEL_COLUMNS], width="stretch", hide_index=True)
         st.download_button(
             "Xuất tập dữ liệu nhãn vàng (CSV)",
-            labels_df.to_csv(index=False).encode("utf-8-sig"),
+            labels_df[MANUAL_LABEL_COLUMNS].to_csv(index=False).encode("utf-8-sig"),
             "tap_nhan_vang_thu_cong.csv",
             "text/csv",
         )

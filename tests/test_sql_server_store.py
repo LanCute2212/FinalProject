@@ -89,7 +89,7 @@ class SQLServerStoreTests(unittest.TestCase):
             query for query, _ in self.connection.calls
             if "CREATE TABLE dbo." in query
         ]
-        self.assertEqual(len(table_statements), 3)
+        self.assertEqual(len(table_statements), 4)
         review_schema = next(
             query for query in table_statements if "dbo.reviews" in query
         )
@@ -97,6 +97,13 @@ class SQLServerStoreTests(unittest.TestCase):
             review_schema.count("COLLATE Latin1_General_100_BIN2"),
             3,
         )
+        label_schema = next(
+            query for query in table_statements if "dbo.manual_labels" in query
+        )
+        self.assertIn("PRIMARY KEY (platform, review_id)", label_schema)
+        self.assertNotIn("FOREIGN KEY", label_schema)
+        self.assertIn("revision BIGINT NOT NULL", label_schema)
+        self.assertIn("CHECK (sentiment_source = N'manual')", label_schema)
 
     def test_upsert_identity_includes_product_and_deduplicates_same_review(self):
         reviews = [

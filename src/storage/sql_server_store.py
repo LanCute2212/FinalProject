@@ -68,6 +68,27 @@ EMPTY_REVIEW_COLUMNS = [
     "is_valid_for_analysis",
     "filter_status",
 ]
+MANUAL_LABEL_COLUMNS = [
+    "review_id", "platform", "product_name", "category", "rating", "text",
+    "text_model", "sentiment_manual", "aspects_manual", "sentiment_source",
+    "labelled_at", "annotated_at",
+]
+MANUAL_LABEL_STORAGE_COLUMNS = MANUAL_LABEL_COLUMNS + [
+    "revision", "updated_at", "annotator",
+]
+
+
+class ManualLabelConflictError(ValueError):
+    """Another annotator changed this review after the caller loaded it."""
+
+    def __init__(self, platform: str, review_id: str, current_revision: int | None):
+        self.platform = platform
+        self.review_id = review_id
+        self.current_revision = current_revision
+        super().__init__(
+            f"Nhãn {platform}/{review_id} đã thay đổi trên cơ sở dữ liệu. "
+            "Hãy tải lại nhãn mới nhất trước khi lưu."
+        )
 
 
 def sqlserver_is_configured() -> bool:
@@ -157,7 +178,7 @@ def _quoted_identifier(value: str) -> str:
 
 
 class SQLServerStore:
-    """Relational persistence for products, individual reviews, and crawl runs."""
+    """Relational persistence for reviews, crawls, and shared manual labels."""
 
     def __init__(
         self,
@@ -297,6 +318,37 @@ class SQLServerStore:
                     started_at DATETIME2(3) NOT NULL DEFAULT SYSUTCDATETIME(),
                     completed_at DATETIME2(3) NULL,
                     error NVARCHAR(MAX) NULL
+                )
+            END
+            """,
+            """
+            IF OBJECT_ID(N'dbo.manual_labels', N'U') IS NULL
+            BEGIN
+                CREATE TABLE dbo.manual_labels (
+                    platform NVARCHAR(32) COLLATE Latin1_General_100_BIN2 NOT NULL,
+                    review_id NVARCHAR(128) COLLATE Latin1_General_100_BIN2 NOT NULL,
+                    product_name NVARCHAR(1000) NULL,
+                    category NVARCHAR(500) NULL,
+                    rating INT NULL,
+                    [text] NVARCHAR(MAX) NOT NULL,
+                    text_model NVARCHAR(MAX) NOT NULL,
+                    sentiment_manual NVARCHAR(32) NOT NULL,
+                    aspects_manual NVARCHAR(MAX) NOT NULL,
+                    sentiment_source NVARCHAR(32) NOT NULL,
+                    labelled_at DATETIME2(3) NULL,
+                    annotated_at DATETIME2(3) NULL,
+                    revision BIGINT NOT NULL
+                        CONSTRAINT DF_manual_labels_revision DEFAULT 1,
+                    updated_at DATETIME2(3) NOT NULL
+                        CONSTRAINT DF_manual_labels_updated_at DEFAULT SYSUTCDATETIME(),
+                    annotator NVARCHAR(255) NULL,
+                    CONSTRAINT PK_manual_labels PRIMARY KEY (platform, review_id),
+                    CONSTRAINT CK_manual_labels_revision CHECK (revision > 0),
+                    CONSTRAINT CK_manual_labels_rating CHECK (rating BETWEEN 1 AND 5),
+                    CONSTRAINT CK_manual_labels_source CHECK (sentiment_source = N'manual'),
+                    CONSTRAINT CK_manual_labels_sentiment CHECK (
+                        sentiment_manual IN (N'Tiêu cực', N'Trung tính', N'Tích cực')
+                    )
                 )
             END
             """,
@@ -577,6 +629,155 @@ class SQLServerStore:
                     record["extra_fields_json"] = extra_fields
             records.append(record)
         return pd.DataFrame(records, columns=None if records else EMPTY_REVIEW_COLUMNS)
+
+    def load_manual_labels_dataframe(self) -> pd.DataFrame:
+        """Read a fresh shared annotation snapshot, including revision tokens."""
+        columns = MANUAL_LABEL_STORAGE_COLUMNS
+        cursor = self.connection.cursor()
+        try:
+            cursor.execute(
+                "SELECT " + ", ".join(f"[{column}]" for column in columns)
+                + " FROM dbo.manual_labels ORDER BY [platform], [review_id]"
+            )
+            records = [dict(zip(columns, row)) for row in cursor.fetchall()]
+            # End the read transaction so an open dashboard never pins locks.
+            self.connection.commit()
+        except Exception:
+            self.connection.rollback()
+            raise
+        return pd.DataFrame(records, columns=columns)
+
+    @staticmethod
+    def _manual_label_values(record: Mapping[str, Any]) -> Dict[str, Any]:
+        """Validate one human annotation without deriving a label from rating."""
+        platform = _identifier(record.get("platform")).lower()
+        review_id = _identifier(record.get("review_id"))
+        if not platform or not review_id:
+            raise ValueError("Nhãn thủ công cần có platform và review_id.")
+        if len(platform) > 32 or len(review_id) > 128:
+            raise ValueError("platform tối đa 32 ký tự; review_id tối đa 128 ký tự.")
+        sentiment = _identifier(record.get("sentiment_manual"))
+        if sentiment not in {"Tiêu cực", "Trung tính", "Tích cực"}:
+            raise ValueError("Nhãn cảm xúc phải là Tiêu cực, Trung tính hoặc Tích cực.")
+        source = _identifier(record.get("sentiment_source")).casefold()
+        if source != "manual":
+            raise ValueError("Chỉ nhãn do người gán (sentiment_source=manual) được lưu.")
+        text = str(_safe_value(record.get("text")) or "")
+        if not text.strip():
+            raise ValueError("Nhãn thủ công phải có nội dung đánh giá.")
+        text_model = str(_safe_value(record.get("text_model")) or "")
+        if not text_model.strip():
+            text_model = text
+        rating = _safe_value(record.get("rating"))
+        if rating is not None and str(rating).strip():
+            try:
+                numeric_rating = float(rating)
+            except (TypeError, ValueError) as exc:
+                raise ValueError("Điểm sao phải là số nguyên từ 1 đến 5.") from exc
+            if not math.isfinite(numeric_rating) or not numeric_rating.is_integer() or not 1 <= numeric_rating <= 5:
+                raise ValueError("Điểm sao phải là số nguyên từ 1 đến 5.")
+            rating = int(numeric_rating)
+        else:
+            rating = None
+        timestamps = {}
+        for column in ("labelled_at", "annotated_at"):
+            raw_timestamp = _safe_value(record.get(column))
+            timestamps[column] = _as_datetime(raw_timestamp)
+            if raw_timestamp is not None and str(raw_timestamp).strip() and timestamps[column] is None:
+                raise ValueError(f"Mốc thời gian {column} không hợp lệ.")
+        if timestamps["labelled_at"] is None:
+            timestamps["labelled_at"] = timestamps["annotated_at"]
+        if timestamps["annotated_at"] is None:
+            timestamps["annotated_at"] = timestamps["labelled_at"]
+        optional = {}
+        for column, max_length in (("product_name", 1000), ("category", 500), ("annotator", 255)):
+            value = _safe_value(record.get(column))
+            value = str(value) if value is not None else None
+            if value is not None and len(value) > max_length:
+                raise ValueError(f"{column} tối đa {max_length} ký tự.")
+            optional[column] = value
+        return {
+            "platform": platform,
+            "review_id": review_id,
+            "product_name": optional["product_name"],
+            "category": optional["category"],
+            "rating": rating,
+            "text": text,
+            "text_model": text_model,
+            "sentiment_manual": sentiment,
+            "aspects_manual": str(_safe_value(record.get("aspects_manual")) or ""),
+            "sentiment_source": source,
+            **timestamps,
+            "annotator": optional["annotator"],
+        }
+
+    def save_manual_label(
+        self,
+        record: Mapping[str, Any],
+        expected_revision: int | None = None,
+    ) -> int:
+        """Create or update one label without replacing another annotator's work.
+
+        ``None`` or ``0`` means create only. Updates require the positive revision
+        returned by ``load_manual_labels_dataframe``. Conflicts never overwrite
+        an existing row, even when the caller submits an entire stale CSV.
+        """
+        values = self._manual_label_values(record)
+        if expected_revision is not None and (
+            isinstance(expected_revision, bool)
+            or not isinstance(expected_revision, int)
+            or expected_revision < 0
+        ):
+            raise ValueError("expected_revision phải là số nguyên không âm hoặc None.")
+        if getattr(self.connection, "autocommit", False):
+            raise ValueError("Lưu nhãn yêu cầu kết nối SQL với autocommit=False.")
+        cursor = self.connection.cursor()
+        try:
+            # UPDLOCK serializes writers; HOLDLOCK also protects an absent PK
+            # range until commit, preventing concurrent create-or-update races.
+            cursor.execute(
+                "SELECT [revision] FROM dbo.manual_labels WITH (UPDLOCK, HOLDLOCK) "
+                "WHERE [platform] = ? AND [review_id] = ?",
+                values["platform"], values["review_id"],
+            )
+            current = cursor.fetchone()
+            current_revision = int(current[0]) if current is not None else None
+            expected = expected_revision or None
+            if current_revision != expected:
+                raise ManualLabelConflictError(
+                    values["platform"], values["review_id"], current_revision,
+                )
+            if current_revision is None:
+                revision = 1
+                columns = list(values)
+                cursor.execute(
+                    "INSERT INTO dbo.manual_labels ("
+                    + ", ".join(f"[{column}]" for column in columns)
+                    + ", [revision]) VALUES ("
+                    + ", ".join("?" for _ in columns)
+                    + ", ?)",
+                    tuple(values[column] for column in columns) + (revision,),
+                )
+            else:
+                revision = current_revision + 1
+                columns = [column for column in values if column not in {"platform", "review_id"}]
+                cursor.execute(
+                    "UPDATE dbo.manual_labels SET "
+                    + ", ".join(f"[{column}] = ?" for column in columns)
+                    + ", [revision] = ?, [updated_at] = SYSUTCDATETIME() "
+                    + "WHERE [platform] = ? AND [review_id] = ? AND [revision] = ?",
+                    tuple(values[column] for column in columns)
+                    + (revision, values["platform"], values["review_id"], current_revision),
+                )
+                if cursor.rowcount != 1:
+                    raise ManualLabelConflictError(
+                        values["platform"], values["review_id"], current_revision,
+                    )
+            self.connection.commit()
+        except Exception:
+            self.connection.rollback()
+            raise
+        return revision
 
     def export_reviews_csv(self, output_path: str) -> int:
         frame = self.load_reviews_dataframe()

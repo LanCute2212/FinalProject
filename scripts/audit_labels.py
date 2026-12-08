@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.data_quality import audit_label_datasets
+from src.storage.manual_labels import load_shared_labels
 
 
 def _read_csv(path: Path) -> pd.DataFrame:
@@ -23,13 +24,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Audit labels and overlap without editing source CSV files."
     )
-    parser.add_argument("--train", type=Path, default=ROOT / "data/processed/manual_labels.csv")
+    parser.add_argument("--train", type=Path, default=None, help="CSV ngoại tuyến tùy chọn; mặc định audit nhãn mới nhất từ SQL Server.")
     parser.add_argument("--reference", type=Path, default=ROOT / "data/processed/manual_labels_test.csv")
     parser.add_argument("--processed", type=Path, default=ROOT / "data/processed/reviews_processed.csv")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "data/processed/quality")
     args = parser.parse_args()
 
-    train = _read_csv(args.train)
+    train = _read_csv(args.train) if args.train is not None else load_shared_labels()
     reference = _read_csv(args.reference) if args.reference.exists() else None
     processed = _read_csv(args.processed) if args.processed.exists() else None
     report = audit_label_datasets(train, reference=reference, processed=processed)

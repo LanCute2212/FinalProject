@@ -82,18 +82,27 @@ def _text_column(frame: pd.DataFrame) -> pd.Series:
 
 
 def load_audited_training_data(
-    labels_path: str | Path,
+    labels_path: str | Path | None = None,
     *,
     processed_path: str | Path | None = None,
     reference_path: str | Path | None = None,
+    labels_frame: pd.DataFrame | None = None,
+    labels_source: str | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
     """Load labels and return audited rows, issues, and an audit summary.
 
     Legacy reference labels are passed to the audit only for overlap/conflict
     detection. They are never appended to the training data.
     """
-    labels_path = Path(labels_path)
-    train = pd.read_csv(labels_path, encoding="utf-8-sig", dtype={"review_id": "string"})
+    if labels_frame is not None:
+        train = labels_frame.copy(deep=True)
+        source = labels_source or "manual label snapshot"
+    elif labels_path is not None:
+        labels_path = Path(labels_path)
+        train = pd.read_csv(labels_path, encoding="utf-8-sig", dtype={"review_id": "string"})
+        source = str(labels_path)
+    else:
+        raise ValueError("Cần cung cấp tập nhãn từ DB hoặc đường dẫn CSV.")
     processed = None
     reference = None
     if processed_path is not None and Path(processed_path).exists():
@@ -114,7 +123,8 @@ def load_audited_training_data(
 
     counts = data["label"].value_counts().reindex(LABELS, fill_value=0)
     summary = {
-        "source_labels": str(labels_path),
+        "source_labels": source,
+        "manual_label_rows": int(len(train)),
         "training_samples": int(len(data)),
         "class_distribution": {label: int(counts[label]) for label in LABELS},
         "audit_issue_rows": int(len(issues)),

@@ -120,7 +120,7 @@ Khởi động Dashboard:
 & ".\.venv\Scripts\python.exe" -m streamlit run app.py
 ```
 
-Trong **Phòng Nghiên cứu & Mô hình AI** → **Công cụ Gán nhãn Dữ liệu Thủ công**, chọn review và gán sentiment/aspect theo nội dung. Nhãn được lưu tại `data/processed/manual_labels.csv`, phân biệt review bằng nền tảng và mã review; có thể tải CSV từ giao diện. Nên gán nhãn cân bằng giữa ba lớp cảm xúc và không dùng nhãn suy ra từ rating làm nhãn đánh giá độc lập.
+Trong **Phòng Nghiên cứu & Mô hình AI** → **Công cụ Gán nhãn Dữ liệu Thủ công**, chọn review và gán sentiment/aspect theo nội dung. Nhãn được lưu trong SQL Server ở `dbo.manual_labels`, phân biệt review bằng nền tảng và mã review; trang huấn luyện đọc nhãn mới nhất từ DB. Có thể nhập/gộp CSV cũ hoặc CSV từ máy còn lại và xuất tập nhãn từ giao diện. Xem [hướng dẫn đồng bộ nhãn giữa hai máy](docs/HUONG_DAN_DONG_BO_NHAN.md) để nhập nhãn đã gán và chọn dùng DB riêng hoặc DB chung. Nên gán nhãn cân bằng giữa ba lớp cảm xúc và không dùng nhãn suy ra từ rating làm nhãn đánh giá độc lập.
 
 ### 2.6. Khám phá và duyệt từ khóa Aspect
 
