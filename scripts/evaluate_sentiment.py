@@ -16,6 +16,7 @@ from src.modeling.sentiment_evaluation import (
     train_and_save_best_model,
     write_evaluation_artifacts,
 )
+from src.modeling.shared_annotations import SharedAnnotations
 
 
 def main() -> None:
@@ -31,11 +32,22 @@ def main() -> None:
     parser.add_argument("--nested-outer-splits", type=int, default=5)
     parser.add_argument("--nested-inner-splits", type=int, default=3)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--csv-only", action="store_true", help="Dùng các tệp CSV đầu vào thay cho nhãn dùng chung trên SQL Server.")
     args = parser.parse_args()
+    if args.csv_only:
+        _run(args)
+    else:
+        with SharedAnnotations(ROOT).snapshot() as paths:
+            args.labels, args.processed, args.reference = paths["train"], paths["processed"], paths["reference"]
+            _run(args)
 
+
+def _run(args):
     data, issues, audit_summary = load_audited_training_data(
         args.labels, processed_path=args.processed, reference_path=args.reference
     )
+    if not args.csv_only:
+        audit_summary["source_labels"] = "SQL Server: annotation_samples/train"
     evaluation = evaluate_models(
         data,
         n_splits=args.splits,

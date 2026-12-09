@@ -1,0 +1,48 @@
+{
+  "dataset": "SQL Server project database; read-only benchmark",
+  "stored_rows": 20644,
+  "public_report_rows": 20144,
+  "default_scope_rows": 8922,
+  "largest_product_rows": 382,
+  "report_seconds": {
+    "uncached_direct": [
+      1.915054,
+      1.997617,
+      2.071059
+    ],
+    "cached_cold": [
+      2.036776,
+      2.055373,
+      2.351061
+    ],
+    "cached_warm": [
+      0.082817,
+      0.094393,
+      0.08503
+    ]
+  },
+  "aspect_rows_seconds": {
+    "uncached": [
+      0.444255,
+      0.449078,
+      0.402821
+    ],
+    "cache_cold": [
+      0.434159,
+      0.445236,
+      0.406542
+    ],
+    "cache_warm": [
+      0.000592,
+      0.000729,
+      0.000728
+    ]
+  },
+  "aspect_cache": {
+    "hits": 1146,
+    "misses": 382,
+    "size": 382,
+    "maxsize": 8192
+  },
+  "measurement_note": "Compute-only; SQL load and Streamlit network/render time excluded. Cache-cold clears the relevant analysis cache before each iteration; warm keeps it populated."
+}

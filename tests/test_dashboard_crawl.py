@@ -1,152 +1,212 @@
-import queue
+﻿import queue
 import unittest
+import json
 from unittest.mock import MagicMock, patch
 
+import pandas as pd
+from streamlit.testing.v1 import AppTest
 import app
+from src.preprocessing.spam_detector import SpamDetector
 
 
 class DashboardCrawlerPersistenceTests(unittest.TestCase):
-    def test_sql_server_crawl_records_run_and_reviews(self):
-        crawler = MagicMock()
-        crawler.reviews = [{
-            "platform": "tiki",
-            "product_id": "p1",
-            "review_id": "r1",
-            "comment_text": "good",
-        }]
-        crawler.product_info = {
-            "platform": "tiki",
-            "product_id": "p1",
-            "shop_id": "s1",
-            "product_name": "Product",
-            "category": "Electronics",
-        }
-        crawler.save_raw_data.return_value = {"csv": "raw.csv"}
-        store = MagicMock()
-        store.start_crawl_run.return_value = "run-1"
-        store.upsert_reviews.return_value = 1
+    def setUp(self):
+        self.crawler = MagicMock()
+        self.crawler.reviews = [{"platform": "tiki", "product_id": "p1", "review_id": "r1", "comment_text": "good"}]
+        self.crawler.product_info = {"platform": "tiki", "product_id": "p1", "shop_id": "s1",
+                                     "product_name": "Product", "category": "Electronics"}
+        self.crawler.save_raw_data.return_value = {"csv": "raw.csv"}
+        self.store = MagicMock()
+        self.store.start_crawl_run.return_value = "run-1"
+        self.store.upsert_reviews_with_stats.return_value = {"received": 1, "unique": 1, "inserted": 1,
+                                                            "updated": 0, "duplicates_in_batch": 0, "processed": 1}
+        self.store.upsert_reviews.return_value = 1
+        self.store.load_reviews_dataframe.return_value = pd.DataFrame()
+        self.events = queue.Queue()
 
-        with patch("src.crawler.tiki_crawler.TikiCrawler", return_value=crawler):
-            with patch("app.SQLServerStore", return_value=store):
-                app._crawl_worker(
-                    platform="tiki",
-                    product_id="p1",
-                    shop_id="auto",
-                    product_name="Product",
-                    category="Electronics",
-                    max_reviews=10,
-                    output_dir="data/raw",
-                    run_preprocess=False,
-                    log_queue=queue.Queue(),
-                    sql_server="localhost",
-                    database_name="customer_voice_analytics",
-                )
+    def run_worker(self, preprocess=False, platform="tiki"):
+        with patch("src.crawler.tiki_crawler.TikiCrawler", return_value=self.crawler), \
+             patch("app.SQLServerStore", return_value=self.store):
+            app._crawl_worker(platform=platform, product_id="p1", shop_id="auto", product_name="Product",
+                              category="Electronics", max_reviews=10, output_dir="data/raw",
+                              run_preprocess=preprocess, log_queue=self.events,
+                              sql_server="localhost", database_name="customer_voice_analytics")
+        return next(event for event in list(self.events.queue)
+                    if isinstance(event, dict) and event.get("type") == "result")
 
-        store.start_crawl_run.assert_called_once()
-        store.upsert_reviews.assert_called_once_with(
-            crawler.reviews,
-            crawl_run_id="run-1",
+    def test_sql_server_crawl_records_actual_new_and_existing_counts(self):
+        result = self.run_worker()
+        self.store.upsert_reviews_with_stats.assert_called_once()
+        raw_records = self.store.upsert_reviews_with_stats.call_args.args[0]
+        self.assertEqual(self.store.upsert_reviews_with_stats.call_args.kwargs, {"crawl_run_id": "run-1"})
+        self.assertEqual(raw_records[0]["comment_text"], "good")
+        self.assertFalse(raw_records[0]["is_valid_for_analysis"])
+        self.assertIsNone(raw_records[0]["comment_text_clean"])
+        self.assertNotIn("filter_status", self.crawler.reviews[0])
+        self.store.upsert_reviews.assert_not_called()
+        self.store.finish_crawl_run.assert_called_once_with(run_id="run-1", status="completed", reviews_collected=1,
+                                                          reviews_upserted=1, product=self.crawler.product_info)
+        self.assertEqual((result["inserted"], result["updated"], result["not_received"]), (1, 0, 9))
+        self.assertFalse(result["analysis_ready"])
+        self.assertEqual(list(self.events.queue)[-1], "__DONE__")
+        self.store.close.assert_called_once()
+
+    def test_crawler_exception_marks_run_failed_and_no_false_success(self):
+        self.crawler.product_info = {}
+        self.crawler.fetch_product_reviews.side_effect = RuntimeError("crawl failed")
+        result = self.run_worker()
+        self.assertEqual(result["status"], "failed")
+        self.assertFalse(result["analysis_ready"])
+        self.store.finish_crawl_run.assert_called_once_with(run_id="run-1", status="failed", reviews_collected=0,
+                                                          reviews_upserted=0, error="crawl failed", product={})
+
+    def test_preparation_uses_product_history_but_only_upserts_current_batch(self):
+        self.store.load_reviews_dataframe.return_value = pd.DataFrame([
+            {"platform": "tiki", "product_id": "p1", "review_id": "old", "comment_text": "same text", "old_only_extra": "keep"},
+            {"platform": "tiki", "product_id": "p1", "review_id": "r1", "comment_text": "stale text"},
+            {"platform": "shopee", "product_id": "p1", "review_id": "other", "comment_text": "different shop"},
+            {"platform": "tiki", "product_id": "p2", "review_id": "other2", "comment_text": "different product"},
+        ])
+        pipeline = MagicMock()
+        pipeline.process_dataframe.side_effect = lambda frame: frame.assign(is_valid_for_analysis=True)
+        with patch("app.PreprocessingPipeline", return_value=pipeline), \
+             patch("scripts.run_preprocess.run_full_preprocessing") as global_preprocessing:
+            result = self.run_worker(preprocess=True)
+        context = pipeline.process_dataframe.call_args.args[0]
+        self.assertEqual(context.review_id.tolist(), ["old", "r1"])
+        self.assertEqual(context.comment_text.tolist(), ["same text", "good"])
+        prepared = self.store.upsert_reviews.call_args.args[0]
+        self.assertEqual([record["review_id"] for record in prepared], ["r1"])
+        self.assertNotIn("old_only_extra", prepared[0])
+        global_preprocessing.assert_not_called()
+        self.assertTrue(result["analysis_ready"])
+        self.assertTrue(result["preprocessing_ok"])
+
+    def test_preparation_failure_preserves_raw_and_reports_partial(self):
+        self.crawler.reviews[0]["raw_payload"] = None
+        pipeline = MagicMock()
+        pipeline.process_dataframe.side_effect = RuntimeError("prepare failed")
+        with patch("app.PreprocessingPipeline", return_value=pipeline):
+            result = self.run_worker(preprocess=True)
+        self.assertEqual(result["status"], "partial")
+        self.assertTrue(result["sql_saved"])
+        self.assertFalse(result["analysis_ready"])
+        self.assertEqual(self.store.finish_crawl_run.call_args.kwargs["status"], "failed")
+        self.assertEqual(self.store.finish_crawl_run.call_args.kwargs["reviews_upserted"], 1)
+        raw = self.store.upsert_reviews_with_stats.call_args.args[0][0]
+        self.assertEqual(raw["filter_status"], "PENDING_PREPARATION")
+        self.assertFalse(raw["is_valid_for_analysis"])
+        self.assertFalse(raw["is_valid_for_text_analysis"])
+        self.assertIsNone(raw["comment_text_clean"])
+        self.assertIsNone(raw["comment_text_segmented"])
+        self.assertIn("raw_payload", raw)
+        self.assertIsNone(raw["raw_payload"])
+
+    def test_history_read_failure_does_not_silently_prepare_without_context(self):
+        self.store.load_reviews_dataframe.side_effect = RuntimeError("context unavailable")
+        with patch("app.PreprocessingPipeline") as pipeline:
+            result = self.run_worker(preprocess=True)
+        pipeline.assert_not_called()
+        self.assertEqual(result["status"], "partial")
+        self.assertFalse(result["analysis_ready"])
+
+    def test_empty_source_does_not_mean_analysis_is_ready(self):
+        self.crawler.reviews = []
+        self.store.upsert_reviews_with_stats.return_value = {"received": 0, "unique": 0, "inserted": 0,
+                                                            "updated": 0, "duplicates_in_batch": 0, "processed": 0}
+        result = self.run_worker(preprocess=True)
+        self.assertEqual(result["status"], "no_reviews")
+        self.assertFalse(result["analysis_ready"])
+        self.crawler.save_raw_data.assert_not_called()
+
+    def test_unconfirmed_prepared_write_stays_partial(self):
+        self.store.upsert_reviews.return_value = 0
+        pipeline = MagicMock()
+        pipeline.process_dataframe.side_effect = lambda frame: frame.assign(is_valid_for_analysis=True)
+        with patch("app.PreprocessingPipeline", return_value=pipeline):
+            result = self.run_worker(preprocess=True)
+        self.assertEqual(result["status"], "partial")
+        self.assertFalse(result["analysis_ready"])
+
+    def test_history_failure_after_prepared_write_keeps_ready_result_and_open_action(self):
+        pipeline = MagicMock()
+        pipeline.process_dataframe.side_effect = lambda frame: frame.assign(is_valid_for_analysis=True)
+        self.store.finish_crawl_run.side_effect = RuntimeError("history update failed")
+        with patch("app.PreprocessingPipeline", return_value=pipeline):
+            result = self.run_worker(preprocess=True)
+        self.store.upsert_reviews.assert_called_once()
+        self.assertEqual(result["status"], "partial")
+        self.assertTrue(result["analysis_ready"])
+        self.assertTrue(result["preprocessing_ok"])
+        self.assertTrue(result["sql_saved"])
+        script = (
+            "import json\nimport streamlit as st\nfrom ui.collection import _render_result\n"
+            "def open_product(platform, product_id):\n    st.session_state.opened = [platform,product_id]\n"
+            f"result=json.loads({json.dumps(result, ensure_ascii=False)!r})\n"
+            "_render_result(result,open_product)\n"
         )
-        store.finish_crawl_run.assert_called_once_with(
-            run_id="run-1",
-            status="completed",
-            reviews_collected=1,
-            reviews_upserted=1,
-            product=crawler.product_info,
-        )
-        store.close.assert_called_once()
+        app_test = AppTest.from_string(script, default_timeout=20).run()
+        self.assertFalse(app_test.exception)
+        self.assertTrue(any("lịch sử" in item.value for item in app_test.warning))
+        self.assertFalse(any("chưa hoàn tất việc chuẩn bị" in item.value for item in app_test.warning))
+        self.assertFalse(app_test.button(key="collection_open_product").disabled)
+        app_test.button(key="collection_open_product").click().run()
+        self.assertEqual(app_test.session_state["opened"], ["tiki", "p1"])
 
-    def test_crawler_exception_marks_run_failed(self):
-        crawler = MagicMock()
-        crawler.product_info = {}
-        crawler.fetch_product_reviews.side_effect = RuntimeError("crawl failed")
-        store = MagicMock()
-        store.start_crawl_run.return_value = "run-2"
-        log_queue = queue.Queue()
+    def test_recrawling_unchanged_canonical_subset_is_idempotent(self):
+        text = "Chất lượng sản phẩm tốt, dùng ổn định"
+        canonical = {"platform": "tiki", "product_id": "p1", "review_id": "r1", "comment_text": text,
+                     "is_duplicate": False, "is_valid_for_analysis": True, "comment_text_clean": text}
+        duplicate = {"platform": "tiki", "product_id": "p1", "review_id": "r2", "comment_text": text,
+                     "is_duplicate": True, "is_valid_for_analysis": False, "comment_text_clean": text}
+        # Deliberately return the duplicate first: SQL row order is not a
+        # substitute for the stored canonical ownership of identical content.
+        database = {"r2": duplicate.copy(), "r1": canonical.copy()}
+        untouched_duplicate = duplicate.copy()
+        operations = []
 
-        with patch("src.crawler.tiki_crawler.TikiCrawler", return_value=crawler):
-            with patch("app.SQLServerStore", return_value=store):
-                app._crawl_worker(
-                    platform="tiki",
-                    product_id="p1",
-                    shop_id="auto",
-                    product_name="Product",
-                    category="Electronics",
-                    max_reviews=10,
-                    output_dir="data/raw",
-                    run_preprocess=False,
-                    log_queue=log_queue,
-                    sql_server="localhost",
-                    database_name="customer_voice_analytics",
-                )
+        def history():
+            operations.append("read")
+            return pd.DataFrame(list(database.values())).copy(deep=True)
 
-        store.finish_crawl_run.assert_called_once_with(
-            run_id="run-2",
-            status="failed",
-            reviews_collected=0,
-            reviews_upserted=0,
-            error="crawl failed",
-            product={},
-        )
-        self.assertIn("__DONE__", list(log_queue.queue))
+        def write_rows(records):
+            for record in records:
+                database[record["review_id"]].update(record)
+            return len(records)
 
-    def test_preprocessing_skips_console_output_and_syncs_processed_reviews(self):
-        crawler = MagicMock()
-        crawler.reviews = [{
-            "platform": "tiki",
-            "product_id": "p1",
-            "review_id": "r1",
-            "comment_text": "good",
-        }]
-        crawler.product_info = {
-            "platform": "tiki",
-            "product_id": "p1",
-            "shop_id": "s1",
-            "product_name": "Product",
-            "category": "Electronics",
-        }
-        crawler.save_raw_data.return_value = {"csv": "raw.csv"}
-        store = MagicMock()
-        store.start_crawl_run.return_value = "run-3"
-        store.upsert_reviews.return_value = 1
-        processed = app.pd.DataFrame([{
-            "platform": "tiki",
-            "product_id": "p1",
-            "review_id": "r1",
-            "is_valid_for_analysis": True,
-        }])
+        def write_pending(records, crawl_run_id):
+            operations.append("raw")
+            write_rows(records)
+            return {"received": 1, "unique": 1, "inserted": 0, "updated": 1,
+                    "duplicates_in_batch": 0, "processed": 1}
 
-        with patch("src.crawler.tiki_crawler.TikiCrawler", return_value=crawler):
-            with patch("app.SQLServerStore", return_value=store):
-                with patch(
-                    "scripts.run_preprocess.run_full_preprocessing",
-                    return_value=processed,
-                ) as run_preprocessing:
-                    app._crawl_worker(
-                        platform="tiki",
-                        product_id="p1",
-                        shop_id="auto",
-                        product_name="Product",
-                        category="Electronics",
-                        max_reviews=10,
-                        output_dir="data/raw",
-                        run_preprocess=True,
-                        log_queue=queue.Queue(),
-                        sql_server="localhost",
-                        database_name="customer_voice_analytics",
-                    )
+        def prepare(frame):
+            prepared = frame.copy()
+            prepared["comment_text_clean"] = prepared["comment_text"]
+            prepared = SpamDetector.mark_duplicates(prepared, duplicate_key_columns=["platform", "product_id"])
+            prepared["is_valid_for_analysis"] = ~prepared["is_duplicate"]
+            return prepared
 
-        run_preprocessing.assert_called_once_with(
-            raw_dir="data/raw",
-            sync_sql_server=False,
-            show_statistics=False,
-        )
-        self.assertEqual(store.upsert_reviews.call_count, 2)
-        store.upsert_reviews.assert_any_call(
-            crawler.reviews,
-            crawl_run_id="run-3",
-        )
-        store.upsert_reviews.assert_any_call(processed.to_dict("records"))
+        self.crawler.reviews = [{key: canonical[key] for key in ("platform", "product_id", "review_id", "comment_text")}]
+        self.store.load_reviews_dataframe.side_effect = history
+        self.store.upsert_reviews_with_stats.side_effect = write_pending
+        self.store.upsert_reviews.side_effect = write_rows
+        pipeline = MagicMock()
+        pipeline.process_dataframe.side_effect = prepare
+        with patch("app.PreprocessingPipeline", return_value=pipeline):
+            for _ in range(2):
+                self.events = queue.Queue()
+                result = self.run_worker(preprocess=True)
+                self.assertTrue(result["analysis_ready"])
+                self.assertFalse(database["r1"]["is_duplicate"])
+                self.assertTrue(database["r1"]["is_valid_for_analysis"])
+                self.assertEqual(database["r2"], untouched_duplicate)
+                self.assertEqual(pipeline.process_dataframe.call_args.args[0].review_id.tolist(), ["r1", "r2"])
+                self.assertNotIn("__priority", database["r1"])
+        self.assertEqual(operations, ["read", "raw", "read", "raw"])
+        self.assertEqual(self.store.load_reviews_dataframe.call_count, 2)
+        for call in self.store.upsert_reviews.call_args_list:
+            self.assertEqual([row["review_id"] for row in call.args[0]], ["r1"])
 
 
 if __name__ == "__main__":

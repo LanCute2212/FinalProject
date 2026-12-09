@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-06",
+  "timezone": "Asia/Saigon",
+  "unit_tests": {
+    "passed": 188,
+    "command": ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -q"
+  },
+  "browser_checks": [
+    {
+      "check": "00-overview-live",
+      "width": 1140,
+      "scrollWidth": 1140
+    },
+    {
+      "check": "production_scope_unchanged",
+      "review_count": 8922,
+      "attention_count": 1489
+    },
+    {
+      "check": "02-evidence-list",
+      "width": 1140,
+      "scrollWidth": 1140
+    },
+    {
+      "check": "evidence_csv_scope",
+      "rows": 2
+    },
+    {
+      "check": "cross_session_poll_and_conflict",
+      "draft_preserved": true
+    },
+    {
+      "check": "04-evidence-mobile",
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "check": "mobile_detail",
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "check": "return_to_origin_scope",
+      "heading": "Tổng quan đánh giá"
+    },
+    {
+      "check": "06-collection-confirmation",
+      "width": 1140,
+      "scrollWidth": 1140
+    },
+    {
+      "check": "07-collection-mobile",
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "check": "url_confirmation_only_no_real_crawl",
+      "rejected_deceptive_host": true
+    }
+  ],
+  "additional_checks": {
+    "small_sample_integer_ticks": [
+      "0",
+      "1",
+      "2"
+    ],
+    "live_pagination": "26-50/8922",
+    "live_reviews_stored": 20644
+  },
+  "sql_checks": [
+    "actual MERGE OUTPUT counts",
+    "input duplicates",
+    "separate product identity",
+    "committed read from a new connection",
+    "versioned update from another connection",
+    "stale version rejection and current note preserved",
+    "missing review rejected",
+    "followup list and empty crawl history",
+    "old key retained",
+    "provided key overlaid",
+    "explicit JSON null retained",
+    "separate product untouched",
+    "raw source blob unchanged",
+    "original text unchanged",
+    "cross-connection read"
+  ],
+  "isolation": "SQL follow-up write checks and cross-session browser saves used only a temporary database with four synthetic reviews",
+  "cleanup_status": "dropped_after_ui_verification",
+  "not_tested": [
+    "Live collection from ecommerce websites",
+    "Browser zoom at 200%",
+    "Cross-machine cloud deployment",
+    "Task recovery after server restart"
+  ]
+}

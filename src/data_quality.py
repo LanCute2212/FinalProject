@@ -16,13 +16,10 @@ from collections import defaultdict
 from typing import Any, Iterable
 
 import pandas as pd
+from src.sentiment_schema import LABEL_MAP, SCHEMA_ID
 
 
-SENTIMENT_MAP = {
-    "tiêu cực": "negative",
-    "trung tính": "neutral",
-    "tích cực": "positive",
-}
+SENTIMENT_MAP = {name.casefold(): label for name, label in LABEL_MAP.items()}
 TRAIN_COLUMNS = ("sentiment_manual", "text")
 
 
@@ -299,6 +296,8 @@ def prepare_training_labels(
         raise ValueError(f"Training labels missing required columns: {', '.join(sorted(missing))}")
     if "sentiment_source" in train.columns:
         eligible = train[train["sentiment_source"].fillna("").astype(str).str.strip().str.casefold().eq("manual")].copy()
+        if "annotation_status" in eligible:
+            eligible = eligible.loc[~eligible["annotation_status"].isin(["excluded", "needs_review", "pending"])].copy()
     else:
         eligible = train.iloc[0:0].copy()
 
@@ -352,6 +351,11 @@ def prepare_training_labels(
                 matching.update(train_by_text.get(str(row["text_fingerprint"]), []))
             for train_index in matching:
                 if _sentiment(training.iloc[train_index].get("sentiment_manual")) != reference_label:
+                    if training.iloc[train_index].get("label_schema") == SCHEMA_ID and row.get("label_schema") != SCHEMA_ID:
+                        issues = pd.concat([issues, pd.DataFrame([
+                            _make_issue(training.iloc[train_index], "legacy_schema_reference_disagreement", "Current manual annotation uses the new positive/negative/mixed definition; the legacy reference is retained as evidence.")
+                        ])], ignore_index=True)
+                        continue
                     disagreements.add(train_index)
                     issues = pd.concat([issues, pd.DataFrame([
                         _make_issue(training.iloc[train_index], "reference_label_conflict", f"Legacy reference row {row['source_row']} has a different manually entered sentiment."),

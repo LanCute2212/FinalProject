@@ -1,0 +1,159 @@
+[
+  {
+    "view": "01-desktop",
+    "innerWidth": 1440,
+    "outerWidth": 1440,
+    "dpr": 1,
+    "scale": 1,
+    "mainWidth": 1140,
+    "scrollWidth": 1140,
+    "titleFont": "28px",
+    "hasException": false
+  },
+  {
+    "view": "02-tablet",
+    "innerWidth": 768,
+    "outerWidth": 768,
+    "dpr": 1,
+    "scale": 1,
+    "mainWidth": 768,
+    "scrollWidth": 768,
+    "titleFont": "28px",
+    "hasException": false
+  },
+  {
+    "view": "03-phone",
+    "innerWidth": 390,
+    "outerWidth": 522,
+    "dpr": 1,
+    "scale": 1,
+    "mainWidth": 390,
+    "scrollWidth": 390,
+    "titleFont": "24px",
+    "hasException": false
+  },
+  {
+    "contrast": {
+      "caption": {
+        "text": "Đề tài: Phân tích ý kiến người dùng thương mại điện tử",
+        "color": "rgb(71, 85, 105)",
+        "fontSize": "14px",
+        "opacity": 1,
+        "background": "rgb(255, 255, 255)",
+        "box": {
+          "x": -280,
+          "y": 3392.953125,
+          "w": 0,
+          "h": 903
+        },
+        "contrast_ratio": 7.58
+      },
+      "headerDescription": {
+        "text": "Xem tình hình đánh giá và chọn phản hồi cần đọc trước.",
+        "color": "rgb(71, 85, 105)",
+        "fontSize": "14px",
+        "opacity": 1,
+        "background": "rgb(248, 250, 252)",
+        "box": {
+          "x": 16,
+          "y": 115.1875,
+          "w": 322.796875,
+          "h": 21
+        },
+        "contrast_ratio": 7.24
+      },
+      "navigation": {
+        "text": "Tổng quan",
+        "color": "rgb(15, 23, 42)",
+        "fontSize": "16px",
+        "opacity": 1,
+        "background": "rgb(255, 255, 255)",
+        "box": {
+          "x": -256,
+          "y": 1397.953125,
+          "w": 13.265625,
+          "h": 192
+        },
+        "contrast_ratio": 17.85
+      },
+      "button": {
+        "text": "Cập nhật dữ liệu",
+        "color": "rgb(15, 23, 42)",
+        "fontSize": "16px",
+        "opacity": 1,
+        "background": "rgb(255, 255, 255)",
+        "box": {
+          "x": -280,
+          "y": 2637.953125,
+          "w": 26,
+          "h": 322
+        },
+        "contrast_ratio": 17.85
+      },
+      "chartTick": {
+        "text": "0",
+        "color": "rgb(51, 65, 85)",
+        "fontSize": "13px",
+        "opacity": 1,
+        "background": "rgb(255, 255, 255)",
+        "box": {
+          "x": 82.765625,
+          "y": 1106.128173828125,
+          "w": 7.234375,
+          "h": 15
+        },
+        "contrast_ratio": 10.35
+      }
+    }
+  },
+  {
+    "filter_keyboard": {
+      "opened": true,
+      "closed_with_escape": true,
+      "focus_returned": true,
+      "focus": {
+        "tag": "BUTTON",
+        "name": "tune\n\nBộ lọc đánh giá\n\nexpand_less",
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(37, 99, 235)"
+      }
+    }
+  },
+  {
+    "pagination_keyboard": {
+      "next_page": 2,
+      "page_text": "Hiển thị 26–50 / 8.922 đánh giá · Trang 2/357."
+    }
+  },
+  {
+    "detail_keyboard": {
+      "opened_from_select": true,
+      "closed_with_enter": true
+    }
+  },
+  {
+    "actual_browser_zoom": {
+      "zoom_api": {
+        "zoom": 2,
+        "settings": {
+          "defaultZoomFactor": 1,
+          "mode": "automatic",
+          "scope": "per-origin"
+        }
+      },
+      "page": {
+        "innerWidth": 707,
+        "outerWidth": 1440,
+        "dpr": 2,
+        "scale": 1,
+        "mainWidth": 707,
+        "scrollWidth": 707,
+        "titleFont": "28px",
+        "hasException": false
+      },
+      "screenshot": "05-browser-zoom-200-percent.png",
+      "method": "Edge native per-origin zoom via chrome.tabs.setZoom(2); window.innerWidth narrows and devicePixelRatio doubles"
+    }
+  }
+]

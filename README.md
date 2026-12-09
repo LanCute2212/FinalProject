@@ -115,18 +115,26 @@ Khi đã cấu hình `SQLSERVER_SERVER`, CLI crawler và preprocessing sẽ đ�
 
 ### 2.5. Gán nhãn thủ công để chuẩn bị tập đánh giá
 
+Bộ nhãn hiện tại: **Tích cực, Tiêu cực, Hỗn hợp**. Đọc [quy tắc và ví dụ gán nhãn](docs/ANNOTATION_GUIDELINE.md) trước khi bắt đầu. Hỗn hợp cần có cả ý khen và ý chê; câu không có cảm xúc/chưa đủ thông tin được Bỏ qua. Nhãn Trung tính cũ giữ để rà soát, không tự chuyển sang Hỗn hợp.
+
 Khởi động Dashboard:
 ```powershell
 & ".\.venv\Scripts\python.exe" -m streamlit run app.py
 ```
 
-Trong **Phòng Nghiên cứu & Mô hình AI** → **Công cụ Gán nhãn Dữ liệu Thủ công**, chọn review và gán sentiment/aspect theo nội dung. Nhãn được lưu tại `data/processed/manual_labels.csv`, phân biệt review bằng nền tảng và mã review; có thể tải CSV từ giao diện. Nên gán nhãn cân bằng giữa ba lớp cảm xúc và không dùng nhãn suy ra từ rating làm nhãn đánh giá độc lập.
+Trong **Quản trị** → **Gán nhãn đánh giá**, chọn review và gán sentiment/aspect theo nội dung. Nhãn được lưu trong SQL Server dùng chung, phân biệt bằng nền tảng và mã review; có thể tải CSV từ giao diện. Nhãn CSV cũ được nhập một lần, các lần sau không tự ghi đè SQL. Hai người cần dùng cùng server/database; phiên sửa nhãn cũ bị chặn để bảo vệ cập nhật của người khác. Nên gán nhãn cân bằng giữa ba lớp cảm xúc và không dùng nhãn suy ra từ rating làm nhãn đánh giá độc lập.
 
 ### 2.6. Khám phá và duyệt từ khóa Aspect
 
 Trong **Phân tích Khía cạnh Sản phẩm (ABSA)** → **Khám phá từ khóa Aspect**, hệ thống gom các unigram/bigram/trigram chưa có trong `aspect_keywords.json` theo số review hợp lệ có chứa cụm từ. Xem review mẫu, chọn aspect hiện có hoặc tạo mã aspect mới; keyword chỉ được thêm sau khi xác nhận. Candidate bị bỏ qua được lưu tại `data/processed/aspect_candidates_ignored.json`. Đây là gợi ý dựa trên tần suất, không phải kết quả phân loại ngữ nghĩa tự động.
 
 ---
+
+### 2.7. Huấn luyện và kiểm thử độc lập
+
+Nhãn train và tập test được lưu riêng trên SQL Server trong `annotation_samples`. Các CSV `data/processed/manual_labels.csv` và `manual_labels_test_independent.csv` là bản gốc/xuất. Mở **Quản trị → Gán nhãn đánh giá** để bổ sung nhãn train, sau đó vào **Kiểm tra chất lượng phân tích** để huấn luyện và cho máy dự đoán tập test. Muốn đo độ chính xác, người gán cần bổ sung nhãn chuẩn test để đối chiếu. Dùng `scripts/sync_annotations.py --export-dir data/exports/annotations` để xuất nhãn SQL hiện tại.
+
+Hướng dẫn đầy đủ, vị trí kết quả và lệnh CLI: [Quy trình huấn luyện và kiểm thử](docs/QUY_TRINH_HUAN_LUYEN_KIEM_THU.md).
 
 ## 3. Các quy tắc nghiệp vụ (Business Rules) được đảm bảo trong Pipeline
 * **BR10:** Kiểm soát điểm rating nằm nghiêm ngặt trong thang `[1..5]`.

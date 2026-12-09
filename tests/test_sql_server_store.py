@@ -89,7 +89,7 @@ class SQLServerStoreTests(unittest.TestCase):
             query for query, _ in self.connection.calls
             if "CREATE TABLE dbo." in query
         ]
-        self.assertEqual(len(table_statements), 3)
+        self.assertEqual(len(table_statements), 4)
         review_schema = next(
             query for query in table_statements if "dbo.reviews" in query
         )

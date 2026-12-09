@@ -1,5 +1,5 @@
 {
-  "source_labels": "data\\processed\\manual_labels.csv",
+  "source_labels": "E:\\Đồ án\\data\\processed\\manual_labels.csv",
   "training_samples": 266,
   "class_distribution": {
     "negative": 22,
@@ -517,5 +517,5 @@
       }
     }
   ],
-  "generated_at_utc": "2026-11-26T13:48:33.726378+00:00"
+  "generated_at_utc": "2026-12-08T07:34:33.647114+00:00"
 }

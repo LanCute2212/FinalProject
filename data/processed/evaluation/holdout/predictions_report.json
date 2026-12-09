@@ -1,0 +1,11 @@
+{
+  "protocol": "independent_product_prediction",
+  "predicted_samples": 300,
+  "scored": false,
+  "training_dataset_fingerprint": "7315251fa6cc662c7b35974b4d876fd2d4a9c5351f6782a92ad09d627502d776",
+  "test_dataset_fingerprint": "dcff5a921829c755f023958cd7e9c9222f4ae021fef138f25362f1178a235244",
+  "model_sha256": "2ddb9a705ab91e7573790a5bc81f59327862f4989498257da2e2bd5d80c8c6fb",
+  "metadata_sha256": "d460691ae1ceb89a5f7c9c03d73b3470b7ace12585f04e7fc9a9b668d592e495",
+  "artifact_binding_verified": true,
+  "deployment_ready": false
+}

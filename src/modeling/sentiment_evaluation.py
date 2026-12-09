@@ -9,6 +9,7 @@ not a claim about production performance.
 
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -33,10 +34,9 @@ from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.svm import LinearSVC
 
 from src.data_quality import dataset_fingerprint, prepare_training_labels
+from src.sentiment_schema import LABELS, LABEL_MAP, SCHEMA_ID, LABEL_NAMES
 
 
-LABELS = ("negative", "neutral", "positive")
-LABEL_MAP = {"Tiêu cực": "negative", "Trung tính": "neutral", "Tích cực": "positive"}
 
 
 @dataclass(frozen=True)
@@ -60,10 +60,10 @@ LOGISTIC_TUNING_GRID = {
     "C": (0.5, 1.0, 2.0),
     "class_weight": (
         "balanced",
-        {"negative": 8.0, "neutral": 8.0, "positive": 0.5},
-        {"negative": 12.0, "neutral": 12.0, "positive": 0.5},
-        {"negative": 8.0, "neutral": 12.0, "positive": 0.5},
-        {"negative": 12.0, "neutral": 8.0, "positive": 0.5},
+        {"negative": 8.0, "mixed": 8.0, "positive": 0.5},
+        {"negative": 12.0, "mixed": 12.0, "positive": 0.5},
+        {"negative": 8.0, "mixed": 12.0, "positive": 0.5},
+        {"negative": 12.0, "mixed": 8.0, "positive": 0.5},
     ),
 }
 
@@ -86,6 +86,7 @@ def load_audited_training_data(
     *,
     processed_path: str | Path | None = None,
     reference_path: str | Path | None = None,
+    holdout_path: str | Path | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
     """Load labels and return audited rows, issues, and an audit summary.
 
@@ -93,15 +94,26 @@ def load_audited_training_data(
     detection. They are never appended to the training data.
     """
     labels_path = Path(labels_path)
-    train = pd.read_csv(labels_path, encoding="utf-8-sig", dtype={"review_id": "string"})
+    id_types = dict.fromkeys(("platform", "product_id", "review_id"), "string")
+    train = pd.read_csv(labels_path, encoding="utf-8-sig", dtype=id_types)
     processed = None
     reference = None
     if processed_path is not None and Path(processed_path).exists():
-        processed = pd.read_csv(processed_path, encoding="utf-8-sig", dtype={"review_id": "string"})
+        processed = pd.read_csv(processed_path, encoding="utf-8-sig", dtype=id_types)
     if reference_path is not None and Path(reference_path).exists():
-        reference = pd.read_csv(reference_path, encoding="utf-8-sig", dtype={"review_id": "string"})
+        reference = pd.read_csv(reference_path, encoding="utf-8-sig", dtype=id_types)
 
     audited, issues = prepare_training_labels(train, reference=reference, processed=processed)
+    # Reserve whole products before fitting or tuning, including legacy labels
+    # whose product IDs can only be resolved through the processed snapshot.
+    reserved_path = Path(holdout_path) if holdout_path is not None else labels_path.parent / "manual_labels_test_independent.csv"
+    if reserved_path.exists():
+        from src.modeling.sentiment_holdout import blocked_holdout_rows, training_exposure
+
+        reserved = pd.read_csv(reserved_path, encoding="utf-8-sig", dtype="string")
+        exposed = training_exposure(train, audited, processed)
+        if blocked_holdout_rows(reserved, exposed).any():
+            raise ValueError("Dữ liệu huấn luyện trùng sản phẩm, mã hoặc nội dung với tập kiểm thử đã giữ riêng. Hãy xử lý việc tách tập trước khi huấn luyện.")
     if audited.empty:
         raise ValueError("Audit không còn mẫu nhãn thủ công hợp lệ để huấn luyện.")
 
@@ -317,7 +329,9 @@ def evaluate_nested_logistic(
     labels = data["label"].fillna("").astype(str).to_numpy()
     counts = pd.Series(labels).value_counts()
     if any(label not in counts or int(counts[label]) < 3 for label in LABELS):
-        raise ValueError("Mỗi lớp cần ít nhất 3 mẫu để chạy nested cross-validation.")
+        raise ValueError("Mỗi lớp Tiêu cực, Hỗn hợp, Tích cực cần ít nhất 3 mẫu để chạy kiểm định chéo lồng nhau.")
+    if set(labels) != set(LABELS):
+        raise ValueError("Dữ liệu chứa nhãn ngoài bộ Tiêu cực, Hỗn hợp, Tích cực.")
 
     outer_count = min(max(2, int(outer_splits)), int(counts.min()))
     outer_cv = StratifiedKFold(n_splits=outer_count, shuffle=True, random_state=random_state)
@@ -453,8 +467,10 @@ def evaluate_models(
     texts = data["text"].fillna("").astype(str)
     labels = data["label"].fillna("").astype(str).to_numpy()
     counts = pd.Series(labels).value_counts()
-    if any(label not in counts or int(counts[label]) < 2 for label in LABELS):
-        raise ValueError("Mỗi lớp cảm xúc cần ít nhất 2 mẫu để đánh giá.")
+    if any(label not in counts or int(counts[label]) < 3 for label in LABELS):
+        raise ValueError("Mỗi lớp Tiêu cực, Hỗn hợp, Tích cực cần ít nhất 3 mẫu để đánh giá và huấn luyện.")
+    if set(labels) != set(LABELS):
+        raise ValueError("Dữ liệu chứa nhãn ngoài bộ Tiêu cực, Hỗn hợp, Tích cực.")
     n_splits = min(int(n_splits), int(counts.min()))
     if n_splits < 2:
         raise ValueError("Không đủ mẫu cho cross-validation.")
@@ -503,6 +519,9 @@ def train_and_save_best_model(
     nested = evaluation.get("nested_selection")
     if not nested:
         raise ValueError("Evaluation is missing nested CV selection results.")
+    counts = data["label"].value_counts()
+    if set(counts.index) != set(LABELS) or any(int(counts[label]) < 3 for label in LABELS):
+        raise ValueError("Cần ít nhất 3 nhãn thủ công ở mỗi lớp Tiêu cực, Hỗn hợp, Tích cực trước khi lưu mô hình.")
     selected_params = nested["full_data_inner_best_params"]
     class_weight = selected_params["class_weight"]
     model = _make_logistic_word_model(
@@ -520,6 +539,7 @@ def train_and_save_best_model(
         "label_source": "manual",
         "training_samples": int(len(data)),
         "training_dataset_fingerprint": training_dataset_fingerprint,
+        "model_sha256": hashlib.sha256(model_path.read_bytes()).hexdigest(),
         "model_name": nested["final_model_name"],
         "algorithm": "logistic_regression",
         "features": "word",
@@ -530,6 +550,7 @@ def train_and_save_best_model(
             "solver": "lbfgs",
         },
         "classes": list(LABELS),
+        "label_schema": SCHEMA_ID,
         "evaluation_protocol": nested["protocol"],
         "nested_cross_validation": {
             "outer_splits": nested["outer_splits"],

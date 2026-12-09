@@ -68,6 +68,19 @@ EMPTY_REVIEW_COLUMNS = [
     "is_valid_for_analysis",
     "filter_status",
 ]
+FOLLOWUP_COLUMNS = [
+    "platform", "product_id", "review_id", "followup_status", "followup_note",
+    "followup_version", "followup_updated_at",
+]
+CRAWL_RUN_COLUMNS = [
+    "run_id", "platform", "product_id", "shop_id", "product_name", "category",
+    "requested_reviews", "status", "reviews_collected", "reviews_upserted",
+    "started_at", "completed_at", "error",
+]
+
+
+class FollowupConflictError(ValueError):
+    """The review follow-up changed after the caller loaded its version."""
 
 
 def sqlserver_is_configured() -> bool:
@@ -315,6 +328,28 @@ class SQLServerStore:
                 CREATE INDEX IX_crawl_runs_product_started
                 ON dbo.crawl_runs (platform, product_id, started_at)
             """,
+            """
+            IF OBJECT_ID(N'dbo.review_followups', N'U') IS NULL
+            BEGIN
+                CREATE TABLE dbo.review_followups (
+                    platform NVARCHAR(32) COLLATE Latin1_General_100_BIN2 NOT NULL,
+                    product_id NVARCHAR(128) COLLATE Latin1_General_100_BIN2 NOT NULL,
+                    review_id NVARCHAR(128) COLLATE Latin1_General_100_BIN2 NOT NULL,
+                    followup_status NVARCHAR(20) NOT NULL,
+                    followup_note NVARCHAR(2000) NOT NULL,
+                    followup_version INT NOT NULL,
+                    followup_updated_at DATETIME2(3) NOT NULL,
+                    CONSTRAINT PK_review_followups PRIMARY KEY
+                        (platform, product_id, review_id),
+                    CONSTRAINT FK_review_followups_reviews FOREIGN KEY
+                        (platform, product_id, review_id)
+                        REFERENCES dbo.reviews (platform, product_id, review_id),
+                    CONSTRAINT CK_review_followups_status CHECK
+                        (followup_status IN (N'unseen', N'reviewed', N'following')),
+                    CONSTRAINT CK_review_followups_version CHECK (followup_version > 0)
+                )
+            END
+            """,
         ]
         cursor = self.connection.cursor()
         try:
@@ -338,7 +373,9 @@ class SQLServerStore:
         self.close()
 
     @staticmethod
-    def _merge_statement(table: str, columns: list, update_columns: list) -> str:
+    def _merge_statement(
+        table: str, columns: list, update_columns: list, *, output_action: bool = False
+    ) -> str:
         source = ", ".join(f"? AS [{column}]" for column in columns)
         identity = ["platform", "product_id"]
         if table == "reviews":
@@ -355,13 +392,15 @@ class SQLServerStore:
             matched = f"WHEN MATCHED THEN UPDATE SET {updates}"
         insert_columns = ", ".join(f"[{column}]" for column in columns)
         insert_values = ", ".join(f"source.[{column}]" for column in columns)
+        output = "OUTPUT $action AS merge_action" if output_action else ""
         return f"""
             MERGE dbo.{table} WITH (HOLDLOCK) AS target
             USING (SELECT {source}) AS source
                 ON {match}
             {matched}
             WHEN NOT MATCHED THEN
-                INSERT ({insert_columns}) VALUES ({insert_values});
+                INSERT ({insert_columns}) VALUES ({insert_values})
+            {output};
         """
 
     @staticmethod
@@ -408,10 +447,35 @@ class SQLServerStore:
         records: Iterable[Mapping[str, Any]],
         crawl_run_id: Optional[str] = None,
     ) -> int:
+        """Save unique input identities, keeping the original integer API."""
+        return self._upsert_reviews(records, crawl_run_id, collect_stats=False)["unique"]
+
+    def upsert_reviews_with_stats(
+        self,
+        records: Iterable[Mapping[str, Any]],
+        crawl_run_id: Optional[str] = None,
+    ) -> Dict[str, int]:
+        """Count committed INSERT/UPDATE actions, not estimated pre-save totals.
+
+        ``updated`` includes existing reviews refreshed with identical values.
+        An identity-only existing record produces no action and is not processed.
+        Input duplicates are counted separately and the final occurrence wins.
+        """
+        return self._upsert_reviews(records, crawl_run_id, collect_stats=True)
+
+    def _upsert_reviews(
+        self,
+        records: Iterable[Mapping[str, Any]],
+        crawl_run_id: Optional[str],
+        *,
+        collect_stats: bool,
+    ) -> Dict[str, int]:
         unique_reviews = {}
         product_documents = {}
+        received = 0
         for record in records:
             review = _normalize_review(record)
+            received += 1
             identity = (
                 review["platform"],
                 review["product_id"],
@@ -428,8 +492,16 @@ class SQLServerStore:
                 if value is not None and str(value).strip():
                     product[key] = value
 
+        stats = {
+            "received": received,
+            "unique": len(unique_reviews),
+            "inserted": 0,
+            "updated": 0,
+            "duplicates_in_batch": received - len(unique_reviews),
+            "processed": 0,
+        }
         if not unique_reviews:
-            return 0
+            return stats
 
         now = datetime.now(timezone.utc).replace(tzinfo=None)
         cursor = self.connection.cursor()
@@ -452,7 +524,25 @@ class SQLServerStore:
                     if key not in REVIEW_COLUMNS and key not in INTERNAL_REVIEW_FIELDS
                 }
                 if extra_fields:
-                    values["extra_fields_json"] = _json_text(extra_fields)
+                    # Partial crawler/preprocessing records must not erase other
+                    # metadata. Lock the full review key until this upsert commits
+                    # so two partial writes cannot lose one another's keys.
+                    cursor.execute(
+                        "SELECT extra_fields_json FROM dbo.reviews WITH (UPDLOCK, HOLDLOCK)"
+                        " WHERE platform = ? AND product_id = ? AND review_id = ?",
+                        (review["platform"], review["product_id"], review["review_id"]),
+                    )
+                    existing = cursor.fetchone()
+                    merged_extra = {}
+                    if existing is not None and existing[0] is not None:
+                        try:
+                            parsed_extra = json.loads(existing[0])
+                        except (json.JSONDecodeError, TypeError):
+                            parsed_extra = None
+                        if isinstance(parsed_extra, dict):
+                            merged_extra.update(parsed_extra)
+                    merged_extra.update(extra_fields)
+                    values["extra_fields_json"] = _json_text(merged_extra)
                 if crawl_run_id:
                     values["last_seen_at"] = now
                     values["last_seen_run_id"] = crawl_run_id
@@ -464,14 +554,132 @@ class SQLServerStore:
                     if column not in IDENTITY_FIELDS and column != "first_seen_run_id"
                 ]
                 cursor.execute(
-                    self._merge_statement("reviews", columns, update_columns),
+                    self._merge_statement(
+                        "reviews", columns, update_columns, output_action=collect_stats
+                    ),
                     tuple(values[column] for column in columns),
                 )
+                if collect_stats:
+                    row = cursor.fetchone()
+                    if row is not None:
+                        action = str(row[0]).upper()
+                        if action not in {"INSERT", "UPDATE"}:
+                            raise RuntimeError("Không xác định được kết quả lưu đánh giá.")
+                        stats["inserted" if action == "INSERT" else "updated"] += 1
             self.connection.commit()
         except Exception:
             self.connection.rollback()
             raise
-        return len(unique_reviews)
+        stats["processed"] = stats["inserted"] + stats["updated"]
+        return stats
+
+    @staticmethod
+    def _followup_identity(platform: str, product_id: str, review_id: str) -> tuple:
+        normalized = _normalize_review({
+            "platform": platform, "product_id": product_id, "review_id": review_id,
+        })
+        return tuple(normalized[key] for key in ("platform", "product_id", "review_id"))
+
+    def get_review_followup(
+        self, platform: str, product_id: str, review_id: str
+    ) -> Optional[Dict[str, Any]]:
+        """Read current shared state; None means the review has no saved follow-up."""
+        identity = self._followup_identity(platform, product_id, review_id)
+        cursor = self.connection.cursor()
+        cursor.execute(
+            "SELECT " + ", ".join(f"[{column}]" for column in FOLLOWUP_COLUMNS)
+            + " FROM dbo.review_followups"
+            + " WHERE platform = ? AND product_id = ? AND review_id = ?",
+            identity,
+        )
+        row = cursor.fetchone()
+        return dict(zip(FOLLOWUP_COLUMNS, row)) if row is not None else None
+
+    def load_review_followups(self) -> pd.DataFrame:
+        """Return shared follow-up metadata without copying or changing reviews."""
+        cursor = self.connection.cursor()
+        cursor.execute(
+            "SELECT " + ", ".join(f"[{column}]" for column in FOLLOWUP_COLUMNS)
+            + " FROM dbo.review_followups"
+        )
+        return pd.DataFrame.from_records(
+            [tuple(row) for row in cursor.fetchall()], columns=FOLLOWUP_COLUMNS
+        )
+
+    def save_review_followup(
+        self,
+        platform: str,
+        product_id: str,
+        review_id: str,
+        status: str,
+        note: str = "",
+        expected_version: int = 0,
+    ) -> Dict[str, Any]:
+        """Save only the version the user read; never overwrite a teammate silently.
+
+        The review row and follow-up key are locked in one transaction, including
+        the first insert. expected_version=0 is exclusively for an unsaved state.
+        All returned metadata comes from the committed SQL output row.
+        """
+        identity = self._followup_identity(platform, product_id, review_id)
+        if status not in {"unseen", "reviewed", "following"}:
+            raise ValueError("Trạng thái theo dõi chưa hợp lệ.")
+        if not isinstance(note, str) or len(note.encode("utf-16-le")) // 2 > 2000:
+            raise ValueError("Ghi chú phải là văn bản, tối đa 2.000 ký tự UTF-16.")
+        if (isinstance(expected_version, bool) or not isinstance(expected_version, int)
+                or not 0 <= expected_version < 2147483647):
+            raise ValueError("Phiên bản theo dõi chưa hợp lệ. Hãy tải lại trạng thái.")
+        output = ", ".join(f"inserted.[{column}]" for column in FOLLOWUP_COLUMNS)
+        cursor = self.connection.cursor()
+        try:
+            cursor.execute(
+                "SELECT 1 FROM dbo.reviews WITH (UPDLOCK, HOLDLOCK)"
+                " WHERE platform = ? AND product_id = ? AND review_id = ?",
+                identity,
+            )
+            if cursor.fetchone() is None:
+                raise ValueError("Đánh giá không còn tồn tại trong dữ liệu dùng chung.")
+            cursor.execute(
+                "SELECT followup_version FROM dbo.review_followups WITH (UPDLOCK, HOLDLOCK)"
+                " WHERE platform = ? AND product_id = ? AND review_id = ?",
+                identity,
+            )
+            current = cursor.fetchone()
+            current_version = int(current[0]) if current is not None else 0
+            if current_version != expected_version:
+                raise FollowupConflictError(
+                    "Trạng thái đã được cập nhật ở phiên khác. Hãy tải lại trước khi lưu."
+                )
+            if current is None:
+                cursor.execute(
+                    "INSERT INTO dbo.review_followups ("
+                    + ", ".join(f"[{column}]" for column in FOLLOWUP_COLUMNS)
+                    + ") OUTPUT " + output
+                    + " VALUES (?, ?, ?, ?, ?, 1, SYSUTCDATETIME())",
+                    (*identity, status, note),
+                )
+            else:
+                cursor.execute(
+                    "UPDATE dbo.review_followups"
+                    " SET followup_status = ?, followup_note = ?,"
+                    " followup_version = followup_version + 1,"
+                    " followup_updated_at = SYSUTCDATETIME()"
+                    " OUTPUT " + output
+                    + " WHERE platform = ? AND product_id = ? AND review_id = ?"
+                    " AND followup_version = ?",
+                    (status, note, *identity, expected_version),
+                )
+            row = cursor.fetchone()
+            if row is None:
+                raise FollowupConflictError(
+                    "Trạng thái đã thay đổi. Hãy tải lại trước khi lưu."
+                )
+            saved = dict(zip(FOLLOWUP_COLUMNS, row))
+            self.connection.commit()
+        except Exception:
+            self.connection.rollback()
+            raise
+        return saved
 
     def start_crawl_run(
         self,
@@ -577,6 +785,20 @@ class SQLServerStore:
                     record["extra_fields_json"] = extra_fields
             records.append(record)
         return pd.DataFrame(records, columns=None if records else EMPTY_REVIEW_COLUMNS)
+
+    def load_crawl_runs(self, limit: int = 20) -> pd.DataFrame:
+        """Read recent persisted runs; keep unknown historical counts as stored."""
+        if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= 200:
+            raise ValueError("Số lượt thu thập cần xem phải từ 1 đến 200.")
+        cursor = self.connection.cursor()
+        cursor.execute(
+            "SELECT TOP (?) " + ", ".join(f"[{column}]" for column in CRAWL_RUN_COLUMNS)
+            + " FROM dbo.crawl_runs ORDER BY started_at DESC, run_id DESC",
+            limit,
+        )
+        return pd.DataFrame.from_records(
+            [tuple(row) for row in cursor.fetchall()], columns=CRAWL_RUN_COLUMNS
+        )
 
     def export_reviews_csv(self, output_path: str) -> int:
         frame = self.load_reviews_dataframe()

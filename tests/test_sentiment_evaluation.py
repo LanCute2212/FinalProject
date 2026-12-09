@@ -18,7 +18,7 @@ class SentimentEvaluationTests(unittest.TestCase):
         rows = []
         samples = {
             "negative": ["hàng lỗi không dùng được", "giao chậm và thất vọng", "sản phẩm hỏng"],
-            "neutral": ["sản phẩm bình thường", "đúng mô tả", "chất lượng tạm ổn"],
+            "mixed": ["hàng tốt nhưng giao chậm", "đẹp nhưng dễ hỏng", "giá rẻ nhưng chất lượng kém"],
             "positive": ["rất tốt và hài lòng", "giao nhanh tuyệt vời", "sản phẩm đẹp"] * 2,
         }
         for label, texts in samples.items():
@@ -33,14 +33,14 @@ class SentimentEvaluationTests(unittest.TestCase):
         nested = result["nested_selection"]
         self.assertEqual(nested["protocol"], "nested_stratified_cv")
         self.assertEqual(nested["outer_repeats"], 1)
-        self.assertEqual(set(nested["per_class_recall"]), {"negative", "neutral", "positive"})
+        self.assertEqual(set(nested["per_class_recall"]), {"negative", "mixed", "positive"})
         self.assertIn("class_weight", nested["full_data_inner_best_params"])
 
     def test_nested_logistic_selection_reports_outer_metrics_separately(self):
         rows = []
         for label, texts in {
             "negative": ["hàng lỗi không dùng được", "giao chậm thất vọng", "sản phẩm hỏng", "rất tệ", "không hài lòng", "đóng gói kém"],
-            "neutral": ["sản phẩm bình thường", "đúng mô tả", "tạm ổn", "màu sắc bình thường", "chất lượng vừa", "chưa rõ"],
+            "mixed": ["hàng tốt nhưng giao chậm", "đẹp nhưng dễ hỏng", "rẻ nhưng kém", "dùng tốt nhưng nóng", "giao nhanh nhưng hộp móp", "pin tốt nhưng máy lag"],
             "positive": ["rất tốt và hài lòng", "giao nhanh tuyệt vời", "sản phẩm đẹp", "rất đáng mua", "dùng tốt", "ưng ý"] * 2,
         }.items():
             rows.extend({"text": text, "label": label} for text in texts)
@@ -52,8 +52,8 @@ class SentimentEvaluationTests(unittest.TestCase):
         self.assertEqual(len(result["outer_folds"]), 3)
         self.assertIn("macro_f1_mean", result["outer_reporting_metrics"])
         self.assertIn("macro_f1_std", result["outer_reporting_metrics"])
-        self.assertIn("mean", result["per_class_recall"]["neutral"])
-        self.assertIn("std", result["per_class_recall"]["neutral"])
+        self.assertIn("mean", result["per_class_recall"]["mixed"])
+        self.assertIn("std", result["per_class_recall"]["mixed"])
         self.assertEqual(result["final_model_name"], "logistic_word_nested_tuned")
         self.assertFalse(result["independent_test_available"])
 
@@ -65,7 +65,8 @@ class SentimentEvaluationTests(unittest.TestCase):
             reference_path=root / "data/processed/manual_labels_test.csv",
         )
         self.assertGreaterEqual(len(data), 3)
-        self.assertEqual(set(data["label"].unique()), {"negative", "neutral", "positive"})
+        self.assertEqual(set(data["label"].unique()), {"negative", "positive"})
+        self.assertNotIn("mixed", set(data["label"]))
         self.assertFalse(summary["independent_test_available"])
         self.assertIn("training_dataset_fingerprint", summary)
         self.assertGreaterEqual(len(issues), 0)
@@ -74,7 +75,7 @@ class SentimentEvaluationTests(unittest.TestCase):
         rows = []
         for label, texts in {
             "negative": ["hàng lỗi", "rất tệ", "không hài lòng", "giao chậm"],
-            "neutral": ["bình thường", "đúng mô tả", "tạm ổn", "chưa rõ"],
+            "mixed": ["tốt nhưng đắt", "đẹp nhưng lỗi", "rẻ nhưng kém", "nhanh nhưng móp"],
             "positive": ["rất tốt", "hài lòng", "đáng mua", "dùng tốt"] * 2,
         }.items():
             rows.extend({"text": text, "label": label} for text in texts)
@@ -93,7 +94,7 @@ class SentimentEvaluationTests(unittest.TestCase):
                 "per_class_recall": {},
                 "full_data_inner_best_params": {
                     "C": 0.5,
-                    "class_weight": {"negative": 2.0, "neutral": 2.0, "positive": 1.0},
+                    "class_weight": {"negative": 2.0, "mixed": 2.0, "positive": 1.0},
                 },
                 "final_model_name": "logistic_word_nested_tuned",
             },
