@@ -1,0 +1,16 @@
+sequenceDiagram
+    actor Labeler as Người gán nhãn
+    participant UI as Giao diện gán nhãn
+    participant Manual as File nhãn manual
+    participant Audit as Công cụ audit
+    participant Ref as Nguồn tham chiếu
+    participant Eval as Benchmark
+    Labeler->>UI: Đọc review và chọn nhãn
+    UI->>Manual: Lưu review, nhãn và nguồn manual
+    Audit->>Manual: Đọc dữ liệu nhãn
+    Audit->>Ref: Đối chiếu định danh và nội dung
+    Ref-->>Audit: Dữ liệu phục vụ kiểm tra overlap/xung đột
+    Audit->>Audit: Xác định usable và vấn đề nhãn
+    Audit-->>Eval: Chỉ cung cấp mẫu usable
+    Eval->>Eval: Thực hiện repeated CV và nested CV
+    Eval-->>Labeler: Kết quả nghiên cứu và giới hạn

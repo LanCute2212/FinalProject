@@ -514,14 +514,17 @@ def train_and_save_best_model(
     training_dataset_fingerprint: str,
     audit_summary: dict[str, Any] | None = None,
     random_state: int = 42,
+    label_source: str = "manual",
 ) -> dict[str, Any]:
-    """Fit the nested-CV-selected LR on all audited rows and save metadata."""
+    """Fit the selected LR; preserve an explicitly supplied label provenance."""
+    if label_source not in {"manual", "ai_assisted"}:
+        raise ValueError("Unsupported training label source.")
     nested = evaluation.get("nested_selection")
     if not nested:
         raise ValueError("Evaluation is missing nested CV selection results.")
     counts = data["label"].value_counts()
     if set(counts.index) != set(LABELS) or any(int(counts[label]) < 3 for label in LABELS):
-        raise ValueError("Cần ít nhất 3 nhãn thủ công ở mỗi lớp Tiêu cực, Hỗn hợp, Tích cực trước khi lưu mô hình.")
+        raise ValueError("Cần ít nhất 3 nhãn ở mỗi lớp Tiêu cực, Hỗn hợp, Tích cực trước khi lưu mô hình.")
     selected_params = nested["full_data_inner_best_params"]
     class_weight = selected_params["class_weight"]
     model = _make_logistic_word_model(
@@ -536,7 +539,7 @@ def train_and_save_best_model(
     metadata_path.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(model, model_path)
     metadata = {
-        "label_source": "manual",
+        "label_source": label_source,
         "training_samples": int(len(data)),
         "training_dataset_fingerprint": training_dataset_fingerprint,
         "model_sha256": hashlib.sha256(model_path.read_bytes()).hexdigest(),

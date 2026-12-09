@@ -112,7 +112,16 @@ class SentimentEvaluationTests(unittest.TestCase):
             self.assertTrue(model_path.exists())
             self.assertFalse(metadata["deployment_ready"])
             self.assertFalse(metadata["independent_test_available"])
+            self.assertEqual(metadata["label_source"], "manual")
             self.assertEqual(json.loads(metadata_path.read_text(encoding="utf-8"))["model_name"], metadata["model_name"])
+            assisted = train_and_save_best_model(
+                data, evaluation, model_path=Path(temp_dir) / "ai_candidate.joblib",
+                metadata_path=Path(temp_dir) / "ai_candidate.json",
+                training_dataset_fingerprint="test-fingerprint", label_source="ai_assisted",
+            )
+            self.assertEqual(assisted["label_source"], "ai_assisted")
+            self.assertFalse(assisted["deployment_ready"])
+            self.assertEqual(json.loads((Path(temp_dir) / "ai_candidate.json").read_text(encoding="utf-8"))["label_source"], "ai_assisted")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,62 @@
+﻿row_number,review_id,provided_sentiment,annotation_status,assessment,proposed_sentiment,reason,comment_text_raw,sentiment_source_file,human_annotator_id,sentiment_ai_draft,aspect_reviewed
+2,17355630,negative,excluded,exclusion_conflict,,Đồng thời có nhãn negative và trạng thái excluded. Cần chốt đây là bức xúc giao nhận hay chỉ thông báo chưa nhận; không tự chọn theo cột cũ.,Tôi chưa nhận được hàng . Sao đánh giá như thế nào. Tôi k hiểu,human,Manh,negative,False
+16,13105285,negative,draft_labeled,ambiguous,,"Chê méo vòi và khó mở là rõ; cụm rất may không bị xước có thể là giảm nhẹ lỗi hoặc một ý hài lòng. Cần thống nhất, không đổi sang mixed chỉ vì có từ may.",Miệng vòi nước chảy bị méo một chút (tầm 5mm) không biết do gì. Rất may không bị xước và nhìn xa không rõ. Không muốn đổi lại vì mất thời gian. Thiết kế khi mở ấm không tiện/ khó mở.,human,Manh,negative,False
+30,13526537,,needs_review,missing_label,,"Chưa có nhãn. Câu hỏi shop có kiểm tra hàng có thể là trách móc ngầm, nhưng không nêu lỗi cụ thể; cần người gán chốt negative hay chưa đủ thông tin.",shop ơi shop giao hàng có kiểm tra ko vậy ạ????,human,,,False
+38,2932236,,needs_review,missing_label,,"Chưa có nhãn; lời chê của người khác không tính, tác giả nói mọi thứ đều ổn nhưng thiếu nắp chưa rõ có thuộc cấu hình đã mua. Cần xác nhận positive hay mixed theo ý chê thiếu nắp.","Mình có đọc một vài bình luận của khách hàng viết cho Tiki về máy vắt cam này. Có rất nhiều không tốt về sp này của Tiki, nhưng may cho mình vì khi nhận hàng, mọi thứ đều ok. Nếu mình nhớ không lầm thì loại này của philip sẽ có thêm phần nắp rời cover phía trên, nhưng mình không thấy có trong sp và cả trong quảng cáo.",human,,,False
+41,2998224,mixed,needs_review,clear_mismatch,negative,"Lời khen máy bạn thuộc sản phẩm khác; giao dịch này bị chê vắt không tốt và giá gấp ba. Giảm 50k được nêu như thông tin, không có lời khen rõ để tạo mixed.","Chế độ vắt đảo ngược ko đc tốt, tương đương máy vắt cam của Comet mà giá thì gấp 3 lần. Bạn mình mua máy vắt cam Philip rất tốt. Hàng giảm giá 50k so với hàng Tiki Trading phân phối. hic. Lần sau mua của Tiki Trading thôi!",human,Manh,mixed,False
+45,6013581,,needs_review,missing_label,excluded,"Chỉ nói đây là tình trạng gói hàng, không có hình trong CSV hoặc từ đánh giá đủ rõ; không suy chê từ ảnh không được cung cấp.",Đây là tình trạng gói hàng khi mình nhận được.,human,,,False
+46,2306428,mixed,draft_labeled,ambiguous,,Giao chậm và mất seal là lời chê; có phiếu bảo hành chính hãng có thể là thông tin hoặc sự hài lòng ngầm. Cần chốt có đủ ý khen để giữ mixed hay chỉ negative.,"Lần này tiki giao hàng 2h hơi chậm, đặt 8h30 sáng mà 3h chiều mới có, đúng lúc bắt đầu họp thì a nv giao hàng gọi, sản phẩm có phiếu bh chính hãng, nhưng lần này k còn nguyên seal như mọi lần.",human,Manh,mixed,False
+61,9389220,,needs_review,missing_label,excluded,"Chưa sử dụng nên không biết, chưa có ý khen/chê; nên xác nhận loại bỏ thay vì để thiếu nhãn.",Chưa sử dụng nên không biết,human,,,False
+71,16329068,,needs_review,missing_label,positive,"Tạm ổn thể hiện chấp nhận nhẹ, chưa nêu lời chê cụ thể; cần điền nhãn và thống nhất cách xử lý chấp nhận yếu.",Tạm ổn...................,human,,,False
+72,8842439,,needs_review,missing_label,negative,Phấn bị dính đầy giấy khi dùng cushion là bất lợi khi sử dụng được nêu ngầm; cần người gán xác nhận cách hiểu trước chốt.,nếu dùng cushion rồi dùng giấy thấm dầu thì phấn sẽ dính đầy lên miếng thấm dầu,human,,,False
+76,9038594,mixed,needs_review,ambiguous,,Tạm được là chấp nhận yếu; phải dùng 2-3 tờ có thể là bất tiện ngầm hoặc thông tin lượng dùng. Cần thống nhất có đủ lời chê để giữ mixed.,Tam duoc. Phai xai tu 2-3 to mot lan,human,Manh,mixed,False
+79,3138105,,needs_review,missing_label,excluded,"Chỉ nhắc tên loại sản phẩm, không có ý khen/chê.",giấy thấm dầu acness..............................,human,,,False
+96,17224915,,needs_review,missing_label,excluded,"Một ký tự G không đủ xác định cảm xúc, nên xác nhận loại bỏ.",G,human,,,False
+97,12249844,,needs_review,missing_label,mixed,Tạm được là chấp nhận nhẹ nhưng không thơm lâu là lời chê công năng; đề nghị mixed sau khi người gán xác nhận.,"Tạm đc, mùi hương nhẹ ko thơm lâu",human,,,False
+113,17186372,positive,draft_labeled,ambiguous,excluded,Như hình có thể chỉ mô tả sự tương đồng hoặc là hài lòng ngầm; guideline chưa chốt trường hợp chấp nhận ngắn này.,Như hình!,human,Manh,positive,False
+125,4662105,negative,needs_review,ambiguous,mixed,"Dùng cũng dc có thể là chấp nhận tích cực yếu, đối lập hơi cao; cần chốt có tính ý này là lời khen để chọn mixed hay negative.","Gối dùng cũng dc.
+Nhưng đối với mình thì hơi cao, quen dùng gối lông vũ hoặc microfiber rồi",human,Manh,negative,False
+130,19433077,negative,needs_review,ambiguous,,"Nội dung phàn nàn chung Tiki và nêu nhà bán Sakos/Glico, chưa rõ liên hệ giao dịch Fristi đang xét; cần xác minh phạm vi, không suy từ lời chê nhà bán khác.","Mất uy tín, sản phẩm kém chất lượng. Thêm nữa là tiki để nhà cung cấp sử dụng chiêu trò PR bẩn. Tạo voucher các kiểu để thu hút khách hàng coi gian hàng, đặt hàng, sau đó hủy đơn hàng của khách. Gây mất thời gian, khó chịu. Tiki support nhân viên không hỗ trợ. Điển hình là nhà bán Sakos và Glico... làm ăn k ra gì",human,Manh,negative,False
+131,16640802,,needs_review,missing_label,excluded,"Đang thiếu quyết định; nội dung quảng bá TH True Milk trên sản phẩm Fristi, không phải ý kiến tác giả về giao dịch hiện tại; đề xuất excluded.","Sữa tươi tiệt trùng nguyên chất TH True Milk giúp cả gia đình tận hưởng trọn vẹn dưỡng chất tự nhiên từ sữa tươi. Gia đình không còn nỗi lo các vấn đề về sức khoẻ khi sử dụng nhiều đường trong chế độ dinh dưỡng hàng ngày
+- Nguồn sữa tươi, sạch nguyên chất từ trang trại TH cùng công nghệ hiện đại
+- Mang đến sự đảm bảo tinh tuý thiên",human,,,False
+139,18102199,,needs_review,missing_label,excluded,Nhãn rỗng nhưng chưa excluded; gg không đủ thông tin để xác định cảm xúc đáng tin cậy.,gg,human,,,False
+144,13501199,,needs_review,missing_label,,"Nhãn rỗng; mua không có khuyến mãi có thể là thông tin hoặc phàn nàn thiếu ưu đãi, chưa có căn cứ chốt.",hàng mua ko có khuyến mãi,human,,,False
+147,14108150,,needs_review,missing_label,excluded,"Nhãn rỗng; chỉ ghi hạn dùng, chưa đủ mốc/ngữ cảnh để kết luận hết hạn hay lời chê; đề xuất excluded.",Hsd 06/0222,human,,,False
+148,19867929,,needs_review,missing_label,,"Nhãn rỗng; không thơm có thể là đặc tính không hương hoặc phàn nàn, phần trải nghiệm còn chờ; cần người gán chốt ý tác giả.","- Đã nhận sp, ko có thơm.
+- kq xem trải nghiệm tn",human,,,False
+169,2661093,mixed,needs_review,ambiguous,negative,Nhìn thì bọc cẩn thận được đính chính ngay bằng mới biết rách; có thể là ấn tượng ban đầu bị bác bỏ chứ không phải lời khen độc lập. Cần phân xử negative/mixed.,"Nhìn thì bọc cẩn thận nhưng mang về mở ra mới biết giấy bóng đã rách gần hết, ở hộp có bị buộc bằng dây quá chặt nên hộp bị rách các đường rất mất thẩm mỹ, sách ở bên trong hơi bẩn phần viền
+Rất khó chịu vì sách là mặt hàng đặc biệt mang ý nghĩa tinh thần, nhất là sản phẩm box set để làm ky niệm như thế này mà bảo quản quá chán
+Ảnh là sau khi bọc lại bằng giấy bóng của mình sau khi tháo giấy bóng rách ra vứt đi nên hơi khó nhìn",human,Manh,mixed,False
+172,1195426,mixed,needs_review,ambiguous,negative,"Hầu hết chỉ chê; may mắn tem vẫn ổn có thể là điểm thuận lợi độc lập hoặc chỉ xác nhận kỹ thuật, Tiki sẽ đổi lại là giả định. Cần chốt negative/mixed.","[ Góc review ] 
+
+Hmmm, mặc dù đặt hàng ở tiki rất nhiều lần nhưng có lẽ chưa bao giờ mình thất vọng như lần này. 
+
+  Set Harry Porter siêu tệ. Đây là lần đầu tiên mình nhận được sách tệ đến như vậy. 
+ - Hộp méo mó
+ - góc sách bị méo rất xấu, gáy sách hở giống như đóng không chắc.
+ - tem thông minh ở tập 1 bị cào mất ( mình đã nhập tem trên web và may mắn nó vẫn ổn) 
+ - sách bị phai màu xanh
+ - có chỗ bị rách ( dù rất nhỏ) 
+
+=> Mình rất bực và không hài lòng vì sự thiếu chuyên nghiệp này. 
+
+Mặc dù tiki sẽ đổi lại nếu mình yêu cầu, nhưng mình rất ghét phải chờ đợi quá lâu như thế!!! 
+
+Tiki hãy để ý và chăm chút cho các đơn hàng sách nhiều hơn.",human,Manh,mixed,False
+187,3481924,,needs_review,missing_label,negative,"Chưa có nhãn; tác giả nêu lỗi dịch và chính tả, tạm chấp nhận lỗi không tự thành lời khen. Đề xuất negative.","Lỗi ở phần dịch thuật ở tập 3
+- Ron, Harry, Hermione xưng hô với  nhau bằng ""Trò"" ?
+- Vài lỗi chính tả nữa nhưng tạm chấp nhận được.",human,,,False
+192,20267454,negative,draft_labeled,ambiguous,mixed,In không đều là lời chê; đóng gói tạm đc có thể là chấp nhận tích cực yếu. Cần chốt quy tắc trước khi giữ negative hay chuyển mixed.,"Sách in ko đều, chữ đậm chữ nhạt, đóng gói tạm đc",human,Manh,negative,False
+213,19208562,,needs_review,missing_label,,Nhãn tay đang rỗng; câu hỏi có thể thiếu chữ hoặc chỉ thắc mắc về ưu đãi. Không tự thêm chữ không để kết luận tiêu cực.,Nhận được hàng rồi mà sao có hàng khuyến mãi vậy shop,human,,,False
+236,18823218,,needs_review,missing_label,negative,"Nhãn tay đang rỗng. Câu mong bọc thêm để tốt hơn có thể là chê ngầm việc bảo vệ thiếu; đề xuất tiêu cực, cần người gán chốt cách xử lý lời đề nghị cải thiện.",nếu có bọc một lớp giấy kính cho sách thì sẽ tốt hơn,human,,,False
+250,19469013,,needs_review,missing_label,,"Nhãn tay rỗng; bình thường thôi có thể là mô tả trung tính hoặc chê nhẹ. Cần thống nhất rồi gán tiêu cực hoặc loại bỏ, không ép hỗn hợp.",Giữ nhiệt bình thường thôi,human,,,False
+270,2552963,negative,needs_review,ambiguous,mixed,"Mở đầu Tạm ổn có thể là chấp nhận thuận lợi, sau đó chê rõ nhiều điểm. Nếu tính ý khen yếu theo quy tắc không cần cân bằng thì phải hỗn hợp; cần người gán chốt thay vì mặc nhiên tiêu cực.","Tạm ổn, CHuột nhỏ, Phím nhỏ so với người tay lớn. Nhỏ hơn con chuột dây B100 (56k) rất nhiều. Cầm rất mỏi. Ko hài lòng lắm so với mức giá.
+Chuột mua về là M170 nha anh em. nói chung ae gamer hoặc coder thì ko nên mua. => nhỏ = mõi tay. có vậy thôi.",human,Manh,negative,False
+283,11834412,mixed,needs_review,ambiguous,,"Chê dây màu/không sáng đèn; dù vẫn hoạt động có thể chỉ giảm nhẹ lỗi, chưa chắc là lời khen. Cần chốt có tính hoạt động bình thường là đánh giá thuận lợi ngầm để giữ hỗn hợp hay chọn tiêu cực.",bàn phím bị dây màu và chuột không sáng đèn dù vẫn hoạt động. Shop check giúp.,human,Manh,mixed,False
+285,3491635,mixed,needs_review,ambiguous,,"Mở đầu giá cũng tương đối mơ hồ, phần sau chê phím và kết nối. Nửa mét thì ổn nằm trong mô tả giới hạn, chưa tự coi là lời khen; cần phân xử hỗn hợp so với tiêu cực.","So với mức giá ~500k cho 1 bộ bàn phím-chuột không dây thì cũng tương đối
+Sau tầm 2 tháng mình sử dụng thì có 1 số nhận xét như:
+Phím Space khá là khó bấm, phải bấm giữa phím mới được, lệch là ko dính
+Các phím bấm càng lâu càng cứng, bấm ít không sao nhưng bấm tầm 4 tiếng là rã cả tay
+Độ kết nối không tốt lắm, nói về không dây nhwung khoảng cách chỉ được tầm nửa mét thì ok, xa hơn chút là cà giựt ngay, đố bạn dùng đc chuột với khoảng cách tầm 1 mét =))",human,Manh,mixed,False
+293,3978075,mixed,needs_review,ambiguous,,"Chuột kết nối bình thường là kết quả chức năng, nhưng chưa chắc là lời khen giữa lời phàn nàn bộ không hoạt động. Cần thống nhất đánh giá thuận lợi ngầm để giữ hỗn hợp hay chọn tiêu cực.","Sản phẩm không kết nối được bàn phím, chuột kết nối bình thường, rất bực mình vì đang cần dùng gặp lại gặp tình trạng như thế này",human,Manh,mixed,False

@@ -1,0 +1,12 @@
+flowchart TD
+    A(["Mở dashboard"]) --> B["Nạp review từ SQL Server"]
+    B --> C["Chọn trang và điều kiện lọc"]
+    C --> D["Tạo thống kê hoặc kết quả phân tích"]
+    D --> E["Đọc KPI, biểu đồ và bảng"]
+    E --> F{"Cần kiểm tra bằng chứng?"}
+    F -- "Có" --> G["Tra cứu và đọc review nguồn"]
+    G --> H{"Cần đổi phạm vi?"}
+    F -- "Không" --> H
+    H -- "Có" --> C
+    H -- "Không" --> I["Xuất dữ liệu ở chức năng tương ứng nếu cần"]
+    I --> J(["Kết thúc phiên khám phá"])

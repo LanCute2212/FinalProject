@@ -1,0 +1,19 @@
+sequenceDiagram
+    actor User as Người vận hành
+    participant Crawl as Crawler
+    participant Source as Nền tảng nguồn
+    participant Raw as Raw CSV/JSON
+    participant Prep as Pipeline
+    participant SQL as SQL Server
+    User->>Crawl: Yêu cầu theo nền tảng và sản phẩm
+    Crawl->>Source: Lấy thông tin và review
+    Source-->>Crawl: Dữ liệu nguồn truy cập được
+    Crawl->>Raw: Gộp và lưu bản raw
+    opt SQL được cấu hình
+        Crawl->>SQL: Lưu sản phẩm, review và lần crawl
+    end
+    User->>Prep: Chạy tiền xử lý
+    Prep->>Raw: Đọc review nguồn
+    Raw-->>Prep: Review và văn bản gốc
+    Prep->>Prep: Làm sạch, chuẩn hóa, tách từ và gắn cờ
+    Note over Prep,SQL: Xuất processed CSV và đồng bộ trường xử lý theo luồng tương ứng, cần đối chiếu tính nhất quán

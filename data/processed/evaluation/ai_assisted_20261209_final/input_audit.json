@@ -1,0 +1,43 @@
+{
+  "source_labels": "C:\\Users\\phong\\Downloads\\reviews_clean_ai_provisional_4237.csv",
+  "source_labels_sha256": "9d2f8cc2966c31f199d03f220568bcbb8fb9ab3569db282c5a61dd698abfb14c",
+  "training_samples": 4237,
+  "class_distribution": {
+    "negative": 617,
+    "mixed": 580,
+    "positive": 3040
+  },
+  "label_schema": "review_sentiment_positive_negative_mixed_v1",
+  "label_source": "ai_assisted",
+  "manual_review_scope": "not_independently_verified",
+  "original_source_distribution": {
+    "manual_spot_checked": 4237
+  },
+  "original_split_distribution": {
+    "train_pool": 3697,
+    "validation_pool": 540
+  },
+  "original_human_review_status_distribution": {
+    "approved": 4237
+  },
+  "platform_distribution": {
+    "tiki": 4237
+  },
+  "validation_pool_used_for_training": 540,
+  "training_dataset_fingerprint": "57adbf521f244f93dd880e2e79607c58a3099c7ff4d8a38807dda52d1a80baba",
+  "audit_issue_rows": 0,
+  "reserved_test_path": "C:\\Users\\phong\\Downloads\\test_reserved_300.csv",
+  "reserved_test_samples": 300,
+  "reserved_test_file_sha256": "1d0d65409faccb921d02e836a70d69edf5ca7f24d6cf35bde6470ef5fc1575bc",
+  "reserved_test_identity_fingerprint": "c526c70480c19d159f87c802752f6fa0d8695199a49b667120b2442588e37ea7",
+  "train_test_separation_checked": true,
+  "reserved_test_labels_used": false,
+  "independent_test_available": false,
+  "deployment_ready": false,
+  "all_input_rows_used_as_training": true,
+  "validation_policy": "Former validation_pool rows are included in training; tuning uses CV only.",
+  "metrics_scope": "Cross-validation agreement with AI-assisted labels; independent human-labelled test pending.",
+  "sql_annotations_updated": false,
+  "active_model_updated": false,
+  "test_labels_used": false
+}

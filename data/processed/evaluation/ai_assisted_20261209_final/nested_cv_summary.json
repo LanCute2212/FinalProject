@@ -1,0 +1,57 @@
+{
+  "protocol": "nested_stratified_cv",
+  "outer_splits": 5,
+  "outer_repeats": 1,
+  "inner_splits": 3,
+  "inner_selection_metric": "macro_f1",
+  "outer_reporting_metrics": {
+    "accuracy_mean": 0.888125960660266,
+    "accuracy_std": 0.008107374851298097,
+    "macro_precision_mean": 0.805048876093742,
+    "macro_precision_std": 0.011898209391744375,
+    "macro_recall_mean": 0.8361959571237888,
+    "macro_recall_std": 0.019709231358657504,
+    "macro_f1_mean": 0.8177650254149655,
+    "macro_f1_std": 0.01492131035712584,
+    "weighted_f1_mean": 0.8914272007381978,
+    "weighted_f1_std": 0.008094538989336302
+  },
+  "per_class_recall": {
+    "negative": {
+      "mean": 0.7891686336218201,
+      "std": 0.05432852147220946
+    },
+    "mixed": {
+      "mean": 0.793103448275862,
+      "std": 0.01363050715589818
+    },
+    "positive": {
+      "mean": 0.9263157894736841,
+      "std": 0.008418739402677454
+    }
+  },
+  "confusion_matrix": [
+    [
+      487,
+      95,
+      35
+    ],
+    [
+      51,
+      460,
+      69
+    ],
+    [
+      69,
+      155,
+      2816
+    ]
+  ],
+  "full_data_inner_best_params": {
+    "C": 2.0,
+    "class_weight": "balanced"
+  },
+  "full_data_inner_best_macro_f1_tuning_score": 0.8054259406920448,
+  "final_model_name": "logistic_word_nested_tuned",
+  "independent_test_available": false
+}

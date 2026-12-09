@@ -2,6 +2,15 @@
 
 > Cập nhật lần cuối: 2026-12-09. File này dùng để bàn giao trạng thái dự án khi mở chat Codex mới; hãy kiểm tra working tree trước khi chỉnh sửa.
 
+## Huấn luyện thử bộ 4.237 nhãn AI hỗ trợ — 09/12/2026
+
+- Người dùng cho phép dùng `C:/Users/phong/Downloads/reviews_clean_ai_provisional_4237.csv` để train thử, trong lúc tự gán 300 mẫu test. Toàn bộ 4.237 dòng được dùng, gồm 540 dòng từng mang `validation_pool`; kiểm định chéo thay validation riêng.
+- Thêm bộ nạp AI riêng `src/modeling/ai_assisted_training.py` và CLI `scripts/train_ai_assisted_sentiment.py`. Giữ nguyên nguồn nhãn, kiểm tra test bằng ID/sản phẩm/nội dung; không đọc target test vào huấn luyện/chọn tham số. Luồng manual/SQL giữ nguyên. Bộ lưu model cho phép chỉ định nguồn `ai_assisted` trong metadata.
+- Đã chạy đầy đủ CV 5 phần × 3 lần và nested CV 5 ngoài/3 trong. Logistic Regression lưu `C=2.0`, balanced: accuracy 88,81%, macro-F1 81,78%; recall negative/mixed/positive 78,92%/79,31%/92,63%. Đây là điểm theo nhãn AI hỗ trợ, chưa có test người gán.
+- Kết quả hoàn chỉnh: `data/processed/evaluation/ai_assisted_20261209_final/`; model: `models/experiments/ai_assisted_20261209_final/`. Nguồn CSV/test/SQL/model hoạt động không bị ghi đè. Có snapshot train và dấu SHA-256; đã nạp lại model, xác minh classes/hash/provenance.
+- Model còn `deployment_ready=false`, chưa đưa vào website. Khi người dùng chốt test, cần bổ sung nhánh chấm model AI hỗ trợ; bộ chấm cũ vẫn nạp nhãn manual nên không dùng thẳng cho model mới. Chi tiết và lệnh chạy: [THU_NGHIEM_TRAIN_AI_4237.md](THU_NGHIEM_TRAIN_AI_4237.md).
+- Xác minh: 38 kiểm thử liên quan đạt (AI loader, đánh giá, data quality, holdout, schema); schema chạy bằng discovery để nạp đúng helper trong thư mục tests. Compile Python và `git diff --check` đạt; review độc lập xác minh hash model, fingerprint snapshot và nguồn nhãn.
+
 ## Rà soát cập nhật GitHub — 09/12/2026
 
 - Fetch `origin/main`: HEAD remote `a0cd3a3` ngày 08/12, thêm 2 commit so với HEAD local `73f6679`; chưa merge/pull mã vào working tree. Đánh giá chi tiết tại [DANH_GIA_CAP_NHAT_GITHUB_2026-12-09.md](DANH_GIA_CAP_NHAT_GITHUB_2026-12-09.md).
