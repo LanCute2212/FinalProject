@@ -1,0 +1,62 @@
+[
+  {
+    "feature": "initial-review-list",
+    "status": "passed",
+    "database": "isolated"
+  },
+  {
+    "feature": "review-detail-form",
+    "status": "passed",
+    "database": "isolated"
+  },
+  {
+    "feature": "followup-save",
+    "status": "passed",
+    "database": "isolated"
+  },
+  {
+    "feature": "followup-second-session",
+    "status": "passed",
+    "database": "isolated"
+  },
+  {
+    "feature": "training-label-save",
+    "status": "passed",
+    "database": "isolated"
+  },
+  {
+    "feature": "concurrent-label-conflict",
+    "status": "passed",
+    "database": "isolated"
+  },
+  {
+    "feature": "training-controls",
+    "status": "passed",
+    "database": "isolated"
+  },
+  {
+    "feature": "training-real-small-dataset",
+    "status": "passed",
+    "database": "isolated"
+  },
+  {
+    "feature": "new-training-candidate-is-tested",
+    "status": "passed",
+    "database": "isolated"
+  },
+  {
+    "feature": "test-label-save",
+    "status": "passed",
+    "database": "isolated"
+  },
+  {
+    "feature": "collection-preprocess-predict-persist",
+    "status": "passed",
+    "database": "isolated"
+  },
+  {
+    "feature": "collected-product-report",
+    "status": "passed",
+    "database": "isolated"
+  }
+]

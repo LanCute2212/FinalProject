@@ -117,10 +117,14 @@ def _remember_draft() -> None:
 
 def _render_result(result: dict, open_product: Callable) -> None:
     status = result.get("status")
+    if result.get("source_warning"):
+        st.warning(result["source_warning"])
     if status == "failed":
         st.error("Chưa hoàn tất lượt thu thập. Thông tin đã nhập được giữ lại để bạn thử lại.")
     elif status == "partial":
-        if result.get("analysis_ready"):
+        if result.get("source_warning") and result.get("analysis_ready"):
+            st.warning("Đã lưu và phân tích phần đánh giá nhận được; nguồn bị gián đoạn trước khi hoàn tất.")
+        elif result.get("analysis_ready"):
             st.warning("Nội dung đã được lưu và chuẩn bị để phân tích, nhưng chưa xác nhận cập nhật được lịch sử lượt chạy. Bạn có thể mở sản phẩm; nhờ người quản trị kiểm tra phần chi tiết.")
         elif result.get("preprocessing_requested") and not result.get("preprocessing_ok") and result.get("sql_saved"):
             st.warning("Đã lưu đánh giá gốc, nhưng chưa hoàn tất việc chuẩn bị nội dung để phân tích. Bạn có thể thử lại; các đánh giá đã có sẽ được cập nhật, không thêm bản sao theo mã.")
@@ -155,7 +159,7 @@ def _render_result(result: dict, open_product: Callable) -> None:
     if records:
         with st.expander("Xem đánh giá nhận được trong lượt này"):
             preview = pd.DataFrame(records)
-            columns = [c for c in ("created_at", "rating", "reviewer_name", "comment_text") if c in preview]
+            columns = [c for c in ("created_at", "rating", "sentiment_display", "reviewer_name", "comment_text_raw", "comment_text") if c in preview]
             st.dataframe(display_review_table(preview[columns]), hide_index=True, width="stretch")
             st.caption("Hiển thị tối đa 20 đánh giá của đúng lượt vừa chạy.")
 

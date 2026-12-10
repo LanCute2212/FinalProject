@@ -9,15 +9,24 @@ from tempfile import NamedTemporaryFile
 
 import pandas as pd
 from src.sentiment_schema import SENTIMENT_CHOICES, SCHEMA_ID
+def accepted_test_label_sources(frame: pd.DataFrame) -> pd.Series:
+    """Recognize manual labels and explicitly authorized assistant adjudications.
 
-
+    The separate source is retained for reports. This permission applies only
+    to holdout decisions and does not make these rows manual training labels.
+    """
+    source = frame.get("sentiment_source", pd.Series("", index=frame.index))
+    authorized = frame.get("adjudication_user_authorized", pd.Series(False, index=frame.index))
+    authorized = authorized.astype("string").fillna("").str.strip().str.casefold().isin({"true", "1", "yes"})
+    schema = frame.get("label_schema", pd.Series("", index=frame.index))
+    return source.eq("manual") | (source.eq("assistant_adjudicated") & authorized & schema.eq(SCHEMA_ID))
 
 
 def annotation_progress(frame: pd.DataFrame) -> dict[str, int]:
     if frame.empty:
         return {"total": 0, "labelled": 0, "excluded": 0, "pending": 0}
     excluded = frame["annotation_status"].eq("excluded")
-    labelled = ~excluded & ~frame["annotation_status"].eq("needs_review") & frame["sentiment_manual"].isin(SENTIMENT_CHOICES) & frame["sentiment_source"].eq("manual")
+    labelled = ~excluded & ~frame["annotation_status"].eq("needs_review") & frame["sentiment_manual"].isin(SENTIMENT_CHOICES) & accepted_test_label_sources(frame)
     return {"total": len(frame), "labelled": int(labelled.sum()), "excluded": int(excluded.sum()),
             "pending": int((~excluded & ~labelled).sum())}
 

@@ -1,0 +1,26 @@
+[
+  {
+    "feature": "Tải đánh giá của sản phẩm",
+    "status": "passed",
+    "rows": 137
+  },
+  {
+    "feature": "Tải toàn bộ bảng nhãn (.csv)",
+    "status": "passed",
+    "rows": 4237
+  },
+  {
+    "feature": "Tải bảng chỉ số tổng hợp (.csv)",
+    "status": "passed",
+    "rows": 7
+  },
+  {
+    "feature": "Tải kết quả máy dự đoán (.csv)",
+    "status": "passed",
+    "rows": 283
+  },
+  {
+    "feature": "predict_then_score_same_frozen_model",
+    "status": "passed"
+  }
+]

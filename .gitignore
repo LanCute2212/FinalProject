@@ -35,6 +35,11 @@ models/
 scratch/
 temp/
 data/exports/
+data/processed/evaluation/shared/
+data/processed/training_data.csv
+data/processed/test_data.csv
+data/processed/evaluation/ai_assisted_20261209_final/holdout_manual_20261209/*.csv
+docs/ui-audit/**/*_download.csv
 
 # Local project guidance
 HD De tai nhom Long Mạnh.pdf

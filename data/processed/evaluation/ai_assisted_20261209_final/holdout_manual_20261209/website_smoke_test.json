@@ -1,0 +1,20 @@
+{
+  "exceptions": [],
+  "captions": [
+    "Quản trị · Huấn luyện và kiểm thử",
+    "1. Giữ riêng tập kiểm thử → 2. Gán nhãn huấn luyện → 3. Huấn luyện → 4. Cho máy dự đoán tập kiểm thử.",
+    "Tập kiểm thử và nhãn chuẩn được lưu trên SQL Server dùng chung.",
+    "Nhãn chuẩn: 281 đã gán · 5 chưa gán · 14 đã loại. Máy có thể dự đoán khi chưa có nhãn chuẩn; chỉ chấm độ chính xác sau khi gán xong.",
+    "Đọc nội dung và tự chọn nhãn trước khi xem dự đoán. Nhãn này chỉ dùng chấm điểm, được lưu riêng với nhãn huấn luyện.",
+    "Dự đoán dưới đây là thử nghiệm của mô hình đã lưu. Kết quả không tự bật mô hình vào báo cáo vận hành.",
+    "Đang dùng mô hình thử nghiệm đã học từ 4.237 bình luận có nhãn hỗ trợ bởi AI; đối chiếu bằng bộ test bạn gán tay.",
+    "Dành cho nhóm thực hiện; chưa giới hạn theo tài khoản.",
+    "Đề tài: Phân tích ý kiến người dùng thương mại điện tử"
+  ],
+  "success": [
+    "Đã dự đoán 286 nhận xét. Kết quả được lưu riêng, không sửa nhãn chuẩn."
+  ],
+  "errors": [],
+  "score_disabled": true,
+  "predict_disabled": false
+}

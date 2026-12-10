@@ -9,8 +9,9 @@ import pandas as pd
 from src.storage.annotation_store import AnnotationStore, clean_annotations
 
 
-FILENAMES = {"train": "manual_labels.csv", "test": "manual_labels_test_independent.csv",
+FILENAMES = {"train": "training_data.csv", "test": "test_data.csv",
              "reference": "manual_labels_test.csv", "processed": "reviews_processed.csv"}
+LEGACY_FILENAMES = {"train": "manual_labels.csv", "test": "manual_labels_test_independent.csv"}
 
 
 class SharedAnnotations:
@@ -25,6 +26,8 @@ class SharedAnnotations:
             missing = store.missing_annotation_datasets()
             for name in missing:
                 path = self.root / "data" / "processed" / FILENAMES[name]
+                if not path.exists() and name in LEGACY_FILENAMES:
+                    path = path.with_name(LEGACY_FILENAMES[name])
                 frames[name] = pd.read_csv(path, encoding="utf-8-sig", keep_default_na=False,
                                            dtype=dict.fromkeys(("platform", "product_id", "review_id"), "string")) if path.exists() else pd.DataFrame()
             if missing:

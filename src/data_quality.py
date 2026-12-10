@@ -234,14 +234,18 @@ def _audit_training_rows(training: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataF
     for index in range(len(result)):
         components[union_find.find(index)].append(index)
 
+    # Row Series construction touches every column, including the full source
+    # annotation payload. These two fixed arrays keep audit cost linear in rows.
+    review_keys = result["review_key"].astype(str).tolist()
+    fingerprints = result["text_fingerprint"].astype(str).tolist()
+
     keep_indices: list[int] = []
     for component in components.values():
         labels = {label_values[index] for index in component if label_values[index]}
-        component_keys = {str(result.iloc[index]["review_key"]) for index in component}
         key_texts: dict[str, set[str]] = defaultdict(set)
         for index in component:
-            key = str(result.iloc[index]["review_key"])
-            fingerprint = str(result.iloc[index]["text_fingerprint"])
+            key = review_keys[index]
+            fingerprint = fingerprints[index]
             if fingerprint:
                 key_texts[key].add(fingerprint)
 

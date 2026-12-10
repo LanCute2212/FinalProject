@@ -42,6 +42,7 @@ class ShopeeCrawler(BaseCrawler):
         Cào review cho 1 sản phẩm của 1 Shop trên Shopee.
         """
         self.reset()
+        self.last_error = None
         logger.info(f"Bắt đầu cào Shopee: Shop ID {shop_id}, Item ID {product_id}, Tên: [{product_name}], Danh mục: [{category}]")
         self.product_info = {
             "platform": self.platform_name,
@@ -69,6 +70,7 @@ class ShopeeCrawler(BaseCrawler):
             try:
                 resp = self.session.get(self.BASE_URL, params=params, timeout=12)
                 if resp.status_code != 200:
+                    self.last_error = f"Shopee từ chối hoặc chưa trả được dữ liệu (HTTP {resp.status_code}). Hãy thử lại sau."
                     logger.warning(f"Shopee API trả về status code {resp.status_code}. Có thể bị rate-limit hoặc chặn WAF.")
                     break
 
@@ -117,6 +119,7 @@ class ShopeeCrawler(BaseCrawler):
                 time.sleep(random.uniform(1.0, 2.0))
 
             except Exception as e:
+                self.last_error = "Chưa đọc được phản hồi từ Shopee. Kiểm tra kết nối hoặc thử lại sau."
                 logger.error(f"Lỗi khi cào Shopee offset {offset}: {e}")
                 break
 

@@ -106,7 +106,9 @@ def load_audited_training_data(
     audited, issues = prepare_training_labels(train, reference=reference, processed=processed)
     # Reserve whole products before fitting or tuning, including legacy labels
     # whose product IDs can only be resolved through the processed snapshot.
-    reserved_path = Path(holdout_path) if holdout_path is not None else labels_path.parent / "manual_labels_test_independent.csv"
+    reserved_path = Path(holdout_path) if holdout_path is not None else labels_path.parent / "test_data.csv"
+    if holdout_path is None and not reserved_path.exists():
+        reserved_path = labels_path.parent / "manual_labels_test_independent.csv"
     if reserved_path.exists():
         from src.modeling.sentiment_holdout import blocked_holdout_rows, training_exposure
 

@@ -1,0 +1,183 @@
+[
+  {
+    "feature": "10-overview",
+    "status": "passed",
+    "initial_load_seconds": 6.35
+  },
+  {
+    "feature": "11-overview-chart-hover",
+    "status": "passed"
+  },
+  {
+    "feature": "12-overview-expanded",
+    "status": "passed"
+  },
+  {
+    "feature": "13-overview-platform",
+    "status": "passed"
+  },
+  {
+    "feature": "14-sentiment-evidence-and-download",
+    "status": "passed"
+  },
+  {
+    "feature": "15-evidence-return",
+    "status": "passed"
+  },
+  {
+    "feature": "16-product-requires-selection",
+    "status": "passed"
+  },
+  {
+    "feature": "17-product-selected",
+    "status": "passed"
+  },
+  {
+    "feature": "18-reviews-preserve-product-filter",
+    "status": "passed"
+  },
+  {
+    "feature": "19-filter-reset",
+    "status": "passed"
+  },
+  {
+    "feature": "20-pagination-next",
+    "status": "passed"
+  },
+  {
+    "feature": "21-review-detail",
+    "status": "passed"
+  },
+  {
+    "feature": "22-detail-open-product",
+    "status": "passed"
+  },
+  {
+    "feature": "23-product-return",
+    "status": "passed"
+  },
+  {
+    "feature": "24-sort-lowest",
+    "status": "passed"
+  },
+  {
+    "feature": "25-empty-search",
+    "status": "passed"
+  },
+  {
+    "feature": "26-text-search",
+    "status": "passed"
+  },
+  {
+    "feature": "27-attention",
+    "status": "passed"
+  },
+  {
+    "feature": "28-attention-model-negative",
+    "status": "passed"
+  },
+  {
+    "feature": "29-attention-mismatch",
+    "status": "passed"
+  },
+  {
+    "feature": "30-risk-alerts",
+    "status": "passed"
+  },
+  {
+    "feature": "31-collection",
+    "status": "passed"
+  },
+  {
+    "feature": "32-collection-invalid-url",
+    "status": "passed"
+  },
+  {
+    "feature": "33-collection-confirm-tiki",
+    "status": "passed"
+  },
+  {
+    "feature": "34-collection-confirm-shopee",
+    "status": "passed"
+  },
+  {
+    "feature": "35-collection-history",
+    "status": "passed"
+  },
+  {
+    "feature": "36-annotation",
+    "status": "passed"
+  },
+  {
+    "feature": "37-annotation-guidance",
+    "status": "passed"
+  },
+  {
+    "feature": "38-training",
+    "status": "passed"
+  },
+  {
+    "feature": "39-training-details",
+    "status": "passed"
+  },
+  {
+    "feature": "40-test",
+    "status": "passed"
+  },
+  {
+    "feature": "41-test-score",
+    "status": "passed"
+  },
+  {
+    "feature": "42-test-matrix",
+    "status": "passed"
+  },
+  {
+    "feature": "43-aspect-discovery",
+    "status": "passed"
+  },
+  {
+    "feature": "44-simulator",
+    "status": "passed"
+  },
+  {
+    "feature": "45-simulator-empty",
+    "status": "passed"
+  },
+  {
+    "feature": "46-simulator-36",
+    "status": "passed"
+  },
+  {
+    "feature": "46-simulator-37",
+    "status": "passed"
+  },
+  {
+    "feature": "46-simulator-38",
+    "status": "passed"
+  },
+  {
+    "feature": "46-simulator-39",
+    "status": "passed"
+  },
+  {
+    "feature": "46-simulator-40",
+    "status": "passed"
+  },
+  {
+    "feature": "47-project-report",
+    "status": "passed"
+  },
+  {
+    "feature": "48-responsive-1024",
+    "status": "passed"
+  },
+  {
+    "feature": "48-responsive-390",
+    "status": "passed"
+  },
+  {
+    "browser_errors": [],
+    "status": "passed"
+  }
+]

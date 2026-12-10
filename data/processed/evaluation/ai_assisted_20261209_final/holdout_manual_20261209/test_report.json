@@ -1,0 +1,88 @@
+{
+  "protocol": "ai_assisted_independent_product_holdout",
+  "label_source": "ai_assisted",
+  "test_label_source": "human_with_assistant_adjudication",
+  "test_label_source_distribution": {
+    "manual": 280,
+    "assistant_adjudicated": 4
+  },
+  "test_decision_source_distribution": {
+    "manual": 280,
+    "": 14,
+    "assistant_adjudicated": 6
+  },
+  "assistant_adjudicated_samples": 4,
+  "test_label_provenance_note": "Human labels include explicitly user-authorized assistant adjudication; not a fully independent human gold standard.",
+  "label_schema": "review_sentiment_positive_negative_mixed_v1",
+  "training_samples": 4237,
+  "training_dataset_fingerprint": "57adbf521f244f93dd880e2e79607c58a3099c7ff4d8a38807dda52d1a80baba",
+  "training_snapshot_sha256": "096d912aba192e4623c5dc11c88f33b33a408a3f8caa4730335a260e4f5133e3",
+  "test_snapshot_sha256": "b21697971fec7b3ecba9b994ecbd2c74e5aab1fc1a5962e9c5f71b1f0d246609",
+  "test_dataset_fingerprint": "623e40ba1dcfcbf7981596569e72f05a26bab81f1a8b8db037c53e4382ac7e73",
+  "model_sha256": "bdfb3d114b42ec4c4ebe9ad0dc75633d03cc474aa8fc626bb5c8c98b63167eae",
+  "metadata_sha256": "ede6e699eb27199f6a3ff871414b938e1f12cb2dd290501cd33170141996a013",
+  "artifact_binding_verified": true,
+  "train_test_separation_checked": true,
+  "reserved_samples": 300,
+  "predicted_samples": 284,
+  "excluded_samples": 16,
+  "labelled_samples": 284,
+  "pending_samples": 0,
+  "scored": true,
+  "independent_test_available": true,
+  "deployment_ready": false,
+  "model_fitted_on_test": false,
+  "test_used_for_tuning": false,
+  "test_samples": 284,
+  "labels": [
+    "negative",
+    "mixed",
+    "positive"
+  ],
+  "class_distribution": {
+    "negative": 143,
+    "mixed": 60,
+    "positive": 81
+  },
+  "accuracy": 0.7922535211267606,
+  "macro_precision": 0.7675816863993985,
+  "macro_recall": 0.7904990071656739,
+  "macro_f1": 0.7752926323298883,
+  "per_class": {
+    "negative": {
+      "precision": 0.8790322580645161,
+      "recall": 0.7622377622377622,
+      "f1": 0.8164794007490637,
+      "support": 143
+    },
+    "mixed": {
+      "precision": 0.5616438356164384,
+      "recall": 0.6833333333333333,
+      "f1": 0.6165413533834586,
+      "support": 60
+    },
+    "positive": {
+      "precision": 0.8620689655172413,
+      "recall": 0.9259259259259259,
+      "f1": 0.8928571428571429,
+      "support": 81
+    }
+  },
+  "confusion_matrix": [
+    [
+      109,
+      26,
+      8
+    ],
+    [
+      15,
+      41,
+      4
+    ],
+    [
+      0,
+      6,
+      75
+    ]
+  ]
+}

@@ -23,7 +23,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Audit labels and overlap without editing source CSV files."
     )
-    parser.add_argument("--train", type=Path, default=ROOT / "data/processed/manual_labels.csv")
+    parser.add_argument("--train", type=Path, default=ROOT / "data/processed/training_data.csv")
     parser.add_argument("--reference", type=Path, default=ROOT / "data/processed/manual_labels_test.csv")
     parser.add_argument("--processed", type=Path, default=ROOT / "data/processed/reviews_processed.csv")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "data/processed/quality")

@@ -29,7 +29,7 @@ def main() -> None:
     parser.add_argument("--labels", type=Path, required=True)
     parser.add_argument(
         "--reserved-test", type=Path,
-        default=ROOT / "data/processed/manual_labels_test_independent.csv",
+        default=ROOT / "data/processed/test_data.csv",
         help="Only identities and text are read to check train/test separation.",
     )
     parser.add_argument("--output-dir", type=Path)

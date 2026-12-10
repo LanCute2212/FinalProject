@@ -20,7 +20,8 @@ st.session_state["admin_mode"] = True
 st.session_state["admin_page"] = "Huấn luyện / kiểm thử"
 loader = Mock(return_value=frame)
 lab = Mock()
-with patch.object(app, "load_data", loader), patch.object(app, "render_research_lab", lab):
+with patch.object(app, "load_data", loader), patch.object(app, "render_research_lab", lab), \\
+     patch.object(app, "_uses_ai_training_source", return_value=False):
     app.main()
     st.session_state.loader_calls = loader.call_count
     st.session_state.lab_args = lab.call_args.args
@@ -84,6 +85,7 @@ frame = pd.DataFrame({
     "like_count": [0] * 4,
     "comment_text_raw": ["both", "low", "mismatch", "mock"],
     "rating": [2, 1, 5, 1],
+    "sentiment_predicted": ["negative", "mixed", "positive", "negative"],
     "is_valid_for_analysis": [True] * 4,
     "rating_text_contradiction": [
         "LOW_RATING_WITH_POSITIVE_SIGNAL", "NONE",
@@ -100,7 +102,7 @@ with patch.object(app, "cached_build_report", return_value=(frame, {})), patch("
         self.assertTrue(pd.api.types.is_datetime64_any_dtype(app_test.dataframe[0].value["Ngày đánh giá"]))
         self.assertTrue(any('>3 đánh giá<' in item.value for item in app_test.markdown))
         for reason, expected in (
-            ("Đánh giá 1–2 sao", {"both", "low"}),
+            ("Có ý tiêu cực", {"both", "low"}),
             ("Số sao khác nội dung", {"both", "mismatch"}),
         ):
             app_test.selectbox(key="risk_signal_filter_selection").select(reason).run()

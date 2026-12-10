@@ -1,0 +1,3 @@
+# Dataset bytes are part of model/report hashes; preserve original CSV newlines.
+# Trailing spaces inside quoted review text are source data, not formatting errors.
+*.csv -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol

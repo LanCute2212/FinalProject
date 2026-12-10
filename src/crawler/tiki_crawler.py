@@ -75,6 +75,7 @@ class TikiCrawler(BaseCrawler):
         Nếu max_reviews <= 0: cào TOÀN BỘ review hiện có trên sàn.
         """
         self.reset()
+        self.last_error = None
         info = self.get_product_info(product_id)
         if not product_name:
             product_name = info["product_name"]
@@ -111,6 +112,7 @@ class TikiCrawler(BaseCrawler):
             try:
                 resp = self.session.get(self.BASE_REVIEW_URL, params=params, timeout=10)
                 if resp.status_code != 200:
+                    self.last_error = f"Tiki từ chối hoặc chưa trả được dữ liệu (HTTP {resp.status_code}). Hãy thử lại sau."
                     logger.warning(f"Tiki API trả về mã lỗi {resp.status_code} tại page {page}.")
                     break
 
@@ -172,6 +174,7 @@ class TikiCrawler(BaseCrawler):
                 time.sleep(random.uniform(0.3, 0.7))  # Delay nhỏ tránh rate-limit
 
             except Exception as e:
+                self.last_error = "Chưa đọc được phản hồi từ Tiki. Kiểm tra kết nối hoặc thử lại sau."
                 logger.error(f"Lỗi kết nối khi cào Tiki page {page}: {e}")
                 break
 

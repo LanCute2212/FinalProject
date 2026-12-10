@@ -35,7 +35,10 @@ LABEL_COLOR = "#334155"
 
 def _wrapped_label(value: object, width: int = 18) -> str:
     """Wrap visible axis text while retaining the original category in the trace."""
-    return "<br>".join(escape(line) for line in wrap(str(value), width=width, break_long_words=True))
+    lines = wrap(str(value), width=width, break_long_words=True)
+    if len(lines) > 3:
+        lines = [*lines[:2], lines[2].rstrip() + "…"]
+    return "<br>".join(escape(line) for line in lines)
 
 
 def _horizontal_labels(fig: go.Figure, labels, height: int) -> go.Figure:
@@ -44,7 +47,7 @@ def _horizontal_labels(fig: go.Figure, labels, height: int) -> go.Figure:
     wrapped = [_wrapped_label(label) for label in labels]
     row_heights = [max(38, 17 * (label.count("<br>") + 1) + 14) for label in wrapped]
     fig.update_yaxes(tickmode="array", tickvals=labels, ticktext=wrapped, automargin=True)
-    fig.update_layout(height=max(height, sum(row_heights) + 80), margin=dict(l=122, r=65))
+    fig.update_layout(height=max(height, sum(row_heights) + 100), margin=dict(l=122, r=65))
     return fig
 
 

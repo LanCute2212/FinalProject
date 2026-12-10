@@ -1,0 +1,48 @@
+{
+  "training": {
+    "captions": [
+      "Quản trị · Huấn luyện và kiểm thử",
+      "Bộ train đang dùng: reviews_clean_ai_provisional_4237.csv · bản chụp lưu trong dự án, nguồn nhãn AI hỗ trợ.",
+      "Tệp đang nạp: data\\processed\\evaluation\\ai_assisted_20261209_final\\training_snapshot.csv",
+      "Nguồn huấn luyện: 4.237 mẫu nhãn AI hỗ trợ · 0 dòng cần lưu ý sau rà soát",
+      "Tiêu chí chọn mô hình: điểm F1 trung bình các lớp · 15 lần đánh giá cho mỗi mô hình (5 phần chia × 3 lần lặp) · chưa sử dụng tập kiểm thử độc lập",
+      "Độ chính xác tổng thể: tỷ lệ dự đoán đúng. Độ chuẩn xác: bao nhiêu dự đoán thuộc một lớp là đúng. Tỷ lệ tìm đúng: tìm được bao nhiêu mẫu thực sự thuộc lớp đó. F1 cân bằng độ chuẩn xác và tỷ lệ tìm đúng; trung bình các lớp cho mỗi lớp trọng số ngang nhau.",
+      "Vòng ngoài: 5 phần chia × 1 lần lặp; vòng trong: 3 phần chia để chọn tham số theo F1 trung bình các lớp. Vòng ngoài ước lượng kết quả phát triển, chưa thay thế kiểm định độc lập.",
+      "Tham số được chọn để huấn luyện lại mô hình đề xuất: C=2.0; class_weight=balanced · điểm kiểm định vòng trong chỉ dùng chọn tham số, không phải điểm kiểm thử độc lập.",
+      "Các chỉ số ở phần này phục vụ so sánh nhanh cấu hình. Kiểm định chéo lồng nhau của quy trình chọn tham số được báo cáo riêng phía trên.",
+      "Số lượt dự đoán qua tất cả các phần chia; mỗi mẫu xuất hiện một lần trong mỗi lần lặp.",
+      "Dành cho nhóm thực hiện; chưa giới hạn theo tài khoản.",
+      "Đề tài: Phân tích ý kiến người dùng thương mại điện tử"
+    ],
+    "success": [
+      "Đã huấn luyện mô hình từ 4.237 mẫu trong bộ train đang chọn.",
+      "Không có vấn đề cần xem thêm sau rà soát."
+    ]
+  },
+  "test": {
+    "captions": [
+      "Quản trị · Huấn luyện và kiểm thử",
+      "1. Giữ riêng tập kiểm thử → 2. Gán nhãn huấn luyện → 3. Huấn luyện → 4. Cho máy dự đoán tập kiểm thử.",
+      "Tập kiểm thử và nhãn chuẩn được lưu trên SQL Server dùng chung.",
+      "Nhãn chuẩn: 283 đã gán · 0 chưa gán · 17 đã loại. Máy có thể dự đoán khi chưa có nhãn chuẩn; chỉ chấm độ chính xác sau khi gán xong.",
+      "Đọc nội dung và tự chọn nhãn trước khi xem dự đoán. Nhãn này chỉ dùng chấm điểm, được lưu riêng với nhãn huấn luyện.",
+      "Dự đoán dưới đây là thử nghiệm của mô hình đã lưu. Kết quả không tự bật mô hình vào báo cáo vận hành.",
+      "Đang dùng mô hình thử nghiệm đã học từ 4.237 bình luận có nhãn hỗ trợ bởi AI; đối chiếu bằng bộ test lưu riêng.",
+      "Dành cho nhóm thực hiện; chưa giới hạn theo tài khoản.",
+      "Đề tài: Phân tích ý kiến người dùng thương mại điện tử"
+    ],
+    "success": [
+      "Đã xử lý toàn bộ mẫu kiểm thử."
+    ],
+    "workflow": "Tập kiểm thử",
+    "markdown": [
+      "<div class=\"page-header\">  <div>    <h2 class=\"page-header-title\">Mô hình cảm xúc</h2>    <p class=\"page-header-desc\">Chọn bộ dữ liệu huấn luyện và kiểm tra mô hình tương ứng trên tập test riêng.</p>  </div>  </div>",
+      "##### Tập kiểm thử độc lập",
+      "Đã giữ riêng **300 nhận xét** của **18 sản phẩm**.",
+      "<div style=\"padding:0.25rem 0 0.85rem 0;\"><div style=\"font-size:1.15rem;font-weight:700;color:var(--color-text-main);\">Lắng nghe khách hàng</div><div style=\"font-size:0.875rem;color:var(--color-text-muted);\">Hiểu đánh giá, cải thiện bán hàng</div></div>"
+    ]
+  },
+  "errors": [],
+  "exceptions": [],
+  "training_or_sql_mutations": false
+}

@@ -47,10 +47,18 @@ def build_report(df: pd.DataFrame, aspects: Dict[str, List[str]]) -> tuple[pd.Da
     result = df.copy()
     result["rating"] = pd.to_numeric(result["rating"], errors="coerce")
     result["text_length_words"] = result[text_column].fillna("").astype(str).str.split().str.len()
-    result["rating_text_contradiction"] = [
-        classify_contradiction(int(rating), text) if pd.notna(rating) else "INVALID_RATING"
-        for rating, text in zip(result["rating"], result[text_column])
-    ]
+    if "sentiment_predicted" in result:
+        result["rating_text_contradiction"] = "NONE"
+        negative = result["sentiment_predicted"].isin(("negative", "mixed"))
+        positive = result["sentiment_predicted"].isin(("positive", "mixed"))
+        result.loc[result["rating"].ge(4) & negative, "rating_text_contradiction"] = "HIGH_RATING_WITH_NEGATIVE_SIGNAL"
+        result.loc[result["rating"].le(2) & positive, "rating_text_contradiction"] = "LOW_RATING_WITH_POSITIVE_SIGNAL"
+    else:
+        # Offline legacy baseline only. The dashboard always supplies predictions.
+        result["rating_text_contradiction"] = [
+            classify_contradiction(int(rating), text) if pd.notna(rating) else "INVALID_RATING"
+            for rating, text in zip(result["rating"], result[text_column])
+        ]
 
     valid_mask = result.get("is_valid_for_analysis", pd.Series(True, index=result.index)).fillna(False).astype(bool)
     valid = result[valid_mask]

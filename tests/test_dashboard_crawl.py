@@ -26,7 +26,8 @@ class DashboardCrawlerPersistenceTests(unittest.TestCase):
 
     def run_worker(self, preprocess=False, platform="tiki"):
         with patch("src.crawler.tiki_crawler.TikiCrawler", return_value=self.crawler), \
-             patch("app.SQLServerStore", return_value=self.store):
+             patch("app.SQLServerStore", return_value=self.store), \
+             patch("app._classify_collected_reviews", side_effect=lambda frame, **kwargs: frame.assign(sentiment_predicted="positive", sentiment_display="Tích cực")):
             app._crawl_worker(platform=platform, product_id="p1", shop_id="auto", product_name="Product",
                               category="Electronics", max_reviews=10, output_dir="data/raw",
                               run_preprocess=preprocess, log_queue=self.events,

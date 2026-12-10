@@ -1,0 +1,11 @@
+{
+  "health": "ok",
+  "datasets": {
+    "train": 4237,
+    "test": 300,
+    "reference": 370
+  },
+  "active_bundle": "133684a30797b2a4fe6b9f3269bf54023e5c2e5d30f3edff60dc448c6c3ac36b",
+  "remaining_audit_databases": [],
+  "automated_tests_passed": 289
+}

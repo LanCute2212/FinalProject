@@ -81,7 +81,8 @@ def _eligible_review_rows(details: pd.DataFrame) -> pd.DataFrame:
 
 
 def _attention_flags(frame: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
-    low_rating = pd.to_numeric(frame["rating"], errors="coerce").between(1, 2)
+    low_rating = (frame["sentiment_predicted"].isin(("negative", "mixed")) if "sentiment_predicted" in frame
+                  else pd.to_numeric(frame["rating"], errors="coerce").between(1, 2))
     if "rating_text_contradiction" in frame:
         mismatch = (
             frame["rating_text_contradiction"].astype("string").fillna("")

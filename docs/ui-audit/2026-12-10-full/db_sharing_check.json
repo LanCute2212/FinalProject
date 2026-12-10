@@ -1,0 +1,8 @@
+{
+  "bundle_id": "133684a30797b2a4fe6b9f3269bf54023e5c2e5d30f3edff60dc448c6c3ac36b",
+  "train_rows": 4237,
+  "test_rows": 300,
+  "two_connections_match": true,
+  "fresh_machine_model_loaded": true,
+  "model_sha256": "bdfb3d114b42ec4c4ebe9ad0dc75633d03cc474aa8fc626bb5c8c98b63167eae"
+}

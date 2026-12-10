@@ -4,6 +4,12 @@ Quy trình: giữ riêng dữ liệu kiểm thử → người gán nhãn huấn
 
 Bộ nhãn hiện tại: **Tích cực / Tiêu cực / Hỗn hợp**, theo [quy tắc gán nhãn phiên bản 1](ANNOTATION_GUIDELINE.md). Hỗn hợp là có cả ý khen và ý chê. Câu không thể hiện cảm xúc hoặc chưa đủ thông tin có thể Bỏ qua, không ép vào ba lớp. 24 nhãn Trung tính cũ trên SQL được giữ nguyên và đánh dấu cần xem lại; chưa có nhãn Hỗn hợp do người xác nhận nên cần bổ sung trước khi huấn luyện lại. Mô hình và kết quả Trung tính cũ là lịch sử, không dùng cho bộ nhãn mới.
 
+## Dữ liệu hiện tại ngày 10/12/2026
+
+Train chính đã được nhóm xác nhận: **4.237 mẫu**; test: **300 mẫu, 283 có nhãn và 17 loại**. Xem trên SSMS tại Views → `dbo.training_data` / `dbo.test_data`. CSV xuất tương ứng `training_data.csv` / `test_data.csv`. Lịch sử train 273 dòng được lưu tại `annotation_dataset_revisions`. Các số liệu 272/266/300 chưa gán ở phần hướng dẫn lịch sử bên dưới phản ánh trước khi nhập bộ đã xác nhận.
+
+Model và snapshot cần thiết đã được lưu trong `dbo.sentiment_model_bundles`; website bản mới tải chúng từ DB chung. Partner cần cùng phiên bản mã. Các nhãn AI nguồn và metadata lần huấn luyện cũ được giữ để truy vết, xác nhận thủ công hiện tại được lưu riêng.
+
 ## Lưu nhãn dùng chung trên SQL Server
 
 Từ bản ngày 08/12/2026, dashboard và các lệnh huấn luyện/kiểm thử mặc định đọc nhãn từ SQL Server. Hai bảng `dbo.annotation_datasets` và `dbo.annotation_samples` lưu riêng các tập `train`, `test`, `reference`, kèm phiên bản từng bản ghi. CSV trong bảng dưới là bản gốc/bản xuất; sửa CSV cục bộ sau khi đã nhập sẽ không thay đổi nhãn dùng chung.
@@ -34,8 +40,8 @@ Các lệnh hỗ trợ:
 
 | Tệp | Mục đích |
 | --- | --- |
-| `data/processed/manual_labels.csv` | Bản CSV gốc/xuất của nhãn train. SQL đang lưu 272 dòng; audit hiện giữ 266 mẫu. |
-| `data/processed/manual_labels_test_independent.csv` | Bản CSV gốc/xuất của 300 mẫu test trên SQL, thuộc 18 sản phẩm, ban đầu chưa có nhãn. Giữ nguyên tập mẫu sau khi chọn. |
+| `data/processed/training_data.csv` | Bản CSV gốc/xuất của nhãn train. SQL đang lưu 272 dòng; audit hiện giữ 266 mẫu. |
+| `data/processed/test_data.csv` | Bản CSV gốc/xuất của 300 mẫu test trên SQL, thuộc 18 sản phẩm, ban đầu chưa có nhãn. Giữ nguyên tập mẫu sau khi chọn. |
 | `models/sentiment_model.joblib` | Mô hình học từ nhãn huấn luyện đã audit. |
 | `data/processed/evaluation/holdout/predictions.csv` | Dự đoán của máy; không ghi vào cột nhãn do người gán trong tệp kiểm thử. |
 | `data/processed/evaluation/holdout/predictions_report.json` | Thông tin lần dự đoán và mã đối chiếu dữ liệu/mô hình. |

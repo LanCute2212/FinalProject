@@ -119,9 +119,9 @@ def _read_csv(path: Path) -> pd.DataFrame:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Tạo tệp đánh giá kiểm thử độc lập để gán nhãn tay.")
     parser.add_argument("--reviews", type=Path, default=DATA_DIR / "reviews_processed.csv")
-    parser.add_argument("--training", type=Path, default=DATA_DIR / "manual_labels.csv")
+    parser.add_argument("--training", type=Path, default=DATA_DIR / "training_data.csv")
     parser.add_argument("--reference", type=Path, default=DATA_DIR / "manual_labels_test.csv")
-    parser.add_argument("--output", type=Path, default=DATA_DIR / "manual_labels_test_independent.csv")
+    parser.add_argument("--output", type=Path, default=DATA_DIR / "test_data.csv")
     parser.add_argument("--count", type=int, default=300)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--csv-only", action="store_true", help="Tạo tệp CSV riêng thay cho tập test dùng chung trên SQL Server.")
