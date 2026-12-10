@@ -35,6 +35,8 @@ models/
 scratch/
 temp/
 data/exports/
+data/processed/absa/
+data/processed/evaluation/absa/
 data/processed/evaluation/shared/
 data/processed/training_data.csv
 data/processed/test_data.csv

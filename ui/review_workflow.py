@@ -247,6 +247,8 @@ def _render_review_detail(row, key, factory, sql_server, database_name, on_open_
     raw = review_text(row)
     if row.get("sentiment_display"):
         st.caption("Cảm xúc mô hình: " + str(row["sentiment_display"]))
+    if row.get("absa_sentiment_display"):
+        st.caption("Cảm xúc theo khía cạnh: " + str(row["absa_sentiment_display"]))
     if raw:
         st.text(raw, width="stretch")
     else:

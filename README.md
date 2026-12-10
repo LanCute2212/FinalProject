@@ -14,6 +14,8 @@ Website bản mới tải model/dữ liệu dùng chung từ `dbo.sentiment_mode
 
 Kiểm tra giao diện ngày 10/12/2026: [phạm vi chức năng, các lỗi đã sửa và bằng chứng](docs/ui-audit/2026-12-10-full/FULL_AUDIT.md). Dashboard dùng mô hình sentiment đã huấn luyện; bộ kiểm thử tự động hiện có 289 trường hợp đạt.
 
+Cập nhật ABSA 11/12/2026: đã nhập nhãn theo khía cạnh của **4.237 train / 300 test** và huấn luyện baseline TF-IDF + Logistic Regression với trọng số chọn bằng CV theo sản phẩm. Xem SSMS tại `dbo.absa_training_data`, `dbo.absa_test_data`, `dbo.absa_aspect_labels`; model/báo cáo lưu ở `dbo.absa_model_runs`. [Quy trình và kết quả ABSA](docs/HUAN_LUYEN_ABSA_V3.md), [quy tắc gán nhãn v3](docs/QUY_TAC_GAN_NHAN_ABSA_V3.md). Trong giao diện, quản trị mở **Công cụ quản trị → Huấn luyện ABSA**, xem báo cáo rồi bấm **Bật mô hình đã chọn**; việc bật được lưu lịch sử trên SQL và không tự xảy ra khi chỉ mở trang. Sau đó các trang **Tổng quan**, **Sản phẩm**, **Đánh giá cần chú ý** và **Tất cả đánh giá** hiển thị cảm xúc theo từng khía cạnh bên cạnh cảm xúc toàn bình luận.
+
 ## 1. Cấu trúc thư mục
 
 ```

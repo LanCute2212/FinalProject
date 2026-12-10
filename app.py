@@ -74,6 +74,8 @@ from ui.evidence import RATING_GROUPS, criterion_label, evidence_rows
 from ui.analysis_cache import cached_aspect_rows, cached_report
 from ui.sentiment_workflow import render_independent_test
 from ui.trained_sentiment import shared_sentiment_paths, classify_reviews
+from ui.trained_absa import attach_absa_predictions, render_aspect_sentiments, shared_absa_bundle
+from ui.absa_workflow import render_absa_training
 
 logger = logging.getLogger(__name__)
 
@@ -903,7 +905,7 @@ def render_absa_product(
     with c1:
         fig_prod_sent = charts.chart_sentiment_distribution(sentiment_summary(valid), height=360)
         charts.render_chart_card(
-            "Cảm xúc về sản phẩm", "Mô hình đã huấn luyện phân loại nội dung thành Tích cực, Tiêu cực, Hỗn hợp.", fig_prod_sent,
+            "Cảm xúc toàn bình luận", "Mô hình cảm xúc chung phân loại toàn nội dung thành Tích cực, Tiêu cực, Hỗn hợp.", fig_prod_sent,
             actions=lambda: render_evidence_actions(valid, aspects, key="product_sentiments", kind="sentiment", options=LABEL_NAMES),
         )
     with c2:
@@ -923,6 +925,8 @@ def render_absa_product(
             "Nội dung được khách hàng nhắc tới", "Đếm theo từ khóa; một lượt nhắc có thể là lời khen, lời chê hoặc nhận xét trung tính.", fig_asp,
             actions=lambda: render_evidence_actions(valid, aspects, key="product_aspects", kind="aspect", options={name: aspect_label_vn(name) for name in aspects}, aspect_method="local"),
         )
+
+    render_absa_matrix(selected, aspects)
 
     st.markdown("##### Đọc đánh giá của sản phẩm")
     c_sort, _ = st.columns([2, 2])
@@ -945,7 +949,7 @@ def render_absa_product(
     elif sort_p == "Mới nhất" and "created_at" in prod_reviews.columns:
         prod_reviews = prod_reviews.sort_values(by="created_at", ascending=False)
 
-    display_cols = [c for c in ["created_at", "reviewer_name", "rating", "sentiment_display", "like_count", "comment_text_raw"] if c in prod_reviews.columns]
+    display_cols = [c for c in ["created_at", "reviewer_name", "rating", "sentiment_display", "absa_sentiment_display", "like_count", "comment_text_raw"] if c in prod_reviews.columns]
     visible_reviews = render_review_browser(prod_reviews, display_cols, key="product_reviews")
     st.download_button(
         "Tải đánh giá của sản phẩm",
@@ -958,7 +962,7 @@ def render_absa_product(
 
 
 def render_absa_matrix(view: pd.DataFrame, aspects: dict) -> None:
-    st.info("Cảm xúc theo khía cạnh sẽ có sau bước gán nhãn và huấn luyện khía cạnh.")
+    render_aspect_sentiments(view, key="product_absa")
 
 
 def render_aspect_discovery(view: pd.DataFrame, aspects: dict) -> None:
@@ -1164,7 +1168,7 @@ def render_absa_simulator(aspects: dict) -> None:
                     processed = PreprocessingPipeline().process_single_text(text)
                     sample = pd.DataFrame([{"comment_text_raw": text, **processed,
                                             "is_valid_for_text_analysis": not processed.get("is_spam") and not processed.get("low_information")}])
-                    predicted = _classify_dashboard_reviews(sample).iloc[0]
+                    predicted = attach_absa_predictions(_classify_dashboard_reviews(sample)).iloc[0]
                 st.session_state["simulator_result"] = (text, predicted.to_dict())
             except Exception:
                 logger.exception("Không thể phân tích nhận xét.")
@@ -1176,13 +1180,23 @@ def render_absa_simulator(aspects: dict) -> None:
             render_kpi("Cảm xúc dự đoán", row["sentiment_display"], icon="🤖", delta="Mô hình đã huấn luyện")
         else:
             st.info("Chưa thể dự đoán: nội dung rác, quá ít thông tin hoặc ngoài vốn từ của mô hình.")
-        with st.expander("Khía cạnh tham khảo · từ khóa"):
+        st.markdown("##### Cảm xúc theo từng khía cạnh")
+        from ui.trained_absa import SENTIMENT_NAMES
+        from src.modeling.absa_data import ASPECTS
+        pairs = [{"Khía cạnh": aspect_label_vn(a), "Cảm xúc dự đoán": SENTIMENT_NAMES[row[f"pred_{a}_sentiment"]]}
+                 for a in ASPECTS if row.get(f"pred_{a}_sentiment") in SENTIMENT_NAMES]
+        if pairs:
+            st.dataframe(pd.DataFrame(pairs), hide_index=True, width="stretch")
+            st.caption("Dự đoán riêng bằng baseline ABSA đã huấn luyện trên nhãn theo khía cạnh.")
+        else:
+            st.info(row.get("absa_sentiment_display", "Chưa có dự đoán ABSA."))
+        with st.expander("Lượt nhắc tham khảo · từ khóa"):
             mentions = build_aspect_mentions(row.get("comment_text_clean") or text, aspects)
             if mentions:
                 st.dataframe(pd.DataFrame([{"Khía cạnh": aspect_label_vn(x["aspect"]), "Từ khóa": x["matched_keywords"]} for x in mentions]), hide_index=True, width="stretch")
             else:
                 st.caption("Chưa tìm thấy khía cạnh.")
-            st.caption("Mô hình hiện dự đoán cảm xúc toàn bình luận; chưa học cảm xúc riêng theo khía cạnh.")
+            st.caption("Từ khóa dùng để tham khảo lượt nhắc; bảng cảm xúc phía trên dùng mô hình ABSA riêng.")
 
 
 # ==========================================
@@ -1241,7 +1255,7 @@ def render_risk_attention(
         render_empty_state("Chưa có đánh giá cần xem trước", "Không có đánh giá đáp ứng lý do đã chọn trong phạm vi hiện tại.")
         return
 
-    columns = ["loai_tin_hieu", "sentiment_display", "created_at", "platform", "category", "product_name", "reviewer_name", "rating", "like_count", "comment_text_raw"]
+    columns = ["loai_tin_hieu", "sentiment_display", "absa_sentiment_display", "created_at", "platform", "category", "product_name", "reviewer_name", "rating", "like_count", "comment_text_raw"]
     attention_columns = [column for column in columns if column in attention]
     visible_reviews = render_review_browser(attention, attention_columns, key="attention_reviews")
     if not visible_reviews.empty:
@@ -1390,7 +1404,7 @@ def render_risk_explorer(view: pd.DataFrame, *, show_header: bool = True) -> Non
             key=lambda values: pd.to_datetime(values, errors="coerce", utc=True),
         )
 
-    columns = ["sentiment_display", "created_at", "platform", "category", "product_name", "reviewer_name", "rating", "like_count", "filter_status", "comment_text_raw"]
+    columns = ["sentiment_display", "absa_sentiment_display", "created_at", "platform", "category", "product_name", "reviewer_name", "rating", "like_count", "filter_status", "comment_text_raw"]
     visible_columns = [column for column in columns if column in table]
     st.caption(f"Tìm thấy **{format_number(len(table))}** đánh giá phù hợp")
     if table.empty:
@@ -1447,6 +1461,7 @@ def _render_research_lab(view, processed, *, repository, paths) -> None:
         title="Mô hình cảm xúc",
         description="Huấn luyện và kiểm thử bằng dữ liệu dùng chung trên DB.",
     )
+    st.info("Mục này huấn luyện cảm xúc toàn bình luận. Để huấn luyện và chọn mô hình cảm xúc theo từng khía cạnh, mở Công cụ quản trị → Huấn luyện ABSA.")
     try:
         experiment = _selected_training_experiment()
     except (OSError, ValueError, KeyError) as exc:
@@ -2629,6 +2644,7 @@ def main() -> None:
     if st.sidebar.button("Cập nhật dữ liệu", use_container_width=True):
         load_data.clear()
         shared_sentiment_paths.clear()
+        shared_absa_bundle.clear()
         st.rerun()
     st.sidebar.divider()
     admin = st.sidebar.checkbox("Mở công cụ quản trị", key="admin_mode")
@@ -2637,12 +2653,16 @@ def main() -> None:
 
         admin_page = st.sidebar.selectbox(
             "Công cụ quản trị",
-            ["Gán nhãn", "Huấn luyện / kiểm thử", "Từ khóa khía cạnh", "Thử phân tích", "Báo cáo đề tài"],
+            ["Gán nhãn", "Huấn luyện / kiểm thử", "Huấn luyện ABSA", "Từ khóa khía cạnh", "Thử phân tích", "Báo cáo đề tài"],
             key="admin_page",
         )
     st.sidebar.caption("Đề tài: Phân tích ý kiến người dùng thương mại điện tử")
     sql_server = os.getenv("SQLSERVER_SERVER") or "localhost"
     database_name = os.getenv("SQLSERVER_DATABASE") or DEFAULT_DATABASE_NAME
+
+    if admin and admin_page == "Huấn luyện ABSA":
+        render_absa_training(root=ROOT, server=sql_server, database=database_name)
+        return
 
     if not admin and nav_page == "Thêm đánh giá":
         render_crawler(sql_server=sql_server, database_name=database_name)
@@ -2704,7 +2724,7 @@ def main() -> None:
 
     titles = {
         "Tổng quan": ("Tổng quan đánh giá", "Xem tình hình đánh giá và chọn phản hồi cần đọc trước."),
-        "Sản phẩm": ("Sản phẩm — Khách hàng nói gì?", "Chọn một sản phẩm để xem số sao, nội dung được nhắc và nhận xét gốc."),
+        "Sản phẩm": ("Sản phẩm — Khách hàng nói gì?", "Chọn sản phẩm để xem cảm xúc từng khía cạnh, số sao và nhận xét gốc."),
         "Đánh giá cần chú ý": ("Đánh giá cần chú ý", "Phản hồi Tiêu cực, Hỗn hợp hoặc có số sao khác cảm xúc dự đoán."),
         "Tất cả đánh giá": ("Tất cả đánh giá", "Tìm nhận xét theo nội dung và tải danh sách phù hợp."),
     }
@@ -2716,7 +2736,7 @@ def main() -> None:
     with st.sidebar.expander("Hướng dẫn sử dụng", expanded=False):
         st.markdown(
             "1. Chọn sản phẩm, sàn hoặc khoảng ngày rồi nhấn **Áp dụng**.\n"
-            "2. Mở **Sản phẩm** để đọc khách hàng nhắc tới điều gì.\n"
+            "2. Mở **Sản phẩm** để xem cảm xúc riêng cho từng khía cạnh và đọc bình luận gốc.\n"
             "3. Mở **Đánh giá cần chú ý** để đọc phản hồi nên xem trước.\n\n"
             "Dùng **Đặt lại** để xem toàn bộ phạm vi mặc định. Kết quả theo số sao khác với cảm xúc đọc từ nội dung."
         )
@@ -2734,10 +2754,20 @@ def main() -> None:
     if view.empty:
         st.info("Không có đánh giá phù hợp với bộ lọc đang áp dụng. Hãy mở rộng lựa chọn hoặc nhấn Đặt lại.")
         return
+    try:
+        with st.spinner("Đang phân tích cảm xúc theo từng khía cạnh…"):
+            view = attach_absa_predictions(view, server=sql_server, database=database_name)
+    except Exception:
+        logger.exception("Không thể tải hoặc áp dụng mô hình ABSA.")
+        view = view.copy()
+        view["absa_prediction_status"] = "unavailable"
+        view["absa_sentiment_display"] = "Chưa tải được mô hình ABSA"
+        st.warning("Chưa tải được mô hình ABSA. Kiểm tra kết nối rồi nhấn Cập nhật dữ liệu.")
     valid = valid_rows(view)
     if nav_page == "Tổng quan":
         st.button("Xem đánh giá cần chú ý", type="primary", on_click=open_seller_page, args=("Đánh giá cần chú ý",))
         render_overview_landscape(view, valid, aspects, show_header=False)
+        render_aspect_sentiments(view, key="overview_absa")
         with st.expander("So sánh theo ngành hàng và sàn"):
             category_tab, platform_tab = st.tabs(["Theo ngành hàng", "Theo sàn"])
             with category_tab:
