@@ -12,6 +12,7 @@ import pyodbc
 
 
 DEFAULT_DATABASE_NAME = "customer_voice_analytics"
+SQL_QUERY_TIMEOUT_SECONDS = 30
 IDENTITY_FIELDS = {"platform", "product_id", "review_id"}
 INTERNAL_REVIEW_FIELDS = {
     "_id",
@@ -192,6 +193,18 @@ class SQLServerStore:
             driver if driver is not None
             else os.getenv("SQLSERVER_DRIVER") or "ODBC Driver 17 for SQL Server"
         )
+        self._username = os.getenv("SQLSERVER_USERNAME")
+        self._password = os.getenv("SQLSERVER_PASSWORD")
+        if self._username is not None or self._password is not None:
+            if (
+                not self._username or not self._username.strip()
+                or not self._password or not self._password.strip()
+            ):
+                raise ValueError(
+                    "Cần đặt đầy đủ SQLSERVER_USERNAME và SQLSERVER_PASSWORD "
+                    "để dùng SQL Server Authentication. "
+                    "Bỏ cả hai biến để dùng Windows Authentication."
+                )
         if not self.server.strip():
             raise ValueError("SQLSERVER_SERVER không được để trống.")
         if not self.database_name.strip() or len(self.database_name) > 128:
@@ -206,6 +219,7 @@ class SQLServerStore:
                 self._connection_string(self.database_name),
                 timeout=5,
             )
+            self.connection.timeout = SQL_QUERY_TIMEOUT_SECONDS
         if initialize:
             self.ensure_schema()
 
@@ -213,11 +227,17 @@ class SQLServerStore:
         def bracket(value: str) -> str:
             return "{" + value.replace("}", "}}") + "}"
 
+        authentication = "Trusted_Connection=yes;"
+        if self._username is not None:
+            authentication = (
+                f"UID={bracket(self._username)};PWD={bracket(self._password)};"
+            )
+
         return (
             f"DRIVER={bracket(self.driver)};"
             f"SERVER={bracket(self.server)};"
             f"DATABASE={bracket(database_name)};"
-            "Trusted_Connection=yes;"
+            f"{authentication}"
             "TrustServerCertificate=yes;"
         )
 
@@ -228,6 +248,7 @@ class SQLServerStore:
             autocommit=True,
         )
         try:
+            connection.timeout = SQL_QUERY_TIMEOUT_SECONDS
             cursor = connection.cursor()
             cursor.execute("SELECT DB_ID(?)", self.database_name)
             if cursor.fetchone()[0] is None:
@@ -757,8 +778,16 @@ class SQLServerStore:
             self.connection.rollback()
             raise
 
-    def load_reviews_dataframe(self) -> pd.DataFrame:
-        columns = REVIEW_COLUMNS + [
+    def load_reviews_dataframe(self, *, include_raw_payload: bool = True) -> pd.DataFrame:
+        """Read reviews, optionally leaving crawler JSON on the server.
+
+        Dashboard reports need review text and metadata, but not the original
+        crawler payload. Keep full reads as the default for exports and crawls.
+        """
+        columns = [
+            column for column in REVIEW_COLUMNS
+            if include_raw_payload or column != "raw_payload"
+        ] + [
             "first_seen_at",
             "last_seen_at",
             "first_seen_run_id",
@@ -784,7 +813,11 @@ class SQLServerStore:
                 except json.JSONDecodeError:
                     record["extra_fields_json"] = extra_fields
             records.append(record)
-        return pd.DataFrame(records, columns=None if records else EMPTY_REVIEW_COLUMNS)
+        empty_columns = [
+            column for column in EMPTY_REVIEW_COLUMNS
+            if include_raw_payload or column != "raw_payload"
+        ]
+        return pd.DataFrame(records, columns=None if records else empty_columns)
 
     def load_crawl_runs(self, limit: int = 20) -> pd.DataFrame:
         """Read recent persisted runs; keep unknown historical counts as stored."""

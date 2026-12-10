@@ -96,13 +96,27 @@ SQL Server lưu riêng thông tin sản phẩm (`products`), từng review (`rev
 2. Trong PowerShell chạy ứng dụng, dùng `whoami` để xác định Windows principal; thêm đúng principal đó thành server login trong **Security → Logins** (không chỉ tạo database user).
 3. Trong **User Mapping**, ánh xạ login vào `customer_voice_analytics` với role `db_owner`.
 
-Ứng dụng dùng Windows Authentication; role `db_owner` chỉ cần trên database này để khởi tạo bảng/index và đọc/ghi dữ liệu. Không cần gửi mật khẩu qua ứng dụng.
+Mặc định ứng dụng dùng Windows Authentication; role `db_owner` trên database này phục vụ khởi tạo bảng/index và đọc/ghi dữ liệu. Để dùng tài khoản SQL, đặt thêm cả `SQLSERVER_USERNAME` và `SQLSERVER_PASSWORD`; thiếu một biến sẽ báo lỗi.
 
 ```powershell
 $env:SQLSERVER_SERVER = "localhost"
 $env:SQLSERVER_DATABASE = "customer_voice_analytics"
 $env:SQLSERVER_DRIVER = "ODBC Driver 17 for SQL Server"
 ```
+
+Nếu chạy ứng dụng trên máy mình nhưng dùng DB của host qua Radmin, mở PowerShell tại thư mục dự án, nhập thông tin SQL đã đăng nhập thành công trong SSMS:
+
+```powershell
+$env:SQLSERVER_SERVER = "tcp:26.87.153.103,1433"
+$env:SQLSERVER_DATABASE = "customer_voice_analytics"
+$sqlCredential = Get-Credential -UserName "long1234" -Message "Nhap tai khoan SQL Server cua host"
+if ($null -eq $sqlCredential) { throw "Chua nhap tai khoan SQL Server." }
+$env:SQLSERVER_USERNAME = $sqlCredential.UserName
+$env:SQLSERVER_PASSWORD = $sqlCredential.GetNetworkCredential().Password
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Nhập mật khẩu của login SQL trong hộp thoại; giữ Radmin kết nối và dùng cùng cửa sổ PowerShell để chạy ứng dụng. Sau khi đổi cấu hình, dừng ứng dụng cũ bằng `Ctrl+C` và chạy lại. Website vẫn mở tại `http://localhost:8501` trên máy mình, còn dữ liệu đọc/ghi vào DB host. Các giá trị server và login trong ví dụ cần đổi nếu host thay thông tin. Mật khẩu không cần lưu vào file hoặc đẩy lên GitHub.
 
 Sau khi cài dependencies từ `requirements.txt`, có thể import bộ processed CSV sẵn có hoặc export reviews về CSV:
 

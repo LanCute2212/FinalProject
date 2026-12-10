@@ -102,7 +102,7 @@ if CSS_PATH.exists():
 # HÀM BỔ TRỢ HỆ THỐNG & CACHING DỮ LIỆU
 # ==============================================================================
 
-@st.cache_data(show_spinner=False, ttl=30)
+@st.cache_data(show_spinner="Đang tải đánh giá…", ttl=30)
 def load_data(
     path: str,
     mtime: float,
@@ -112,12 +112,16 @@ def load_data(
 ) -> pd.DataFrame:
     del mtime
     if data_source == "SQL Server":
+        started = time.perf_counter()
         with SQLServerStore(
             server=sql_server,
             database_name=database_name,
         ) as store:
+            logger.info("Kết nối và kiểm tra DB hoàn tất sau %.2f giây.", time.perf_counter() - started)
             store.ping()
-            frame = store.load_reviews_dataframe()
+            started = time.perf_counter()
+            frame = store.load_reviews_dataframe(include_raw_payload=False)
+            logger.info("Đã đọc %s đánh giá sau %.2f giây.", len(frame), time.perf_counter() - started)
     else:
         frame = pd.read_csv(path)
     if "rating" in frame.columns:
