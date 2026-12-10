@@ -1,0 +1,31 @@
+{
+  "category_chart_dimensions": [
+    {
+      "width": 487,
+      "height": 360
+    },
+    {
+      "width": 487,
+      "height": 376
+    },
+    {
+      "width": 988,
+      "height": 340
+    },
+    {
+      "width": 988,
+      "height": 280
+    },
+    {
+      "width": 470,
+      "height": 633
+    },
+    {
+      "width": 470,
+      "height": 633
+    }
+  ],
+  "mobile_no_overflow": true,
+  "live_tiki_error_visible": true,
+  "browser_exceptions": []
+}

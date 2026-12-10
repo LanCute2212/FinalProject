@@ -96,6 +96,9 @@ def status_label_vn(value: Any) -> str:
 
 
 COLUMN_LABELS_VN = {
+    "sentiment_display": "Cảm xúc mô hình dự đoán",
+    "sentiment_status": "Trạng thái phân tích cảm xúc",
+    "sentiment_model_sha256": "Phiên bản mô hình cảm xúc",
     "review_id": "Mã đánh giá",
     "shop_id": "Mã cửa hàng",
     "product_id": "Mã sản phẩm",

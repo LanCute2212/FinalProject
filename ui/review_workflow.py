@@ -111,11 +111,13 @@ def distinct_review_rows(frame: pd.DataFrame) -> pd.DataFrame:
 
 def review_reasons(row) -> list[str]:
     reasons = []
+    if row.get("sentiment_predicted") in ("negative", "mixed"):
+        reasons.append("Mô hình dự đoán nhận xét có ý tiêu cực. Hãy đọc nguyên văn để xác nhận.")
     rating = pd.to_numeric(row.get("rating"), errors="coerce")
     if pd.notna(rating) and 1 <= rating <= 2:
         reasons.append("Khách hàng chấm 1–2 sao. Hãy đọc nhận xét để xác định điều chưa hài lòng.")
     if _text(row.get("rating_text_contradiction")).upper() in CONTRADICTION_CODES:
-        reasons.append("Quy tắc từ khóa gợi ý số sao có thể khác nội dung. Đây là dấu hiệu cần kiểm tra, chưa phải kết luận của mô hình cảm xúc.")
+        reasons.append("Số sao có thể khác cảm xúc mô hình dự đoán. Hãy đọc nguyên văn để xác nhận." if "sentiment_predicted" in row else "Quy tắc từ khóa gợi ý số sao có thể khác nội dung. Đây là dấu hiệu cần kiểm tra, chưa phải kết luận của mô hình cảm xúc.")
     return reasons
 
 
@@ -243,6 +245,8 @@ def _render_review_detail(row, key, factory, sql_server, database_name, on_open_
         _text(row.get("reviewer_name")),
     ])))
     raw = review_text(row)
+    if row.get("sentiment_display"):
+        st.caption("Cảm xúc mô hình: " + str(row["sentiment_display"]))
     if raw:
         st.text(raw, width="stretch")
     else:

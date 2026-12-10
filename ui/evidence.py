@@ -45,6 +45,10 @@ def evidence_rows(
     if valid.empty:
         return valid
     ratings = pd.to_numeric(valid.get("rating", pd.Series(index=valid.index, dtype=float)), errors="coerce")
+    if kind == "sentiment":
+        predictions = valid.get("sentiment_predicted", pd.Series("", index=valid.index))
+        mask = predictions.isin(("negative", "mixed")) if value == "unfavorable" else predictions.eq(value)
+        return valid.loc[mask].copy()
     if kind == "rating":
         masks = {
             "low": ratings.between(1, 2),
@@ -72,23 +76,35 @@ def evidence_rows(
         else:
             mask = texts.map(lambda text: bool(find_matches(text, aspects[value])))
         return valid.loc[mask].copy()
-    if kind in {"category", "category_low", "platform"}:
+    if kind in {"category", "category_group", "category_low", "category_unfavorable", "platform"}:
         column = "platform" if kind == "platform" else "category"
         if column not in valid:
             return valid.iloc[:0].copy()
-        mask = valid[column].astype("string").eq(str(value)).fillna(False)
+        categories = valid[column].astype("string")
+        if kind == "category_group":
+            categories = categories.str.split(">").str[0].str.strip()
+        mask = categories.eq(str(value)).fillna(False)
         if kind == "category_low":
             mask &= ratings.between(1, 2)
+        if kind == "category_unfavorable":
+            mask &= valid.get("sentiment_predicted", pd.Series("", index=valid.index)).isin(("negative", "mixed"))
         return valid.loc[mask].copy()
     if kind == "liked_low":
         likes = pd.to_numeric(valid.get("like_count", pd.Series(0, index=valid.index)), errors="coerce")
         return valid.loc[ratings.between(1, 2) & likes.ge(5)].copy()
+    if kind == "liked_unfavorable":
+        likes = pd.to_numeric(valid.get("like_count", pd.Series(0, index=valid.index)), errors="coerce")
+        unfavorable = valid.get("sentiment_predicted", pd.Series("", index=valid.index)).isin(("negative", "mixed"))
+        return valid.loc[unfavorable & likes.ge(5)].copy()
     if kind == "month":
         if "created_at" not in valid:
             return valid.iloc[:0].copy()
         # The trend chart uses the same stored month, including undated exclusion.
         dates = pd.to_datetime(valid["created_at"], errors="coerce")
-        return valid.loc[dates.dt.to_period("M").astype(str).eq(value)].copy()
+        mask = dates.dt.to_period("M").astype(str).eq(value)
+        if "sentiment_predicted" in valid:
+            mask &= valid["sentiment_predicted"].isin(("negative", "mixed", "positive"))
+        return valid.loc[mask].copy()
     # Unknown/stale criteria must never broaden a supposedly specific sample.
     return valid.iloc[:0].copy()
 
@@ -98,11 +114,14 @@ def criterion_label(kind: str, value: str, aspects: Mapping[str, Any] | None = N
 
     if kind == "rating":
         return f"Đánh giá {RATING_GROUPS.get(value, value)}"
+    if kind == "sentiment":
+        from src.sentiment_schema import LABEL_NAMES
+        return "Cảm xúc: " + ("Tiêu cực hoặc Hỗn hợp" if value == "unfavorable" else LABEL_NAMES.get(value, value))
     if kind == "aspect":
         return f"Nội dung: {aspect_label_vn(value)}"
     if kind == "platform":
         return f"Sàn: {str(value).capitalize()}"
-    if kind in {"category", "category_low"}:
+    if kind in {"category", "category_group", "category_low", "category_unfavorable"}:
         prefix = "Đánh giá 1–2 sao · " if kind == "category_low" else "Ngành hàng: "
         return prefix + str(value)
     if kind == "month":
@@ -111,7 +130,7 @@ def criterion_label(kind: str, value: str, aspects: Mapping[str, Any] | None = N
     return {
         "all": "Toàn bộ đánh giá đang lọc", "attention": "Đánh giá nên xem trước",
         "mismatch": "Số sao có dấu hiệu khác nội dung", "liked_low": "Đánh giá 1–2 sao có từ 5 lượt thích",
-        "status": str(value),
+        "status": str(value), "liked_unfavorable": "Có ý tiêu cực và từ 5 lượt thích",
     }.get(kind, "Nhóm đánh giá chưa xác định")
 
 

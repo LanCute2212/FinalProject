@@ -12,10 +12,13 @@ import streamlit as st
 
 from scripts.reserve_sentiment_holdout import reserve_reviews
 from src.modeling.holdout_workflow import (
-    SENTIMENT_CHOICES, annotation_progress, load_reserved_test,
+    SENTIMENT_CHOICES, accepted_test_label_sources, annotation_progress, load_reserved_test,
     save_holdout_results, update_reserved_test_label,
 )
 from src.modeling.sentiment_holdout import evaluate_holdout, predict_holdout
+from src.modeling.experimental_holdout import (
+    evaluate_experimental_holdout, predict_experimental_holdout,
+)
 from ui.presentation import format_number
 from src.storage.annotation_store import clean_annotations
 from src.sentiment_schema import LABEL_NAMES, EXCLUDE_CHOICE, SCHEMA_ID, compatible_model
@@ -29,11 +32,55 @@ def _signature(paths) -> str:
     return digest.hexdigest()
 
 
+def _test_binding(frame: pd.DataFrame) -> str:
+    """Bind saved predictions to current identities, model text and human labels."""
+    columns = ["platform", "product_id", "review_id", "text", "text_model",
+               "sentiment_manual", "sentiment_source", "annotation_status", "label_schema",
+               "adjudication_user_authorized"]
+    canonical = frame.reindex(columns=columns).astype("string").fillna("")
+    canonical["adjudication_user_authorized"] = canonical["adjudication_user_authorized"].str.strip().str.casefold().isin(("true", "1", "yes"))
+    canonical = canonical.sort_values(["platform", "review_id"], kind="stable")
+    return hashlib.sha256(canonical.to_json(orient="records", force_ascii=False).encode()).hexdigest()
+
+
+def _saved_result(output_dir, reserved, model_path, metadata_path, metadata):
+    """Load a result only while its model, texts and human decisions still match."""
+    snapshot_path = output_dir / "test_snapshot.csv"
+    if not snapshot_path.exists() or not metadata.get("model_sha256"):
+        return None
+    try:
+        snapshot = pd.read_csv(snapshot_path, encoding="utf-8-sig", dtype=str, keep_default_na=False)
+        if _test_binding(snapshot) != _test_binding(reserved):
+            return None
+        model_hash = hashlib.sha256(model_path.read_bytes()).hexdigest()
+        metadata_hash = hashlib.sha256(metadata_path.read_bytes()).hexdigest()
+        if model_hash != metadata["model_sha256"]:
+            return None
+        for name in ("test", "predictions"):
+            report_path, outcomes_path = output_dir / f"{name}_report.json", output_dir / f"{name}.csv"
+            if not report_path.exists() or not outcomes_path.exists():
+                continue
+            report = json.loads(report_path.read_text(encoding="utf-8-sig"))
+            if (report.get("model_sha256") != model_hash
+                    or report.get("metadata_sha256") != metadata_hash
+                    or report.get("label_schema") != SCHEMA_ID
+                    or report.get("training_dataset_fingerprint") != metadata.get("training_dataset_fingerprint")
+                    or report.get("test_snapshot_sha256") != hashlib.sha256(snapshot_path.read_bytes()).hexdigest()):
+                continue
+            if report.get("scored") and annotation_progress(reserved)["pending"]:
+                continue
+            outcomes = pd.read_csv(outcomes_path, encoding="utf-8-sig", dtype=str, keep_default_na=False)
+            return report, outcomes
+    except (OSError, ValueError, KeyError):
+        pass
+    return None
+
+
 def render_independent_test(*, training_path: Path, test_path: Path, processed_path: Path,
                             reference_path: Path, model_path: Path, metadata_path: Path,
                             output_dir: Path, repository=None) -> None:
     st.markdown("##### Tập kiểm thử độc lập")
-    st.caption("1. Giữ riêng tập kiểm thử → 2. Gán nhãn huấn luyện → 3. Huấn luyện → 4. Cho máy dự đoán tập kiểm thử.")
+
     try:
         reserved = repository.load_bundle()["test"] if repository else load_reserved_test(test_path)
     except (OSError, ValueError) as exc:
@@ -64,14 +111,21 @@ def render_independent_test(*, training_path: Path, test_path: Path, processed_p
         st.button("Tải lại nhãn kiểm thử", key="refresh_holdout_labels")
     products = reserved[["platform", "product_id"]].drop_duplicates().shape[0] if "product_id" in reserved else 0
     st.write(f"Đã giữ riêng **{format_number(progress['total'])} nhận xét** của **{format_number(products)} sản phẩm**.")
-    st.caption(f"Nhãn chuẩn: {progress['labelled']} đã gán · {progress['pending']} chưa gán · {progress['excluded']} đã loại. Máy có thể dự đoán khi chưa có nhãn chuẩn; chỉ chấm độ chính xác sau khi gán xong.")
+    st.caption(f"{progress['labelled']} đã gán · {progress['pending']} chưa gán · {progress['excluded']} đã loại")
+    accepted = accepted_test_label_sources(reserved)
+    labelled = (~reserved["annotation_status"].isin(("excluded", "needs_review"))
+                & reserved["sentiment_manual"].isin(SENTIMENT_CHOICES) & accepted)
+    assistant_count = int((labelled & reserved["sentiment_source"].eq("assistant_adjudicated")).sum())
+    if assistant_count:
+        manual_count = int((labelled & reserved["sentiment_source"].eq("manual")).sum())
+        st.caption(f"Nguồn nhãn đối chiếu: {manual_count} nhãn do người gán · {assistant_count} nhãn do trợ lý phân xử theo ủy quyền của bạn.")
 
     # Annotation never displays ratings or machine predictions.
     with st.expander("Gán nhãn chuẩn kiểm thử để đối chiếu kết quả"):
         st.caption("Đọc nội dung và tự chọn nhãn trước khi xem dự đoán. Nhãn này chỉ dùng chấm điểm, được lưu riêng với nhãn huấn luyện.")
         include_done = st.checkbox("Hiện cả mẫu đã gán hoặc đã loại", key="holdout_show_done")
         pending = ~reserved["annotation_status"].eq("excluded") & (
-            ~reserved["sentiment_manual"].isin(SENTIMENT_CHOICES) | ~reserved["sentiment_source"].eq("manual")
+            ~reserved["sentiment_manual"].isin(SENTIMENT_CHOICES) | ~accepted
             | reserved["annotation_status"].eq("needs_review")
         )
         opened = st.session_state.get("test_annotation_editor") if repository else None
@@ -122,14 +176,19 @@ def render_independent_test(*, training_path: Path, test_path: Path, processed_p
                     st.error(f"Chưa lưu được nhãn: {exc}")
 
     st.download_button("Tải tập kiểm thử (.csv)", clean_annotations(reserved).to_csv(index=False).encode("utf-8-sig"),
-                       "manual_labels_test_independent.csv", "text/csv", key="download_holdout")
-    st.caption("Dự đoán dưới đây là thử nghiệm của mô hình đã lưu. Kết quả không tự bật mô hình vào báo cáo vận hành.")
+                       "test_data.csv", "text/csv", key="download_holdout")
+
     ready = False
+    metadata = {}
     if model_path.exists() and metadata_path.exists():
         try:
-            ready = compatible_model(json.loads(metadata_path.read_text(encoding="utf-8-sig")))
+            metadata = json.loads(metadata_path.read_text(encoding="utf-8-sig"))
+            ready = compatible_model(metadata)
         except (OSError, ValueError):
             pass
+    experimental = metadata.get("label_source") == "ai_assisted"
+    if experimental:
+        st.caption(f"Mô hình đã học từ {format_number(metadata.get('training_samples', 0))} mẫu (nguồn gốc AI hỗ trợ); dùng test riêng để đối chiếu.")
     if not ready:
         st.info("Hãy bổ sung nhãn Hỗn hợp và huấn luyện mô hình theo bộ nhãn mới trước khi dự đoán. Mô hình Trung tính cũ không dùng cho Hỗn hợp.")
     predict = st.button("Cho máy dự đoán tập kiểm thử", key="predict_holdout", disabled=not ready)
@@ -140,25 +199,35 @@ def render_independent_test(*, training_path: Path, test_path: Path, processed_p
     if predict or score:
         try:
             with st.spinner("Đang chạy mô hình đã học trên tập kiểm thử…"):
-                report, outcomes = (evaluate_holdout if score else predict_holdout)(
+                runner = (evaluate_experimental_holdout if score else predict_experimental_holdout) if experimental else (evaluate_holdout if score else predict_holdout)
+                report, outcomes = runner(
                     training_path, test_path, model_path, metadata_path,
                     processed_path=processed_path, reference_path=reference_path,
                 )
+                output_dir.mkdir(parents=True, exist_ok=True)
+                if experimental:
+                    (output_dir / "test_snapshot.csv").write_bytes(test_path.read_bytes())
                 save_holdout_results(report, outcomes, output_dir)
             st.session_state["holdout_result"] = (signature, report, outcomes)
         except Exception as exc:
             st.session_state.pop("holdout_result", None)
             st.error(f"Chưa chạy được kiểm thử: {exc}")
     result = st.session_state.get("holdout_result")
+    if ready and (not result or result[0] != signature):
+        persisted = _saved_result(output_dir, reserved, model_path, metadata_path, metadata)
+        if persisted:
+            result = (signature, *persisted)
+            st.session_state["holdout_result"] = result
     if result and ready and result[0] == signature and result[1].get("label_schema") == SCHEMA_ID:
         _, report, outcomes = result
         st.success(f"Đã dự đoán {len(outcomes)} nhận xét. Kết quả được lưu riêng, không sửa nhãn chuẩn.")
         if report["scored"]:
             st.write(f"Độ chính xác: **{report['accuracy']:.1%}** · F1 trung bình các lớp: **{report['macro_f1']:.3f}**")
             classes = LABEL_NAMES
-            st.dataframe(pd.DataFrame(report["per_class"]).T.rename(index=classes, columns={"precision": "Độ chuẩn xác", "recall": "Tỷ lệ tìm đúng", "f1": "F1", "support": "Số mẫu"}))
-            st.caption("Ma trận nhầm lẫn: hàng là nhãn chuẩn, cột là dự đoán.")
-            st.dataframe(pd.DataFrame(report["confusion_matrix"], index=list(classes.values()), columns=list(classes.values())))
+            with st.expander("Chỉ số từng lớp và ma trận nhầm lẫn"):
+                st.dataframe(pd.DataFrame(report["per_class"]).T.rename(index=classes, columns={"precision": "Độ chuẩn xác", "recall": "Tỷ lệ tìm đúng", "f1": "F1", "support": "Số mẫu"}))
+                st.caption("Ma trận nhầm lẫn: hàng là nhãn chuẩn, cột là dự đoán.")
+                st.dataframe(pd.DataFrame(report["confusion_matrix"], index=list(classes.values()), columns=list(classes.values())))
         st.download_button("Tải kết quả máy dự đoán (.csv)", outcomes.to_csv(index=False).encode("utf-8-sig"),
                            "ket_qua_kiem_thu.csv", "text/csv", key="download_holdout_predictions")
         with st.expander("Xem dự đoán của máy"):

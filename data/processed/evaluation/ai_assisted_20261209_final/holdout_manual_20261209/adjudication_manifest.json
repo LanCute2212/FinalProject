@@ -1,0 +1,69 @@
+{
+  "adjudicated_at_utc": "2026-12-09T15:07:11.863056+00:00",
+  "user_authorized": true,
+  "annotation_source": "assistant_adjudicated",
+  "predictions_used_to_decide_labels": false,
+  "changes": [
+    {
+      "review_id": "16329068",
+      "previous_sentiment": "",
+      "sentiment": "",
+      "annotation_status": "excluded",
+      "sentiment_source": "assistant_adjudicated",
+      "reason": "Tạm ổn đơn lẻ là chấp nhận trung dung; không ép thành tích cực khi dự án không có Neutral.",
+      "confidence": "high"
+    },
+    {
+      "review_id": "12249844",
+      "previous_sentiment": "",
+      "sentiment": "Tiêu cực",
+      "annotation_status": "labelled",
+      "sentiment_source": "assistant_adjudicated",
+      "reason": "Không thơm lâu là lời chê công năng; tạm được/mùi nhẹ không phải lời khen độc lập đủ để tạo Mixed.",
+      "confidence": "high"
+    },
+    {
+      "review_id": "3481924",
+      "previous_sentiment": "",
+      "sentiment": "Tiêu cực",
+      "annotation_status": "labelled",
+      "sentiment_source": "assistant_adjudicated",
+      "reason": "Có lỗi dịch thuật và chính tả; tạm chấp nhận lỗi không tạo lời khen độc lập.",
+      "confidence": "high"
+    },
+    {
+      "review_id": "18823218",
+      "previous_sentiment": "",
+      "sentiment": "Tiêu cực",
+      "annotation_status": "labelled",
+      "sentiment_source": "assistant_adjudicated",
+      "reason": "Đề nghị thêm lớp bọc để tốt hơn là góp ý ngầm về hạn chế bảo vệ sách hiện tại; chỉ có chiều cần cải thiện.",
+      "confidence": "moderate"
+    },
+    {
+      "review_id": "19469013",
+      "previous_sentiment": "",
+      "sentiment": "",
+      "annotation_status": "excluded",
+      "sentiment_source": "assistant_adjudicated",
+      "reason": "Giữ nhiệt bình thường thôi là đánh giá trung dung, chưa có cực khen/chê rõ; không có lớp Neutral trong dự án.",
+      "confidence": "high"
+    },
+    {
+      "review_id": "9038594",
+      "previous_sentiment": "Hỗn hợp",
+      "sentiment": "Tiêu cực",
+      "annotation_status": "labelled",
+      "sentiment_source": "assistant_adjudicated",
+      "reason": "Tạm được là chấp nhận trung dung; phải dùng 2-3 tờ mỗi lần nêu bất tiện ngầm. Không tạo Mixed chỉ vì có tạm được.",
+      "confidence": "moderate"
+    }
+  ],
+  "train_and_reference_unchanged": true,
+  "reference_urls": [
+    "https://alt.qcri.org/semeval2016/task5/",
+    "https://vlsp.org.vn/vlsp2018/eval/sa",
+    "https://vlsp.org.vn/sites/default/files/2025-03/Guidelines-SA-Hotel%20%284-3-2018%29.pdf"
+  ],
+  "project_schema_is_adaptation": true
+}

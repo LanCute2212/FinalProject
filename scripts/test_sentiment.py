@@ -17,8 +17,8 @@ from src.modeling.shared_annotations import SharedAnnotations
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Cho máy dự đoán tập kiểm thử; thêm --score khi đã có đủ nhãn chuẩn.")
-    parser.add_argument("--training", type=Path, default=ROOT / "data/processed/manual_labels.csv")
-    parser.add_argument("--test", type=Path, default=ROOT / "data/processed/manual_labels_test_independent.csv")
+    parser.add_argument("--training", type=Path, default=ROOT / "data/processed/training_data.csv")
+    parser.add_argument("--test", type=Path, default=ROOT / "data/processed/test_data.csv")
     parser.add_argument("--processed", type=Path, default=ROOT / "data/processed/reviews_processed.csv")
     parser.add_argument("--reference", type=Path, default=ROOT / "data/processed/manual_labels_test.csv")
     parser.add_argument("--model", type=Path, default=ROOT / "models/sentiment_model.joblib")

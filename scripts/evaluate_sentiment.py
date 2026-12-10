@@ -21,7 +21,7 @@ from src.modeling.shared_annotations import SharedAnnotations
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate sentiment models using audited manual labels.")
-    parser.add_argument("--labels", type=Path, default=ROOT / "data/processed/manual_labels.csv")
+    parser.add_argument("--labels", type=Path, default=ROOT / "data/processed/training_data.csv")
     parser.add_argument("--reference", type=Path, default=ROOT / "data/processed/manual_labels_test.csv")
     parser.add_argument("--processed", type=Path, default=ROOT / "data/processed/reviews_processed.csv")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "data/processed/evaluation")

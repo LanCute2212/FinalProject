@@ -1,0 +1,28 @@
+         29884875 function calls (29761699 primitive calls) in 16.102 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1372 to 22 due to restriction <22>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.003    0.003   15.356   15.356 E:\Đồ án\src\modeling\sentiment_evaluation.py:84(load_audited_training_data)
+        1    0.001    0.001   14.321   14.321 E:\Đồ án\src\data_quality.py:280(prepare_training_labels)
+        1    0.117    0.117   13.719   13.719 E:\Đồ án\src\data_quality.py:187(_audit_training_rows)
+    12723    0.032    0.000   12.946    0.001 E:\Đồ án\.venv\Lib\site-packages\pandas\core\indexing.py:1192(__getitem__)
+    12721    0.046    0.000   12.867    0.001 E:\Đồ án\.venv\Lib\site-packages\pandas\core\indexing.py:1740(_getitem_axis)
+    12742    0.046    0.000   12.643    0.001 E:\Đồ án\.venv\Lib\site-packages\pandas\core\frame.py:4292(_ixs)
+    12711    1.305    0.000   12.366    0.001 E:\Đồ án\.venv\Lib\site-packages\pandas\core\internals\managers.py:1153(fast_xs)
+    12713    0.013    0.000    5.396    0.000 E:\Đồ án\.venv\Lib\site-packages\pandas\core\internals\managers.py:111(interleaved_dtype)
+    12725    0.256    0.000    5.382    0.000 E:\Đồ án\.venv\Lib\site-packages\pandas\core\dtypes\cast.py:1306(find_common_type)
+   699136    0.972    0.000    5.156    0.000 E:\Đồ án\.venv\Lib\site-packages\pandas\core\internals\blocks.py:1934(iget)
+     4237    0.023    0.000    4.433    0.001 E:\Đồ án\src\data_quality.py:240(<setcomp>)
+    12718    0.361    0.000    3.833    0.000 {built-in method fromkeys}
+   699975    2.566    0.000    3.826    0.000 E:\Đồ án\.venv\Lib\site-packages\pandas\core\arrays\arrow\array.py:778(__getitem__)
+  1323686    1.679    0.000    2.429    0.000 E:\Đồ án\.venv\Lib\site-packages\pandas\core\arrays\string_.py:235(__eq__)
+   699253    0.316    0.000    2.178    0.000 E:\Đồ án\.venv\Lib\site-packages\pandas\core\arrays\string_.py:257(__hash__)
+   699253    0.328    0.000    1.862    0.000 E:\Đồ án\.venv\Lib\site-packages\pandas\core\dtypes\base.py:474(__hash__)
+   699253    0.748    0.000    1.533    0.000 E:\Đồ án\.venv\Lib\site-packages\pandas\core\dtypes\base.py:150(__hash__)
+8525229/8524293    0.830    0.000    0.912    0.000 {built-in method builtins.isinstance}
+  2097759    0.447    0.000    0.785    0.000 E:\Đồ án\.venv\Lib\site-packages\pandas\core\dtypes\base.py:153(<genexpr>)
+     10/5    0.000    0.000    0.747    0.149 {built-in method builtins.next}
+        2    0.000    0.000    0.746    0.373 E:\Đồ án\src\modeling\shared_annotations.py:56(snapshot)
+      2/1    0.000    0.000    0.744    0.744 C:\Users\phong\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\contextlib.py:132(__enter__)

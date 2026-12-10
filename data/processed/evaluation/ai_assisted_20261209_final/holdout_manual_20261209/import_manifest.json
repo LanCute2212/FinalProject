@@ -1,0 +1,39 @@
+{
+  "source_file": "C:\\Users\\phong\\Downloads\\test_reserved_300 - test_reserved_300.csv (1).csv",
+  "source_sha256": "6d428aad383fe0e7cd9f77e6447e88fd9165a3ef2800cc4fd2ccec71454df04f",
+  "source_unchanged": true,
+  "imported_at_utc": "2026-12-09T13:46:25.181366+00:00",
+  "sql_updated_rows": 300,
+  "progress": {
+    "total": 300,
+    "labelled": 281,
+    "excluded": 14,
+    "pending": 5
+  },
+  "pending_review_ids": [
+    "16329068",
+    "12249844",
+    "3481924",
+    "18823218",
+    "19469013"
+  ],
+  "train_and_reference_unchanged": true,
+  "aspects_reviewed": false,
+  "label_policy": "Use sentiment_manual only; retain conflicting secondary labels as source metadata, never infer missing gold.",
+  "predicted_samples": 286,
+  "scored": false,
+  "model_sha256": "bdfb3d114b42ec4c4ebe9ad0dc75633d03cc474aa8fc626bb5c8c98b63167eae",
+  "final_progress": {
+    "total": 300,
+    "labelled": 284,
+    "excluded": 16,
+    "pending": 0
+  },
+  "assistant_adjudicated_scored_samples": 4,
+  "assistant_adjudicated_total_decisions": 6,
+  "final_scored_samples": 284,
+  "final_scored": true,
+  "final_accuracy": 0.7922535211267606,
+  "final_macro_f1": 0.7752926323298883,
+  "final_sql_identity_text_labels_verified": true
+}

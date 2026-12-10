@@ -70,6 +70,44 @@ class AnnotationStore(SQLServerStore):
                     CONSTRAINT CK_annotation_samples_json CHECK (ISJSON(payload_json) = 1)
                 )
             """)
+            cursor.execute("""
+                IF OBJECT_ID(N'dbo.annotation_dataset_revisions', N'U') IS NULL
+                CREATE TABLE dbo.annotation_dataset_revisions (
+                    revision_id BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+                    dataset_name NVARCHAR(32) NOT NULL,
+                    snapshot_json NVARCHAR(MAX) NOT NULL CHECK (ISJSON(snapshot_json) = 1),
+                    reason NVARCHAR(MAX) NOT NULL,
+                    created_at DATETIME2(3) NOT NULL DEFAULT SYSUTCDATETIME()
+                )
+            """)
+            for view, dataset in (("training_data", "train"), ("test_data", "test")):
+                # These are readable aliases over the authoritative rows, not a
+                # second copy which could diverge when a teammate edits a label.
+                definition = f"""CREATE VIEW dbo.{view} AS
+                    SELECT a.dataset_name, a.annotation_key, a.sample_order,
+                        p.platform, p.product_id, p.review_id, p.product_name,
+                        COALESCE(NULLIF(p.comment_text_raw, N''), NULLIF(p.comment_text, N''), p.[text]) AS [text],
+                        p.text_model, p.sentiment_manual, p.sentiment_source,
+                        p.annotation_status, p.label_schema,
+                        a.annotation_version, a.updated_at, a.payload_json
+                    FROM dbo.annotation_samples AS a
+                    CROSS APPLY OPENJSON(a.payload_json) WITH (
+                        platform NVARCHAR(32) '$.platform',
+                        product_id NVARCHAR(128) '$.product_id',
+                        review_id NVARCHAR(128) '$.review_id',
+                        product_name NVARCHAR(1000) '$.product_name',
+                        comment_text_raw NVARCHAR(MAX) '$.comment_text_raw',
+                        comment_text NVARCHAR(MAX) '$.comment_text',
+                        [text] NVARCHAR(MAX) '$.text',
+                        text_model NVARCHAR(MAX) '$.text_model',
+                        sentiment_manual NVARCHAR(32) '$.sentiment_manual',
+                        sentiment_source NVARCHAR(64) '$.sentiment_source',
+                        annotation_status NVARCHAR(32) '$.annotation_status',
+                        label_schema NVARCHAR(128) '$.label_schema'
+                    ) AS p
+                    WHERE a.dataset_name = N'{dataset}'"""
+                escaped_definition = definition.replace("'", "''")
+                cursor.execute(f"IF OBJECT_ID(N'dbo.{view}', N'V') IS NULL EXEC(N'{escaped_definition}')")
             self.connection.commit()
         except Exception:
             self.connection.rollback()
@@ -157,6 +195,118 @@ class AnnotationStore(SQLServerStore):
 
     def _lock_splits(self):
         self.connection.cursor().execute("SELECT dataset_name FROM dbo.annotation_datasets WITH (UPDLOCK, HOLDLOCK) WHERE dataset_name IN (N'train', N'test') ORDER BY dataset_name").fetchall()
+
+    def replace_confirmed_training(self, frame, *, confirmation_note, expected_versions):
+        """Install an explicitly human-confirmed train set, preserving SQL history.
+
+        ``expected_versions`` is the complete key/version mapping from the
+        caller's previous train snapshot. A changed, added or removed row stops
+        the import instead of replacing a teammate's newer work. Test and
+        reference rows are never written. AI provenance supplied in additional
+        columns is retained; this method does not infer a human confirmation.
+        """
+        from src.modeling.sentiment_holdout import blocked_holdout_rows
+
+        if not isinstance(confirmation_note, str) or not confirmation_note.strip():
+            raise ValueError("Cần ghi rõ xác nhận của người dùng trước khi nhập bộ train.")
+        if not isinstance(expected_versions, dict) or any(
+            not isinstance(key, str) or isinstance(version, bool)
+            or not isinstance(version, int) or not 0 < version < 2147483647
+            for key, version in expected_versions.items()
+        ):
+            raise ValueError("Cần bản chụp phiên bản đầy đủ của tập train hiện tại.")
+        if frame.empty:
+            raise ValueError("Bộ huấn luyện đã xác nhận không được rỗng.")
+        incoming = {}
+        for record in frame.to_dict("records"):
+            record = _payload(record)
+            key = _key(record)
+            if key in incoming:
+                raise ValueError("Bộ train có mã đánh giá trùng; chưa nhập dữ liệu.")
+            if not _identifier(record.get("product_id")) or not _identifier(record.get("text_model")):
+                raise ValueError("Mỗi mẫu train cần mã sản phẩm và nội dung cho mô hình.")
+            if not any(_identifier(record.get(column)) for column in ("comment_text_raw", "comment_text", "text")):
+                raise ValueError("Mỗi mẫu train cần nội dung bình luận gốc.")
+            if (_identifier(record.get("platform")).casefold().startswith("mock_")
+                    or record.get("sentiment_manual") not in SENTIMENT_CHOICES
+                    or record.get("sentiment_source") != "manual"
+                    or record.get("annotation_status") != "labelled"
+                    or record.get("label_schema", SCHEMA_ID) != SCHEMA_ID):
+                raise ValueError("Bộ train chỉ nhận nhãn đã được người dùng xác nhận theo bộ ba nhãn hiện tại.")
+            record["label_schema"] = SCHEMA_ID
+            record["confirmation_note"] = confirmation_note.strip()
+            incoming[key] = record
+
+        try:
+            self._lock_splits()
+            bundle = self._load_annotations()
+            current_rows = bundle["train"].to_dict("records")
+            versions = {row["_annotation_key"]: int(row["_annotation_version"]) for row in current_rows}
+            if versions != expected_versions:
+                raise AnnotationConflictError("Tập train đã được người khác cập nhật. Hãy tải lại trước khi nhập bộ đã xác nhận.")
+            if not bundle["test"].empty and blocked_holdout_rows(pd.DataFrame(incoming.values()), bundle["test"]).any():
+                raise ValueError("Bộ train giao sản phẩm, mã hoặc nội dung với test đã giữ riêng; chưa nhập dữ liệu.")
+
+            current = {row["_annotation_key"]: row for row in current_rows}
+            old_positions = {row["_annotation_key"]: position for position, row in enumerate(current_rows)}
+            inserts, updates = [], []
+            for position, (key, record) in enumerate(incoming.items()):
+                previous = current.get(key)
+                if previous is None:
+                    inserts.append((key, position, record))
+                    continue
+                previous_payload = _payload(previous)
+                if (_identifier(previous_payload.get("product_id"))
+                        and _identifier(previous_payload["product_id"]) != _identifier(record["product_id"])):
+                    raise ValueError("Mã đánh giá đang thuộc sản phẩm khác; không thay thế nhãn hiện có.")
+                # Retain fields not supplied by the import and the authoritative
+                # history. The full previous dataset is also archived in SQL.
+                merged = {**previous_payload, **record}
+                history = list(previous_payload.get("label_history") or [])
+                if history:
+                    merged["label_history"] = history
+                comparable_previous = {k: v for k, v in previous_payload.items() if k != "label_history"}
+                comparable_merged = {k: v for k, v in merged.items() if k != "label_history"}
+                if comparable_previous == comparable_merged and old_positions[key] == position:
+                    continue
+                history.append({**{column: previous_payload.get(column) for column in (
+                    "sentiment_manual", "sentiment_source", "annotation_status", "label_schema", "labelled_at"
+                )}, "annotation_version": versions[key], "replacement_reason": confirmation_note.strip()})
+                merged["label_history"] = history
+                updates.append((key, position, merged))
+            removed = [key for key in current if key not in incoming]
+            changed = bool(inserts or updates or removed)
+            cursor = self.connection.cursor()
+            if changed:
+                # FOR JSON retains the exact old payload, order, version and SQL
+                # update time, including rows absent from the replacement set.
+                cursor.execute("""
+                    INSERT INTO dbo.annotation_dataset_revisions (dataset_name, snapshot_json, reason)
+                    SELECT N'train', (
+                        SELECT dataset_name, annotation_key, sample_order, payload_json,
+                               annotation_version, updated_at
+                        FROM dbo.annotation_samples WHERE dataset_name = N'train'
+                        ORDER BY sample_order, annotation_key FOR JSON PATH
+                    ), ?
+                """, confirmation_note.strip())
+                for key, position, record in updates:
+                    cursor.execute("UPDATE dbo.annotation_samples SET sample_order = ?, payload_json = ?, annotation_version = annotation_version + 1, updated_at = SYSUTCDATETIME() WHERE dataset_name = N'train' AND annotation_key = ? AND annotation_version = ?",
+                                   (position, json.dumps(record, ensure_ascii=False, default=str), key, versions[key]))
+                    if getattr(cursor, "rowcount", -1) == 0:
+                        raise AnnotationConflictError("Nhãn train đã thay đổi; toàn bộ lần nhập được hoàn tác.")
+                for key in removed:
+                    cursor.execute("DELETE FROM dbo.annotation_samples WHERE dataset_name = N'train' AND annotation_key = ? AND annotation_version = ?", (key, versions[key]))
+                    if getattr(cursor, "rowcount", -1) == 0:
+                        raise AnnotationConflictError("Nhãn train đã thay đổi; toàn bộ lần nhập được hoàn tác.")
+                for key, position, record in inserts:
+                    cursor.execute("INSERT INTO dbo.annotation_samples (dataset_name, annotation_key, sample_order, payload_json, annotation_version) VALUES (N'train', ?, ?, ?, 1)",
+                                   (key, position, json.dumps(record, ensure_ascii=False, default=str)))
+            self.connection.commit()
+            return {"training_samples": len(incoming), "inserted": len(inserts), "updated": len(updates),
+                    "removed": len(removed), "archived_snapshot": changed}
+        except Exception:
+            self.connection.rollback()
+            raise
 
     def create_annotation_test(self, frame):
         from src.modeling.sentiment_holdout import _holdout_texts, blocked_holdout_rows, training_exposure

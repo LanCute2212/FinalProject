@@ -1,5 +1,7 @@
 # Huấn luyện thử từ 4.237 nhãn AI hỗ trợ — 09/12/2026
 
+**Cập nhật website 10/12/2026:** Quản trị → Huấn luyện / kiểm thử có lựa chọn nguồn chung, mặc định bộ CSV 4.237 mẫu. Màn train hiển thị đúng bản chụp bên dưới, tải được dữ liệu và xem kết quả đã lưu; màn test dùng cùng model. Đã chấm 284 mẫu, loại 16: Accuracy 79,23%, macro-F1 77,53%. Chi tiết: [FINAL_TEST_REPORT.md](../data/processed/evaluation/ai_assisted_20261209_final/holdout_manual_20261209/FINAL_TEST_REPORT.md). Các ghi nhận chưa có test/website trong các phần dưới là trạng thái ban đầu của thí nghiệm.
+
 Đã chạy đầy đủ huấn luyện và kiểm định chéo trên `C:/Users/phong/Downloads/reviews_clean_ai_provisional_4237.csv`. Nguồn nhãn được giữ là AI hỗ trợ; không chuyển thành nhãn thủ công trên SQL.
 
 - 4.237 mẫu: 3.040 Tích cực, 617 Tiêu cực, 580 Hỗn hợp.
@@ -33,7 +35,7 @@ Linear SVM đứng đầu bảng so sánh thăm dò (macro-F1 82,41%); model lư
 - [Model thử nghiệm](../models/experiments/ai_assisted_20261209_final/sentiment_model.joblib)
 - [Metadata model](../models/experiments/ai_assisted_20261209_final/sentiment_model_metadata.json)
 
-Model là ứng viên `deployment_ready=false`, chưa được chọn vào website. Dashboard vẫn dùng luồng SQL/manual hiện tại, không tự hiển thị kết quả thí nghiệm này.
+Model là ứng viên `deployment_ready=false`. Hiện website đã chọn model này trong nguồn CSV AI hỗ trợ của màn Huấn luyện / kiểm thử; kết quả đã lưu được hiển thị lại, không thay mô hình báo cáo vận hành. Nguồn SQL/manual có thể chọn riêng.
 
 Đã xác minh 38 kiểm thử liên quan, compile Python và kiểm tra diff; nạp lại model thành công, SHA-256 và fingerprint snapshot khớp metadata. Nguồn CSV vẫn khớp hash đầu vào.
 
@@ -49,6 +51,6 @@ Lệnh tạo thư mục thí nghiệm mới cho mỗi lần chạy:
 
 Luồng thử nghiệm ở `scripts/train_ai_assisted_sentiment.py`, bộ nạp ở `src/modeling/ai_assisted_training.py`. Luồng nhập/đánh giá nhãn thủ công không được nới điều kiện. Bộ lưu model nhận nguồn `ai_assisted` để metadata phản ánh đúng lần học này.
 
-## Bước tiếp theo
+## Kiểm thử sau huấn luyện
 
-Hoàn tất nhãn chuẩn hoặc quyết định loại bỏ cho 300 ID test đã giữ riêng. Sau đó cần luồng chấm model AI hỗ trợ trên chính ảnh chụp train và test đã xác nhận; `scripts/test_sentiment.py` mặc định vẫn nạp lại nhãn thủ công nên chưa dùng trực tiếp cho model này. Không thay nguồn train thành `manual` để vượt bộ nạp. Không đổi train/tham số dựa trên test sau khi xem điểm.
+Đã hoàn tất 300 quyết định test và thêm bộ chấm `src/modeling/experimental_holdout.py`: chấm 284 mẫu, 16 loại; lưu kết quả ở `holdout_manual_20261209`. Website dùng đúng bộ chấm của nguồn đang chọn. `scripts/test_sentiment.py` vẫn là CLI manual; không thay nguồn train thành `manual` để vượt bộ nạp. Không đổi train/tham số dựa trên test sau khi xem điểm.

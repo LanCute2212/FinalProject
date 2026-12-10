@@ -52,6 +52,10 @@ def _signature(frame: pd.DataFrame, aspects_json: str) -> tuple[str, str]:
     digest.update(len(frame).to_bytes(8, byteorder="little", signed=False))
     digest.update(text_column.encode("utf-8"))
     digest.update(aspects_json.encode("utf-8"))
+    for column in ("sentiment_predicted", "sentiment_model_sha256"):
+        if column in frame:
+            digest.update(column.encode())
+            digest.update(pd.util.hash_pandas_object(frame[column].reset_index(drop=True), index=False).values.tobytes())
     return digest.hexdigest(), text_column
 
 
@@ -88,6 +92,8 @@ def cached_report(
             "rating": frame["rating"].to_numpy(copy=True),
             "is_valid_for_analysis": valid_review_mask(frame).to_numpy(dtype=bool),
         })
+        if "sentiment_predicted" in frame:
+            source["sentiment_predicted"] = frame["sentiment_predicted"].to_numpy(copy=True)
         derived, summary = builder(source, dict(json.loads(aspects_json)))
         columns = ["rating", "text_length_words", "rating_text_contradiction"]
         columns.extend(

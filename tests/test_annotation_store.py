@@ -2,13 +2,16 @@
 
 import tempfile
 import unittest
+import json
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import pandas as pd
 
 from src.modeling.shared_annotations import SharedAnnotations
 from src.storage.annotation_store import AnnotationConflictError, AnnotationStore, _key
+from src.storage.sql_server_store import SQLServerStore
+from src.sentiment_schema import SCHEMA_ID
 from test_review_followup_store import ScriptedConnection
 
 
@@ -118,6 +121,129 @@ class SharedSnapshotTests(unittest.TestCase):
             self.assertFalse(exported.exists())
             self.assertEqual(local.read_text(encoding="utf-8"), '"invalid stale csv')
             store.initialize_annotations.assert_not_called()
+
+
+class ConfirmedTrainingReplacementTests(unittest.TestCase):
+    note = "Người dùng xác nhận đã rà soát thủ công bộ train ngày 10/12/2026."
+
+    def versions(self, rows):
+        return {r["_annotation_key"]: r["_annotation_version"] for r in rows}
+
+    def confirmed(self, review="r1", product="p1", **extra):
+        return {**record(review, product), "label_schema": SCHEMA_ID,
+                "original_sentiment_source": "ai", "human_review_status": "approved", **extra}
+
+    def test_replacement_archives_old_rows_and_preserves_history_without_writing_test(self):
+        old = record(version=4)
+        old["label_history"] = [{"sentiment_manual": "Hỗn hợp", "annotation_version": 3}]
+        removed = record("old-only", product="p3")
+        test = record("test-only", product="reserved")
+        reference = record("reference-only", product="legacy")
+        current = [old, removed]
+        store, connection = instance(bundle(train=pd.DataFrame(current), test=pd.DataFrame([test]),
+                                            reference=pd.DataFrame([reference])))
+        rows = [self.confirmed(sentiment_manual="Tiêu cực"), self.confirmed("new", "p2")]
+        actual = store.replace_confirmed_training(pd.DataFrame(rows), confirmation_note=self.note,
+                                                  expected_versions=self.versions(current))
+        self.assertEqual(actual, {"training_samples": 2, "inserted": 1, "updated": 1,
+                                  "removed": 1, "archived_snapshot": True})
+        self.assertEqual(connection.commits, 1)
+        self.assertEqual(connection.rollbacks, 0)
+        writes = [(q, p) for q, p in connection.calls if q.lstrip().startswith(("INSERT", "UPDATE", "DELETE"))]
+        archive_query, archive_parameters = writes[0]
+        self.assertIn("annotation_dataset_revisions", archive_query)
+        self.assertIn("FOR JSON PATH", archive_query)
+        self.assertEqual(archive_parameters, (self.note,))
+        update_query, update_parameters = next((q, p) for q, p in writes if q.startswith("UPDATE"))
+        payload = json.loads(update_parameters[1])
+        self.assertEqual(payload["original_sentiment_source"], "ai")
+        self.assertEqual(payload["sentiment_manual"], "Tiêu cực")
+        self.assertEqual(payload["label_history"][0], old["label_history"][0])
+        self.assertEqual(payload["label_history"][-1]["annotation_version"], 4)
+        self.assertEqual(payload["label_history"][-1]["sentiment_manual"], "Tích cực")
+        self.assertIn("annotation_version = ?", update_query)
+        self.assertEqual(update_parameters[-2:], (old["_annotation_key"], 4))
+        self.assertTrue(all("N'train'" in q for q, _ in writes))
+        self.assertFalse(any("N'test'" in q or "N'reference'" in q for q, _ in writes))
+        self.assertEqual(store._load_annotations.return_value["test"].iloc[0].to_dict(), test)
+        self.assertEqual(rows[0]["sentiment_manual"], "Tiêu cực")
+        self.assertNotIn("confirmation_note", rows[0])
+
+    def test_stale_complete_mapping_cannot_drop_teammates_new_training_row(self):
+        current = [record(), record("new-from-teammate", product="p2")]
+        store, connection = instance(bundle(train=pd.DataFrame(current)))
+        with self.assertRaises(AnnotationConflictError):
+            store.replace_confirmed_training(pd.DataFrame([self.confirmed()]), confirmation_note=self.note,
+                                              expected_versions=self.versions(current[:1]))
+        self.assertEqual(connection.rollbacks, 1)
+        self.assertEqual(connection.commits, 0)
+        self.assertFalse(any(q.lstrip().startswith(("INSERT", "UPDATE", "DELETE")) for q, _ in connection.calls))
+
+    def test_replacement_rejects_reserved_product_and_text_before_archiving(self):
+        test = record("reserved-review", product="reserved-product")
+        for row in (self.confirmed(product="reserved-product"),
+                    self.confirmed(text_model=test["text_model"])):
+            with self.subTest(row=row):
+                store, connection = instance(bundle(test=pd.DataFrame([test])))
+                with self.assertRaisesRegex(ValueError, "test"):
+                    store.replace_confirmed_training(pd.DataFrame([row]), confirmation_note=self.note,
+                                                      expected_versions={})
+                self.assertEqual(connection.rollbacks, 1)
+                self.assertFalse(any("annotation_dataset_revisions" in q for q, _ in connection.calls))
+
+    def test_commit_or_write_failure_rolls_back_whole_replacement(self):
+        for connection in (ScriptedConnection(fail_commit=True),
+                           ScriptedConnection(fail_query="INSERT INTO dbo.annotation_samples")):
+            with self.subTest(connection=connection):
+                store, _ = instance(bundle(), connection=connection)
+                with self.assertRaises(RuntimeError):
+                    store.replace_confirmed_training(pd.DataFrame([self.confirmed()]), confirmation_note=self.note,
+                                                      expected_versions={})
+                self.assertEqual(connection.rollbacks, 1)
+                self.assertEqual(connection.commits, 0)
+
+    def test_identical_confirmed_import_does_not_create_history_or_increment_version(self):
+        current = self.confirmed(confirmation_note=self.note)
+        current["label_history"] = [{"sentiment_manual": "Tiêu cực", "annotation_version": 1}]
+        current["_annotation_version"] = 2
+        incoming = self.confirmed()
+        store, connection = instance(bundle(train=pd.DataFrame([current])))
+        actual = store.replace_confirmed_training(pd.DataFrame([incoming]), confirmation_note=self.note,
+                                                  expected_versions=self.versions([current]))
+        self.assertFalse(actual["archived_snapshot"])
+        self.assertEqual(actual["updated"], 0)
+        self.assertEqual(connection.commits, 1)
+        self.assertFalse(any(q.lstrip().startswith(("INSERT", "UPDATE", "DELETE")) for q, _ in connection.calls))
+
+    def test_replacement_does_not_infer_manual_confirmation_or_accept_duplicate_ids(self):
+        invalid = (self.confirmed(sentiment_source="ai"), self.confirmed(annotation_status="draft_labeled"),
+                   self.confirmed(sentiment_manual="Trung tính"), self.confirmed(platform="mock_example"))
+        for row in invalid:
+            with self.subTest(row=row):
+                store, connection = instance(bundle())
+                with self.assertRaises(ValueError):
+                    store.replace_confirmed_training(pd.DataFrame([row]), confirmation_note=self.note,
+                                                      expected_versions={})
+                self.assertFalse(connection.calls)
+        store, connection = instance(bundle())
+        with self.assertRaisesRegex(ValueError, "trùng"):
+            store.replace_confirmed_training(pd.DataFrame([self.confirmed(), self.confirmed()]),
+                                              confirmation_note=self.note, expected_versions={})
+        self.assertFalse(connection.calls)
+
+    def test_schema_adds_queryable_train_test_views_and_revision_store(self):
+        connection = ScriptedConnection()
+        store = AnnotationStore(connection=connection, initialize=False)
+        with patch.object(SQLServerStore, "ensure_schema"):
+            store.ensure_schema()
+        queries = [q for q, _ in connection.calls]
+        self.assertTrue(any("CREATE TABLE dbo.annotation_dataset_revisions" in q for q in queries))
+        for view, dataset in (("training_data", "train"), ("test_data", "test")):
+            query = next(q for q in queries if f"CREATE VIEW dbo.{view}" in q)
+            self.assertIn("OPENJSON", query)
+            self.assertIn("NVARCHAR(MAX)", query)
+            self.assertIn(f"a.dataset_name = N''{dataset}''", query)
+        self.assertEqual(connection.commits, 1)
 
 
 if __name__ == "__main__":

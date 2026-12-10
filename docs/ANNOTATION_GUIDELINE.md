@@ -41,6 +41,12 @@ Nếu nội dung có thể hiểu nhưng nhóm chưa thống nhất cách gán, 
 
 Các ví dụ trên minh họa quy tắc, không phải dữ liệu được bổ sung tự động vào train hoặc test.
 
+### Làm rõ câu chấp nhận yếu — 09/12/2026
+
+Theo mục Tầng 3 của [hướng dẫn VLSP 2018 chủ đề Khách sạn](https://vlsp.org.vn/sites/default/files/2025-03/Guidelines-SA-Hotel%20%284-3-2018%29.pdf), các cách nói như “tạm được”, “tạm ổn”, “bình thường” có thể biểu thị Trung lập. Không tự coi chúng là một ý tích cực chỉ để tạo Hỗn hợp. Nếu bình luận chỉ có đánh giá trung dung này và không có khen/chê khác, chọn `excluded` vì bộ ba lớp của dự án không chứa Trung lập. Nếu đi cùng lời chê rõ thì gán Tiêu cực, trừ khi có lời khen độc lập khác. “Dùng cũng được/ok” vẫn cần ngữ cảnh; không đồng nhất mọi cách nói có chữ “được”.
+
+Đây là cách áp dụng vào nhiệm vụ cảm xúc toàn bình luận của dự án. SemEval 2016 và VLSP 2018 gán cảm xúc theo khía cạnh, có nhãn Neutral; Hỗn hợp toàn bình luận của dự án không đồng nhất với `conflict` của SemEval hoặc Neutral của VLSP. Nhãn được trợ lý đề xuất/chốt theo ủy quyền phải ghi `assistant_adjudicated`, không ghi nhận thành nhãn người tự gán độc lập. Test có nhãn như vậy phải báo riêng số mẫu hỗ trợ khi chấm điểm.
+
 ## 4. Bảy khía cạnh đang dùng
 
 | Mã | Phạm vi gán nhãn thủ công | Ranh giới cần chú ý |

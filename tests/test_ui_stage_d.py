@@ -24,6 +24,7 @@ frame = pd.DataFrame({
     "comment_text_raw": ["giao hàng chậm", "sản phẩm tốt", "giá bình thường", "giao hàng tốt"],
     "like_count": [7, 0, 0, 0], "is_valid_for_analysis": [True] * 4,
     "filter_status": ["VALID"] * 4,
+    "sentiment_predicted": ["negative", "positive", "mixed", "positive"],
 })
 def browser(rows, columns=None, *, key):
     st.session_state["rendered_ids"] = list(zip(rows.platform, rows.product_id, rows.review_id))
@@ -38,6 +39,7 @@ loader = Mock(return_value=frame)
 loader.clear = Mock()
 with ExitStack() as stack:
     stack.enter_context(patch.object(app, "load_data", loader))
+    stack.enter_context(patch.object(app, "_classify_dashboard_reviews", side_effect=lambda rows: rows.copy()))
     stack.enter_context(patch.object(app, "render_review_browser", side_effect=browser))
     stack.enter_context(patch.object(app, "render_crawler"))
     stack.enter_context(patch.object(app, "render_absa_matrix"))
@@ -73,7 +75,7 @@ class EvidenceNavigationTests(unittest.TestCase):
 
     def test_open_product_from_evidence_then_back_restores_evidence_list(self):
         app = self.app
-        click(app, "overview_stars_open_evidence")
+        click(app, "overview_sentiments_open_evidence")
         self.assertEqual(app.session_state["rendered_ids"], [("tiki", "123", "a")])
         next(button for button in app.button if button.label == "Mở báo cáo từ đánh giá").click().run()
         self.assertFalse(app.exception)
@@ -81,7 +83,7 @@ class EvidenceNavigationTests(unittest.TestCase):
         self.assertEqual(app.session_state["rendered_ids"], [("tiki", "123", "a"), ("tiki", "123", "b")])
         click(app, "back_from_product")
         self.assertEqual(app.radio(key="seller_page").value, "Tất cả đánh giá")
-        self.assertEqual(app.session_state["review_evidence"]["kind"], "rating")
+        self.assertEqual(app.session_state["review_evidence"]["kind"], "sentiment")
         self.assertEqual(app.session_state["rendered_ids"], [("tiki", "123", "a")])
 
     def test_clear_or_manual_navigation_removes_evidence_without_resetting_scope(self):
@@ -92,14 +94,14 @@ class EvidenceNavigationTests(unittest.TestCase):
         self.assertEqual(len(app.session_state["rendered_ids"]), 4)
         self.assertNotIn("review_evidence", app.session_state)
         app.radio(key="seller_page").set_value("Tổng quan").run()
-        click(app, "overview_stars_open_evidence")
+        click(app, "overview_sentiments_open_evidence")
         app.radio(key="seller_page").set_value("Đánh giá cần chú ý").run()
         self.assertFalse(app.exception)
         self.assertNotIn("review_evidence", app.session_state)
 
     def test_collected_product_opens_exact_platform_and_includes_unprepared_rows(self):
         app = self.app
-        click(app, "overview_stars_open_evidence")
+        click(app, "overview_sentiments_open_evidence")
         next(button for button in app.button if button.label == "Mở sản phẩm vừa thu thập giả lập").click().run()
         self.assertFalse(app.exception)
         self.assertEqual(app.radio(key="seller_page").value, "Sản phẩm")

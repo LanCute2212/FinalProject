@@ -1,0 +1,22 @@
+[
+  {
+    "feature": "aspect-page",
+    "status": "passed",
+    "database": "isolated"
+  },
+  {
+    "feature": "aspect-candidates",
+    "status": "passed",
+    "database": "isolated"
+  },
+  {
+    "feature": "aspect-dictionary-add",
+    "status": "passed",
+    "database": "isolated"
+  },
+  {
+    "feature": "aspect-candidate-ignore",
+    "status": "passed",
+    "database": "isolated"
+  }
+]

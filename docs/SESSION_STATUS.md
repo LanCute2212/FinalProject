@@ -1,6 +1,45 @@
 # Trạng thái phiên làm việc
 
-> Cập nhật lần cuối: 2026-12-09. File này dùng để bàn giao trạng thái dự án khi mở chat Codex mới; hãy kiểm tra working tree trước khi chỉnh sửa.
+> Cập nhật lần cuối: 2026-12-10. File này dùng để bàn giao trạng thái dự án khi mở chat Codex mới; hãy kiểm tra working tree trước khi chỉnh sửa.
+
+## Kiểm tra toàn bộ giao diện — 10/12/2026
+
+- Báo cáo và phạm vi kiểm chứng: [FULL_AUDIT.md](ui-audit/2026-12-10-full/FULL_AUDIT.md). Đã thao tác Edge trên 5 trang chính/5 mục quản trị, kiểm tra ghi thật trên SQL riêng, chạy 289 kiểm thử đạt.
+- Dashboard/Thử phân tích/thu thập mới/báo cáo nhận sentiment từ mô hình SQL đã huấn luyện. Sửa biểu đồ toàn số 0, biểu đồ ngành hàng gần 6.000 px, lệch mẫu số và cảnh báo còn dùng từ khóa. Thư mục kết quả kiểm thử tách khỏi artifact cố định.
+- Rút gọn quản trị, bỏ bảng ABSA sentiment từ khóa khỏi trang sản phẩm, giữ mô tả nhận diện khía cạnh là tham khảo. Rà soát train 4.237 mẫu còn khoảng 1,6 giây; kiểm thử ứng viên vừa huấn luyện thay vì tự quay về mô hình SQL cũ.
+- Model và dữ liệu thực giữ nguyên: 4.237 train; 300 test = 283 có nhãn + 17 loại; Accuracy 78,45%, Macro-F1 76,88%. Các thử ghi/huấn luyện dùng DB tạm, đã xóa sau kiểm tra.
+- Thử gọi Tiki thật gặp HTTP 403; website hiển thị rõ nguồn từ chối, không kết luận sản phẩm không có đánh giá. Chưa xác minh thu thập trực tiếp thành công từ các sàn trong phiên này.
+
+## Bộ train/test đã xác nhận trên DB chung — 10/12/2026
+
+- Người dùng xác nhận toàn bộ train/test đã được nhóm rà soát thủ công và yêu cầu lưu DB. Bộ train chính trong `annotation_samples/train` hiện đúng **4.237 mẫu**; nguồn hiện tại `manual`, giữ `before_user_confirmation_*`, nguồn AI ban đầu và xác nhận của người dùng trong payload. Không thay nhãn/câu hoặc fit lại model.
+- Bộ train 273 dòng cũ được lưu nguyên vẹn trong `annotation_dataset_revisions` trước thay thế; kiểm tra phiên bản và khóa tập chặn ghi đè cập nhật đồng thời. Test/reference giữ nguyên. Test hiện **300 = 283 đã gán + 17 loại**.
+- SSMS có **Views → dbo.training_data / dbo.test_data**, đọc trực tiếp từ annotation_samples. Hai bản xuất tên cố định: `data/processed/training_data.csv`, `data/processed/test_data.csv`; CSV cũ đã chuyển TEMP. Bộ nạp/CLI/download đổi sang tên này; khởi tạo hỗ trợ tên cũ nếu cần tương thích máy chưa nâng cấp.
+- Đã lưu cả model, snapshot gốc khớp model, training_data/test_data và kết quả vào `dbo.sentiment_model_bundles`; website ưu tiên SQL, không yêu cầu partner có model local. Model lịch sử giữ nguồn `ai_assisted` đúng lúc học; việc xác nhận thủ công sau này không sửa metadata lịch sử. Màn train đọc nhãn SQL hiện tại; màn test đối chiếu với snapshot cố định của model.
+- Xác minh tải gói từ SQL trên môi trường không có artifact local: 4.237 train, 300 test, hash tất cả tệp/model khớp. UI đọc SQL cả hai màn không lỗi và không thay nhãn khi xem.
+- Đã chuyển 3 thư mục kết quả trung gian, pointer cũ và 2 CSV tên cũ vào `C:/Users/phong/AppData/Local/Temp/confirmed_datasets_20261210_nkpq1qyt/data_archive`: 37 tệp, 13.508.478 byte, kiểm tra SHA-256. Giữ dictionaries/raw/processed và báo cáo lịch sử còn liên kết; xem data/README.md.
+- Partner đã thấy dữ liệu DB qua cùng annotation_samples; để có giao diện SQL model mới cần cập nhật cùng phiên bản mã trên `origin/main`. Đối chiếu commit hiện tại bằng Git trước khi tiếp tục.
+
+## Sửa nguồn train hiển thị trên website — 10/12/2026
+
+- Nguyên nhân màn train vẫn cũ: lần tích hợp trước chỉ nối model 4.237 mẫu vào nhánh kiểm thử; nhánh huấn luyện vẫn gọi bộ nạp manual từ snapshot SQL. Đã thêm lựa chọn nguồn chung cho cả hai màn, mặc định **Bộ CSV đã chọn — nhãn AI hỗ trợ** khi có đủ artifact.
+- Màn huấn luyện đọc đúng `data/processed/evaluation/ai_assisted_20261209_final/training_snapshot.csv` (bản chụp của `reviews_clean_ai_provisional_4237.csv`), hiển thị 4.237 mẫu, phân bố lớp, xem trước, tải xuống và kết quả CV đã lưu. Không phải train lại để xem kết quả.
+- Nút huấn luyện ở nguồn CSV gọi bộ nạp AI có kiểm tra tách test hiện tại, lưu nguồn nhãn `ai_assisted` vào một lần chạy mới. Chỉ đổi lần chạy được chọn sau khi lưu đủ model/snapshot/kết quả; nhánh test theo cùng lần chạy, không quay về model manual. Con trỏ mới khi huấn luyện thành công: `data/processed/evaluation/ai_assisted_current.json`.
+- Nhãn manual trên SQL vẫn là nguồn có thể chọn riêng; không thay nhãn AI thành nhãn manual hoặc trộn hai bộ. Không huấn luyện lại/chọn tham số bằng điểm test trong lượt sửa này.
+- Bỏ nạp/xuất toàn bộ kho reviews SQL ở màn train/test khi dùng nguồn CSV; chỉ nạp tập nhãn dùng chung cần thiết. 5 kiểm thử nguồn dữ liệu/nút train/lưu phiên bản đều đạt; kiểm tra trực tiếp website với SQL xác nhận train 4.237 mẫu và model test cùng nguồn. Bằng chứng: `data/processed/evaluation/ai_assisted_20261209_final/holdout_manual_20261209/website_training_source_20261210.json`.
+- SQL test tại lần kiểm tra này đã đổi so với báo cáo 09/12: **283 mẫu đã gán, 17 loại, 0 chờ**. Không sửa các quyết định mới. Kết quả chấm 284 mẫu cũ được ẩn vì không còn khớp nhãn hiện tại; nút chấm điểm hiện đã bật để chạy lại khi cần.
+
+## Nhập bản test đã sửa lên website — 09/12/2026
+
+- **Trạng thái cuối sau khi người dùng ủy quyền chốt nhãn:** 284 mẫu chấm, 16 excluded, 0 chờ; 280 nhãn người gán + 4 nhãn `assistant_adjudicated` trong tập chấm. Hai câu trung dung được loại, ba câu thiếu nhãn gán Tiêu cực, một dòng Hỗn hợp chỉ dựa vào “tạm được” sửa Tiêu cực. Có lý do, lịch sử, dấu ủy quyền; không xem dự đoán để quyết định nhãn. Không gọi đây là gold hoàn toàn người gán độc lập.
+- Đã chấm mô hình cố định: **Accuracy 79,23%, macro-F1 77,53%**. Phân bố 143 Tiêu cực, 60 Hỗn hợp, 81 Tích cực; F1 từng lớp 81,65% / 61,65% / 89,29%. Website hiển thị kết quả đã lưu. Bản CSV xuất SQL hiện tại đã cập nhật ở `data/processed/manual_labels_test_independent.csv`; bản nguồn Downloads giữ nguyên.
+- Đã tham khảo trang chính thức SemEval 2016, VLSP 2018 và PDF hướng dẫn khách sạn VLSP; bổ sung giải thích câu trung dung vào guideline. Dự án vẫn gán cảm xúc toàn bình luận theo ba lớp riêng, chưa phải dữ liệu benchmark ABSA nguyên bản. Xem [FINAL_TEST_REPORT.md](../data/processed/evaluation/ai_assisted_20261209_final/holdout_manual_20261209/FINAL_TEST_REPORT.md).
+- Các gạch đầu dòng sau ghi nhận lần nhập ban đầu trước khi được ủy quyền chốt nhãn:
+- Đã nhập bản `test_reserved_300 - test_reserved_300.csv (1).csv` vào SQL test với kiểm tra phiên bản, giữ lịch sử và nội dung đã giữ riêng: **300 mẫu = 281 nhãn tay + 14 excluded + 5 needs_review**. Các ID thiếu nhãn tay: 16329068, 12249844, 3481924, 18823218, 19469013. Không lấy cột AI/cột sentiment phụ làm gold. Giữ nhãn tay khi các cột bất đồng; chuẩn hóa Anh/Việt, human/manual và exclude/excluded trên snapshot.
+- Không trùng sản phẩm/mã/nội dung với 4.237 mẫu train; SQL train/reference và CSV nguồn giữ nguyên. Snapshot SQL trước/sau, test chuẩn hóa, nhãn cần chốt và manifest ở `data/processed/evaluation/ai_assisted_20261209_final/holdout_manual_20261209/`.
+- Thêm `src/modeling/experimental_holdout.py`: xác minh fingerprint train/hash model rồi chỉ predict; chặn score khi test chưa đủ nhãn tay. Đã dự đoán 286 mẫu không excluded, chưa báo Accuracy/F1 chính thức; chưa fit/tune bằng test.
+- Website **Mở công cụ quản trị → Huấn luyện / kiểm thử → Tập kiểm thử** dùng đúng model thử nghiệm AI hỗ trợ 4.237 mẫu, tự hiện dự đoán đã lưu khi còn khớp dữ liệu/mô hình. Cho gán tiếp năm nhãn trên SQL; đủ nhãn thì nút chấm điểm được mở. Mô hình báo cáo vận hành chưa thay.
+- Chi tiết: [REVIEW_AND_IMPORT.md](../data/processed/evaluation/ai_assisted_20261209_final/holdout_manual_20261209/REVIEW_AND_IMPORT.md).
 
 ## Huấn luyện thử bộ 4.237 nhãn AI hỗ trợ — 09/12/2026
 

@@ -33,6 +33,7 @@ def management(*args, **kwargs):
 
 with ExitStack() as stack:
     stack.enter_context(patch.object(app, "load_data", return_value=frame))
+    stack.enter_context(patch.object(app, "_classify_dashboard_reviews", side_effect=lambda data: data))
     for name in ("render_overview_landscape", "render_absa_product", "render_risk_attention", "render_risk_explorer"):
         stack.enter_context(patch.object(app, name, side_effect=capture))
     for name in ("render_overview_category", "render_overview_platform", "render_absa_matrix", "render_risk_alerts"):
@@ -111,7 +112,7 @@ class SellerScopeInteractionTests(unittest.TestCase):
         app_test.checkbox(key="admin_mode").check().run()
         self.assertFalse(app_test.exception)
         self.assertFalse(app_test.get("form"))
-        self.assertTrue(any("Trang quản trị" in item.value for item in app_test.caption))
+        self.assertTrue(app_test.sidebar.checkbox(key="admin_mode").value)
         app_test.radio(key="seller_page").set_value("Đánh giá cần chú ý").run()
         self.assertFalse(app_test.exception)
         self.assertFalse(app_test.checkbox(key="admin_mode").value)

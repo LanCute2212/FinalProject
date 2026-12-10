@@ -6,6 +6,14 @@ Hệ thống phân tích và trực quan hóa cảm xúc khách hàng từ đán
 
 ---
 
+## Dữ liệu train/test đang dùng
+
+Cập nhật 10/12/2026: bộ train **4.237** mẫu đã được nhóm xác nhận thủ công và bộ test **300** mẫu được lưu trên SQL chung. Xem SSMS tại **Views → dbo.training_data / dbo.test_data**; bảng gốc là `dbo.annotation_samples` theo `dataset_name=train/test`. Tên CSV xuất thống nhất: `data/processed/training_data.csv` và `data/processed/test_data.csv`.
+
+Website bản mới tải model/dữ liệu dùng chung từ `dbo.sentiment_model_bundles`; hai máy cần cùng phiên bản mã và cùng DB. Hướng dẫn: [Đồng bộ nhãn](docs/HUONG_DAN_DONG_BO_NHAN.md), [Cấu trúc data](data/README.md).
+
+Kiểm tra giao diện ngày 10/12/2026: [phạm vi chức năng, các lỗi đã sửa và bằng chứng](docs/ui-audit/2026-12-10-full/FULL_AUDIT.md). Dashboard dùng mô hình sentiment đã huấn luyện; bộ kiểm thử tự động hiện có 289 trường hợp đạt.
+
 ## 1. Cấu trúc thư mục
 
 ```

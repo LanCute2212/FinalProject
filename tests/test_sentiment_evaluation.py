@@ -60,13 +60,13 @@ class SentimentEvaluationTests(unittest.TestCase):
     def test_project_labels_are_audited_before_training(self):
         root = Path(__file__).resolve().parents[1]
         data, issues, summary = load_audited_training_data(
-            root / "data/processed/manual_labels.csv",
-            processed_path=root / "data/processed/reviews_processed.csv",
-            reference_path=root / "data/processed/manual_labels_test.csv",
+            root / "data/processed/training_data.csv",
+            holdout_path=root / "data/processed/test_data.csv",
         )
         self.assertGreaterEqual(len(data), 3)
-        self.assertEqual(set(data["label"].unique()), {"negative", "positive"})
-        self.assertNotIn("mixed", set(data["label"]))
+        self.assertEqual(len(data), 4237)
+        self.assertEqual(set(data["label"].unique()), {"negative", "mixed", "positive"})
+        self.assertTrue(data["sentiment_source"].eq("manual").all())
         self.assertFalse(summary["independent_test_available"])
         self.assertIn("training_dataset_fingerprint", summary)
         self.assertGreaterEqual(len(issues), 0)
