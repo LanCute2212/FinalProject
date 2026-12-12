@@ -1,0 +1,12 @@
+{
+  "passed": [
+    "Header title, description, action and attribute escaping",
+    "KPI escaping, class whitelist and ignored icon argument",
+    "Context KPI notes neutral; signed changes retain semantic tone",
+    "Alert level, title and message escaping",
+    "Empty-state escaping and ignored icon argument",
+    "Executive-summary category, platform, aspect escaping with deliberate emphasis retained",
+    "Executive-summary single-platform escaping"
+  ],
+  "count": 7
+}

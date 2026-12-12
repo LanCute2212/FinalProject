@@ -1,0 +1,15 @@
+{
+  "source_labels": "C:\\Users\\phong\\AppData\\Local\\Temp\\customer_voice_annotations_ylbygj_s\\training_data.csv",
+  "training_samples": 4237,
+  "class_distribution": {
+    "negative": 617,
+    "mixed": 580,
+    "positive": 3040
+  },
+  "audit_issue_rows": 0,
+  "training_dataset_fingerprint": "57adbf521f244f93dd880e2e79607c58a3099c7ff4d8a38807dda52d1a80baba",
+  "independent_test_available": false,
+  "legacy_reference_is_independent_test": false,
+  "label_source": "manual",
+  "manual_review_scope": "user_confirmed"
+}

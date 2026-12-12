@@ -1,0 +1,443 @@
+diff --git a/app.py b/app.py
+--- a/app.py
++++ b/app.py
+@@ -1350,36 +1350,48 @@
+ 
+ def render_risk_explorer(view: pd.DataFrame, *, show_header: bool = True) -> None:
+     from ui.presentation import display_review_table, format_number, review_csv_bytes, status_label_vn
++    from ui.review_workflow import review_browser_layout, review_browser_layout_targets
+ 
+     if show_header:
+         render_page_header(
+             title="Tất cả đánh giá",
+             description="Tìm nhận xét theo nội dung, chọn cách sắp xếp và tải đúng danh sách đang xem.",
+         )
+-    col_search, col_sort = st.columns([3, 1])
+-    with col_search:
+-        search = st.text_input("Tìm trong nhận xét:", placeholder="Ví dụ: giao hàng chậm, chất lượng kém...", key="risk_review_search")
+-    with col_sort:
+-        sort_by = searchable_selectbox(
+-            "Sắp xếp theo:",
+-            ["Mới nhất", "Nhiều lượt thích nhất", "Ít sao nhất", "Nhiều sao nhất"],
+-            key="risk_review_sort",
+-        )
+-        if sort_by is None:
+-            return
+-
++    # Widget values are cleaned when leaving this page. Keep a separate UI
++    # snapshot so returning from a product restores the same reading context.
++    saved_controls = st.session_state.get("all_reviews_explorer_view", {})
++    for widget_key in ("risk_review_search", "risk_review_sort_selection", "risk_review_statuses"):
++        if widget_key not in st.session_state and widget_key in saved_controls:
++            st.session_state[widget_key] = saved_controls[widget_key]
+     status_options = sorted(view["filter_status"].dropna().astype(str).unique()) if "filter_status" in view else []
+     if "risk_review_statuses" in st.session_state:
+         st.session_state["risk_review_statuses"] = [
+             value for value in st.session_state["risk_review_statuses"] if value in status_options
+         ]
+-    statuses = st.multiselect(
+-        "Trạng thái đánh giá:",
+-        status_options,
+-        key="risk_review_statuses",
+-        format_func=status_label_vn,
+-        placeholder="Tất cả trạng thái",
+-    )
++    toolbar = review_browser_layout_targets().get("toolbar")
++    if toolbar is None:
++        toolbar = st.container(key="all_reviews_toolbar")
++    with toolbar:
++        with st.container(key="all_reviews_search_controls"):
++            col_search, col_sort = st.columns([2.5, 1], vertical_alignment="bottom")
++            search = col_search.text_input(
++                "Tìm trong nhận xét", placeholder="Nhập nội dung cần tìm…", key="risk_review_search",
++            )
++            sort_by = searchable_selectbox(
++                "Sắp xếp theo", ["Mới nhất", "Nhiều lượt thích nhất", "Ít sao nhất", "Nhiều sao nhất"],
++                key="risk_review_sort", container=col_sort,
++            )
++        with st.container(key="all_reviews_filter_controls"):
++            quality_target, followup_target, size_target = st.columns([1.4, 1.2, 0.8], vertical_alignment="bottom")
++            statuses = quality_target.multiselect(
++                "Chất lượng dữ liệu", status_options, key="risk_review_statuses",
++                format_func=status_label_vn, placeholder="Tất cả chất lượng",
++            )
++    st.session_state["all_reviews_explorer_view"] = {
++        "risk_review_search": search,
++        "risk_review_sort_selection": sort_by,
++        "risk_review_statuses": list(statuses),
++    }
+     table = view.copy(deep=True)
+     if "comment_text_raw" not in table:
+         table["comment_text_raw"] = table.get("comment_text", pd.Series("", index=table.index))
+@@ -1426,15 +1438,17 @@
+     st.caption(f"Tìm thấy **{format_number(len(table))}** đánh giá phù hợp")
+     if table.empty:
+         st.info("Không tìm thấy nhận xét phù hợp. Hãy đổi từ khóa hoặc bỏ bớt điều kiện lọc.")
+-    visible_reviews = render_review_browser(table, visible_columns, key="all_reviews")
++    with review_browser_layout(followup=followup_target, size=size_target, empty_notice_rendered=table.empty):
++        visible_reviews = render_review_browser(table, visible_columns, key="all_reviews")
+     if not visible_reviews.empty:
+-        st.download_button(
+-            "Tải danh sách đang xem",
+-            review_csv_bytes(visible_reviews[visible_columns]),
+-            "ket_qua_tra_cuu_danh_gia.csv",
+-            "text/csv",
+-            help="Tệp bảng tính (.csv) chứa đúng các đánh giá phù hợp với bộ lọc và từ khóa hiện tại.",
+-        )
++        with st.container(key="all_reviews_export"):
++            st.download_button(
++                "Tải danh sách đang xem",
++                review_csv_bytes(visible_reviews[visible_columns]),
++                "ket_qua_tra_cuu_danh_gia.csv",
++                "text/csv",
++                help="Tệp bảng tính (.csv) chứa đúng các đánh giá phù hợp với bộ lọc và từ khóa hiện tại.",
++            )
+ 
+ 
+ # ==========================================
+@@ -2888,6 +2902,7 @@
+         st.info("Chưa có đánh giá thực tế để lập báo cáo. Hãy thêm đánh giá để bắt đầu.")
+         st.button("Thêm đánh giá", type="primary", on_click=open_seller_page, args=("Thêm đánh giá",))
+         return
++    all_reviews_controls = None
+     if nav_page == "Tổng quan":
+         with st.container(key="overview_toolbar"):
+             heading, controls = st.columns([1, 1.55], vertical_alignment="center")
+@@ -2895,6 +2910,12 @@
+                 render_page_header(*titles[nav_page])
+             with controls:
+                 view, applied = render_review_filters(df)
++    elif nav_page == "Tất cả đánh giá":
++        # Populate local controls later, inside the same panel as scope chips.
++        # Keep the existing filtering, evidence and model order unchanged.
++        with st.container(key="all_reviews_toolbar"):
++            all_reviews_controls = st.container(key="all_reviews_local_controls")
++            view, applied = render_review_filters(df)
+     else:
+         view, applied = render_review_filters(df)
+     if nav_page == "Tất cả đánh giá" and st.session_state.get("review_evidence"):
+@@ -2939,7 +2960,10 @@
+         render_risk_alerts(view, aspects)
+         render_risk_attention(view, aspects, show_header=False)
+     elif nav_page == "Tất cả đánh giá":
+-        render_risk_explorer(view, show_header=False)
++        from ui.review_workflow import review_browser_layout
++
++        with review_browser_layout(toolbar=all_reviews_controls):
++            render_risk_explorer(view, show_header=False)
+ 
+ if __name__ == "__main__":
+     main()
+diff --git a/ui/style.css b/ui/style.css
+--- a/ui/style.css
++++ b/ui/style.css
+@@ -838,6 +838,106 @@
+   .st-key-attention_review_drawer [data-testid="stText"] { font-size: 0.875rem; }
+ }
+ 
++/* All reviews combines scope, search and list controls in one workspace. */
++.st-key-all_reviews_toolbar {
++  gap: 0.85rem;
++  padding: 1.15rem 1.25rem;
++  border: 1px solid #c9d9f1;
++  border-top: 3px solid #7197e6;
++  border-radius: 14px;
++  background: linear-gradient(115deg, #ffffff 0%, #f6f9ff 100%);
++  box-shadow: var(--shadow-card);
++}
++.st-key-all_reviews_toolbar .st-key-filter_actions { gap: 0.45rem; padding: 0; }
++.st-key-all_reviews_toolbar .st-key-filter_actions button { min-height: 2.4rem; padding: 0.45rem 0.7rem; }
++.st-key-all_reviews_toolbar .st-key-filter_actions button p { font-size: 0.8125rem; }
++.st-key-all_reviews_toolbar .st-key-review_scope_summary { margin-top: -0.2rem; }
++.st-key-all_reviews_toolbar .scope-chip { border-color: #c4d5f0; background: #eaf1fd; color: #365786; }
++.st-key-all_reviews_toolbar [data-testid="stWidgetLabel"] p { color: #415775; font-size: 0.8125rem; font-weight: 550; }
++.st-key-all_reviews_toolbar :is([data-testid="stTextInput"], [data-testid="stSelectbox"], [data-testid="stMultiSelect"]) { min-width: 0; }
++.st-key-all_reviews_toolbar [data-testid="stTextInputRootElement"],
++.st-key-all_reviews_toolbar [data-testid="stMultiSelect"] .react-aria-ComboBox > [role="group"] {
++  min-height: 2.6rem;
++  border: 1px solid #b8c9e1;
++  border-radius: 9px;
++  background: #ffffff;
++}
++.st-key-all_reviews_toolbar [data-testid="stTextInputRootElement"]:focus-within,
++.st-key-all_reviews_toolbar [data-testid="stMultiSelect"] .react-aria-ComboBox > [role="group"]:focus-within { border-color: #2454d6; }
++.st-key-all_reviews_toolbar [data-testid="stMultiSelect"] [data-baseweb="tag"] { border: 1px solid #bdcdf6; border-radius: 6px; }
++:is(.st-key-all_reviews_search_controls, .st-key-all_reviews_filter_controls) { gap: 0; }
++:is(.st-key-all_reviews_search_controls, .st-key-all_reviews_filter_controls) > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { align-items: end; gap: 0.85rem; }
++.st-key-all_reviews_controls { padding: 0.85rem 1rem; border: 1px solid #d3e0f4; border-radius: 12px; background: #f4f7fd; }
++.st-key-all_reviews_controls [data-testid="stHorizontalBlock"] { align-items: end; }
++.st-key-all_reviews_show_table [data-testid="stCheckbox"] p { color: #415775; font-size: 0.8125rem; }
++[data-testid="stVerticalBlock"][class*="st-key-all_reviews_card_"] {
++  gap: 0.6rem;
++  padding: 1.05rem 1.25rem;
++  border: 1px solid #cfddf3;
++  border-left: 3px solid #93ade5;
++  border-radius: 14px;
++  background: #ffffff;
++  box-shadow: var(--shadow-card);
++}
++[data-testid="stVerticalBlock"][class*="st-key-all_reviews_card_"]:hover { border-color: #a8bfe9; box-shadow: var(--shadow-card-hover); }
++[data-testid="stVerticalBlock"][class*="st-key-all_reviews_card_"] [data-testid="stButton"] button {
++  min-height: 2.4rem;
++  margin-top: 0.15rem;
++  color: #2346a0;
++  border-color: #bdcdf6;
++  background: #f4f7ff;
++}
++.st-key-all_reviews_pagination {
++  flex-wrap: wrap;
++  align-items: center;
++  justify-content: center;
++  gap: 0.4rem;
++  padding: 0.9rem 0.5rem;
++  border-top: 1px solid #ccd9ed;
++}
++.st-key-all_reviews_pagination [data-testid="stElementContainer"] { width: auto; flex: 0 0 auto; }
++.st-key-all_reviews_pagination [data-testid="stButton"] { width: auto; }
++.st-key-all_reviews_pagination [data-testid="stButton"] button {
++  min-width: 2.6rem;
++  min-height: 2.6rem;
++  padding: 0.4rem 0.65rem;
++  border-radius: 8px;
++  font-variant-numeric: tabular-nums;
++}
++.st-key-all_reviews_pagination [data-testid="stButton"] button p { font-size: 0.8125rem; line-height: 1.4; }
++.st-key-all_reviews_pagination [data-testid="stTooltipIcon"] button::after { content: none; }
++.st-key-all_reviews_export [data-testid="stTooltipIcon"] button::after { content: none; }
++.st-key-all_reviews_pagination button[kind="primary"]:disabled { opacity: 1; }
++.st-key-all_reviews_pagination [data-testid="stCaptionContainer"] p { min-width: 0.8rem; margin: 0; text-align: center; }
++.st-key-all_reviews_pagination :is(.st-key-all_reviews_previous, .st-key-all_reviews_next) button { min-width: 3.5rem; }
++[data-testid="stDialog"]:has(.st-key-all_reviews_review_drawer) { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
++.st-key-all_reviews_review_drawer { min-width: 0; color: #334766; }
++.st-key-all_reviews_review_drawer [data-testid="stText"] { white-space: pre-wrap; overflow-wrap: anywhere; color: #263d5c; font-family: inherit; font-size: 0.9375rem; line-height: 1.75; }
++.st-key-all_reviews_review_drawer [data-testid="stForm"] { border-color: #cfddf3; background: #f8faff; border-radius: 12px; }
++.st-key-all_reviews_review_drawer [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
++.st-key-all_reviews_review_drawer [data-testid="stButton"] button { max-width: 100%; }
++
++@media (max-width: 1100px) {
++  .st-key-all_reviews_filter_controls > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  .st-key-all_reviews_filter_controls > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { width: 100% !important; min-width: 0 !important; }
++  .st-key-all_reviews_filter_controls > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:first-child { grid-column: 1 / -1; }
++}
++@media (max-width: 640px) {
++  .st-key-all_reviews_toolbar { padding: 0.9rem; gap: 0.75rem; }
++  :is(.st-key-all_reviews_search_controls, .st-key-all_reviews_filter_controls, .st-key-all_reviews_controls) > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { display: flex; flex-direction: column; align-items: stretch; gap: 0.75rem; }
++  :is(.st-key-all_reviews_search_controls, .st-key-all_reviews_filter_controls, .st-key-all_reviews_controls) > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { width: 100% !important; flex: 1 1 100% !important; }
++  [data-testid="stVerticalBlock"][class*="st-key-all_reviews_card_"] { padding: 0.9rem 1rem; }
++  [data-testid="stVerticalBlock"][class*="st-key-all_reviews_card_"] > [data-testid="stElementContainer"]:has(> [data-testid="stButton"]),
++  [data-testid="stVerticalBlock"][class*="st-key-all_reviews_card_"] [data-testid="stButton"] { width: 100%; }
++  [data-testid="stVerticalBlock"][class*="st-key-all_reviews_card_"] [data-testid="stButton"] button { width: 100%; }
++  .st-key-all_reviews_pagination { gap: 0.25rem; padding: 0.8rem 0; }
++  .st-key-all_reviews_pagination [data-testid="stButton"] button { min-width: 2.1rem; min-height: 2.75rem; padding: 0.35rem; }
++  .st-key-all_reviews_pagination [data-testid="stButton"] button p { font-size: 0.75rem; }
++  .st-key-all_reviews_pagination :is(.st-key-all_reviews_previous, .st-key-all_reviews_next) button { min-width: 2.9rem; }
++  .st-key-all_reviews_pagination [data-testid="stCaptionContainer"] p { min-width: 0.5rem; font-size: 0.75rem; }
++  .st-key-all_reviews_review_drawer [data-testid="stText"] { font-size: 0.875rem; }
++}
++
+ [data-testid="stDataFrame"] {
+   max-width: 100%;
+   min-width: 0;
+diff --git a/ui/review_workflow.py b/ui/review_workflow.py
+--- a/ui/review_workflow.py
++++ b/ui/review_workflow.py
+@@ -6,6 +6,8 @@
+ 
+ from __future__ import annotations
+ 
++from contextlib import contextmanager
++from contextvars import ContextVar
+ from hashlib import sha1
+ from html import escape
+ import json
+@@ -34,6 +36,26 @@
+ }
+ IDENTITY_COLUMNS = ("platform", "product_id", "review_id")
+ PAGE_SIZES = (25, 50, 100)
++_BROWSER_LAYOUT = ContextVar("review_browser_layout", default=None)
++
++
++@contextmanager
++def review_browser_layout(**targets):
++    """Place native controls in a caller's toolbar without retaining UI objects.
++
++    The context is local to the current render, including nested render helpers;
++    it is always reset, so sessions cannot inherit another session's containers.
++    """
++    token = _BROWSER_LAYOUT.set({**review_browser_layout_targets(), **targets})
++    try:
++        yield
++    finally:
++        _BROWSER_LAYOUT.reset(token)
++
++
++def review_browser_layout_targets():
++    """Return a copy so nested helpers cannot mutate their caller's layout."""
++    return dict(_BROWSER_LAYOUT.get() or {})
+ 
+ 
+ def _text(value: Any) -> str:
+@@ -172,6 +194,35 @@
+ def _change_page(key, delta):
+     st.session_state[f"{key}_page"] += delta
+     _close_detail(key)
++
++
++def _select_page(key, page):
++    st.session_state[f"{key}_page"] = page
++    _close_detail(key)
++
++
++def _render_all_reviews_pagination(key, page, pages):
++    """Keep direct page navigation below the list, including its end points."""
++    with st.container(key="all_reviews_pagination", horizontal=True, gap="small", vertical_alignment="center"):
++        st.button("Trước", key=f"{key}_previous", disabled=page <= 1, on_click=_change_page, args=(key, -1))
++        numbers = sorted({1, pages, *range(max(1, page - 1), min(pages, page + 1) + 1)})
++        previous = 0
++        for number in numbers:
++            if previous and number > previous + 1:
++                st.caption("…")
++            st.button(
++                format_number(number), key=f"{key}_page_{number}",
++                type="primary" if number == page else "secondary",
++                disabled=number == page, on_click=_select_page, args=(key, number),
++                help=f"Trang {format_number(number)}" + (" đang xem" if number == page else ""),
++            )
++            previous = number
++        st.button("Sau", key=f"{key}_next", disabled=page >= pages, on_click=_change_page, args=(key, 1))
++    with st.expander("Đi đến trang cụ thể", expanded=False):
++        st.number_input(
++            "Trang", min_value=1, max_value=pages, step=1, key=f"{key}_page",
++            on_change=_close_detail, args=(key,),
++        )
+ 
+ 
+ def _restore_view(key):
+@@ -339,6 +390,18 @@
+     _close_detail("attention_reviews")
+ 
+ 
++def _dismiss_all_reviews_drawer():
++    _close_detail("all_reviews")
++
++
++@st.dialog("Đọc và theo dõi đánh giá", position="right", width="medium", on_dismiss=_dismiss_all_reviews_drawer)
++def _render_all_reviews_drawer(row, key, factory, sql_server, database_name, on_open_product, origin_page):
++    if not st.session_state.get(f"{key}_selected_review") or st.session_state.get("seller_page") != origin_page:
++        st.rerun()
++    with st.container(key="all_reviews_review_drawer"):
++        _render_review_detail(row, key, factory, sql_server, database_name, on_open_product)
++
++
+ @st.dialog("Đọc và theo dõi đánh giá", position="right", width="medium", on_dismiss=_dismiss_attention_drawer)
+ def _render_attention_drawer(row, key, factory, sql_server, database_name, on_open_product, origin_page):
+     # Dialog widgets rerun only this function. Closing or opening a product must
+@@ -408,11 +471,21 @@
+     save_notice = st.session_state.pop(f"{key}_save_notice", None)
+     if save_notice:
+         st.success(save_notice)
+-    if frame.empty:
++    if frame.empty and key != "all_reviews":
+         st.info("Không có đánh giá trong danh sách này.")
+         return frame.copy()
+     followup_target = size_target = st
+     show_table = True
++    if key == "all_reviews":
++        _restore_view(key)
++        targets = review_browser_layout_targets()
++        if "followup" in targets and "size" in targets:
++            followup_target, size_target = targets["followup"], targets["size"]
++            table_target = targets.get("table", st)
++        else:
++            with st.container(key="all_reviews_controls"):
++                followup_target, size_target, table_target = st.columns([1.4, 1, 0.8], vertical_alignment="bottom")
++        show_table = table_target.checkbox("Xem dạng bảng", key=f"{key}_show_table")
+     if key == "attention_reviews":
+         _restore_view(key)
+         with st.container(key="attention_reviews_controls"):
+@@ -456,12 +529,12 @@
+     if not states_ready:
+         st.session_state[filter_key] = ""
+     followup_filter = followup_target.selectbox(
+-        "Lọc tình trạng xử lý", ["", *FOLLOWUP_LABELS], key=filter_key,
++        "Trạng thái theo dõi" if key == "all_reviews" else "Lọc tình trạng xử lý", ["", *FOLLOWUP_LABELS], key=filter_key,
+         format_func=lambda value: FOLLOWUP_LABELS.get(value, "Tất cả tình trạng"), disabled=not states_ready,
+     )
+     if followup_filter:
+         listing = listing.loc[listing["followup_status"].eq(followup_filter)].copy()
+-    size = size_target.selectbox("Số đánh giá mỗi trang", PAGE_SIZES, key=f"{key}_page_size")
++    size = size_target.selectbox("Số dòng / trang" if key == "all_reviews" else "Số đánh giá mỗi trang", PAGE_SIZES, key=f"{key}_page_size")
+     signature = (review_scope_fingerprint(listing), size, followup_filter)
+     if st.session_state.get(f"{key}_scope") != signature:
+         st.session_state[f"{key}_scope"] = signature
+@@ -469,13 +542,15 @@
+         _close_detail(key)
+     page, pages, start, stop = page_bounds(len(listing), st.session_state.get(f"{key}_page", 1), size)
+     st.session_state[f"{key}_page"] = page
+-    controls = st.columns([1, 1, 1])
+-    controls[0].button("Trang trước", key=f"{key}_previous", disabled=page <= 1, on_click=_change_page, args=(key, -1))
+-    controls[1].number_input("Trang", min_value=1, max_value=pages, step=1, key=f"{key}_page")
+-    controls[2].button("Trang sau", key=f"{key}_next", disabled=page >= pages, on_click=_change_page, args=(key, 1))
++    if key != "all_reviews":
++        controls = st.columns([1, 1, 1])
++        controls[0].button("Trang trước", key=f"{key}_previous", disabled=page <= 1, on_click=_change_page, args=(key, -1))
++        controls[1].number_input("Trang", min_value=1, max_value=pages, step=1, key=f"{key}_page")
++        controls[2].button("Trang sau", key=f"{key}_next", disabled=page >= pages, on_click=_change_page, args=(key, 1))
+     st.caption(f"Hiển thị {format_number(start + 1 if len(listing) else 0)}–{format_number(stop)} / {format_number(len(listing))} đánh giá · Trang {format_number(page)}/{format_number(pages)}.")
+     if listing.empty:
+-        st.info("Không có đánh giá ở tình trạng này. Hãy chọn Tất cả tình trạng để xem lại.")
++        if not (key == "all_reviews" and review_browser_layout_targets().get("empty_notice_rendered")):
++            st.info("Không tìm thấy nhận xét phù hợp. Hãy đổi từ khóa hoặc bỏ bớt điều kiện lọc." if frame.empty else "Không có đánh giá ở tình trạng này. Hãy chọn Tất cả tình trạng để xem lại.")
+         _remember_view(key)
+         return listing.copy()
+     current = listing.iloc[start:stop].copy()
+@@ -483,12 +558,24 @@
+         columns = ["created_at", "platform", "product_name", "reviewer_name", "rating", "like_count", "comment_text_raw", "comment_text"]
+     if show_table:
+         visible = current.loc[:, [column for column in columns if column in current]].copy()
+-        if key == "attention_reviews":
++        if key in ("attention_reviews", "all_reviews"):
+             # Keep the original text in the first visible table column.
+             text_column = next((column for column in ("comment_text_raw", "comment_text") if column in visible), None)
+             if text_column:
+                 visible = visible[[text_column, *[column for column in visible if column != text_column]]]
+-        visible["Tình trạng xử lý"] = current["followup_status"].map(FOLLOWUP_LABELS).fillna("Chưa nạp được")
++        if key == "all_reviews":
++            if "platform" in visible:
++                visible["platform"] = visible["platform"].map(lambda value: _text(value).capitalize())
++            if "product_name" in visible or "category" in visible:
++                product_index = min(visible.columns.get_loc(column) for column in ("product_name", "category") if column in visible)
++                combined = ["\n".join(filter(None, [_text(row.get("product_name")), _text(row.get("category"))])) for row in current.to_dict("records")]
++                visible = visible.drop(columns=[column for column in ("product_name", "category") if column in visible])
++                visible.insert(product_index, "Sản phẩm / Ngành hàng", combined)
++            if "filter_status" in visible:
++                visible = visible.rename(columns={"filter_status": "Chất lượng dữ liệu"})
++                from ui.presentation import status_label_vn
++                visible["Chất lượng dữ liệu"] = visible["Chất lượng dữ liệu"].map(status_label_vn)
++        visible["Trạng thái theo dõi" if key == "all_reviews" else "Tình trạng xử lý"] = current["followup_status"].map(FOLLOWUP_LABELS).fillna("Chưa nạp được")
+         table = review_table_data(visible)
+         st.dataframe(review_table_style(table), column_config=review_table_columns(table), hide_index=True, row_height=48, width="stretch", key=f"{key}_table")
+     options = {}
+@@ -502,7 +589,7 @@
+     if st.session_state.get(selected_key, "") not in options:
+         st.session_state[selected_key] = ""
+     selector_target = st
+-    if key == "attention_reviews":
++    if key in ("attention_reviews", "all_reviews"):
+         if not show_table:
+             for choice, row in options.items():
+                 card_key = f"{key}_card_{sha1(choice.encode('utf-8')).hexdigest()[:16]}"
+@@ -514,9 +601,13 @@
+         "Chọn đánh giá để đọc đầy đủ và theo dõi", ["", *options], key=selected_key,
+         format_func=lambda value: labels.get(value, "Chọn một đánh giá trong trang này"),
+     )
++    if key == "all_reviews":
++        _render_all_reviews_pagination(key, page, pages)
+     _remember_view(key)
+     if selected and key == "attention_reviews":
+         _render_attention_drawer(options[selected], key, factory, sql_server, database_name, on_open_product, st.session_state.get("seller_page"))
++    elif selected and key == "all_reviews":
++        _render_all_reviews_drawer(options[selected], key, factory, sql_server, database_name, on_open_product, st.session_state.get("seller_page"))
+     elif selected:
+         with st.container(border=True):
+             _render_review_detail(options[selected], key, factory, sql_server, database_name, on_open_product)

@@ -1,0 +1,336 @@
+diff --git a/app.py b/app.py
+--- a/app.py
++++ b/app.py
+@@ -644,6 +644,10 @@
+     except Exception:
+         attention_counts = None
+         report_summary = {}
++        report_details = pd.DataFrame()
++
++    if attention_counts is not None:
++        render_dynamic_executive_summary(view, valid, report_summary, report_details)
+ 
+     with st.container(key="metrics_overview"):
+         cols = st.columns(4)
+@@ -654,19 +658,15 @@
+         render_kpi("Điểm đánh giá trung bình", f"{format_number(avg_rating, 2)} / 5", delta="Trung bình số sao", delta_type=delta_type, tooltip="Trung bình số sao của các đánh giá đang xem")
+     with cols[2]:
+         delta_type = "bad" if neg_pct >= 10 else "good"
+-        render_kpi("Có ý tiêu cực", format_number(negative), delta=f"{format_number(neg_pct, 1)}% đã dự đoán", delta_type=delta_type, tooltip="Mô hình dự đoán Tiêu cực hoặc Hỗn hợp từ nội dung")
++        render_kpi("Có ý tiêu cực", format_number(negative), delta=f"Tiêu cực + Hỗn hợp · {format_number(neg_pct, 1)}% trong nhóm đã dự đoán", delta_type=delta_type, tooltip="Số đánh giá hợp lệ được dự đoán Tiêu cực hoặc Hỗn hợp. Tỷ lệ tính trên các đánh giá có kết quả cảm xúc.")
+     with cols[3]:
+         attention_count = attention_counts["count"] if attention_counts is not None else None
+-        render_kpi("Đánh giá nên xem trước", format_number(attention_count) if attention_count is not None else "Chưa xác định", delta="Mỗi đánh giá chỉ tính một lần" if attention_counts is not None else "Chưa tạo được kết quả", delta_type="bad" if attention_count else "neutral", tooltip="Cảm xúc Tiêu cực, Hỗn hợp hoặc có số sao khác cảm xúc dự đoán")
+-    if attention_counts is not None and attention_counts["mismatch_count"]:
+-        st.caption(f"{format_number(attention_counts['mismatch_count'])} đánh giá có số sao khác cảm xúc dự đoán · {format_number(attention_counts['overlap_count'])} đồng thời có ý tiêu cực.")
+-    if predicted_count < len(valid):
+-        st.caption(f"Đã dự đoán {format_number(predicted_count)}/{format_number(len(valid))} đánh giá hợp lệ; {format_number(len(valid) - predicted_count)} chưa đủ vốn từ. Tỷ lệ cảm xúc tính trên phần đã dự đoán.")
++        render_kpi("Đánh giá nên xem trước", format_number(attention_count) if attention_count is not None else "Chưa xác định", delta="Có ý tiêu cực hoặc số sao khác nội dung" if attention_counts is not None else "Chưa tạo được kết quả", delta_type="bad" if attention_count else "neutral", tooltip="Danh sách hợp nhất Tiêu cực, Hỗn hợp và số sao khác nội dung; loại trùng theo từng đánh giá. Vì có thêm điều kiện hợp lệ và nhận diện đánh giá, số này không phải phép cộng các KPI.")
+ 
+     with st.container(key="charts_overview"):
+         c1, c2 = st.columns(2)
+     with c1:
+-        fig_sent = charts.chart_sentiment_distribution(sentiment_summary(valid), height=360)
++        fig_sent = charts.chart_sentiment_donut(sentiment_summary(valid), height=360)
+         charts.render_chart_card(
+             "Cảm xúc từ nội dung", "Dự đoán của mô hình đã huấn luyện; số sao được hiển thị riêng.", fig_sent,
+             actions=lambda: render_evidence_actions(valid, aspects, key="overview_sentiments", kind="sentiment", options=LABEL_NAMES),
+@@ -686,7 +686,7 @@
+         else:
+             render_empty_state("Chưa có số liệu về nội dung", "Chưa tổng hợp được các chủ đề được nhắc trong phạm vi này.")
+ 
+-    with st.expander("Xu hướng theo thời gian"):
++    with st.container(key="overview_monthly_trend"):
+         trend = valid.dropna(subset=["created_at"]).copy() if "created_at" in valid else pd.DataFrame()
+         if not trend.empty:
+             trend["sentiment"] = trend.get("sentiment_predicted", pd.Series("", index=trend.index)).map(LABEL_NAMES)
+@@ -696,11 +696,14 @@
+                 index="tháng", columns="sentiment", values="review_id",
+                 aggfunc="count", fill_value=0,
+             ).reindex(columns=list(LABEL_NAMES.values()), fill_value=0)
+-            fig_trend = charts.chart_sentiment_trend(chart_data)
+-            charts.render_chart_card(
+-                "Cảm xúc theo thời gian", "Cảm xúc mô hình dự đoán qua các tháng.", fig_trend,
+-                actions=lambda: render_evidence_actions(valid, aspects, key="overview_months", kind="month", options={month: criterion_label("month", month) for month in chart_data.index}),
+-            )
++            if not chart_data.empty:
++                fig_trend = charts.chart_sentiment_trend(chart_data)
++                charts.render_chart_card(
++                    "Cảm xúc theo thời gian", "Theo tháng đánh giá; chỉ tính phản hồi có ngày và kết quả cảm xúc.", fig_trend,
++                    actions=lambda: render_evidence_actions(valid, aspects, key="overview_months", kind="month", options={month: criterion_label("month", month) for month in chart_data.index}),
++                )
++            else:
++                render_empty_state("Chưa có xu hướng cảm xúc", "Các đánh giá có ngày trong phạm vi này chưa có kết quả cảm xúc.")
+         else:
+             st.info("Chưa có ngày đánh giá để thể hiện xu hướng theo thời gian.")
+ 
+@@ -709,20 +712,24 @@
+         status_counts = view.get("filter_status", pd.Series(["VALID"] * len(view))).value_counts()
+         status_counts.index = [status_label_vn(value) for value in status_counts.index]
+         status_counts = status_counts.groupby(level=0).sum()
+-        fig_health = charts.chart_data_health(status_counts)
+-        charts.render_chart_card(
+-            "Trạng thái đánh giá đang xem", "Chỉ tính trong phạm vi bộ lọc hiện tại.", fig_health,
+-            actions=lambda: render_evidence_actions(view, aspects, key="overview_status", kind="status", options={str(status): str(status) for status in status_counts.index}),
+-        )
++        if len(status_counts) > 1 or int(status_counts.sum()) != len(view):
++            fig_health = charts.chart_data_health(status_counts)
++            charts.render_chart_card(
++                "Trạng thái đánh giá đang xem", "Chỉ tính trong phạm vi bộ lọc hiện tại.", fig_health,
++                actions=lambda: render_evidence_actions(view, aspects, key="overview_status", kind="status", options={str(status): str(status) for status in status_counts.index}),
++            )
++        elif not status_counts.empty:
++            st.caption(f"Toàn bộ {format_number(int(status_counts.iloc[0]))} đánh giá cùng trạng thái: {status_counts.index[0]}.")
++            render_evidence_actions(view, aspects, key="overview_status", kind="status", options={str(status): str(status) for status in status_counts.index})
++        with st.expander("Độ tin cậy mô hình cảm xúc"):
++            st.caption(f"Đã dự đoán {format_number(predicted_count)}/{format_number(len(valid))} đánh giá hợp lệ. Tỷ lệ cảm xúc tính trên phần có kết quả; {format_number(len(valid) - predicted_count)} đánh giá chưa có kết quả.")
++            if attention_counts is not None:
++                st.caption(f"{format_number(attention_counts['mismatch_count'])} đánh giá có số sao khác cảm xúc dự đoán; {format_number(attention_counts['overlap_count'])} đồng thời có ý tiêu cực. Trong danh sách nên xem trước, mỗi đánh giá được tính một lần.")
+ 
+ 
+ def render_overview_category(view: pd.DataFrame, valid: pd.DataFrame) -> None:
+     from ui.presentation import format_number
+ 
+-    render_page_header(
+-        title="Đánh giá theo ngành hàng",
+-        description="So sánh số sao và số lượng đánh giá của từng ngành hàng trong dữ liệu đang xem.",
+-    )
+     if "category" not in valid.columns or valid.empty:
+         render_empty_state("Chưa có thông tin ngành hàng", "Chưa có đánh giá hợp lệ kèm thông tin ngành hàng trong bộ lọc này.")
+         return
+@@ -732,22 +739,6 @@
+     cat_counts = valid["category"].value_counts()
+     top_categories = cat_counts.head(12).index
+ 
+-    c1, c2 = st.columns(2)
+-    with c1:
+-        fig_vol = charts.chart_category_volume(cat_counts.loc[top_categories])
+-        charts.render_chart_card(
+-            "Số đánh giá theo ngành hàng", "12 ngành hàng nhiều đánh giá nhất; bảng dưới chứa đầy đủ.", fig_vol,
+-            actions=lambda: render_evidence_actions(valid, {}, key="category_volume", kind="category_group", options={str(category): str(category) for category in top_categories}),
+-        )
+-    with c2:
+-        cat_rating = valid.groupby("category")["rating"].mean().round(2).reindex(top_categories)
+-        fig_rat = charts.chart_category_rating(cat_rating)
+-        charts.render_chart_card(
+-            "Điểm đánh giá trung bình (1–5 sao)", "Đường 4 sao là mốc tham khảo do nhóm thiết lập.", fig_rat,
+-            actions=lambda: render_evidence_actions(valid, {}, key="category_rating", kind="category_group", options={str(category): str(category) for category in cat_rating.index}),
+-        )
+-
+-    st.markdown("##### Bảng chỉ số chi tiết từng ngành hàng")
+     cat_summary = (
+         valid.groupby("category", dropna=False)
+         .agg(
+@@ -762,26 +753,39 @@
+     )
+     cat_summary["avg_rating"] = cat_summary["avg_rating"].round(2)
+ 
++    def category_actions():
++        volume_col, rating_col = st.columns(2)
++        with volume_col:
++            render_evidence_actions(valid, {}, key="category_volume", kind="category_group", options={str(category): str(category) for category in top_categories})
++        with rating_col:
++            render_evidence_actions(valid, {}, key="category_rating", kind="category_group", options={str(category): str(category) for category in top_categories})
++
++    scatter_data = cat_summary.loc[cat_summary["category"].isin(top_categories)].rename(columns={"low_rating_pct": "negative_rate"})
++    charts.render_chart_card(
++        "Số đánh giá theo ngành hàng",
++        "12 ngành hàng nhiều đánh giá nhất. Chấm càng lớn, tỷ lệ 1–2 sao càng cao; mốc 4 sao để đối chiếu. Bảng dưới chứa đầy đủ.",
++        charts.chart_category_scatter(scatter_data), actions=category_actions,
++    )
++
++    st.markdown("##### Bảng chỉ số chi tiết từng ngành hàng")
++
+     category_display = cat_summary.rename(columns={
+         "category": "Ngành hàng", "total_reviews": "Đánh giá hợp lệ",
+         "avg_rating": "Điểm trung bình", "low_rating": "Đánh giá 1–2 sao",
+         "low_rating_pct": "Tỷ lệ đánh giá 1–2 sao", "total_likes": "Lượt thích",
+     })
+-    for column in ("Đánh giá hợp lệ", "Đánh giá 1–2 sao", "Lượt thích"):
+-        if column in category_display:
+-            category_display[column] = category_display[column].map(format_number)
+-    category_display["Điểm trung bình"] = category_display["Điểm trung bình"].map(lambda value: f"{format_number(value, 2)} / 5")
+-    category_display["Tỷ lệ đánh giá 1–2 sao"] = category_display["Tỷ lệ đánh giá 1–2 sao"].map(lambda value: f"{format_number(value, 1)}%")
+-    st.dataframe(category_display, width="stretch", hide_index=True)
++    formats = {column: format_number for column in ("Đánh giá hợp lệ", "Đánh giá 1–2 sao", "Lượt thích") if column in category_display}
++    formats.update({"Điểm trung bình": lambda value: f"{format_number(value, 2)} / 5", "Tỷ lệ đánh giá 1–2 sao": lambda value: f"{format_number(value, 1)}%"})
++    styled = category_display.style.format(formats).map(
++        lambda value: f"background-color: rgba(36,84,214,{0.04 + float(value) / 100 * 0.16:.3f}); color: #142b4b",
++        subset=["Tỷ lệ đánh giá 1–2 sao"],
++    )
++    st.dataframe(styled, width="stretch", hide_index=True)
+ 
+ 
+ def render_overview_platform(view: pd.DataFrame, valid: pd.DataFrame) -> None:
+     from ui.presentation import format_number
+ 
+-    render_page_header(
+-        title="Đánh giá theo sàn",
+-        description="So sánh các đánh giá đã thu thập theo sàn trong bộ lọc hiện tại.",
+-    )
+     if "platform" not in valid.columns or valid.empty:
+         render_empty_state("Chưa có thông tin sàn", "Chưa có đánh giá hợp lệ kèm thông tin sàn trong bộ lọc này.")
+         return
+@@ -796,7 +800,7 @@
+         )
+     with c2:
+         plat_rating = valid.groupby("platform")["rating"].mean().round(2)
+-        fig_bar = charts.chart_platform_bar(plat_rating)
++        fig_bar = charts.chart_rating_dots(plat_rating)
+         charts.render_chart_card(
+             "Điểm đánh giá trung bình theo sàn", "Trung bình số sao của các đánh giá hợp lệ đang xem", fig_bar,
+             actions=lambda: render_evidence_actions(valid, {}, key="platform_rating", kind="platform", options={str(platform): str(platform).capitalize() for platform in plat_rating.index}),
+@@ -2351,7 +2355,7 @@
+         worst_cat = cat_neg.idxmax()
+         worst_rate = cat_neg.max()
+         category_count = int(valid["category"].eq(worst_cat).sum())
+-        card2_val = f"{format_number(worst_rate, 1)}% chấm 1–2 sao"
++        card2_val = f"{format_number(worst_rate, 1)}% có ý tiêu cực"
+         card2_desc = f"Ngành hàng <b>{escape(str(worst_cat))}</b>, trên {format_number(category_count)} đánh giá hợp lệ; tỷ lệ cao nhất trong mẫu đang xem."
+ 
+     # 3. Sàn hài lòng hơn (Tính toán động từ dữ liệu nền tảng)
+@@ -2373,47 +2377,33 @@
+ 
+     counts = attention_summary(details)
+     card4_val = f"{format_number(counts['count'])} đánh giá"
++    attention_reason = "có ý tiêu cực" if "sentiment_predicted" in details else "chấm 1–2 sao"
+     card4_desc = (
+-        f"Có {format_number(counts['low_rating_count'])} đánh giá 1–2 sao và "
++        f"Có {format_number(counts['low_rating_count'])} đánh giá {attention_reason} và "
+         f"{format_number(counts['mismatch_count'])} dấu hiệu số sao khác nội dung. "
+         f"{format_number(counts['overlap_count'])} đánh giá thuộc cả hai nhóm; mỗi đánh giá chỉ đếm một lần."
+     )
+ 
+-    cols = st.columns(4)
+-    with cols[0]:
++    facts = [
++        ("Nhắc nhiều nhất", card1_val, card1_desc),
++        ("Ý tiêu cực cao nhất theo ngành", card2_val, card2_desc),
++        ("Điểm đánh giá theo sàn", card3_val, card3_desc),
++    ]
++    fact_html = "".join(
++        '<div class="executive-fact">'
++        f'<span>{escape(label)}</span><strong>{escape(str(value))}</strong>'
++        f'<p>{description}</p></div>'
++        for label, value, description in facts
++    )
++    with st.container(key="overview_executive_summary"):
+         st.markdown(
+-            f'<div class="insight-card insight-card-warning">'
+-            f'  <div class="insight-label">Nội dung được nhắc nhiều nhất</div>'
+-            f'  <div class="insight-value">{escape(str(card1_val))}</div>'
+-            f'  <p class="insight-desc">{card1_desc}</p>'
+-            f'</div>',
+-            unsafe_allow_html=True,
+-        )
+-    with cols[1]:
+-        st.markdown(
+-            f'<div class="insight-card insight-card-danger">'
+-            f'  <div class="insight-label">Ngành hàng có tỷ lệ ít sao cao nhất</div>'
+-            f'  <div class="insight-value">{escape(str(card2_val))}</div>'
+-            f'  <p class="insight-desc">{card2_desc}</p>'
+-            f'</div>',
+-            unsafe_allow_html=True,
+-        )
+-    with cols[2]:
+-        st.markdown(
+-            f'<div class="insight-card insight-card-success">'
+-            f'  <div class="insight-label">Điểm đánh giá theo sàn</div>'
+-            f'  <div class="insight-value">{escape(str(card3_val))}</div>'
+-            f'  <p class="insight-desc">{card3_desc}</p>'
+-            f'</div>',
+-            unsafe_allow_html=True,
+-        )
+-    with cols[3]:
+-        st.markdown(
+-            f'<div class="insight-card insight-card-primary">'
+-            f'  <div class="insight-label">Đánh giá nên xem trước</div>'
+-            f'  <div class="insight-value">{escape(str(card4_val))}</div>'
+-            f'  <p class="insight-desc">{card4_desc}</p>'
+-            f'</div>',
++            '<div class="executive-banner">'
++            '<div class="executive-lead"><span class="executive-eyebrow">ĐÁNH GIÁ NÊN XEM TRƯỚC</span>'
++            f'<strong class="executive-value">{escape(card4_val)}</strong>'
++            f'<p>{escape(card4_desc)}</p></div>'
++            f'<div class="executive-context"><div class="executive-facts">{fact_html}</div></div>'
++            '<details class="executive-mobile-context"><summary>Chi tiết kết luận</summary>'
++            f'<div class="executive-facts">{fact_html}</div></details></div>',
+             unsafe_allow_html=True,
+         )
+ 
+@@ -2522,9 +2512,10 @@
+                 )
+                 ratings = st.slider("Số sao", 1, 5, key="scope_ratings")
+                 valid_only = st.checkbox("Chỉ xem đánh giá đủ nội dung phân tích", key="scope_valid_only")
+-            apply_col, reset_col = st.columns(2)
+-            apply = apply_col.form_submit_button("Áp dụng", type="primary", width="stretch")
+-            reset_col.form_submit_button("Đặt lại", on_click=reset_review_scope, width="stretch")
++            with st.container(key="review_filter_submit"):
++                apply_col, reset_col = st.columns(2)
++                apply = apply_col.form_submit_button("Áp dụng", type="primary", width="stretch")
++                reset_col.form_submit_button("Đặt lại", on_click=reset_review_scope, width="stretch")
+     if apply:
+         chosen_dates = tuple(dates) if isinstance(dates, (tuple, list)) else (dates,) if dates else ()
+         chosen_dates = chosen_dates if period == "Chọn khoảng ngày" else ()
+@@ -2541,7 +2532,10 @@
+     applied = st.session_state["review_scope"]
+     view = filter_reviews(frame, applied)
+     scope_parts = [catalog.get(applied.get("product"), "Tất cả sản phẩm")]
+-    scope_parts.append(applied.get("platform", ALL).capitalize() or "Tất cả sàn")
++    platform_text = applied.get("platform", ALL).capitalize() or "Tất cả sàn"
++    if not applied.get("product") or platform_text not in scope_parts[0].split(" · ")[1:]:
++        if not applied.get("product") or applied.get("platform"):
++            scope_parts.append(platform_text)
+     if applied.get("dates"):
+         scope_parts.append(" — ".join(format_date(value) for value in applied["dates"]))
+     else:
+@@ -2553,8 +2547,11 @@
+     scope_parts.append("Đủ nội dung phân tích" if applied.get("valid_only", True) else "Gồm đánh giá chưa đủ nội dung")
+     if applied != default_filters():
+         filter_actions.button("Đặt lại bộ lọc", key="reset_scope_quick", on_click=reset_review_scope)
++    if st.session_state.get("seller_page") == "Tổng quan":
++        filter_actions.button("Xem đánh giá cần chú ý", type="primary", on_click=open_seller_page, args=("Đánh giá cần chú ý",))
+     with st.container(key="review_scope_summary"):
+-        st.caption("Đang áp dụng: " + " · ".join(scope_parts))
++        chips = "".join(f'<span class="scope-chip" title="{escape(str(part), quote=True)}">{escape(str(part))}</span>' for part in scope_parts)
++        st.markdown(f'<div class="scope-chips" aria-label="Bộ lọc đang áp dụng">{chips}</div>', unsafe_allow_html=True)
+     if applied.get("dates"):
+         undated = int(review_dates(frame).isna().sum())
+         if undated:
+@@ -2794,12 +2791,21 @@
+         "Đánh giá cần chú ý": ("Đánh giá cần chú ý", "Phản hồi Tiêu cực, Hỗn hợp hoặc có số sao khác cảm xúc dự đoán."),
+         "Tất cả đánh giá": ("Tất cả đánh giá", "Tìm nhận xét theo nội dung và tải danh sách phù hợp."),
+     }
+-    render_page_header(*titles[nav_page])
++    if nav_page != "Tổng quan" or df.empty:
++        render_page_header(*titles[nav_page])
+     if df.empty:
+         st.info("Chưa có đánh giá thực tế để lập báo cáo. Hãy thêm đánh giá để bắt đầu.")
+         st.button("Thêm đánh giá", type="primary", on_click=open_seller_page, args=("Thêm đánh giá",))
+         return
+-    view, applied = render_review_filters(df)
++    if nav_page == "Tổng quan":
++        with st.container(key="overview_toolbar"):
++            heading, controls = st.columns([1, 1.55], vertical_alignment="center")
++            with heading:
++                render_page_header(*titles[nav_page])
++            with controls:
++                view, applied = render_review_filters(df)
++    else:
++        view, applied = render_review_filters(df)
+     if nav_page == "Tất cả đánh giá" and st.session_state.get("review_evidence"):
+         context = st.session_state["review_evidence"]
+         st.info("Đang đọc đánh giá liên quan · " + str(context["label"]))
+@@ -2824,10 +2830,10 @@
+         st.warning("Chưa tải được mô hình ABSA. Kiểm tra kết nối rồi nhấn Cập nhật dữ liệu.")
+     valid = valid_rows(view)
+     if nav_page == "Tổng quan":
+-        st.button("Xem đánh giá cần chú ý", type="primary", on_click=open_seller_page, args=("Đánh giá cần chú ý",))
+         render_overview_landscape(view, valid, aspects, show_header=False)
+         render_aspect_sentiments(view, key="overview_absa")
+-        with st.expander("So sánh theo ngành hàng và sàn"):
++        with st.container(key="overview_comparisons"):
++            st.markdown("### So sánh trong phạm vi đang xem")
+             category_tab, platform_tab = st.tabs(["Theo ngành hàng", "Theo sàn"])
+             with category_tab:
+                 render_overview_category(view, valid)

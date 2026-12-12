@@ -1,0 +1,11 @@
+{
+  "nativeChartAndKey": true,
+  "legendMatchesStacks": true,
+  "percentScope": true,
+  "countsOnlyWhenToggled": true,
+  "countsUnchanged": true,
+  "modelDetailsCollapsed": true,
+  "aspectFiltersAndPagingRetained": true,
+  "csvKeyRetained": true,
+  "unavailableState": true
+}

@@ -20,16 +20,16 @@ from ui.presentation import format_number
 # HỆ THỐNG MÀU CHUẨN CẢM XÚC & THƯƠNG HIỆU
 # ==============================================================================
 SENTIMENT_COLORS = {
-    "Tích cực": "#10b981",    # Xanh lá ngọc (Emerald 500)
-    "Trung tính": "#64748b",   # Xám Slate (Slate 500)
-    "Chưa rõ cảm xúc": "#64748b",
-    "Hỗn hợp": "#f59e0b",     # Vàng cam (Amber 500)
-    "Tiêu cực": "#ef4444",     # Đỏ san hô (Red 500)
+    "Tích cực": "#087F5B",
+    "Trung tính": "#59677D",
+    "Chưa rõ cảm xúc": "#59677D",
+    "Hỗn hợp": "#A56507",
+    "Tiêu cực": "#C43D4C",
 }
 
-BRAND_PRIMARY = "#2563eb"     # Xanh hoàng gia (Blue 600)
-BRAND_SECONDARY = "#0284c7"   # Xanh cyan (Sky 600)
-CATEGORY_PALETTE = ["#2563eb", "#0284c7", "#0d9488", "#10b981", "#f59e0b", "#6366f1", "#8b5cf6"]
+BRAND_PRIMARY = "#2454D6"
+BRAND_SECONDARY = "#3877E4"
+CATEGORY_PALETTE = ["#183B80", "#2454D6", "#3877E4", "#5498E8", "#89B7F0", "#B8D2F7", "#D7E5FA"]
 LABEL_COLOR = "#334155"
 
 
@@ -70,15 +70,16 @@ def apply_saas_theme(fig: go.Figure, height: int = 300) -> go.Figure:
         plot_bgcolor="rgba(0,0,0,0)",
         height=height,
         separators=",.",
-        font=dict(family="Inter, -apple-system, sans-serif", size=14, color=LABEL_COLOR),
+        font=dict(family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif", size=14, color=LABEL_COLOR),
+        colorway=CATEGORY_PALETTE,
         margin=dict(t=28, r=24, l=20, b=42),
         autosize=True,
         hoverlabel=dict(
             bgcolor="#ffffff",
-            bordercolor="#e2e8f0",
+            bordercolor="#D7E1EF",
             font_size=14,
             font_family="Inter, sans-serif",
-            font_color="#0f172a",
+            font_color="#10233F",
         ),
         legend=dict(
             orientation="h",
@@ -93,7 +94,7 @@ def apply_saas_theme(fig: go.Figure, height: int = 300) -> go.Figure:
     fig.update_xaxes(
         showline=False,
         zeroline=False,
-        gridcolor="#f1f5f9",
+        gridcolor="#E8EEF6",
         tickfont=dict(size=13, color="#475569"),
         title_font=dict(size=13, color=LABEL_COLOR),
         separatethousands=True,
@@ -102,7 +103,7 @@ def apply_saas_theme(fig: go.Figure, height: int = 300) -> go.Figure:
     fig.update_yaxes(
         showline=False,
         zeroline=False,
-        gridcolor="#f1f5f9",
+        gridcolor="#E8EEF6",
         tickfont=dict(size=13, color="#475569"),
         title_font=dict(size=13, color=LABEL_COLOR),
         separatethousands=True,
@@ -117,12 +118,15 @@ def render_chart_card(title: str, subtitle: str, fig: go.Figure, *, actions: Opt
     with st.container(border=True, key=card_key):
         st.markdown(
             f'<div class="chart-header">'
-            f'<div class="chart-title">{escape(title)}</div>'
-            f'<div class="chart-subtitle">{escape(subtitle)}</div>'
+            f'<h3 class="chart-title">{escape(title)}</h3>'
+            f'<p class="chart-subtitle">{escape(subtitle)}</p>'
             f'</div>',
             unsafe_allow_html=True,
         )
-        st.plotly_chart(fig, width="stretch", theme=None, config={"displayModeBar": False, "responsive": True})
+        plot_options = {}
+        if isinstance(fig.layout.meta, dict) and fig.layout.meta.get("streamlit_key"):
+            plot_options["key"] = str(fig.layout.meta["streamlit_key"])
+        st.plotly_chart(fig, width="stretch", theme=None, config={"displayModeBar": False, "responsive": True}, **plot_options)
         if actions is not None:
             actions()
 
@@ -163,6 +167,38 @@ def chart_sentiment_distribution(
     return apply_saas_theme(fig, height=height)
 
 
+def chart_sentiment_donut(summary_df: pd.DataFrame, height: int = 340) -> go.Figure:
+    """Show the same predicted sentiment counts as a compact composition chart."""
+    labels = ["Tiêu cực", "Hỗn hợp", "Tích cực"]
+    values = [int(summary_df.loc[label, "Số lượng đánh giá"]) if label in summary_df.index else 0 for label in labels]
+    total = sum(values)
+    fig = go.Figure(go.Pie(
+        labels=labels,
+        values=values,
+        hole=0.72,
+        sort=False,
+        direction="clockwise",
+        marker=dict(colors=[SENTIMENT_COLORS[label] for label in labels], line=dict(color="#ffffff", width=3)),
+        textinfo="percent",
+        textposition="inside",
+        insidetextorientation="horizontal",
+        textfont=dict(size=13, color="#ffffff"),
+        hovertemplate="<b>%{label}</b><br>Số đánh giá: %{value:,.0f}<br>Tỷ lệ: %{percent:.1%}<extra></extra>",
+    ))
+    fig = apply_saas_theme(fig, height=height)
+    fig.update_layout(
+        margin=dict(t=10, r=12, l=12, b=78),
+        legend=dict(traceorder="normal", y=-0.12, x=0.5, xanchor="center"),
+        annotations=[
+            dict(text=f"<b>{format_number(total)}</b>", x=0.5, y=0.54, showarrow=False,
+                 font=dict(size=30, color="#142B4B")),
+            dict(text="đánh giá có kết quả", x=0.5, y=0.39, showarrow=False,
+                 font=dict(size=12, color="#526580")),
+        ],
+    )
+    return fig
+
+
 def chart_data_health(status_counts: pd.Series, height: int = 280) -> go.Figure:
     """Biểu đồ kiểm định tiền xử lý và chất lượng dữ liệu."""
     labels = list(status_counts.index)
@@ -176,9 +212,10 @@ def chart_data_health(status_counts: pd.Series, height: int = 280) -> go.Figure:
                 y=labels,
                 x=values,
                 orientation="h",
-                marker=dict(color="#0ea5e9", line=dict(width=0)),
+                marker=dict(color=BRAND_SECONDARY, line=dict(width=0)),
+                hovertext=[escape(str(label)) for label in labels],
                 customdata=pcts,
-                hovertemplate="<b>%{y}</b><br>Số lượng: %{x:,.0f} dòng<br>Tỷ lệ: %{customdata:.1f}%<extra></extra>",
+                hovertemplate="<b>%{hovertext}</b><br>Số lượng: %{x:,.0f} dòng<br>Tỷ lệ: %{customdata:.1f}%<extra></extra>",
                 text=[f"{format_number(v)} ({format_number(p, 1)}%)" for v, p in zip(values, pcts)],
                 textposition="outside",
                 textfont=dict(size=13, color=LABEL_COLOR),
@@ -210,7 +247,8 @@ def chart_sentiment_trend(
                     mode="lines+markers",
                     line=dict(color=color, width=2.5),
                     marker=dict(size=5, color=color),
-                    hovertemplate=f"<b>{label}</b> (%{{x}})<br>Số đánh giá: %{{y:,.0f}}<extra></extra>",
+                    hovertext=[escape(str(month)) for month in trend_df.index],
+                    hovertemplate=f"<b>{escape(label)}</b> (%{{hovertext}})<br>Số đánh giá: %{{y:,.0f}}<extra></extra>",
                 )
             )
     fig.update_layout(yaxis_title="Số đánh giá / tháng", xaxis_title="Tháng đánh giá")
@@ -223,7 +261,7 @@ def chart_sentiment_trend(
         tick_text = []
         for value in ticks:
             month = pd.to_datetime(str(value), errors="coerce")
-            tick_text.append(str(value) if pd.isna(month) else month.strftime("%m/%Y"))
+            tick_text.append(escape(str(value)) if pd.isna(month) else month.strftime("%m/%Y"))
         fig.update_xaxes(tickmode="array", tickvals=ticks, ticktext=tick_text)
     return fig
 
@@ -237,7 +275,8 @@ def chart_category_volume(cat_counts: pd.Series, height: int = 280) -> go.Figure
                 y=cat_counts.index,
                 orientation="h",
                 marker=dict(color=BRAND_PRIMARY, line=dict(width=0)),
-                hovertemplate="<b>%{y}</b><br>Số đánh giá: %{x:,.0f}<extra></extra>",
+                hovertext=[escape(str(label)) for label in cat_counts.index],
+                hovertemplate="<b>%{hovertext}</b><br>Số đánh giá: %{x:,.0f}<extra></extra>",
                 text=[format_number(v) for v in cat_counts.values],
                 textposition="outside",
                 textfont=dict(size=13, color=LABEL_COLOR),
@@ -258,8 +297,9 @@ def chart_category_rating(cat_rating: pd.Series, height: int = 280) -> go.Figure
                 x=cat_rating.values,
                 y=cat_rating.index,
                 orientation="h",
-                marker=dict(color="#f59e0b", line=dict(width=0)),
-                hovertemplate="<b>%{y}</b><br>Điểm trung bình: %{x:.2f} / 5 sao<extra></extra>",
+                marker=dict(color=BRAND_PRIMARY, line=dict(width=0)),
+                hovertext=[escape(str(label)) for label in cat_rating.index],
+                hovertemplate="<b>%{hovertext}</b><br>Điểm trung bình: %{x:.2f} / 5 sao<extra></extra>",
                 text=[f"{format_number(v, 2)} sao" for v in cat_rating.values],
                 textposition="outside",
                 textfont=dict(size=13, color=LABEL_COLOR),
@@ -267,10 +307,72 @@ def chart_category_rating(cat_rating: pd.Series, height: int = 280) -> go.Figure
             )
         ]
     )
-    fig.add_vline(x=4.0, line_dash="dash", line_color="#64748b")
+    fig.add_vline(x=4.0, line_dash="dash", line_color="#59677D")
     fig.update_layout(xaxis_title="Điểm trung bình (1–5 sao)", yaxis_title="", yaxis=dict(autorange="reversed"))
     fig.update_xaxes(range=[0, 6], tickvals=[0, 1, 2, 3, 4, 5])
     return _horizontal_labels(apply_saas_theme(fig, height=height), cat_rating.index, height)
+
+
+def chart_category_scatter(cat_stats: pd.DataFrame, height: int = 360) -> go.Figure:
+    """Plot already aggregated category values without changing their scope."""
+    labels = cat_stats["category"].tolist()
+    totals = cat_stats["total_reviews"].tolist()
+    ratings = cat_stats["avg_rating"].tolist()
+    rates = cat_stats["negative_rate"].tolist()
+    maximum_rate = max(rates, default=0)
+    fig = go.Figure(go.Scatter(
+        x=totals,
+        y=ratings,
+        mode="markers",
+        marker=dict(
+            color=BRAND_PRIMARY,
+            # Zero rates still need a visible location; hover retains their exact 0%.
+            size=[max(float(rate), 1e-6) for rate in rates],
+            sizemode="area",
+            sizeref=2 * maximum_rate / (48 ** 2) if maximum_rate > 0 else 1,
+            sizemin=6,
+            opacity=0.75,
+            line=dict(color="#183B80", width=1),
+        ),
+        customdata=[[escape(str(label)), rate] for label, rate in zip(labels, rates)],
+        hovertemplate="<b>%{customdata[0]}</b><br>Số đánh giá: %{x:,.0f}"
+                      "<br>Điểm trung bình: %{y:.2f} / 5"
+                      "<br>Tỷ lệ 1–2 sao: %{customdata[1]:.1f}%<extra></extra>",
+    ))
+    fig = apply_saas_theme(fig, height=height)
+    # A point chart may magnify the upper band, but must not crop a lower score.
+    finite_ratings = [float(value) for value in ratings if pd.notna(value)]
+    lower_bound = 3 if finite_ratings and min(finite_ratings) >= 3 else 0
+    fig.update_xaxes(title="Số đánh giá hợp lệ", tickformat=",.0f",
+                     range=_count_range(totals, 1.15), **_count_ticks(totals))
+    fig.update_yaxes(title="Điểm trung bình / 5", range=[lower_bound, 5.15], dtick=0.5 if lower_bound else 1)
+    fig.add_hline(y=4, line_dash="dot", line_color="#A9BEDB")
+    fig.update_layout(showlegend=False, margin=dict(t=20, b=55))
+    return fig
+
+
+def chart_rating_dots(ratings: pd.Series, height: int = 280) -> go.Figure:
+    """Compare star averages with points rather than cropped bar lengths."""
+    labels = list(ratings.index)
+    values = list(ratings.values)
+    fig = go.Figure(go.Scatter(
+        x=values,
+        y=labels,
+        mode="markers+text",
+        marker=dict(color=BRAND_PRIMARY, size=12, line=dict(color="#ffffff", width=2)),
+        hovertext=[escape(str(label)) for label in labels],
+        hovertemplate="<b>%{hovertext}</b><br>Điểm trung bình: %{x:.2f} / 5 sao<extra></extra>",
+        text=[format_number(value, 2) for value in values],
+        textposition="middle right",
+        textfont=dict(size=13, color=LABEL_COLOR),
+        cliponaxis=False,
+    ))
+    fig = _horizontal_labels(apply_saas_theme(fig, height=height), labels, height)
+    fig.update_xaxes(title="Điểm trung bình / 5", range=[0, 5.5], tickvals=[0, 1, 2, 3, 4, 5])
+    fig.update_yaxes(title="", autorange="reversed")
+    fig.add_vline(x=4, line_dash="dot", line_color="#A9BEDB")
+    fig.update_layout(showlegend=False)
+    return fig
 
 
 def chart_platform_pie(plat_counts: pd.Series, height: int = 270) -> go.Figure:
@@ -281,9 +383,11 @@ def chart_platform_pie(plat_counts: pd.Series, height: int = 270) -> go.Figure:
                 labels=plat_counts.index,
                 values=plat_counts.values,
                 hole=0.55,
-                marker=dict(colors=["#6366f1", "#0ea5e9", "#14b8a6"]),
-                hovertemplate="<b>%{label}</b><br>Số đánh giá: %{value:,.0f}<br>Tỷ lệ: %{percent:.1%}<extra></extra>",
-                textinfo="label+percent",
+                marker=dict(colors=CATEGORY_PALETTE),
+                hovertext=[escape(str(label)) for label in plat_counts.index],
+                hovertemplate="<b>%{hovertext}</b><br>Số đánh giá: %{value:,.0f}<br>Tỷ lệ: %{percent:.1%}<extra></extra>",
+                text=[escape(str(label)) for label in plat_counts.index],
+                textinfo="text+percent",
                 textposition="outside",
                 textfont=dict(size=14, color=LABEL_COLOR),
                 automargin=True,
@@ -301,8 +405,9 @@ def chart_platform_bar(plat_rating: pd.Series, height: int = 270) -> go.Figure:
             go.Bar(
                 x=plat_rating.index,
                 y=plat_rating.values,
-                marker=dict(color="#10b981", line=dict(width=0)),
-                hovertemplate="<b>%{x}</b><br>Điểm trung bình: %{y:.2f} / 5 sao<extra></extra>",
+                marker=dict(color=BRAND_PRIMARY, line=dict(width=0)),
+                hovertext=[escape(str(label)) for label in plat_rating.index],
+                hovertemplate="<b>%{hovertext}</b><br>Điểm trung bình: %{y:.2f} / 5 sao<extra></extra>",
                 text=[f"{format_number(v, 2)} sao" for v in plat_rating.values],
                 textposition="outside",
                 textfont=dict(size=13, color=LABEL_COLOR),
@@ -311,35 +416,44 @@ def chart_platform_bar(plat_rating: pd.Series, height: int = 270) -> go.Figure:
         ]
     )
     fig.update_layout(yaxis_title="Điểm trung bình (1–5 sao)", xaxis_title="", yaxis=dict(range=[0, 5.9], tickvals=[0, 1, 2, 3, 4, 5]))
+    fig.update_xaxes(tickmode="array", tickvals=list(plat_rating.index),
+                     ticktext=[escape(str(label)) for label in plat_rating.index])
     return apply_saas_theme(fig, height=height)
 
 
 def chart_absa_stacked_matrix(counts_df: pd.DataFrame, height: int = 340) -> go.Figure:
-    """Ma trận ABSA: Biểu đồ thanh xếp chồng (Horizontal Stacked Bar) Khía cạnh x Sắc thái kèm số lượng và %."""
+    """Keep aspect pair counts while sorting their displayed negative shares."""
     fig = go.Figure()
     sentiments = ["Tiêu cực", "Chưa rõ cảm xúc", "Hỗn hợp", "Tích cực"]
-    
-    # Tính tổng đánh giá cho mỗi khía cạnh
     row_totals = counts_df.sum(axis=1)
+    negative = counts_df.get("Tiêu cực", pd.Series(0, index=counts_df.index))
+    negative_share = negative.div(row_totals.where(row_totals.gt(0))).fillna(0)
+    positions = negative_share.reset_index(drop=True).sort_values(ascending=False, kind="stable").index
+    displayed = counts_df.iloc[positions]
+    row_totals = row_totals.iloc[positions]
+    row_opacity = [0.45 if total < 10 else 1 for total in row_totals]
 
     for sentiment in sentiments:
-        if sentiment in counts_df.columns:
-            counts = counts_df[sentiment]
+        if sentiment in displayed.columns:
+            counts = displayed[sentiment]
             pcts = [(cnt / total * 100) if total > 0 else 0 for cnt, total in zip(counts, row_totals)]
-            custom = [[cnt, pct] for cnt, pct in zip(counts, pcts)]
-            
+            custom = [[cnt, pct, total] for cnt, pct, total in zip(counts, pcts, row_totals)]
+
             fig.add_trace(
                 go.Bar(
-                    y=counts_df.index,
+                    y=displayed.index,
                     x=pcts,
                     name=sentiment,
                     orientation="h",
-                    marker=dict(color=SENTIMENT_COLORS[sentiment], line=dict(width=0)),
+                    marker=dict(color=SENTIMENT_COLORS[sentiment], opacity=row_opacity, line=dict(width=0)),
                     customdata=custom,
+                    hovertext=[escape(str(label)) for label in displayed.index],
                     text=[f"{format_number(cnt)}<br>{format_number(pct, 1)}%" if pct >= 8 else "" for cnt, pct in zip(counts, pcts)],
                     textposition="inside",
-                    textfont=dict(size=13, color="#ffffff" if sentiment == "Trung tính" else "#0f172a"),
-                    hovertemplate=f"<b>%{{y}}</b> - {sentiment}<br>Số lượng: %{{customdata[0]:,.0f}} nhận xét<br>Tỷ trọng: %{{customdata[1]:.1f}}%<extra></extra>",
+                    textangle=0,
+                    insidetextanchor="middle",
+                    textfont=dict(size=13, color=[LABEL_COLOR if total < 10 else "#ffffff" for total in row_totals]),
+                    hovertemplate=f"<b>%{{hovertext}}</b> - {escape(sentiment)}<br>Số lượng: %{{customdata[0]:,.0f}} nhận xét<br>Tỷ trọng: %{{customdata[1]:.1f}}%<br>Tổng theo khía cạnh: %{{customdata[2]:,.0f}}<extra></extra>",
                 )
             )
 
@@ -349,8 +463,22 @@ def chart_absa_stacked_matrix(counts_df: pd.DataFrame, height: int = 340) -> go.
         yaxis=dict(title="", autorange="reversed"),
     )
     fig = apply_saas_theme(fig, height=max(height, 400))
-    fig.update_layout(margin=dict(b=112), legend=dict(y=-0.25))
-    return _horizontal_labels(fig, counts_df.index, max(height, 400))
+    fig = _horizontal_labels(fig, displayed.index, max(height, 400))
+    wrapped = [_wrapped_label(label) for label in displayed.index]
+    tick_text = [
+        f'<span style="color:{"#526580" if total < 10 else LABEL_COLOR}">{label}'
+        f'<br>n = {format_number(total)}</span>'
+        for label, total in zip(wrapped, row_totals)
+    ]
+    row_heights = [max(50, 17 * (label.count("<br>") + 2) + 14) for label in wrapped]
+    fig.update_yaxes(ticktext=tick_text)
+    fig.update_layout(
+        height=max(height, sum(row_heights) + 150, 400),
+        margin=dict(b=100, l=135, r=24),
+        legend=dict(y=-0.18, traceorder="normal"),
+        uniformtext=dict(minsize=11, mode="hide"),
+    )
+    return fig
 
 
 def chart_aspect_frequency(aspect_counts: pd.DataFrame, height: int = 270) -> go.Figure:
@@ -361,8 +489,9 @@ def chart_aspect_frequency(aspect_counts: pd.DataFrame, height: int = 270) -> go
                 x=aspect_counts["Số lượt nhắc"],
                 y=aspect_counts["Khía cạnh"],
                 orientation="h",
-                marker=dict(color="#2563eb", line=dict(width=0)),
-                hovertemplate="<b>%{y}</b><br>Số lượt nhắc: %{x:,.0f}<extra></extra>",
+                marker=dict(color=BRAND_PRIMARY, line=dict(width=0)),
+                hovertext=[escape(str(label)) for label in aspect_counts["Khía cạnh"]],
+                hovertemplate="<b>%{hovertext}</b><br>Số lượt nhắc: %{x:,.0f}<extra></extra>",
                 text=[format_number(value) for value in aspect_counts["Số lượt nhắc"]],
                 textposition="outside",
                 textfont=dict(size=13, color=LABEL_COLOR),

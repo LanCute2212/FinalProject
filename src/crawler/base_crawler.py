@@ -112,37 +112,45 @@ class BaseCrawler(ABC):
         # Nếu file đã tồn tại, đọc lên và gộp dữ liệu
         if os.path.exists(csv_path):
             try:
-                existing_df = pd.read_csv(csv_path)
-                logger.info(f"Tìm thấy file cũ '{csv_path}' với {len(existing_df)} review. Tiến hành gộp và loại bỏ trùng lặp...")
-
-                # Bổ sung các cột mới nếu file cũ chưa có
-                for col, default_val in [("category", "Chưa phân loại"), ("reviewer_name", "Khách hàng"), ("like_count", 0)]:
-                    if col not in existing_df.columns:
-                        existing_df[col] = default_val
-
-                merged_df = pd.concat([existing_df, new_df], ignore_index=True)
-                if "platform" not in merged_df.columns:
-                    merged_df["platform"] = self.platform_name
-                if "review_id" in merged_df.columns:
-                    merged_df["review_id"] = merged_df["review_id"].astype(str)
-                    before_dedup = len(merged_df)
-                    identity_columns = [
-                        column for column in ("platform", "product_id", "review_id")
-                        if column in merged_df.columns
-                    ]
-                    merged_df = merged_df.drop_duplicates(
-                        subset=identity_columns or ["review_id"],
-                        keep="last",
-                    )
-                    dedup_count = before_dedup - len(merged_df)
-                    if dedup_count > 0:
-                        logger.info(f"Đã khử {dedup_count} review bị trùng lặp.")
-                final_df = merged_df
+                # IDs and original text must survive CSV round trips verbatim.
+                # Inference otherwise turns product IDs into ints and treats
+                # literal "NA", "NULL" or empty comments as missing values.
+                text_columns = (
+                    "review_id", "shop_id", "product_id", "product_name", "category",
+                    "comment_text", "created_at", "reviewer_name", "platform", "raw_payload",
+                )
+                existing_df = pd.read_csv(
+                    csv_path, dtype={column: str for column in text_columns},
+                    keep_default_na=False,
+                )
             except Exception as e:
-                logger.warning(f"Không thể đọc file cũ ({e}), tiến hành ghi đè dữ liệu mới.")
-                final_df = new_df
+                raise RuntimeError(
+                    f"Không thể đọc tệp gốc '{csv_path}'; giữ nguyên dữ liệu cũ và dừng lưu."
+                ) from e
+            logger.info(f"Tìm thấy file cũ '{csv_path}' với {len(existing_df)} review. Tiến hành gộp và loại bỏ trùng lặp...")
+
+            # Bổ sung các cột mới nếu file cũ chưa có, trước khi nối với batch mới.
+            for col, default_val in [("category", "Chưa phân loại"), ("reviewer_name", "Khách hàng"),
+                                     ("like_count", 0), ("platform", self.platform_name)]:
+                if col not in existing_df.columns:
+                    existing_df[col] = default_val
+            final_df = pd.concat([existing_df, new_df], ignore_index=True)
         else:
             final_df = new_df
+
+        if "platform" not in final_df.columns:
+            final_df["platform"] = self.platform_name
+        final_df["platform"] = final_df["platform"].fillna(self.platform_name).replace("", self.platform_name)
+        identity_columns = [column for column in ("platform", "product_id", "review_id") if column in final_df]
+        for column in ("shop_id", *identity_columns):
+            if column in final_df:
+                final_df[column] = final_df[column].astype(str)
+        if "review_id" in final_df:
+            before_dedup = len(final_df)
+            final_df = final_df.drop_duplicates(subset=identity_columns, keep="last")
+            dedup_count = before_dedup - len(final_df)
+            if dedup_count > 0:
+                logger.info(f"Đã khử {dedup_count} review bị trùng lặp.")
 
         # Sắp xếp các cột theo thứ tự chuẩn hóa
         desired_columns = [

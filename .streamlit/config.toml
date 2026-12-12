@@ -1,9 +1,9 @@
 [theme]
 base = "light"
-primaryColor = "#2563eb"
-backgroundColor = "#f8fafc"
+primaryColor = "#2454d6"
+backgroundColor = "#edf3fb"
 secondaryBackgroundColor = "#ffffff"
-textColor = "#0f172a"
+textColor = "#142b4b"
 font = "sans serif"
 
 [server]
@@ -13,3 +13,6 @@ runOnSave = true
 
 [browser]
 gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

@@ -1,0 +1,10 @@
+{
+  "run_id": "ai_assisted_20261211_134444_17228c2f",
+  "training_samples": 4237,
+  "label_source": "manual",
+  "model_sha256": "613e872211bf71108ab1feefb03679d0a50915e1a70a7b2e73301a9e53dae51f",
+  "test_labels_used": false,
+  "test_previously_evaluated": true,
+  "deployment_ready": false,
+  "completed_at_utc": "2026-12-11T13:44:47.226535+00:00"
+}

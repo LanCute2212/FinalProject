@@ -6,7 +6,10 @@ labels. Shared state is stored beside the reviews in the configured SQL Server.
 
 from __future__ import annotations
 
+from contextlib import contextmanager
+from contextvars import ContextVar
 from hashlib import sha1
+from html import escape
 import json
 import logging
 import math
@@ -22,7 +25,7 @@ from ui.presentation import (
     format_date, format_number, review_table_columns, review_table_data,
     review_table_style,
 )
-from ui.reporting import CONTRADICTION_CODES
+from ui.reporting import CONTRADICTION_CODES, aspect_label_vn
 
 
 logger = logging.getLogger(__name__)
@@ -33,6 +36,26 @@ FOLLOWUP_LABELS = {
 }
 IDENTITY_COLUMNS = ("platform", "product_id", "review_id")
 PAGE_SIZES = (25, 50, 100)
+_BROWSER_LAYOUT = ContextVar("review_browser_layout", default=None)
+
+
+@contextmanager
+def review_browser_layout(**targets):
+    """Place native controls in a caller's toolbar without retaining UI objects.
+
+    The context is local to the current render, including nested render helpers;
+    it is always reset, so sessions cannot inherit another session's containers.
+    """
+    token = _BROWSER_LAYOUT.set({**review_browser_layout_targets(), **targets})
+    try:
+        yield
+    finally:
+        _BROWSER_LAYOUT.reset(token)
+
+
+def review_browser_layout_targets():
+    """Return a copy so nested helpers cannot mutate their caller's layout."""
+    return dict(_BROWSER_LAYOUT.get() or {})
 
 
 def _text(value: Any) -> str:
@@ -171,6 +194,35 @@ def reset_review_browser(key: str) -> None:
 def _change_page(key, delta):
     st.session_state[f"{key}_page"] += delta
     _close_detail(key)
+
+
+def _select_page(key, page):
+    st.session_state[f"{key}_page"] = page
+    _close_detail(key)
+
+
+def _render_all_reviews_pagination(key, page, pages):
+    """Keep direct page navigation below the list, including its end points."""
+    with st.container(key="all_reviews_pagination", horizontal=True, gap="small", vertical_alignment="center"):
+        st.button("Trước", key=f"{key}_previous", disabled=page <= 1, on_click=_change_page, args=(key, -1))
+        numbers = sorted({1, pages, *range(max(1, page - 1), min(pages, page + 1) + 1)})
+        previous = 0
+        for number in numbers:
+            if previous and number > previous + 1:
+                st.caption("…")
+            st.button(
+                format_number(number), key=f"{key}_page_{number}",
+                type="primary" if number == page else "secondary",
+                disabled=number == page, on_click=_select_page, args=(key, number),
+                help=f"Trang {format_number(number)}" + (" đang xem" if number == page else ""),
+            )
+            previous = number
+        st.button("Sau", key=f"{key}_next", disabled=page >= pages, on_click=_change_page, args=(key, 1))
+    with st.expander("Đi đến trang cụ thể", expanded=False):
+        st.number_input(
+            "Trang", min_value=1, max_value=pages, step=1, key=f"{key}_page",
+            on_change=_close_detail, args=(key,),
+        )
 
 
 def _restore_view(key):
@@ -326,6 +378,86 @@ def _render_review_detail(row, key, factory, sql_server, database_name, on_open_
             st.error("Chưa xác nhận được việc lưu. Ghi chú của bạn vẫn được giữ; kiểm tra trạng thái đã lưu hoặc thử lại.")
 
 
+def _select_attention_review(key, choice):
+    """Open a card through the same selection used by the table fallback."""
+    st.session_state[f"{key}_selected_review"] = choice
+    view = dict(st.session_state.get(f"{key}_view", {}))
+    view["selected_review"] = choice
+    st.session_state[f"{key}_view"] = view
+
+
+def _dismiss_attention_drawer():
+    _close_detail("attention_reviews")
+
+
+def _dismiss_all_reviews_drawer():
+    _close_detail("all_reviews")
+
+
+@st.dialog("Đọc và theo dõi đánh giá", position="right", width="medium", on_dismiss=_dismiss_all_reviews_drawer)
+def _render_all_reviews_drawer(row, key, factory, sql_server, database_name, on_open_product, origin_page):
+    if not st.session_state.get(f"{key}_selected_review") or st.session_state.get("seller_page") != origin_page:
+        st.rerun()
+    with st.container(key="all_reviews_review_drawer"):
+        _render_review_detail(row, key, factory, sql_server, database_name, on_open_product)
+
+
+@st.dialog("Đọc và theo dõi đánh giá", position="right", width="medium", on_dismiss=_dismiss_attention_drawer)
+def _render_attention_drawer(row, key, factory, sql_server, database_name, on_open_product, origin_page):
+    # Dialog widgets rerun only this function. Closing or opening a product must
+    # rerun the app so its existing navigation and list state take effect.
+    if not st.session_state.get(f"{key}_selected_review") or st.session_state.get("seller_page") != origin_page:
+        st.rerun()
+    with st.container(key="attention_review_drawer"):
+        _render_review_detail(row, key, factory, sql_server, database_name, on_open_product)
+
+
+def _review_card_html(row) -> str:
+    """Presentation only: use existing labels, signals and ABSA predictions."""
+    sentiments = {"positive": "Tích cực", "negative": "Tiêu cực", "mixed": "Hỗn hợp"}
+    sentiment = _text(row.get("sentiment_predicted"))
+    sentiment_class = sentiment if sentiment in sentiments else "unknown"
+    sentiment_label = sentiments.get(sentiment, "Chưa có dự đoán")
+    name_parts = _text(row.get("reviewer_name")).split()
+    customer = " ".join([name_parts[-1], *(part[0] + "." for part in name_parts[:-1])]) if name_parts else "Khách hàng"
+    rating = pd.to_numeric(row.get("rating"), errors="coerce")
+    rating_label = f"{format_number(rating)} / 5 sao" if pd.notna(rating) else "Chưa có số sao"
+    likes = pd.to_numeric(row.get("like_count"), errors="coerce")
+    likes_label = f"{format_number(likes)} lượt thích" if pd.notna(likes) else "Chưa có số lượt thích"
+    reasons = []
+    if sentiment in ("negative", "mixed"):
+        reasons.append("Có ý tiêu cực")
+    if _text(row.get("rating_text_contradiction")).upper() in CONTRADICTION_CODES:
+        reasons.append("Số sao khác nội dung")
+    if pd.notna(rating) and 1 <= rating <= 2:
+        reasons.append("Khách chấm 1–2 sao")
+    if pd.notna(likes) and likes >= 5:
+        reasons.append("Từ 5 lượt thích")
+    chips = [f'<span class="attention-reason-chip">{escape(reason)}</span>' for reason in reasons]
+    if row.get("absa_prediction_status") == "predicted":
+        from src.modeling.absa_data import ASPECTS
+
+        for aspect in ASPECTS:
+            polarity = _text(row.get(f"pred_{aspect}_sentiment"))
+            if polarity in sentiments:
+                chips.append(f'<span class="attention-aspect-chip badge-{polarity}">{escape(aspect_label_vn(aspect))}: {escape(sentiments[polarity])}</span>')
+    category = _text(row.get("category"))
+    parts = [part.strip() for part in category.split(">") if part.strip()]
+    category_label = " / ".join([parts[0], "…", *parts[-2:]] if len(parts) > 3 else parts)
+    state_label = FOLLOWUP_LABELS.get(_text(row.get("followup_status")), "Chưa nạp được tình trạng")
+    return (
+        '<article class="attention-review-card">'
+        f'<div class="attention-review-topline"><span class="badge-{sentiment_class}">{escape(sentiment_label)}</span>'
+        f'<span class="attention-review-state">{escape(state_label)}</span></div>'
+        f'<p class="attention-review-text">{escape(review_text(row) or "Đánh giá này chưa có nội dung nhận xét.")}</p>'
+        f'<div class="attention-review-chips">{"".join(chips)}</div>'
+        f'<div class="attention-review-product">{escape(_text(row.get("product_name")) or "Sản phẩm chưa có tên")}</div>'
+        f'<div class="attention-review-category" title="{escape(category, quote=True)}">{escape(category_label)}</div>'
+        f'<div class="attention-review-meta">{escape(" · ".join(filter(None, [_text(row.get("platform")).capitalize(), customer, format_date(row.get("created_at")), rating_label, likes_label])))}</div>'
+        '</article>'
+    )
+
+
 def render_review_browser(
     frame: pd.DataFrame, columns=None, *, key: str,
     sql_server=None, database_name=None, on_open_product=None, store_factory=None,
@@ -339,9 +471,46 @@ def render_review_browser(
     save_notice = st.session_state.pop(f"{key}_save_notice", None)
     if save_notice:
         st.success(save_notice)
-    if frame.empty:
+    if frame.empty and key != "all_reviews":
         st.info("Không có đánh giá trong danh sách này.")
         return frame.copy()
+    followup_target = size_target = st
+    show_table = True
+    if key == "all_reviews":
+        _restore_view(key)
+        targets = review_browser_layout_targets()
+        if "followup" in targets and "size" in targets:
+            followup_target, size_target = targets["followup"], targets["size"]
+            table_target = targets.get("table", st)
+        else:
+            with st.container(key="all_reviews_controls"):
+                followup_target, size_target, table_target = st.columns([1.4, 1, 0.8], vertical_alignment="bottom")
+        show_table = table_target.checkbox("Xem dạng bảng", key=f"{key}_show_table")
+    if key == "attention_reviews":
+        _restore_view(key)
+        with st.container(key="attention_reviews_controls"):
+            followup_target, size_target, table_target = st.columns([1.4, 1, 0.8], vertical_alignment="bottom")
+        show_table = table_target.checkbox("Xem dạng bảng", key=f"{key}_show_table")
+    if key == "product_reviews":
+        with st.container(key="product_review_controls"):
+            sort_target, followup_target, size_target = st.columns([1.2, 1.2, 1])
+        sort_options = ["Nhiều lượt thích nhất", "Ít sao nhất", "Nhiều sao nhất", "Mới nhất"]
+        sort_key = "absa_review_sort_selection"
+        if st.session_state.get(sort_key) not in sort_options:
+            st.session_state[sort_key] = sort_options[0]
+        sort_p = sort_target.selectbox(
+            "Sắp xếp đánh giá:", sort_options, key=sort_key,
+            placeholder="Nhập tên để tìm và chọn",
+        )
+        # Keep the product page's existing ordering before review deduplication.
+        if sort_p == "Nhiều lượt thích nhất" and "like_count" in frame.columns:
+            frame = frame.sort_values(by="like_count", ascending=False)
+        elif sort_p == "Ít sao nhất":
+            frame = frame.sort_values(by="rating", ascending=True)
+        elif sort_p == "Nhiều sao nhất":
+            frame = frame.sort_values(by="rating", ascending=False)
+        elif sort_p == "Mới nhất" and "created_at" in frame.columns:
+            frame = frame.sort_values(by="created_at", ascending=False)
     frame = distinct_review_rows(frame)
     _restore_view(key)
     try:
@@ -359,13 +528,13 @@ def render_review_browser(
     filter_key = f"{key}_followup_filter"
     if not states_ready:
         st.session_state[filter_key] = ""
-    followup_filter = st.selectbox(
-        "Lọc tình trạng xử lý", ["", *FOLLOWUP_LABELS], key=filter_key,
+    followup_filter = followup_target.selectbox(
+        "Trạng thái theo dõi" if key == "all_reviews" else "Lọc tình trạng xử lý", ["", *FOLLOWUP_LABELS], key=filter_key,
         format_func=lambda value: FOLLOWUP_LABELS.get(value, "Tất cả tình trạng"), disabled=not states_ready,
     )
     if followup_filter:
         listing = listing.loc[listing["followup_status"].eq(followup_filter)].copy()
-    size = st.selectbox("Số đánh giá mỗi trang", PAGE_SIZES, key=f"{key}_page_size")
+    size = size_target.selectbox("Số dòng / trang" if key == "all_reviews" else "Số đánh giá mỗi trang", PAGE_SIZES, key=f"{key}_page_size")
     signature = (review_scope_fingerprint(listing), size, followup_filter)
     if st.session_state.get(f"{key}_scope") != signature:
         st.session_state[f"{key}_scope"] = signature
@@ -373,22 +542,42 @@ def render_review_browser(
         _close_detail(key)
     page, pages, start, stop = page_bounds(len(listing), st.session_state.get(f"{key}_page", 1), size)
     st.session_state[f"{key}_page"] = page
-    controls = st.columns([1, 1, 1])
-    controls[0].button("Trang trước", key=f"{key}_previous", disabled=page <= 1, on_click=_change_page, args=(key, -1))
-    controls[1].number_input("Trang", min_value=1, max_value=pages, step=1, key=f"{key}_page")
-    controls[2].button("Trang sau", key=f"{key}_next", disabled=page >= pages, on_click=_change_page, args=(key, 1))
+    if key != "all_reviews":
+        controls = st.columns([1, 1, 1])
+        controls[0].button("Trang trước", key=f"{key}_previous", disabled=page <= 1, on_click=_change_page, args=(key, -1))
+        controls[1].number_input("Trang", min_value=1, max_value=pages, step=1, key=f"{key}_page")
+        controls[2].button("Trang sau", key=f"{key}_next", disabled=page >= pages, on_click=_change_page, args=(key, 1))
     st.caption(f"Hiển thị {format_number(start + 1 if len(listing) else 0)}–{format_number(stop)} / {format_number(len(listing))} đánh giá · Trang {format_number(page)}/{format_number(pages)}.")
     if listing.empty:
-        st.info("Không có đánh giá ở tình trạng này. Hãy chọn Tất cả tình trạng để xem lại.")
+        if not (key == "all_reviews" and review_browser_layout_targets().get("empty_notice_rendered")):
+            st.info("Không tìm thấy nhận xét phù hợp. Hãy đổi từ khóa hoặc bỏ bớt điều kiện lọc." if frame.empty else "Không có đánh giá ở tình trạng này. Hãy chọn Tất cả tình trạng để xem lại.")
         _remember_view(key)
         return listing.copy()
     current = listing.iloc[start:stop].copy()
     if columns is None:
         columns = ["created_at", "platform", "product_name", "reviewer_name", "rating", "like_count", "comment_text_raw", "comment_text"]
-    visible = current.loc[:, [column for column in columns if column in current]].copy()
-    visible["Tình trạng xử lý"] = current["followup_status"].map(FOLLOWUP_LABELS).fillna("Chưa nạp được")
-    table = review_table_data(visible)
-    st.dataframe(review_table_style(table), column_config=review_table_columns(table), hide_index=True, row_height=48, width="stretch", key=f"{key}_table")
+    if show_table:
+        visible = current.loc[:, [column for column in columns if column in current]].copy()
+        if key in ("attention_reviews", "all_reviews"):
+            # Keep the original text in the first visible table column.
+            text_column = next((column for column in ("comment_text_raw", "comment_text") if column in visible), None)
+            if text_column:
+                visible = visible[[text_column, *[column for column in visible if column != text_column]]]
+        if key == "all_reviews":
+            if "platform" in visible:
+                visible["platform"] = visible["platform"].map(lambda value: _text(value).capitalize())
+            if "product_name" in visible or "category" in visible:
+                product_index = min(visible.columns.get_loc(column) for column in ("product_name", "category") if column in visible)
+                combined = ["\n".join(filter(None, [_text(row.get("product_name")), _text(row.get("category"))])) for row in current.to_dict("records")]
+                visible = visible.drop(columns=[column for column in ("product_name", "category") if column in visible])
+                visible.insert(product_index, "Sản phẩm / Ngành hàng", combined)
+            if "filter_status" in visible:
+                visible = visible.rename(columns={"filter_status": "Chất lượng dữ liệu"})
+                from ui.presentation import status_label_vn
+                visible["Chất lượng dữ liệu"] = visible["Chất lượng dữ liệu"].map(status_label_vn)
+        visible["Trạng thái theo dõi" if key == "all_reviews" else "Tình trạng xử lý"] = current["followup_status"].map(FOLLOWUP_LABELS).fillna("Chưa nạp được")
+        table = review_table_data(visible)
+        st.dataframe(review_table_style(table), column_config=review_table_columns(table), hide_index=True, row_height=48, width="stretch", key=f"{key}_table")
     options = {}
     labels = {}
     for position, row in enumerate(current.to_dict("records"), start=start):
@@ -399,12 +588,27 @@ def render_review_browser(
     selected_key = f"{key}_selected_review"
     if st.session_state.get(selected_key, "") not in options:
         st.session_state[selected_key] = ""
-    selected = st.selectbox(
+    selector_target = st
+    if key in ("attention_reviews", "all_reviews"):
+        if not show_table:
+            for choice, row in options.items():
+                card_key = f"{key}_card_{sha1(choice.encode('utf-8')).hexdigest()[:16]}"
+                with st.container(key=card_key):
+                    st.markdown(_review_card_html(row), unsafe_allow_html=True)
+                    st.button("Xem thêm và theo dõi", key=f"{card_key}_open", on_click=_select_attention_review, args=(key, choice))
+        selector_target = st.expander("Chọn đánh giá từ danh sách", expanded=False)
+    selected = selector_target.selectbox(
         "Chọn đánh giá để đọc đầy đủ và theo dõi", ["", *options], key=selected_key,
         format_func=lambda value: labels.get(value, "Chọn một đánh giá trong trang này"),
     )
-    if selected:
+    if key == "all_reviews":
+        _render_all_reviews_pagination(key, page, pages)
+    _remember_view(key)
+    if selected and key == "attention_reviews":
+        _render_attention_drawer(options[selected], key, factory, sql_server, database_name, on_open_product, st.session_state.get("seller_page"))
+    elif selected and key == "all_reviews":
+        _render_all_reviews_drawer(options[selected], key, factory, sql_server, database_name, on_open_product, st.session_state.get("seller_page"))
+    elif selected:
         with st.container(border=True):
             _render_review_detail(options[selected], key, factory, sql_server, database_name, on_open_product)
-    _remember_view(key)
     return listing.copy()

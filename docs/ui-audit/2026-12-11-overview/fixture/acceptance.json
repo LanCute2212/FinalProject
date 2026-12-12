@@ -1,0 +1,320 @@
+{
+  "desktop": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "iconCount": 0,
+    "kpis": [
+      {
+        "text": "Đánh giá đang xem\n120\nTheo bộ lọc hiện tại",
+        "top": 309.71875,
+        "bottom": 464.203125,
+        "height": 154.484375
+      },
+      {
+        "text": "Điểm đánh giá trung bình\n3,92 / 5\nTrung bình số sao",
+        "top": 309.71875,
+        "bottom": 464.203125,
+        "height": 154.484375
+      },
+      {
+        "text": "Có ý tiêu cực\n52\nTiêu cực + Hỗn hợp · 43,3% trong nhóm đã dự đoán",
+        "top": 309.71875,
+        "bottom": 464.203125,
+        "height": 154.484375
+      },
+      {
+        "text": "Đánh giá nên xem trước\n52\nCó ý tiêu cực hoặc số sao khác nội dung",
+        "top": 309.71875,
+        "bottom": 464.203125,
+        "height": 154.484375
+      }
+    ],
+    "h1Count": 1,
+    "plots": [
+      {
+        "types": [
+          "pie"
+        ],
+        "title": "Cảm xúc từ nội dung",
+        "key": "stElementContainer element-container st-emotion-cache-1y7kzcu e1a2occc1"
+      },
+      {
+        "types": [
+          "bar"
+        ],
+        "title": "Nội dung được khách hàng nhắc tới",
+        "key": "stElementContainer element-container st-emotion-cache-1yg0ooh e1a2occc1"
+      },
+      {
+        "types": [
+          "scatter",
+          "scatter",
+          "scatter"
+        ],
+        "title": "Cảm xúc theo thời gian",
+        "key": "stElementContainer element-container st-emotion-cache-19tavlt e1a2occc1"
+      },
+      {
+        "types": [
+          "bar",
+          "bar",
+          "bar"
+        ],
+        "title": "Cảm xúc theo từng khía cạnh",
+        "key": "stElementContainer element-container st-key-overview_absa_chart st-emotion-cache-lyus7d e1a2occc1"
+      },
+      {
+        "types": [
+          "scatter"
+        ],
+        "title": "Số đánh giá theo ngành hàng",
+        "key": "stElementContainer element-container st-emotion-cache-1y7kzcu e1a2occc1"
+      },
+      {
+        "types": [
+          "pie"
+        ],
+        "title": "Tỷ lệ đánh giá đã thu thập theo sàn",
+        "key": "stElementContainer element-container st-emotion-cache-o13odi e1a2occc1"
+      },
+      {
+        "types": [
+          "scatter"
+        ],
+        "title": "Điểm đánh giá trung bình theo sàn",
+        "key": "stElementContainer element-container st-emotion-cache-odup7n e1a2occc1"
+      }
+    ],
+    "chartsOverview": [
+      {
+        "height": 651.1875
+      },
+      {
+        "height": 651.1875
+      }
+    ],
+    "chips": [
+      "Tất cả sản phẩm",
+      "Tất cả sàn",
+      "Tất cả thời gian",
+      "Đủ nội dung phân tích"
+    ],
+    "fontLoaded": true
+  },
+  "width-768": {
+    "viewport": [
+      768,
+      1024
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "iconCount": 0,
+    "kpis": [
+      {
+        "text": "Đánh giá đang xem\n120\nTheo bộ lọc hiện tại",
+        "top": 407.234375,
+        "bottom": 561.71875,
+        "height": 154.484375
+      },
+      {
+        "text": "Điểm đánh giá trung bình\n3,92 / 5\nTrung bình số sao",
+        "top": 407.234375,
+        "bottom": 561.71875,
+        "height": 154.484375
+      },
+      {
+        "text": "Có ý tiêu cực\n52\nTiêu cực + Hỗn hợp · 43,3% trong nhóm đã dự đoán",
+        "top": 575.3125,
+        "bottom": 729.796875,
+        "height": 154.484375
+      },
+      {
+        "text": "Đánh giá nên xem trước\n52\nCó ý tiêu cực hoặc số sao khác nội dung",
+        "top": 575.3125,
+        "bottom": 729.796875,
+        "height": 154.484375
+      }
+    ],
+    "h1Count": 1,
+    "plots": [
+      {
+        "types": [
+          "pie"
+        ],
+        "title": "Cảm xúc từ nội dung",
+        "key": "stElementContainer element-container st-emotion-cache-1y7kzcu e1a2occc1"
+      },
+      {
+        "types": [
+          "bar"
+        ],
+        "title": "Nội dung được khách hàng nhắc tới",
+        "key": "stElementContainer element-container st-emotion-cache-1yg0ooh e1a2occc1"
+      },
+      {
+        "types": [
+          "scatter",
+          "scatter",
+          "scatter"
+        ],
+        "title": "Cảm xúc theo thời gian",
+        "key": "stElementContainer element-container st-emotion-cache-19tavlt e1a2occc1"
+      },
+      {
+        "types": [
+          "bar",
+          "bar",
+          "bar"
+        ],
+        "title": "Cảm xúc theo từng khía cạnh",
+        "key": "stElementContainer element-container st-key-overview_absa_chart st-emotion-cache-lyus7d e1a2occc1"
+      },
+      {
+        "types": [
+          "scatter"
+        ],
+        "title": "Số đánh giá theo ngành hàng",
+        "key": "stElementContainer element-container st-emotion-cache-1y7kzcu e1a2occc1"
+      },
+      {
+        "types": [
+          "pie"
+        ],
+        "title": "Tỷ lệ đánh giá đã thu thập theo sàn",
+        "key": "stElementContainer element-container st-emotion-cache-o13odi e1a2occc1"
+      },
+      {
+        "types": [
+          "scatter"
+        ],
+        "title": "Điểm đánh giá trung bình theo sàn",
+        "key": "stElementContainer element-container st-emotion-cache-odup7n e1a2occc1"
+      }
+    ],
+    "chartsOverview": [
+      {
+        "height": 635.1875
+      },
+      {
+        "height": 651.1875
+      }
+    ],
+    "chips": [
+      "Tất cả sản phẩm",
+      "Tất cả sàn",
+      "Tất cả thời gian",
+      "Đủ nội dung phân tích"
+    ],
+    "fontLoaded": true
+  },
+  "width-375": {
+    "viewport": [
+      375,
+      900
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "iconCount": 0,
+    "kpis": [
+      {
+        "text": "Đánh giá đang xem\n120\nTheo bộ lọc hiện tại",
+        "top": 450.078125,
+        "bottom": 604.5625,
+        "height": 154.484375
+      },
+      {
+        "text": "Điểm đánh giá trung bình\n3,92 / 5\nTrung bình số sao",
+        "top": 618.15625,
+        "bottom": 772.640625,
+        "height": 154.484375
+      },
+      {
+        "text": "Có ý tiêu cực\n52\nTiêu cực + Hỗn hợp · 43,3% trong nhóm đã dự đoán",
+        "top": 786.234375,
+        "bottom": 940.71875,
+        "height": 154.484375
+      },
+      {
+        "text": "Đánh giá nên xem trước\n52\nCó ý tiêu cực hoặc số sao khác nội dung",
+        "top": 954.3125,
+        "bottom": 1108.796875,
+        "height": 154.484375
+      }
+    ],
+    "h1Count": 1,
+    "plots": [
+      {
+        "types": [
+          "pie"
+        ],
+        "title": "Cảm xúc từ nội dung",
+        "key": "stElementContainer element-container st-emotion-cache-1y7kzcu e1a2occc1"
+      },
+      {
+        "types": [
+          "bar"
+        ],
+        "title": "Nội dung được khách hàng nhắc tới",
+        "key": "stElementContainer element-container st-emotion-cache-1yg0ooh e1a2occc1"
+      },
+      {
+        "types": [
+          "scatter",
+          "scatter",
+          "scatter"
+        ],
+        "title": "Cảm xúc theo thời gian",
+        "key": "stElementContainer element-container st-emotion-cache-19tavlt e1a2occc1"
+      },
+      {
+        "types": [
+          "bar",
+          "bar",
+          "bar"
+        ],
+        "title": "Cảm xúc theo từng khía cạnh",
+        "key": "stElementContainer element-container st-key-overview_absa_chart st-emotion-cache-lyus7d e1a2occc1"
+      },
+      {
+        "types": [
+          "scatter"
+        ],
+        "title": "Số đánh giá theo ngành hàng",
+        "key": "stElementContainer element-container st-emotion-cache-1y7kzcu e1a2occc1"
+      },
+      {
+        "types": [
+          "pie"
+        ],
+        "title": "Tỷ lệ đánh giá đã thu thập theo sàn",
+        "key": "stElementContainer element-container st-emotion-cache-o13odi e1a2occc1"
+      },
+      {
+        "types": [
+          "scatter"
+        ],
+        "title": "Điểm đánh giá trung bình theo sàn",
+        "key": "stElementContainer element-container st-emotion-cache-odup7n e1a2occc1"
+      }
+    ],
+    "chartsOverview": [
+      {
+        "height": 637.765625
+      },
+      {
+        "height": 653.765625
+      }
+    ],
+    "chips": [
+      "Tất cả sản phẩm",
+      "Tất cả sàn",
+      "Tất cả thời gian",
+      "Đủ nội dung phân tích"
+    ],
+    "fontLoaded": true
+  }
+}

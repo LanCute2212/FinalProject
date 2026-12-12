@@ -1,0 +1,18 @@
+{
+  "app.py": {
+    "added": 111,
+    "removed": 42
+  },
+  "ui/style.css": {
+    "added": 82,
+    "removed": 0
+  },
+  "ui/trained_absa.py": {
+    "added": 42,
+    "removed": 6
+  },
+  "ui/review_workflow.py": {
+    "added": 23,
+    "removed": 2
+  }
+}

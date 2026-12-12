@@ -1,0 +1,12 @@
+{
+  "test_cards_escape_raw_content_and_bound_rendering_without_truncating_scope": true,
+  "test_conflict_and_failed_commit_preserve_draft_until_explicit_reload": true,
+  "test_cross_platform_drawer_and_product_navigation_use_full_identity": true,
+  "test_database_down_keeps_cards_readable_and_disables_writes": true,
+  "test_drawer_save_refreshes_followup_filter_even_when_row_disappears": true,
+  "test_empty_list_keeps_followup_size_and_view_controls": true,
+  "test_layout_targets_merge_and_restore_even_after_exception": true,
+  "test_native_dismiss_callback_clears_selection_without_resetting_page": true,
+  "test_numbered_pagination_reaches_last_page_then_resets_after_scope_change": true,
+  "test_numeric_fallback_and_close_keep_current_page": true
+}

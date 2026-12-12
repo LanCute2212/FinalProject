@@ -1,0 +1,181 @@
+{
+  "suggestions": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "iconCount": 0,
+    "product": null,
+    "category": null,
+    "score": null,
+    "ratings": [],
+    "kpis": [],
+    "productPickerCount": 1,
+    "chartHeights": [],
+    "controls": [],
+    "fontLoaded": true
+  },
+  "desktop": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "iconCount": 0,
+    "product": "Tai nghe không dây có mic, thời lượng pin dài và hộp sạc nhỏ gọn",
+    "category": "Điện tử / Thiết bị âm thanh / Tai nghe",
+    "score": "4,00 / 5",
+    "ratings": [
+      "5 sao\n36",
+      "4 sao\n0",
+      "3 sao\n12",
+      "2 sao\n12",
+      "1 sao\n0"
+    ],
+    "kpis": [
+      {
+        "text": "Đánh giá đang xem\n60\n60 hợp lệ",
+        "height": 138.03125
+      },
+      {
+        "text": "Có ý tiêu cực\n24\n40,0% đang xem",
+        "height": 138.03125
+      }
+    ],
+    "productPickerCount": 1,
+    "chartHeights": [
+      651.1875,
+      651.1875
+    ],
+    "controls": [
+      {
+        "text": "Sắp xếp đánh giá:",
+        "top": 2381.109375
+      },
+      {
+        "text": "Lọc tình trạng xử lý",
+        "top": 2381.109375
+      },
+      {
+        "text": "Số đánh giá mỗi trang",
+        "top": 2381.109375
+      }
+    ],
+    "fontLoaded": true
+  },
+  "reviewControls": [
+    {
+      "text": "Sắp xếp đánh giá:",
+      "top": 287.109375
+    },
+    {
+      "text": "Lọc tình trạng xử lý",
+      "top": 287.109375
+    },
+    {
+      "text": "Số đánh giá mỗi trang",
+      "top": 287.109375
+    }
+  ],
+  "width-768": {
+    "viewport": [
+      768,
+      1024
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "iconCount": 0,
+    "product": "Tai nghe không dây có mic, thời lượng pin dài và hộp sạc nhỏ gọn",
+    "category": "Điện tử / Thiết bị âm thanh / Tai nghe",
+    "score": "4,00 / 5",
+    "ratings": [
+      "5 sao\n36",
+      "4 sao\n0",
+      "3 sao\n12",
+      "2 sao\n12",
+      "1 sao\n0"
+    ],
+    "kpis": [
+      {
+        "text": "Đánh giá đang xem\n60\n60 hợp lệ",
+        "height": 136
+      },
+      {
+        "text": "Có ý tiêu cực\n24\n40,0% đang xem",
+        "height": 136
+      }
+    ],
+    "productPickerCount": 1,
+    "chartHeights": [
+      635.1875,
+      651.1875
+    ],
+    "controls": [
+      {
+        "text": "Sắp xếp đánh giá:",
+        "top": 3030.265625
+      },
+      {
+        "text": "Lọc tình trạng xử lý",
+        "top": 3030.265625
+      },
+      {
+        "text": "Số đánh giá mỗi trang",
+        "top": 3030.265625
+      }
+    ],
+    "fontLoaded": true
+  },
+  "width-375": {
+    "viewport": [
+      375,
+      900
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "iconCount": 0,
+    "product": "Tai nghe không dây có mic, thời lượng pin dài và hộp sạc nhỏ gọn",
+    "category": "Điện tử / Thiết bị âm thanh / Tai nghe",
+    "score": "4,00 / 5",
+    "ratings": [
+      "5 sao\n36",
+      "4 sao\n0",
+      "3 sao\n12",
+      "2 sao\n12",
+      "1 sao\n0"
+    ],
+    "kpis": [
+      {
+        "text": "Đánh giá đang xem\n60\n60 hợp lệ",
+        "height": 136
+      },
+      {
+        "text": "Có ý tiêu cực\n24\n40,0% đang xem",
+        "height": 136
+      }
+    ],
+    "productPickerCount": 1,
+    "chartHeights": [
+      637.765625,
+      653.765625
+    ],
+    "controls": [
+      {
+        "text": "Sắp xếp đánh giá:",
+        "top": 3487.5
+      },
+      {
+        "text": "Lọc tình trạng xử lý",
+        "top": 3573.09375
+      },
+      {
+        "text": "Số đánh giá mỗi trang",
+        "top": 3658.6875
+      }
+    ],
+    "fontLoaded": true
+  }
+}

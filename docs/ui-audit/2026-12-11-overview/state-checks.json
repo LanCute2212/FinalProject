@@ -1,0 +1,11 @@
+{
+  "predictedDenominatorPreserved": true,
+  "summaryReasonsMatchData": true,
+  "singlePageHeading": true,
+  "health100PercentCollapsed": true,
+  "missingStatusNotCalled100Percent": true,
+  "evidenceFallbackKeys": true,
+  "escapedChipsAndNoRepeatedPlatform": true,
+  "categoryValuesUnchanged": true,
+  "monthTrendExposed": true
+}

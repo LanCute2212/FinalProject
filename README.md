@@ -16,6 +16,12 @@ Kiểm tra giao diện ngày 10/12/2026: [phạm vi chức năng, các lỗi đ�
 
 Cập nhật ABSA 11/12/2026: đã nhập nhãn theo khía cạnh của **4.237 train / 300 test** và huấn luyện baseline TF-IDF + Logistic Regression với trọng số chọn bằng CV theo sản phẩm. Xem SSMS tại `dbo.absa_training_data`, `dbo.absa_test_data`, `dbo.absa_aspect_labels`; model/báo cáo lưu ở `dbo.absa_model_runs`. [Quy trình và kết quả ABSA](docs/HUAN_LUYEN_ABSA_V3.md), [quy tắc gán nhãn v3](docs/QUY_TAC_GAN_NHAN_ABSA_V3.md). Trong giao diện, quản trị mở **Công cụ quản trị → Huấn luyện ABSA**, xem báo cáo rồi bấm **Bật mô hình đã chọn**; việc bật được lưu lịch sử trên SQL và không tự xảy ra khi chỉ mở trang. Sau đó các trang **Tổng quan**, **Sản phẩm**, **Đánh giá cần chú ý** và **Tất cả đánh giá** hiển thị cảm xúc theo từng khía cạnh bên cạnh cảm xúc toàn bình luận.
 
+## Giao diện người bán và quản trị
+
+Cập nhật 12/12/2026: hoàn thiện giao diện từ Tổng quan, Sản phẩm, Đánh giá cần chú ý, Tất cả đánh giá đến Thêm đánh giá và Khu quản trị. Giao diện dùng chữ thay icon, màu navy/cobalt, thẻ nhận xét và ngăn đọc đầy đủ; CSV vẫn tải toàn bộ kết quả sau lọc. Trang Thêm đánh giá có bốn bước, thẻ xác nhận, tiến trình và lịch sử; tệp gốc/nhật ký nằm tại **Công cụ quản trị → Tệp thu thập**. Mở trang quản trị không tự huấn luyện hoặc bật mô hình.
+
+Xem [bàn giao giao diện cuối](docs/ui-audit/2026-12-12-final/REVIEW.md), gồm ảnh 375/768/1440 px, diff theo tệp, lệnh chạy và kết quả kiểm thử. Lệnh chạy ứng dụng: `python -m streamlit run app.py`.
+
 ## 1. Cấu trúc thư mục
 
 ```
@@ -99,6 +105,8 @@ Nếu nhóm đã có file CSV tự cào trước đó, chỉ cần chạy:
 *(File CSV đầu vào cần có cột nội dung đánh giá `comment_text`.)*
 
 ### 2.4. SQL Server (CSV vẫn được giữ)
+
+API Tiki/Shopee có thể từ chối truy cập (HTTP 403), giới hạn yêu cầu hoặc trả lỗi dù HTTP 200. Khi đó dashboard báo lượt chưa hoàn tất; CLI trả exit code `1` và lưu lỗi trong lịch sử SQL Server nếu đã cấu hình. Nếu đã nhận được một phần review, phần đó vẫn được giữ. Lỗi nguồn không được tính là sản phẩm không có đánh giá. Việc kiểm tra liên kết chỉ nhận diện mã sản phẩm, chưa xác nhận quyền truy cập API; thay đổi giới hạn review không giải quyết được HTTP 403.
 
 SQL Server lưu riêng thông tin sản phẩm (`products`), từng review (`reviews`) và mỗi lần chạy crawler (`crawl_runs`). Review được định danh theo bộ `platform + product_id + review_id`; crawl và tiền xử lý vẫn giữ các file CSV/JSON hiện tại. Máy cần có SQL Server đang chạy và ODBC Driver 17 for SQL Server. Trước khi chạy, dùng SSMS bằng tài khoản quản trị SQL Server để:
 

@@ -1,0 +1,340 @@
+diff --git a/app.py b/app.py
+--- a/app.py
++++ b/app.py
+@@ -17,7 +17,7 @@
+ import threading
+ import time
+ import unicodedata
+-from datetime import datetime
++from datetime import datetime, timedelta, timezone
+ from html import escape
+ from pathlib import Path
+ from typing import Dict, List, Optional, Tuple
+@@ -2642,34 +2642,85 @@
+     st.session_state["admin_mode"] = False
+ 
+ 
++def render_sidebar_data_status(placeholder, *, loaded: bool = False, failed: bool = False) -> None:
++    """Display the last successful session load without advancing it on navigation."""
++    if loaded:
++        if (
++            not st.session_state.get("sidebar_data_loaded_at")
++            or st.session_state.get("sidebar_refresh_pending")
++            or st.session_state.get("sidebar_data_load_failed")
++        ):
++            st.session_state["sidebar_data_loaded_at"] = datetime.now(
++                timezone(timedelta(hours=7))
++            ).strftime("%H:%M")
++        st.session_state.pop("sidebar_refresh_pending", None)
++        st.session_state.pop("sidebar_data_load_failed", None)
++    elif failed:
++        st.session_state["sidebar_data_load_failed"] = True
++    updated_at = st.session_state.get("sidebar_data_loaded_at")
++    message = f"Cập nhật lúc {updated_at}" if updated_at else "Chưa tải dữ liệu trong phiên này"
++    if st.session_state.get("sidebar_data_load_failed"):
++        message += " · Chưa tải lại được dữ liệu" if updated_at else " · Chưa tải được dữ liệu"
++    elif st.session_state.get("sidebar_refresh_pending"):
++        message += " · Chờ mở trang báo cáo"
++    placeholder.markdown(
++        f'<p class="sidebar-refresh-time">{escape(message)}</p>', unsafe_allow_html=True,
++    )
++
++
+ def main() -> None:
+-    st.sidebar.markdown(
+-        '<div class="brand-block">'
+-        '<div class="brand-wordmark">Lắng nghe<br>khách hàng</div>'
+-        '<div class="brand-kicker">Hiểu đánh giá, cải thiện bán hàng</div>'
+-        '</div>', unsafe_allow_html=True,
+-    )
+-    pages = ["Tổng quan", "Sản phẩm", "Đánh giá cần chú ý", "Tất cả đánh giá", "Thêm đánh giá"]
+-    nav_page = st.sidebar.radio(
+-        "Bạn muốn làm gì?", pages, key="seller_page",
+-        on_change=on_seller_navigation,
+-    )
+-    if st.sidebar.button("Cập nhật dữ liệu", use_container_width=True):
+-        load_data.clear()
+-        shared_sentiment_paths.clear()
+-        shared_absa_bundle.clear()
+-        st.rerun()
+-    st.sidebar.divider()
+-    admin = st.sidebar.checkbox("Mở công cụ quản trị", key="admin_mode")
+-    admin_page = None
+-    if admin:
+-
+-        admin_page = st.sidebar.selectbox(
+-            "Công cụ quản trị",
+-            ["Gán nhãn", "Huấn luyện / kiểm thử", "Huấn luyện ABSA", "Từ khóa khía cạnh", "Thử phân tích", "Báo cáo đề tài"],
+-            key="admin_page",
+-        )
+-    st.sidebar.caption("Đề tài: Phân tích ý kiến người dùng thương mại điện tử")
++    with st.sidebar:
++        with st.container(key="sidebar_shell"):
++            st.markdown(
++                '<div class="brand-block">'
++                '<div class="brand-wordmark">Lắng nghe<br>khách hàng</div>'
++                '<div class="brand-kicker">Hiểu đánh giá, cải thiện bán hàng</div>'
++                '</div>', unsafe_allow_html=True,
++            )
++            st.markdown('<p class="sidebar-section-label">KHÔNG GIAN NGƯỜI BÁN</p>', unsafe_allow_html=True)
++            pages = ["Tổng quan", "Sản phẩm", "Đánh giá cần chú ý", "Tất cả đánh giá", "Thêm đánh giá"]
++            with st.container(key="sidebar_navigation"):
++                nav_page = st.radio(
++                    "Bạn muốn làm gì?", pages, key="seller_page",
++                    on_change=on_seller_navigation, label_visibility="collapsed",
++                )
++            with st.container(key="sidebar_data_tools"):
++                if st.button("Cập nhật dữ liệu", use_container_width=True):
++                    load_data.clear()
++                    shared_sentiment_paths.clear()
++                    shared_absa_bundle.clear()
++                    st.session_state["sidebar_refresh_pending"] = True
++                    st.session_state.pop("sidebar_data_load_failed", None)
++                    st.rerun()
++                data_status = st.empty()
++                render_sidebar_data_status(data_status)
++            with st.container(key="sidebar_help"):
++                with st.expander("Hướng dẫn sử dụng", expanded=False):
++                    st.markdown(
++                        "1. Chọn sản phẩm, sàn hoặc khoảng ngày rồi nhấn **Áp dụng**.\n"
++                        "2. Mở **Sản phẩm** để xem cảm xúc riêng cho từng khía cạnh và đọc bình luận gốc.\n"
++                        "3. Mở **Đánh giá cần chú ý** để đọc phản hồi nên xem trước.\n\n"
++                        "Dùng **Đặt lại** để xem toàn bộ phạm vi mặc định. Kết quả theo số sao khác với cảm xúc đọc từ nội dung."
++                    )
++            with st.container(key="sidebar_footer"):
++                admin_active = bool(st.session_state.get("admin_mode", False))
++                with st.container(key="sidebar_admin_active" if admin_active else "sidebar_admin"):
++                    with st.expander("Công cụ quản trị", expanded=admin_active):
++                        st.caption("Xác nhận mở khu vực gán nhãn, huấn luyện và báo cáo.")
++                        admin = st.checkbox("Mở công cụ quản trị", key="admin_mode")
++                        admin_page = None
++                        if admin:
++                            admin_page = st.selectbox(
++                                "Công cụ quản trị",
++                                ["Gán nhãn", "Huấn luyện / kiểm thử", "Huấn luyện ABSA", "Từ khóa khía cạnh", "Thử phân tích", "Báo cáo đề tài"],
++                                key="admin_page",
++                            )
++                st.markdown(
++                    '<div class="sidebar-footer">'
++                    '<p class="sidebar-project-label">ĐỀ TÀI NGHIÊN CỨU</p>'
++                    '<p class="sidebar-project-title">Phân tích ý kiến người dùng<br>thương mại điện tử</p>'
++                    '</div>', unsafe_allow_html=True,
++                )
+     sql_server = os.getenv("SQLSERVER_SERVER") or "localhost"
+     database_name = os.getenv("SQLSERVER_DATABASE") or DEFAULT_DATABASE_NAME
+ 
+@@ -2689,14 +2740,18 @@
+         try:
+             # The selected CSV already has its own model text and product IDs.
+             # SQL is needed only for shared labels/test, not the full review bank.
+-            research_reviews = pd.DataFrame() if _uses_ai_training_source() else load_data(
++            uses_ai_source = _uses_ai_training_source()
++            research_reviews = pd.DataFrame() if uses_ai_source else load_data(
+                 str(DEFAULT_DATA), 0.0, data_source="SQL Server",
+                 sql_server=sql_server, database_name=database_name,
+             )
+         except Exception:
+             logger.exception("Không thể nạp dữ liệu cho kiểm định mô hình.")
++            render_sidebar_data_status(data_status, failed=True)
+             render_data_load_error()
+             st.stop()
++        if not uses_ai_source:
++            render_sidebar_data_status(data_status, loaded=True)
+         render_research_lab(research_reviews, processed=research_reviews)
+         return
+     try:
+@@ -2704,13 +2759,11 @@
+                        sql_server=sql_server, database_name=database_name)
+     except Exception:
+         logger.exception("Không thể nạp dữ liệu đánh giá.")
++        render_sidebar_data_status(data_status, failed=True)
+         render_data_load_error()
+         st.stop()
+-    stored_count = len(df)
++    render_sidebar_data_status(data_status, loaded=True)
+     df = public_review_rows(df)
+-    simulated_count = stored_count - len(df)
+-    if simulated_count:
+-        st.sidebar.caption(f"Đã tách {format_number(simulated_count)} đánh giá mô phỏng khỏi báo cáo.")
+     aspects = load_aspects(str(ASPECT_DATA))
+ 
+     if admin:
+@@ -2746,13 +2799,6 @@
+         st.info("Chưa có đánh giá thực tế để lập báo cáo. Hãy thêm đánh giá để bắt đầu.")
+         st.button("Thêm đánh giá", type="primary", on_click=open_seller_page, args=("Thêm đánh giá",))
+         return
+-    with st.sidebar.expander("Hướng dẫn sử dụng", expanded=False):
+-        st.markdown(
+-            "1. Chọn sản phẩm, sàn hoặc khoảng ngày rồi nhấn **Áp dụng**.\n"
+-            "2. Mở **Sản phẩm** để xem cảm xúc riêng cho từng khía cạnh và đọc bình luận gốc.\n"
+-            "3. Mở **Đánh giá cần chú ý** để đọc phản hồi nên xem trước.\n\n"
+-            "Dùng **Đặt lại** để xem toàn bộ phạm vi mặc định. Kết quả theo số sao khác với cảm xúc đọc từ nội dung."
+-        )
+     view, applied = render_review_filters(df)
+     if nav_page == "Tất cả đánh giá" and st.session_state.get("review_evidence"):
+         context = st.session_state["review_evidence"]
+diff --git a/ui/style.css b/ui/style.css
+--- a/ui/style.css
++++ b/ui/style.css
+@@ -552,13 +552,20 @@
+   --color-border-default: #304969;
+   color: var(--sidebar-text);
+ }
+-[data-testid="stSidebarUserContent"] { padding: 0.3rem 1.25rem 1.5rem; }
++[data-testid="stSidebarUserContent"] { padding: 0.3rem 1.25rem 1.25rem; }
+ [data-testid="stSidebar"] :is([data-testid="stMarkdownContainer"], [data-testid="stWidgetLabel"], [data-testid="stCaptionContainer"]) p {
+   color: inherit;
+ }
+ [data-testid="stSidebar"] [data-testid="stWidgetLabel"] { color: var(--sidebar-muted); }
+ [data-testid="stSidebar"] [data-testid="stCaptionContainer"] p { color: var(--sidebar-muted); }
+-.brand-block { padding: 0.25rem 0.25rem 1.15rem; }
++.st-key-sidebar_shell {
++  display: flex;
++  flex-direction: column;
++  min-height: calc(100vh - 7.5rem);
++  min-height: calc(100dvh - 7.5rem);
++  gap: 1.1rem;
++}
++.brand-block { padding: 0.25rem 0.25rem 0.5rem; }
+ .brand-wordmark {
+   max-width: 13rem;
+   color: #ffffff;
+@@ -568,14 +575,31 @@
+   letter-spacing: -0.04em;
+ }
+ .brand-kicker { margin-top: 0.5rem; color: #afc6ee; font-size: 0.8125rem; line-height: 1.6; }
+-[data-testid="stSidebar"] [data-testid="stRadioGroup"] { gap: 0.4rem; }
++[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p.sidebar-section-label {
++  color: #9fb5d7;
++  font-size: 0.6875rem;
++  font-weight: 650;
++  line-height: 1.5;
++  letter-spacing: 0.04em;
++  padding: 0 0.75rem;
++  margin: 0 0 0.35rem;
++}
++.st-key-sidebar_navigation { gap: 0.35rem; }
++[data-testid="stSidebar"] .st-key-seller_page,
++[data-testid="stSidebar"] .st-key-seller_page > [data-testid="stRadio"],
++[data-testid="stSidebar"] .st-key-seller_page [data-testid="stRadioGroup"] {
++  width: 100%;
++  min-width: 0;
++}
++[data-testid="stSidebar"] [data-testid="stRadioGroup"] { gap: 0.25rem; }
+ [data-testid="stSidebar"] [data-testid="stRadioGroup"] > div { width: 100%; }
+ [data-testid="stSidebar"] [data-testid="stRadioOption"] {
+   display: flex;
+-  padding: 0.65rem 0.85rem;
++  align-items: center;
++  padding: 0.65rem 0.75rem;
+   margin: 0;
+   width: 100%;
+-  min-height: 2.85rem;
++  min-height: 2.75rem;
+   border: 1px solid transparent;
+   border-radius: 9px;
+   color: #bfcfe7;
+@@ -591,7 +615,17 @@
+   border-color: #4a76e0;
+   box-shadow: 0 3px 10px rgb(0 0 0 / 10%);
+ }
+-[data-testid="stSidebar"] [data-testid="stRadioOption"] > div { gap: 0; }
++[data-testid="stSidebar"] [data-testid="stRadioOption"] > div { min-width: 0; gap: 0; }
++[data-testid="stSidebar"]:has(.st-key-sidebar_admin_active) .st-key-sidebar_navigation [data-testid="stRadioOption"]:is([data-selected="true"], :has(input:checked)) {
++  color: #bfcfe7;
++  background: transparent;
++  border-color: transparent;
++  box-shadow: none;
++}
++[data-testid="stSidebar"]:has(.st-key-sidebar_admin_active) .st-key-sidebar_navigation [data-testid="stRadioOption"]:hover {
++  color: #ffffff;
++  background: #1b3557;
++}
+ [data-testid="stSidebar"] [data-testid="stButton"] button[kind="secondary"] {
+   color: #e6eefb;
+   background: #1b3557;
+@@ -599,11 +633,83 @@
+   box-shadow: none;
+ }
+ [data-testid="stSidebar"] [data-testid="stButton"] button[kind="secondary"]:hover { background: #28466d; border-color: #7292be; }
++[data-testid="stSidebar"] .st-key-sidebar_data_tools { gap: 0.4rem; padding: 0.25rem 0.1rem 0; }
++[data-testid="stSidebar"] .st-key-sidebar_data_tools [data-testid="stButton"] button {
++  min-height: 2.25rem;
++  padding: 0.4rem 0.75rem;
++  background: #183151;
++  border-color: #3a5477;
++  border-radius: 8px;
++}
++[data-testid="stSidebar"] .st-key-sidebar_data_tools [data-testid="stButton"] button p { font-size: 0.8125rem; font-weight: 550; }
++[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p.sidebar-refresh-time {
++  color: #aebfdb;
++  font-size: 0.6875rem;
++  line-height: 1.5;
++  margin: 0;
++  padding: 0 0.2rem;
++  font-variant-numeric: tabular-nums;
++}
++[data-testid="stSidebar"] .st-key-sidebar_help [data-testid="stExpander"] > details {
++  background: transparent;
++  border-color: transparent;
++  box-shadow: none;
++}
++[data-testid="stSidebar"] .st-key-sidebar_help [data-testid="stExpander"] summary {
++  min-height: 2.5rem;
++  padding: 0.55rem 0.75rem;
++  border-radius: 8px;
++}
++[data-testid="stSidebar"] .st-key-sidebar_help [data-testid="stExpander"] summary p { font-size: 0.8125rem; font-weight: 500; }
++.st-key-sidebar_shell > [data-testid="stLayoutWrapper"]:has(> .st-key-sidebar_footer) {
++  margin-top: auto;
++}
++.st-key-sidebar_footer {
++  margin-top: auto;
++  padding-top: 1.2rem;
++  border-top: 1px solid #2d4668;
++  gap: 0.85rem;
++}
+ [data-testid="stSidebar"] [data-testid="stExpander"] > details { background: #162d4b; border-color: #365174; }
+ [data-testid="stSidebar"] [data-testid="stExpander"] summary { color: #e6eefb; }
+ [data-testid="stSidebar"] [data-testid="stExpander"] summary:hover { background: #1b3557; color: #ffffff; }
++[data-testid="stSidebar"] [data-testid="stExpander"] details[open] > summary {
++  background: #1b3557;
++  color: #e6eefb;
++}
++[data-testid="stSidebar"] [data-testid="stExpander"] summary::after {
++  font-size: 0.6875rem;
++  padding-left: 0.35rem;
++}
+ [data-testid="stSidebar"] [data-testid="stCheckbox"] { color: #e6eefb; }
+-.sidebar-footer { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #365174; color: var(--sidebar-muted); font-size: 0.75rem; line-height: 1.6; }
++[data-testid="stSidebar"] :is(.st-key-sidebar_admin, .st-key-sidebar_admin_active) [data-testid="stExpander"] summary {
++  padding: 0.65rem 0.75rem;
++  min-height: 2.65rem;
++  gap: 0.4rem;
++}
++[data-testid="stSidebar"] :is(.st-key-sidebar_admin, .st-key-sidebar_admin_active) [data-testid="stExpander"] summary p {
++  font-size: 0.8125rem;
++  font-weight: 550;
++}
++[data-testid="stSidebar"] .st-key-sidebar_admin_active [data-testid="stExpander"] > details {
++  background: #1c355a;
++  border-color: #7294df;
++  box-shadow: 0 0 0 1px rgb(114 148 223 / 12%);
++}
++[data-testid="stSidebar"] :is(.st-key-sidebar_admin, .st-key-sidebar_admin_active) [data-testid="stSelectbox"] [role="combobox"] {
++  color: #142b4b;
++}
++[data-testid="stSidebar"] :is(.st-key-sidebar_admin, .st-key-sidebar_admin_active) [data-testid="stSelectbox"] input::placeholder {
++  color: #526580;
++}
++.sidebar-footer {
++  padding: 0 0.25rem;
++  color: var(--sidebar-muted);
++  font-size: 0.6875rem;
++  line-height: 1.6;
++}
++[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] .sidebar-project-label { color: #8fa9ce; font-size: 0.625rem; font-weight: 550; margin: 0 0 0.3rem; }
++[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] .sidebar-project-title { margin: 0; color: #b2c3df; font-size: 0.6875rem; line-height: 1.6; }
+ 
+ /* No decorative, font, or SVG icons. Plotly's data SVG is intentionally kept. */
+ :is([data-testid="stApp"], [data-testid="stPopoverBody"], [role="dialog"], [data-baseweb="popover"]) [data-testid="stIconMaterial"],

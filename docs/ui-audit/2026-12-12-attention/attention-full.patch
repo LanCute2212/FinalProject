@@ -1,0 +1,559 @@
+diff --git a/app.py b/app.py
+--- a/app.py
++++ b/app.py
+@@ -1201,8 +1201,9 @@
+ def render_risk_attention(
+     view: pd.DataFrame, aspects: dict, *, show_header: bool = True
+ ) -> None:
+-    from ui.presentation import display_review_table, format_number, review_csv_bytes
++    from ui.presentation import format_number, review_csv_bytes
+     from ui.review_workflow import review_text
++    from ui.reporting import CONTRADICTION_CODES
+ 
+     if show_header:
+         render_page_header(
+@@ -1221,30 +1222,42 @@
+     attention["comment_text_raw"] = [
+         review_text(row) for row in attention.to_dict("records")
+     ]
++    unfavorable = attention.get("sentiment_predicted", pd.Series("", index=attention.index)).isin(("negative", "mixed"))
++    mismatch = attention.get("rating_text_contradiction", pd.Series("", index=attention.index)).astype("string").fillna("").str.strip().str.upper().isin(CONTRADICTION_CODES)
++    liked = pd.to_numeric(attention.get("like_count", pd.Series(0, index=attention.index)), errors="coerce").ge(5)
+     attention["loai_tin_hieu"] = [
+-        "Có ý tiêu cực; số sao khác nội dung" if row.get("sentiment_predicted") in ("negative", "mixed") and row["rating_text_contradiction"] != "NONE"
+-        else "Số sao khác nội dung" if row["rating_text_contradiction"] != "NONE"
+-        else "Có ý tiêu cực"
+-        for _, row in attention.iterrows()
++        "; ".join(filter(None, [
++            "Có ý tiêu cực" if negative else "",
++            "Số sao khác nội dung" if different else "",
++        ])) or "Đánh giá 1–2 sao"
++        for negative, different in zip(unfavorable, mismatch)
+     ]
+-
+-    col_c1, col_c2 = st.columns([1, 2])
+-    with col_c2:
+-        sig_choice = searchable_selectbox(
+-            "Lý do cần xem:",
+-            ["Tất cả", "Có ý tiêu cực", "Số sao khác nội dung"],
+-            key="risk_signal_filter",
+-        )
+-    if sig_choice is None:
+-        return
+-
+-    if sig_choice == "Có ý tiêu cực":
+-        attention = attention[attention.get("sentiment_predicted", pd.Series("", index=attention.index)).isin(("negative", "mixed"))]
+-    elif sig_choice == "Số sao khác nội dung":
+-        attention = attention[attention["rating_text_contradiction"].ne("NONE")]
+-
+-    with col_c1:
+-        render_kpi("Đánh giá trong danh sách", format_number(len(attention)), delta="Mỗi đánh giá được tính một lần")
++    tab_masks = {
++        "Tất cả": pd.Series(True, index=attention.index),
++        "Có ý tiêu cực": unfavorable,
++        "Số sao khác nội dung": mismatch,
++        "Nhiều lượt thích": liked,
++    }
++    selection_key = "risk_signal_filter_selection"
++    if st.session_state.get(selection_key) not in tab_masks:
++        remembered = st.session_state.get("attention_signal_view", "Tất cả")
++        st.session_state[selection_key] = remembered if remembered in tab_masks else "Tất cả"
++    with st.container(key="attention_tabs"):
++        sig_choice = st.radio(
++            "Lý do cần xem", list(tab_masks), key=selection_key,
++            format_func=lambda name: f"{name} · {format_number(int(tab_masks[name].sum()))}",
++            horizontal=True, label_visibility="collapsed",
++        )
++        st.caption("Mỗi đánh giá được tính một lần trong Tất cả; các nhóm có thể trùng nhau. Nhiều lượt thích: từ 5 lượt.")
++    st.session_state["attention_signal_view"] = sig_choice
++    attention = attention.loc[tab_masks[sig_choice]].copy()
++    # Presentation order only: keep the selected population and exported values.
++    sort_columns = [column for column in ("like_count", "created_at") if column in attention]
++    if sort_columns:
++        attention = attention.sort_values(
++            sort_columns, ascending=False, kind="stable", na_position="last",
++            key=lambda column: pd.to_numeric(column, errors="coerce") if column.name == "like_count" else pd.to_datetime(column, errors="coerce", utc=True),
++        )
+ 
+     if attention.empty:
+         render_empty_state("Chưa có đánh giá cần xem trước", "Không có đánh giá đáp ứng lý do đã chọn trong phạm vi hiện tại.")
+@@ -1259,17 +1272,14 @@
+             review_csv_bytes(visible_reviews[attention_columns]),
+             "danh_sach_danh_gia_can_chu_y.csv",
+             "text/csv",
+-            help="Tệp bảng tính (.csv) chứa các đánh giá sau khi áp dụng cả bộ lọc chung và lý do cần xem.",
++            help="Tệp bảng tính (.csv) chứa toàn bộ đánh giá sau bộ lọc chung, tab lý do và tình trạng theo dõi, gồm tất cả các trang.",
+         )
+ 
+ 
+ def render_risk_alerts(view: pd.DataFrame, aspects: dict) -> None:
+     from ui.presentation import format_number
+ 
+-    render_page_header(
+-        title="Gợi ý đánh giá cần kiểm tra",
+-        description="Ưu tiên phản hồi có ý tiêu cực theo mô hình đã huấn luyện.",
+-    )
++    st.markdown("### Việc nên làm")
+     valid = valid_rows(view)
+     if valid.empty:
+         render_empty_state("Chưa có dữ liệu", "Không có đánh giá hợp lệ để tạo gợi ý kiểm tra.")
+@@ -1280,7 +1290,7 @@
+     alerts = []
+ 
+     if negative_rate >= 15:
+-        alerts.append(("Cao", "Tỷ lệ phản hồi có ý tiêu cực cao", f"Có {format_number(negative_rate, 1)}% đánh giá hợp lệ được mô hình dự đoán Tiêu cực hoặc Hỗn hợp, vượt mốc 15% do nhóm thiết lập. Hãy đọc các đánh giá này để xác định nguyên nhân.", {"kind": "sentiment", "value": "unfavorable"}))
++        alerts.append(("Cao", "Tỷ lệ phản hồi có ý tiêu cực cao", f"Có {format_number(negative_rate, 1)}% đánh giá hợp lệ có ý Tiêu cực hoặc Hỗn hợp, đạt ngưỡng cảnh báo mặc định 15%. Đọc nguyên văn để xác định nguyên nhân.", {"kind": "sentiment", "value": "unfavorable"}))
+     mismatch_count = attention_summary(details)["mismatch_count"]
+     if mismatch_count > 0:
+         alerts.append(("Trung bình", "Số sao có dấu hiệu khác nội dung", f"Có {format_number(mismatch_count)} đánh giá có số sao khác cảm xúc mô hình dự đoán. Hãy đọc nguyên văn trước khi kết luận hoặc chỉnh dữ liệu.", {"kind": "mismatch"}))
+@@ -1288,7 +1298,7 @@
+     coverage = summary["aspect_coverage"]
+     if coverage and any(item["reviews"] > 0 for item in coverage.values()):
+         top_aspect = max(coverage, key=lambda name: coverage[name]["reviews"])
+-        alerts.append(("Thấp", "Nội dung được nhắc nhiều nhất", f"'{aspect_label_vn(top_aspect)}' xuất hiện trong {format_number(coverage[top_aspect]['reviews'])} đánh giá hợp lệ ({format_number(coverage[top_aspect]['rate_percent'], 1)}%). Các lượt nhắc có thể là lời khen, lời chê hoặc nhận xét trung tính.", {"kind": "aspect", "value": top_aspect, "aspect_method": "report"}))
++        alerts.append(("Thông tin", "Nội dung được nhắc nhiều nhất", f"'{aspect_label_vn(top_aspect)}' xuất hiện trong {format_number(coverage[top_aspect]['reviews'])} đánh giá hợp lệ ({format_number(coverage[top_aspect]['rate_percent'], 1)}%). Lượt nhắc có thể là khen, chê hoặc nhận xét trung tính.", {"kind": "aspect", "value": top_aspect, "aspect_method": "report"}))
+ 
+     if "category" in valid.columns:
+         cat_neg = valid.assign(_unfavorable=valid.get("sentiment_predicted", pd.Series("", index=valid.index)).isin(("negative", "mixed"))).groupby("category")["_unfavorable"].mean() * 100
+@@ -1297,7 +1307,11 @@
+             worst_rate = cat_neg.max()
+             if worst_rate >= 8:
+                 category_count = int(valid["category"].eq(worst_cat).sum())
+-                alerts.append(("Cao", "Ngành hàng nên đọc đánh giá trước", f"'{worst_cat}' có tỷ lệ phản hồi có ý tiêu cực cao nhất trong dữ liệu đang xem: {format_number(worst_rate, 1)}% trên {format_number(category_count)} đánh giá hợp lệ. Mốc gợi ý là 8% do nhóm thiết lập; hãy kiểm tra nội dung cụ thể trước khi quyết định.", {"kind": "category_unfavorable", "value": str(worst_cat)}))
++                category_parts = [part.strip() for part in str(worst_cat).split(">") if part.strip()]
++                category_display = " / ".join(category_parts if len(category_parts) <= 2 else [category_parts[0], "…", category_parts[-1]])
++                if len(category_display) > 100:
++                    category_display = category_display[:97].rstrip() + "…"
++                alerts.append(("Cao", "Ngành hàng nên đọc đánh giá trước", f"'{category_display}' có tỷ lệ có ý tiêu cực cao nhất: {format_number(worst_rate, 1)}% trên {format_number(category_count)} đánh giá hợp lệ. Ngưỡng cảnh báo mặc định: 8%. Đọc nội dung trước khi quyết định.", {"kind": "category_unfavorable", "value": str(worst_cat)}))
+ 
+     if "like_count" in valid.columns:
+         high_like_neg = valid[valid.get("sentiment_predicted", pd.Series("", index=valid.index)).isin(("negative", "mixed")) & (pd.to_numeric(valid["like_count"], errors="coerce") >= 5)]
+@@ -1305,25 +1319,33 @@
+             alerts.append(("Cao", "Phản hồi có ý tiêu cực, nhiều lượt thích", f"Có {format_number(len(high_like_neg))} phản hồi có ý tiêu cực nhận từ 5 lượt thích trở lên trong dữ liệu đang xem. Bạn có thể đọc các đánh giá này trước để tìm hiểu điều khách hàng phản ánh.", {"kind": "liked_unfavorable"}))
+ 
+     if not alerts:
+-        render_alert_card("Thấp", "Chưa có gợi ý cần kiểm tra", "Các đánh giá đang xem chưa vượt các mốc gợi ý đã thiết lập. Bạn vẫn có thể đọc từng nhận xét để kiểm tra.")
++        render_empty_state("Chưa có gợi ý cần kiểm tra", "Các đánh giá đang xem chưa đạt ngưỡng cảnh báo mặc định. Bạn vẫn có thể đọc các nhận xét bên dưới.")
+     else:
+-        for index, (level, title, message, criterion) in enumerate(alerts):
+-            render_alert_card(level, title, message)
+-            count = len(evidence_rows(valid, criterion, aspects, aspect_matcher=build_aspect_mentions))
+-            st.button(
+-                f"Đọc {format_number(count)} đánh giá liên quan", key=f"alert_{index}_evidence",
+-                disabled=count == 0, on_click=open_review_evidence,
+-                args=(criterion, title),
+-            )
+-
+-    st.markdown("##### Cách kiểm tra tiếp theo")
+-    st.markdown(
+-        """
+-        - **Đọc nguyên văn** các đánh giá ít sao để xác định điều khách hàng chưa hài lòng.
+-        - **Kiểm tra theo sản phẩm** để biết phản ánh tập trung ở mặt hàng nào và có bao nhiêu đánh giá liên quan.
+-        - **Xác nhận nguyên nhân** trước khi thay đổi cách đóng gói, vận chuyển hoặc chăm sóc khách hàng.
+-        """
+-    )
++        with st.container(key="attention_actions"):
++            for start in range(0, len(alerts), 3):
++                columns = st.columns(3)
++                for index in range(start, min(start + 3, len(alerts))):
++                    level, title, message, criterion = alerts[index]
++                    tone = "info" if level == "Thông tin" else "med" if level == "Trung bình" else "high"
++                    label = "Điểm đáng chú ý" if level == "Thông tin" else "Cần đối chiếu" if level == "Trung bình" else "Nên xem trước"
++                    category_attr = f' title="{escape(criterion["value"], quote=True)}"' if criterion["kind"] == "category_unfavorable" else ""
++                    with columns[index - start]:
++                        with st.container(border=True, key=f"attention_action_{index}"):
++                            st.markdown(
++                                f'<div class="attention-action attention-action-{tone}">'
++                                f'<span class="attention-action-label">{label}</span>'
++                                f'<h3 class="attention-action-title">{escape(title)}</h3>'
++                                f'<p class="attention-action-message"{category_attr}>{escape(message)}</p>'
++                                '</div>', unsafe_allow_html=True,
++                            )
++                            count = len(evidence_rows(valid, criterion, aspects, aspect_matcher=build_aspect_mentions))
++                            st.button(
++                                f"Đọc {format_number(count)} đánh giá liên quan", key=f"alert_{index}_evidence",
++                                disabled=count == 0, on_click=open_review_evidence,
++                                args=(criterion, title), width="stretch",
++                            )
++    with st.expander("Cách kiểm tra tiếp theo"):
++        st.markdown("Đọc nguyên văn, đối chiếu theo sản phẩm và xác nhận nguyên nhân trước khi thay đổi cách đóng gói, vận chuyển hoặc chăm sóc khách hàng.")
+ 
+ 
+ def render_risk_explorer(view: pd.DataFrame, *, show_header: bool = True) -> None:
+@@ -2914,9 +2936,8 @@
+     elif nav_page == "Sản phẩm":
+         render_absa_product(view, aspects, show_header=False)
+     elif nav_page == "Đánh giá cần chú ý":
++        render_risk_alerts(view, aspects)
+         render_risk_attention(view, aspects, show_header=False)
+-        with st.expander("Gợi ý kiểm tra thêm"):
+-            render_risk_alerts(view, aspects)
+     elif nav_page == "Tất cả đánh giá":
+         render_risk_explorer(view, show_header=False)
+ 
+diff --git a/ui/style.css b/ui/style.css
+--- a/ui/style.css
++++ b/ui/style.css
+@@ -674,6 +674,170 @@
+ .product-suggestion > strong { color: #2346a0; font-size: 1.1rem; }
+ [data-testid="stMarkdownContainer"] .product-suggestion p { margin: 0.5rem 0 0; color: #526580; font-size: 0.75rem; }
+ .st-key-product_review_controls { padding: 0.85rem 1rem; background: #f4f7fd; border: 1px solid #d3e0f4; border-radius: 12px; }
++
++/* Attention keeps one counted selection and a bounded list of readable cards. */
++.st-key-attention_tabs { margin-top: 0.35rem; }
++.st-key-attention_tabs .st-key-risk_signal_filter_selection { min-width: 0; width: 100%; }
++.st-key-attention_tabs [data-testid="stRadioGroup"] {
++  display: grid;
++  grid-template-columns: repeat(4, minmax(0, 1fr));
++  gap: 0.35rem;
++  padding: 0.4rem;
++  border: 1px solid #c9d8f0;
++  border-radius: 12px;
++  background: #dfe9f8;
++}
++.st-key-attention_tabs [data-testid="stRadioGroup"] > div { min-width: 0; width: 100%; }
++.st-key-attention_tabs [data-testid="stRadioOption"] {
++  display: flex;
++  align-items: center;
++  justify-content: center;
++  min-width: 0;
++  width: 100%;
++  min-height: 2.8rem;
++  margin: 0;
++  padding: 0.55rem 0.7rem;
++  border: 1px solid transparent;
++  border-radius: 8px;
++  color: #415775;
++  cursor: pointer;
++}
++.st-key-attention_tabs [data-testid="stRadioOption"] > div { min-width: 0; gap: 0; }
++.st-key-attention_tabs [data-testid="stRadioOption"] > div > div:first-child { display: none; }
++.st-key-attention_tabs [data-testid="stRadioOption"] p {
++  margin: 0;
++  color: inherit;
++  font-size: 0.8125rem;
++  font-weight: 600;
++  line-height: 1.5;
++  text-align: center;
++  overflow-wrap: anywhere;
++}
++.st-key-attention_tabs [data-testid="stRadioOption"]:hover { background: #edf3fe; color: #2346a0; }
++.st-key-attention_tabs [data-testid="stRadioOption"]:is([data-selected="true"], :has(input:checked)) {
++  color: #1e45ad;
++  background: #ffffff;
++  border-color: #b9cdf4;
++  box-shadow: var(--shadow-subtle);
++}
++.st-key-attention_actions { gap: 0.85rem; margin: 0.35rem 0 0.75rem; }
++.st-key-attention_actions > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { align-items: stretch; gap: 0.85rem; }
++.st-key-attention_actions [data-testid="stColumn"] > [data-testid="stVerticalBlock"] { height: 100%; }
++.st-key-attention_actions [data-testid="stLayoutWrapper"]:has([class*="st-key-attention_action_"]) { height: 100%; }
++[class*="st-key-attention_action_"] {
++  height: 100%;
++  padding: 1rem 1.1rem;
++  border: 1px solid #cbd9ee;
++  border-top: 3px solid #6c90e2;
++  border-radius: 14px;
++  background: #ffffff;
++  box-shadow: var(--shadow-card);
++}
++[class*="st-key-attention_action_"]:has(.attention-action-high) { border-top-color: #2454d6; }
++[class*="st-key-attention_action_"]:has(.attention-action-info) { border-top-color: #b1c6ec; background: #f8faff; }
++.st-key-attention_actions [data-testid="stVerticalBlock"][class*="st-key-attention_action_"] > [data-testid="stElementContainer"]:has([data-testid="stButton"]) { margin-top: auto; }
++.attention-action { min-width: 0; min-height: 7.5rem; }
++.attention-action-label { display: block; margin-bottom: 0.45rem; color: #526580; font-size: 0.6875rem; font-weight: 600; }
++.attention-action-title,
++[data-testid="stMarkdownContainer"] :is(h3, h4).attention-action-title {
++  margin: 0 0 0.5rem;
++  padding: 0;
++  color: #142b4b;
++  font-size: 1rem;
++  font-weight: 650;
++  line-height: 1.5;
++  letter-spacing: -0.015em;
++  overflow-wrap: anywhere;
++}
++.attention-action-message,
++[data-testid="stMarkdownContainer"] p.attention-action-message { margin: 0; color: #526580; font-size: 0.8125rem; line-height: 1.65; overflow-wrap: anywhere; }
++.attention-category { display: inline-block; max-width: 100%; vertical-align: bottom; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
++[class*="st-key-attention_action_"] [data-testid="stButton"] button { width: 100%; color: #2346a0; background: #f4f7ff; border-color: #bdcdf6; }
++.st-key-attention_reviews_controls { padding: 0.85rem 1rem; border: 1px solid #d3e0f4; border-radius: 12px; background: #f4f7fd; }
++.st-key-attention_reviews_controls [data-testid="stHorizontalBlock"] { align-items: end; }
++[data-testid="stVerticalBlock"][class*="st-key-attention_reviews_card_"] {
++  padding: 1.1rem 1.25rem;
++  border: 1px solid #cfddf3;
++  border-left: 3px solid #93ade5;
++  border-radius: 14px;
++  background: #ffffff;
++  box-shadow: var(--shadow-card);
++}
++[data-testid="stVerticalBlock"][class*="st-key-attention_reviews_card_"]:hover { border-color: #a8bfe9; box-shadow: var(--shadow-card-hover); }
++.attention-review-card { min-width: 0; }
++.attention-review-topline { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1rem; margin-bottom: 0.7rem; }
++.attention-review-state { color: #526580; font-size: 0.75rem; font-weight: 500; line-height: 1.6; }
++.attention-review-text,
++[data-testid="stMarkdownContainer"] p.attention-review-text {
++  display: -webkit-box;
++  -webkit-line-clamp: 3;
++  -webkit-box-orient: vertical;
++  overflow: hidden;
++  margin: 0 0 0.9rem;
++  color: #263d5c;
++  font-size: 0.9375rem;
++  font-weight: 500;
++  line-height: 1.75;
++  white-space: pre-wrap;
++  overflow-wrap: anywhere;
++}
++.attention-review-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 0.75rem; margin-top: 0.4rem; color: #526580; font-size: 0.75rem; line-height: 1.6; }
++.attention-review-product,
++[data-testid="stMarkdownContainer"] :is(h3, h4, p).attention-review-product { margin: 0.75rem 0 0.4rem; padding: 0; color: #2346a0; font-size: 0.875rem; font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
++.attention-review-category { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 100%; color: #526580; font-size: 0.75rem; }
++.attention-review-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-top: 0.7rem; min-width: 0; }
++.attention-review-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.8rem; color: #526580; font-size: 0.75rem; }
++.attention-reason-chip { display: inline-block; max-width: 100%; padding: 0.2rem 0.5rem; border: 1px solid #cfddf3; border-radius: 6px; background: #f0f5ff; color: #385889; font-size: 0.6875rem; font-weight: 500; line-height: 1.6; overflow-wrap: anywhere; }
++:is(.attention-review-card, .st-key-attention_review_drawer) :is(.badge-positive, .badge-negative, .badge-mixed, .badge-unknown, .badge-neutral, .attention-aspect-chip) {
++  display: inline-block;
++  max-width: 100%;
++  padding: 0.2rem 0.55rem;
++  border: 1px solid;
++  border-radius: 6px;
++  font-size: 0.6875rem;
++  font-weight: 600;
++  line-height: 1.6;
++  overflow-wrap: anywhere;
++}
++:is(.attention-review-card, .st-key-attention_review_drawer) .badge-positive { color: var(--sentiment-pos-text); background: var(--sentiment-pos-bg); border-color: var(--sentiment-pos-border); }
++:is(.attention-review-card, .st-key-attention_review_drawer) .badge-negative { color: var(--sentiment-neg-text); background: var(--sentiment-neg-bg); border-color: var(--sentiment-neg-border); }
++:is(.attention-review-card, .st-key-attention_review_drawer) .badge-mixed { color: var(--sentiment-mix-text); background: var(--sentiment-mix-bg); border-color: var(--sentiment-mix-border); }
++:is(.attention-review-card, .st-key-attention_review_drawer) :is(.badge-unknown, .badge-neutral) { color: var(--sentiment-neu-text); background: var(--sentiment-neu-bg); border-color: var(--sentiment-neu-border); }
++[data-testid="stVerticalBlock"][class*="st-key-attention_reviews_card_"] [data-testid="stButton"] button { min-height: 2.4rem; margin-top: 0.15rem; color: #2346a0; border-color: #bdcdf6; background: #f4f7ff; }
++[data-testid="stDialog"]:has(.st-key-attention_review_drawer) { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
++.st-key-attention_review_drawer { min-width: 0; color: #334766; }
++.st-key-attention_review_drawer [data-testid="stText"] { white-space: pre-wrap; overflow-wrap: anywhere; color: #263d5c; font-family: inherit; font-size: 0.9375rem; line-height: 1.75; }
++.st-key-attention_review_drawer [data-testid="stForm"] { border-color: #cfddf3; background: #f8faff; border-radius: 12px; }
++.st-key-attention_review_drawer [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
++.st-key-attention_review_drawer [data-testid="stButton"] button { max-width: 100%; }
++
++@media (max-width: 1100px) {
++  .st-key-attention_actions > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  .st-key-attention_actions > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { width: 100% !important; min-width: 0 !important; }
++}
++@media (max-width: 900px) {
++  .st-key-attention_tabs [data-testid="stRadioGroup"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
++}
++@media (max-width: 768px) {
++  .st-key-attention_actions > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { flex-direction: column; align-items: stretch; }
++  .st-key-attention_actions > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { grid-template-columns: minmax(0, 1fr); }
++  .st-key-attention_actions > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { width: 100% !important; flex: 1 1 100% !important; }
++  .attention-action { min-height: 0; }
++}
++@media (max-width: 640px) {
++  .st-key-attention_tabs [data-testid="stRadioGroup"] { gap: 0.25rem; padding: 0.3rem; }
++  .st-key-attention_tabs [data-testid="stRadioOption"] { min-height: 3rem; padding: 0.45rem; }
++  .st-key-attention_tabs [data-testid="stRadioOption"] p { font-size: 0.75rem; }
++  [class*="st-key-attention_action_"] { padding: 0.9rem 1rem; }
++  .st-key-attention_reviews_controls { padding: 0.8rem; }
++  .st-key-attention_reviews_controls > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { flex-direction: column; align-items: stretch; }
++  .st-key-attention_reviews_controls > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { width: 100% !important; flex: 1 1 100% !important; }
++  [data-testid="stVerticalBlock"][class*="st-key-attention_reviews_card_"] { padding: 0.9rem 1rem; }
++  .attention-review-text, [data-testid="stMarkdownContainer"] p.attention-review-text { font-size: 0.875rem; }
++  [data-testid="stVerticalBlock"][class*="st-key-attention_reviews_card_"] [data-testid="stButton"] button { width: 100%; }
++  .st-key-attention_review_drawer [data-testid="stText"] { font-size: 0.875rem; }
++}
++
+ [data-testid="stDataFrame"] {
+   max-width: 100%;
+   min-width: 0;
+diff --git a/ui/review_workflow.py b/ui/review_workflow.py
+--- a/ui/review_workflow.py
++++ b/ui/review_workflow.py
+@@ -7,6 +7,7 @@
+ from __future__ import annotations
+ 
+ from hashlib import sha1
++from html import escape
+ import json
+ import logging
+ import math
+@@ -22,7 +23,7 @@
+     format_date, format_number, review_table_columns, review_table_data,
+     review_table_style,
+ )
+-from ui.reporting import CONTRADICTION_CODES
++from ui.reporting import CONTRADICTION_CODES, aspect_label_vn
+ 
+ 
+ logger = logging.getLogger(__name__)
+@@ -326,6 +327,74 @@
+             st.error("Chưa xác nhận được việc lưu. Ghi chú của bạn vẫn được giữ; kiểm tra trạng thái đã lưu hoặc thử lại.")
+ 
+ 
++def _select_attention_review(key, choice):
++    """Open a card through the same selection used by the table fallback."""
++    st.session_state[f"{key}_selected_review"] = choice
++    view = dict(st.session_state.get(f"{key}_view", {}))
++    view["selected_review"] = choice
++    st.session_state[f"{key}_view"] = view
++
++
++def _dismiss_attention_drawer():
++    _close_detail("attention_reviews")
++
++
++@st.dialog("Đọc và theo dõi đánh giá", position="right", width="medium", on_dismiss=_dismiss_attention_drawer)
++def _render_attention_drawer(row, key, factory, sql_server, database_name, on_open_product, origin_page):
++    # Dialog widgets rerun only this function. Closing or opening a product must
++    # rerun the app so its existing navigation and list state take effect.
++    if not st.session_state.get(f"{key}_selected_review") or st.session_state.get("seller_page") != origin_page:
++        st.rerun()
++    with st.container(key="attention_review_drawer"):
++        _render_review_detail(row, key, factory, sql_server, database_name, on_open_product)
++
++
++def _review_card_html(row) -> str:
++    """Presentation only: use existing labels, signals and ABSA predictions."""
++    sentiments = {"positive": "Tích cực", "negative": "Tiêu cực", "mixed": "Hỗn hợp"}
++    sentiment = _text(row.get("sentiment_predicted"))
++    sentiment_class = sentiment if sentiment in sentiments else "unknown"
++    sentiment_label = sentiments.get(sentiment, "Chưa có dự đoán")
++    name_parts = _text(row.get("reviewer_name")).split()
++    customer = " ".join([name_parts[-1], *(part[0] + "." for part in name_parts[:-1])]) if name_parts else "Khách hàng"
++    rating = pd.to_numeric(row.get("rating"), errors="coerce")
++    rating_label = f"{format_number(rating)} / 5 sao" if pd.notna(rating) else "Chưa có số sao"
++    likes = pd.to_numeric(row.get("like_count"), errors="coerce")
++    likes_label = f"{format_number(likes)} lượt thích" if pd.notna(likes) else "Chưa có số lượt thích"
++    reasons = []
++    if sentiment in ("negative", "mixed"):
++        reasons.append("Có ý tiêu cực")
++    if _text(row.get("rating_text_contradiction")).upper() in CONTRADICTION_CODES:
++        reasons.append("Số sao khác nội dung")
++    if pd.notna(rating) and 1 <= rating <= 2:
++        reasons.append("Khách chấm 1–2 sao")
++    if pd.notna(likes) and likes >= 5:
++        reasons.append("Từ 5 lượt thích")
++    chips = [f'<span class="attention-reason-chip">{escape(reason)}</span>' for reason in reasons]
++    if row.get("absa_prediction_status") == "predicted":
++        from src.modeling.absa_data import ASPECTS
++
++        for aspect in ASPECTS:
++            polarity = _text(row.get(f"pred_{aspect}_sentiment"))
++            if polarity in sentiments:
++                chips.append(f'<span class="attention-aspect-chip badge-{polarity}">{escape(aspect_label_vn(aspect))}: {escape(sentiments[polarity])}</span>')
++    category = _text(row.get("category"))
++    parts = [part.strip() for part in category.split(">") if part.strip()]
++    category_label = " / ".join([parts[0], "…", *parts[-2:]] if len(parts) > 3 else parts)
++    state_label = FOLLOWUP_LABELS.get(_text(row.get("followup_status")), "Chưa nạp được tình trạng")
++    return (
++        '<article class="attention-review-card">'
++        f'<div class="attention-review-topline"><span class="badge-{sentiment_class}">{escape(sentiment_label)}</span>'
++        f'<span class="attention-review-state">{escape(state_label)}</span></div>'
++        f'<p class="attention-review-text">{escape(review_text(row) or "Đánh giá này chưa có nội dung nhận xét.")}</p>'
++        f'<div class="attention-review-chips">{"".join(chips)}</div>'
++        f'<div class="attention-review-product">{escape(_text(row.get("product_name")) or "Sản phẩm chưa có tên")}</div>'
++        f'<div class="attention-review-category" title="{escape(category, quote=True)}">{escape(category_label)}</div>'
++        f'<div class="attention-review-meta">{escape(" · ".join(filter(None, [_text(row.get("platform")).capitalize(), customer, format_date(row.get("created_at")), rating_label, likes_label])))}</div>'
++        '</article>'
++    )
++
++
+ def render_review_browser(
+     frame: pd.DataFrame, columns=None, *, key: str,
+     sql_server=None, database_name=None, on_open_product=None, store_factory=None,
+@@ -343,6 +412,12 @@
+         st.info("Không có đánh giá trong danh sách này.")
+         return frame.copy()
+     followup_target = size_target = st
++    show_table = True
++    if key == "attention_reviews":
++        _restore_view(key)
++        with st.container(key="attention_reviews_controls"):
++            followup_target, size_target, table_target = st.columns([1.4, 1, 0.8], vertical_alignment="bottom")
++        show_table = table_target.checkbox("Xem dạng bảng", key=f"{key}_show_table")
+     if key == "product_reviews":
+         with st.container(key="product_review_controls"):
+             sort_target, followup_target, size_target = st.columns([1.2, 1.2, 1])
+@@ -406,10 +481,16 @@
+     current = listing.iloc[start:stop].copy()
+     if columns is None:
+         columns = ["created_at", "platform", "product_name", "reviewer_name", "rating", "like_count", "comment_text_raw", "comment_text"]
+-    visible = current.loc[:, [column for column in columns if column in current]].copy()
+-    visible["Tình trạng xử lý"] = current["followup_status"].map(FOLLOWUP_LABELS).fillna("Chưa nạp được")
+-    table = review_table_data(visible)
+-    st.dataframe(review_table_style(table), column_config=review_table_columns(table), hide_index=True, row_height=48, width="stretch", key=f"{key}_table")
++    if show_table:
++        visible = current.loc[:, [column for column in columns if column in current]].copy()
++        if key == "attention_reviews":
++            # Keep the original text in the first visible table column.
++            text_column = next((column for column in ("comment_text_raw", "comment_text") if column in visible), None)
++            if text_column:
++                visible = visible[[text_column, *[column for column in visible if column != text_column]]]
++        visible["Tình trạng xử lý"] = current["followup_status"].map(FOLLOWUP_LABELS).fillna("Chưa nạp được")
++        table = review_table_data(visible)
++        st.dataframe(review_table_style(table), column_config=review_table_columns(table), hide_index=True, row_height=48, width="stretch", key=f"{key}_table")
+     options = {}
+     labels = {}
+     for position, row in enumerate(current.to_dict("records"), start=start):
+@@ -420,12 +501,23 @@
+     selected_key = f"{key}_selected_review"
+     if st.session_state.get(selected_key, "") not in options:
+         st.session_state[selected_key] = ""
+-    selected = st.selectbox(
++    selector_target = st
++    if key == "attention_reviews":
++        if not show_table:
++            for choice, row in options.items():
++                card_key = f"{key}_card_{sha1(choice.encode('utf-8')).hexdigest()[:16]}"
++                with st.container(key=card_key):
++                    st.markdown(_review_card_html(row), unsafe_allow_html=True)
++                    st.button("Xem thêm và theo dõi", key=f"{card_key}_open", on_click=_select_attention_review, args=(key, choice))
++        selector_target = st.expander("Chọn đánh giá từ danh sách", expanded=False)
++    selected = selector_target.selectbox(
+         "Chọn đánh giá để đọc đầy đủ và theo dõi", ["", *options], key=selected_key,
+         format_func=lambda value: labels.get(value, "Chọn một đánh giá trong trang này"),
+     )
+-    if selected:
++    _remember_view(key)
++    if selected and key == "attention_reviews":
++        _render_attention_drawer(options[selected], key, factory, sql_server, database_name, on_open_product, st.session_state.get("seller_page"))
++    elif selected:
+         with st.container(border=True):
+             _render_review_detail(options[selected], key, factory, sql_server, database_name, on_open_product)
+-    _remember_view(key)
+     return listing.copy()
+diff --git a/tests/test_ui_data_loading.py b/tests/test_ui_data_loading.py
+--- a/tests/test_ui_data_loading.py
++++ b/tests/test_ui_data_loading.py
+@@ -56,6 +56,9 @@
+     app.render_risk_attention(frame, {}, show_header=False)
+ ''', default_timeout=20).run()
+         self.assertFalse(app_test.exception)
++        self.assertTrue(any("Nhận xét cũ cần được hiển thị" in item.value for item in app_test.markdown))
++        app_test.checkbox(key="attention_reviews_show_table").check().run()
++        self.assertFalse(app_test.exception)
+         self.assertEqual(len(app_test.dataframe), 1)
+         self.assertEqual(
+             app_test.dataframe[0].value["Nội dung nhận xét"].tolist(),
+@@ -97,6 +100,8 @@
+     app.render_risk_attention(frame, {})
+ ''', default_timeout=20).run()
+         self.assertFalse(app_test.exception)
++        app_test.checkbox(key="attention_reviews_show_table").check().run()
++        self.assertFalse(app_test.exception)
+         self.assertEqual(len(app_test.dataframe[0].value), 3)
+         self.assertTrue(pd.api.types.is_numeric_dtype(app_test.dataframe[0].value["Số sao"]))
+         self.assertTrue(pd.api.types.is_datetime64_any_dtype(app_test.dataframe[0].value["Ngày đánh giá"]))
+@@ -105,11 +110,11 @@
+             ("Có ý tiêu cực", {"both", "low"}),
+             ("Số sao khác nội dung", {"both", "mismatch"}),
+         ):
+-            app_test.selectbox(key="risk_signal_filter_selection").select(reason).run()
++            app_test.radio(key="risk_signal_filter_selection").set_value(reason).run()
+             self.assertFalse(app_test.exception)
+             table = app_test.dataframe[0].value
+             self.assertEqual(set(table["Nội dung nhận xét"]), expected)
+-            self.assertTrue(any('class="kpi-value">2<' in item.value for item in app_test.markdown))
++            self.assertEqual(app_test.radio(key="risk_signal_filter_selection").value, reason)
+ 
+     def test_connection_error_hides_details_and_retry_recovers(self):
+         app_test = AppTest.from_string('''

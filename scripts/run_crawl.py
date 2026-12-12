@@ -75,8 +75,11 @@ def main():
                 category=args.category or "Thiết bị điện tử",
             )
 
-        # Keep CSV/JSON output for offline processing and compatibility.
-        saved_files = crawler.save_raw_data(output_dir=args.output_dir)
+        source_error = getattr(crawler, "last_error", None)
+        source_error = source_error if isinstance(source_error, str) and source_error else None
+
+        # Retain collected pages even when a later request fails.
+        saved_files = crawler.save_raw_data(output_dir=args.output_dir) if crawler.reviews else {}
         if sql_store:
             product = crawler.product_info or {
                 "platform": args.platform,
@@ -85,21 +88,30 @@ def main():
                 "product_name": args.product_name or f"Sản phẩm {args.product_id}",
                 "category": args.category or "Chưa phân loại",
             }
-            sql_store.upsert_product(product)
-            reviews_upserted = sql_store.upsert_reviews(
-                crawler.reviews,
-                crawl_run_id=crawl_run_id,
-            )
+            if crawler.reviews or not source_error:
+                sql_store.upsert_product(product)
+            if crawler.reviews:
+                reviews_upserted = sql_store.upsert_reviews(
+                    crawler.reviews,
+                    crawl_run_id=crawl_run_id,
+                )
             sql_store.finish_crawl_run(
                 run_id=crawl_run_id,
-                status="completed" if crawler.reviews else "no_reviews",
+                status="failed" if source_error else ("completed" if crawler.reviews else "no_reviews"),
                 reviews_collected=len(crawler.reviews),
                 reviews_upserted=reviews_upserted,
                 product=product,
+                **({"error": source_error} if source_error else {}),
             )
 
+        if source_error:
+            logger.error(f"[THU THẬP CHƯA HOÀN TẤT] {source_error}")
+
         if saved_files:
-            logger.info(f"[HOÀN TẤT CÀO DỮ LIỆU] Dữ liệu đã đồng bộ vào bộ '{args.platform}': {saved_files['csv']}")
+            if source_error:
+                logger.warning(f"Đã lưu {len(crawler.reviews)} review thu được trước khi lỗi: {saved_files['csv']}")
+            else:
+                logger.info(f"[HOÀN TẤT CÀO DỮ LIỆU] Dữ liệu đã đồng bộ vào bộ '{args.platform}': {saved_files['csv']}")
 
             if not args.no_preprocess:
                 logger.info("Tự động kích hoạt tiền xử lý dữ liệu để cập nhật Dashboard...")
@@ -111,8 +123,9 @@ def main():
                     )
                 except Exception as error:
                     logger.warning(f"Lỗi khi tự động chạy tiền xử lý: {error}. Bạn có thể chạy thủ công: python scripts/run_preprocess.py")
-        else:
+        elif not source_error:
             logger.warning("[CẢNH BÁO] Không thu thập được dữ liệu review nào.")
+        return 1 if source_error else 0
     except Exception as error:
         if sql_store and crawl_run_id:
             try:
@@ -131,4 +144,4 @@ def main():
             sql_store.close()
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

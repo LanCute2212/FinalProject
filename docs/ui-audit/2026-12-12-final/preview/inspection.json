@@ -1,0 +1,2384 @@
+{
+  "input-1440": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-current",
+        "width": 237.21875,
+        "top": 200.53125
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step",
+        "width": 237.21875,
+        "top": 200.53125
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step",
+        "width": 237.21875,
+        "top": 200.53125
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step",
+        "width": 237.234375,
+        "top": 200.53125
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 1010,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "input-detail-1440": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-current",
+        "width": 237.21875,
+        "top": -57.46875
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step",
+        "width": 237.21875,
+        "top": -57.46875
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step",
+        "width": 237.21875,
+        "top": -57.46875
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step",
+        "width": 237.234375,
+        "top": -57.46875
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 1010,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "input-768": {
+    "viewport": [
+      768,
+      1024
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-current",
+        "width": 336.875,
+        "top": 200.53125
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step",
+        "width": 336.890625,
+        "top": 200.53125
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step",
+        "width": 336.875,
+        "top": 281.296875
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step",
+        "width": 336.890625,
+        "top": 281.296875
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 677,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "input-detail-768": {
+    "viewport": [
+      768,
+      1024
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-current",
+        "width": 336.875,
+        "top": -214.46875
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step",
+        "width": 336.890625,
+        "top": -214.46875
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step",
+        "width": 336.875,
+        "top": -133.703125
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step",
+        "width": 336.890625,
+        "top": -133.703125
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 677,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "input-375": {
+    "viewport": [
+      375,
+      900
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-current",
+        "width": 149.515625,
+        "top": 211.9375
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step",
+        "width": 149.515625,
+        "top": 211.9375
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step",
+        "width": 149.515625,
+        "top": 289.5
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step",
+        "width": 149.515625,
+        "top": 289.5
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 309,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "input-detail-375": {
+    "viewport": [
+      375,
+      900
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-current",
+        "width": 149.515625,
+        "top": -367.0625
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step",
+        "width": 149.515625,
+        "top": -367.0625
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step",
+        "width": 149.515625,
+        "top": -289.5
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step",
+        "width": 149.515625,
+        "top": -289.5
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 309,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "confirmed-1440": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": 200.53125
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-current",
+        "width": 237.21875,
+        "top": 200.53125
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step",
+        "width": 237.21875,
+        "top": 200.53125
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step",
+        "width": 237.234375,
+        "top": 200.53125
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 1010,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "confirmed-detail-1440": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": 200.53125
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-current",
+        "width": 237.21875,
+        "top": 200.53125
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step",
+        "width": 237.21875,
+        "top": 200.53125
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step",
+        "width": 237.234375,
+        "top": 200.53125
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 1010,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "confirmed-768": {
+    "viewport": [
+      768,
+      1024
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 336.875,
+        "top": 200.53125
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-current",
+        "width": 336.890625,
+        "top": 200.53125
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step",
+        "width": 336.875,
+        "top": 281.296875
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step",
+        "width": 336.890625,
+        "top": 281.296875
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 677,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "confirmed-detail-768": {
+    "viewport": [
+      768,
+      1024
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 336.875,
+        "top": 76.53125
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-current",
+        "width": 336.890625,
+        "top": 76.53125
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step",
+        "width": 336.875,
+        "top": 157.296875
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step",
+        "width": 336.890625,
+        "top": 157.296875
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 677,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "confirmed-375": {
+    "viewport": [
+      375,
+      900
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": 211.9375
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-current",
+        "width": 149.515625,
+        "top": 211.9375
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step",
+        "width": 149.515625,
+        "top": 289.5
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step",
+        "width": 149.515625,
+        "top": 289.5
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 309,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "confirmed-detail-375": {
+    "viewport": [
+      375,
+      900
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": -115.0625
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-current",
+        "width": 149.515625,
+        "top": -115.0625
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step",
+        "width": 149.515625,
+        "top": -37.5
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step",
+        "width": 149.515625,
+        "top": -37.5
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 309,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "running-1440": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": 200.53125
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": 200.53125
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-current",
+        "width": 237.21875,
+        "top": 200.53125
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step",
+        "width": 237.234375,
+        "top": 200.53125
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 1010,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "running-detail-1440": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": 131.53125
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": 131.53125
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-current",
+        "width": 237.21875,
+        "top": 131.53125
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step",
+        "width": 237.234375,
+        "top": 131.53125
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 1010,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "running-768": {
+    "viewport": [
+      768,
+      1024
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 336.875,
+        "top": 200.53125
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 336.890625,
+        "top": 200.53125
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-current",
+        "width": 336.875,
+        "top": 281.296875
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step",
+        "width": 336.890625,
+        "top": 281.296875
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 677,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "running-detail-768": {
+    "viewport": [
+      768,
+      1024
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 336.875,
+        "top": -518.46875
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 336.890625,
+        "top": -518.46875
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-current",
+        "width": 336.875,
+        "top": -437.703125
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step",
+        "width": 336.890625,
+        "top": -437.703125
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 677,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "running-375": {
+    "viewport": [
+      375,
+      900
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": 211.9375
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": 211.9375
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-current",
+        "width": 149.515625,
+        "top": 289.5
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step",
+        "width": 149.515625,
+        "top": 289.5
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 309,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "running-detail-375": {
+    "viewport": [
+      375,
+      900
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": -656.0625
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": -656.0625
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-current",
+        "width": 149.515625,
+        "top": -578.5
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step",
+        "width": 149.515625,
+        "top": -578.5
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 309,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "completed-1440": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": 200.53125
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": 200.53125
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": 200.53125
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step is-current",
+        "width": 237.234375,
+        "top": 200.53125
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 1010,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [
+      {
+        "text": "Nhận được\n63",
+        "width": 340.53125,
+        "top": 1150.15625
+      },
+      {
+        "text": "Mới thêm\n40",
+        "width": 340.546875,
+        "top": 1150.15625
+      },
+      {
+        "text": "Đã có, cập nhật lại\n23",
+        "width": 340.546875,
+        "top": 1150.15625
+      }
+    ],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "completed-detail-1440": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": -247.46875
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": -247.46875
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": -247.46875
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step is-current",
+        "width": 237.234375,
+        "top": -247.46875
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 1010,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [
+      {
+        "text": "Nhận được\n63",
+        "width": 340.53125,
+        "top": 702.15625
+      },
+      {
+        "text": "Mới thêm\n40",
+        "width": 340.546875,
+        "top": 702.15625
+      },
+      {
+        "text": "Đã có, cập nhật lại\n23",
+        "width": 340.546875,
+        "top": 702.15625
+      }
+    ],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "history-1440": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": -995.46875
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": -995.46875
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": -995.46875
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step is-current",
+        "width": 237.234375,
+        "top": -995.46875
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 1010,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [
+      {
+        "text": "Nhận được\n63",
+        "width": 340.53125,
+        "top": -45.84375
+      },
+      {
+        "text": "Mới thêm\n40",
+        "width": 340.546875,
+        "top": -45.84375
+      },
+      {
+        "text": "Đã có, cập nhật lại\n23",
+        "width": 340.546875,
+        "top": -45.84375
+      }
+    ],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "completed-768": {
+    "viewport": [
+      768,
+      1024
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 336.875,
+        "top": 200.53125
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 336.890625,
+        "top": 200.53125
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-complete",
+        "width": 336.875,
+        "top": 281.296875
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step is-current",
+        "width": 336.890625,
+        "top": 281.296875
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 677,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [
+      {
+        "text": "Nhận được\n63",
+        "width": 353.671875,
+        "top": 1280.625
+      },
+      {
+        "text": "Mới thêm\n40",
+        "width": 353.671875,
+        "top": 1280.625
+      },
+      {
+        "text": "Đã có, cập nhật lại\n23",
+        "width": 720.9375,
+        "top": 1434.21875
+      }
+    ],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "completed-detail-768": {
+    "viewport": [
+      768,
+      1024
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 336.875,
+        "top": -795.46875
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 336.890625,
+        "top": -795.46875
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-complete",
+        "width": 336.875,
+        "top": -714.703125
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step is-current",
+        "width": 336.890625,
+        "top": -714.703125
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 677,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [
+      {
+        "text": "Nhận được\n63",
+        "width": 353.671875,
+        "top": 284.625
+      },
+      {
+        "text": "Mới thêm\n40",
+        "width": 353.671875,
+        "top": 284.625
+      },
+      {
+        "text": "Đã có, cập nhật lại\n23",
+        "width": 720.9375,
+        "top": 438.21875
+      }
+    ],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "history-768": {
+    "viewport": [
+      768,
+      1024
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 336.875,
+        "top": -1328.46875
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 336.890625,
+        "top": -1328.46875
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-complete",
+        "width": 336.875,
+        "top": -1247.703125
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step is-current",
+        "width": 336.890625,
+        "top": -1247.703125
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 677,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [
+      {
+        "text": "Nhận được\n63",
+        "width": 353.671875,
+        "top": -248.375
+      },
+      {
+        "text": "Mới thêm\n40",
+        "width": 353.671875,
+        "top": -248.375
+      },
+      {
+        "text": "Đã có, cập nhật lại\n23",
+        "width": 720.9375,
+        "top": -94.78125
+      }
+    ],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "completed-375": {
+    "viewport": [
+      375,
+      900
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": 211.9375
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": 211.9375
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": 289.5
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step is-current",
+        "width": 149.515625,
+        "top": 289.5
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 309,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [
+      {
+        "text": "Nhận được\n63",
+        "width": 343,
+        "top": 1383.6875
+      },
+      {
+        "text": "Mới thêm\n40",
+        "width": 343,
+        "top": 1537.28125
+      },
+      {
+        "text": "Đã có, cập nhật lại\n23",
+        "width": 343,
+        "top": 1690.875
+      }
+    ],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "completed-detail-375": {
+    "viewport": [
+      375,
+      900
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": -1033.0625
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": -1033.0625
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": -955.5
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step is-current",
+        "width": 149.515625,
+        "top": -955.5
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 309,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [
+      {
+        "text": "Nhận được\n63",
+        "width": 343,
+        "top": 138.6875
+      },
+      {
+        "text": "Mới thêm\n40",
+        "width": 343,
+        "top": 292.28125
+      },
+      {
+        "text": "Đã có, cập nhật lại\n23",
+        "width": 343,
+        "top": 445.875
+      }
+    ],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "history-375": {
+    "viewport": [
+      375,
+      900
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": -1784.0625
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": -1784.0625
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": -1706.5
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step is-current",
+        "width": 149.515625,
+        "top": -1706.5
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 309,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [
+      {
+        "text": "Nhận được\n63",
+        "width": 343,
+        "top": -612.3125
+      },
+      {
+        "text": "Mới thêm\n40",
+        "width": 343,
+        "top": -458.71875
+      },
+      {
+        "text": "Đã có, cập nhật lại\n23",
+        "width": 343,
+        "top": -305.125
+      }
+    ],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "failed-1440": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": 200.53125
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": 200.53125
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": 200.53125
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step is-current",
+        "width": 237.234375,
+        "top": 200.53125
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 1010,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [
+      {
+        "text": "Nhận được\n0",
+        "width": 340.53125,
+        "top": 1224.15625
+      },
+      {
+        "text": "Mới thêm\nChưa xác định",
+        "width": 340.546875,
+        "top": 1224.15625
+      },
+      {
+        "text": "Đã có, cập nhật lại\nChưa xác định",
+        "width": 340.546875,
+        "top": 1224.15625
+      }
+    ],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "failed-detail-1440": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": -264.46875
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": -264.46875
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": -264.46875
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step is-current",
+        "width": 237.234375,
+        "top": -264.46875
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 1010,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [
+      {
+        "text": "Nhận được\n0",
+        "width": 340.53125,
+        "top": 759.15625
+      },
+      {
+        "text": "Mới thêm\nChưa xác định",
+        "width": 340.546875,
+        "top": 759.15625
+      },
+      {
+        "text": "Đã có, cập nhật lại\nChưa xác định",
+        "width": 340.546875,
+        "top": 759.15625
+      }
+    ],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "failed-768": {
+    "viewport": [
+      768,
+      1024
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 336.875,
+        "top": 200.53125
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 336.890625,
+        "top": 200.53125
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-complete",
+        "width": 336.875,
+        "top": 281.296875
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step is-current",
+        "width": 336.890625,
+        "top": 281.296875
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 677,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [
+      {
+        "text": "Nhận được\n0",
+        "width": 353.671875,
+        "top": 1354.625
+      },
+      {
+        "text": "Mới thêm\nChưa xác định",
+        "width": 353.671875,
+        "top": 1354.625
+      },
+      {
+        "text": "Đã có, cập nhật lại\nChưa xác định",
+        "width": 720.9375,
+        "top": 1508.21875
+      }
+    ],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "failed-detail-768": {
+    "viewport": [
+      768,
+      1024
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 336.875,
+        "top": -804.46875
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 336.890625,
+        "top": -804.46875
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-complete",
+        "width": 336.875,
+        "top": -723.703125
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step is-current",
+        "width": 336.890625,
+        "top": -723.703125
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 677,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [
+      {
+        "text": "Nhận được\n0",
+        "width": 353.671875,
+        "top": 349.625
+      },
+      {
+        "text": "Mới thêm\nChưa xác định",
+        "width": 353.671875,
+        "top": 349.625
+      },
+      {
+        "text": "Đã có, cập nhật lại\nChưa xác định",
+        "width": 720.9375,
+        "top": 503.21875
+      }
+    ],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "failed-375": {
+    "viewport": [
+      375,
+      900
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": 211.9375
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": 211.9375
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": 289.5
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step is-current",
+        "width": 149.515625,
+        "top": 289.5
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 309,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [
+      {
+        "text": "Nhận được\n0",
+        "width": 343,
+        "top": 1481.6875
+      },
+      {
+        "text": "Mới thêm\nChưa xác định",
+        "width": 343,
+        "top": 1635.28125
+      },
+      {
+        "text": "Đã có, cập nhật lại\nChưa xác định",
+        "width": 343,
+        "top": 1788.875
+      }
+    ],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "failed-detail-375": {
+    "viewport": [
+      375,
+      900
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": -1054.0625
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": -1054.0625
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": -976.5
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step is-current",
+        "width": 149.515625,
+        "top": -976.5
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 309,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [
+      {
+        "text": "Nhận được\n0",
+        "width": 343,
+        "top": 215.6875
+      },
+      {
+        "text": "Mới thêm\nChưa xác định",
+        "width": 343,
+        "top": 369.28125
+      },
+      {
+        "text": "Đã có, cập nhật lại\nChưa xác định",
+        "width": 343,
+        "top": 522.875
+      }
+    ],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "partial-1440": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": 200.53125
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": 200.53125
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": 200.53125
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step is-current",
+        "width": 237.234375,
+        "top": 200.53125
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 1010,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [
+      {
+        "text": "Nhận được\n30",
+        "width": 340.53125,
+        "top": 1224.15625
+      },
+      {
+        "text": "Mới thêm\n20",
+        "width": 340.546875,
+        "top": 1224.15625
+      },
+      {
+        "text": "Đã có, cập nhật lại\n10",
+        "width": 340.546875,
+        "top": 1224.15625
+      }
+    ],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "partial-detail-1440": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": -321.46875
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": -321.46875
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-complete",
+        "width": 237.21875,
+        "top": -321.46875
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step is-current",
+        "width": 237.234375,
+        "top": -321.46875
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 1010,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [
+      {
+        "text": "Nhận được\n30",
+        "width": 340.53125,
+        "top": 702.15625
+      },
+      {
+        "text": "Mới thêm\n20",
+        "width": 340.546875,
+        "top": 702.15625
+      },
+      {
+        "text": "Đã có, cập nhật lại\n10",
+        "width": 340.546875,
+        "top": 702.15625
+      }
+    ],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "partial-768": {
+    "viewport": [
+      768,
+      1024
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 336.875,
+        "top": 200.53125
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 336.890625,
+        "top": 200.53125
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-complete",
+        "width": 336.875,
+        "top": 281.296875
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step is-current",
+        "width": 336.890625,
+        "top": 281.296875
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 677,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [
+      {
+        "text": "Nhận được\n30",
+        "width": 353.671875,
+        "top": 1354.625
+      },
+      {
+        "text": "Mới thêm\n20",
+        "width": 353.671875,
+        "top": 1354.625
+      },
+      {
+        "text": "Đã có, cập nhật lại\n10",
+        "width": 720.9375,
+        "top": 1508.21875
+      }
+    ],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "partial-detail-768": {
+    "viewport": [
+      768,
+      1024
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 336.875,
+        "top": -832.46875
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 336.890625,
+        "top": -832.46875
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-complete",
+        "width": 336.875,
+        "top": -751.703125
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step is-current",
+        "width": 336.890625,
+        "top": -751.703125
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 677,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [
+      {
+        "text": "Nhận được\n30",
+        "width": 353.671875,
+        "top": 321.625
+      },
+      {
+        "text": "Mới thêm\n20",
+        "width": 353.671875,
+        "top": 321.625
+      },
+      {
+        "text": "Đã có, cập nhật lại\n10",
+        "width": 720.9375,
+        "top": 475.21875
+      }
+    ],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "partial-375": {
+    "viewport": [
+      375,
+      900
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": 211.9375
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": 211.9375
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": 289.5
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step is-current",
+        "width": 149.515625,
+        "top": 289.5
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 309,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [
+      {
+        "text": "Nhận được\n30",
+        "width": 343,
+        "top": 1457.6875
+      },
+      {
+        "text": "Mới thêm\n20",
+        "width": 343,
+        "top": 1611.28125
+      },
+      {
+        "text": "Đã có, cập nhật lại\n10",
+        "width": 343,
+        "top": 1764.875
+      }
+    ],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "partial-detail-375": {
+    "viewport": [
+      375,
+      900
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [
+      {
+        "text": "1\nDán liên kết",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": -1070.0625
+      },
+      {
+        "text": "2\nXác nhận sản phẩm",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": -1070.0625
+      },
+      {
+        "text": "3\nThu thập",
+        "className": "collection-step is-complete",
+        "width": 149.515625,
+        "top": -992.5
+      },
+      {
+        "text": "4\nXem kết quả",
+        "className": "collection-step is-current",
+        "width": 149.515625,
+        "top": -992.5
+      }
+    ],
+    "historyOverflow": [
+      {
+        "client": 309,
+        "scroll": 1154
+      }
+    ],
+    "kpis": [
+      {
+        "text": "Nhận được\n30",
+        "width": 343,
+        "top": 175.6875
+      },
+      {
+        "text": "Mới thêm\n20",
+        "width": 343,
+        "top": 329.28125
+      },
+      {
+        "text": "Đã có, cập nhật lại\n10",
+        "width": 343,
+        "top": 482.875
+      }
+    ],
+    "textInputBorders": [
+      "1px",
+      "1px",
+      "1px"
+    ]
+  },
+  "adminabsa-1440": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [],
+    "historyOverflow": [],
+    "kpis": [
+      {
+        "text": "Tập train\n4.237\nMẫu dùng để huấn luyện",
+        "width": 340.53125,
+        "top": 261.328125
+      },
+      {
+        "text": "Tập test\n300\nMẫu dùng để kiểm thử",
+        "width": 340.546875,
+        "top": 261.328125
+      },
+      {
+        "text": "Mô hình đang dùng\nCó\nTrên các trang báo cáo",
+        "width": 340.546875,
+        "top": 261.328125
+      }
+    ],
+    "textInputBorders": []
+  },
+  "adminabsa-detail-1440": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [],
+    "historyOverflow": [],
+    "kpis": [
+      {
+        "text": "Tập train\n4.237\nMẫu dùng để huấn luyện",
+        "width": 340.53125,
+        "top": 261.328125
+      },
+      {
+        "text": "Tập test\n300\nMẫu dùng để kiểm thử",
+        "width": 340.546875,
+        "top": 261.328125
+      },
+      {
+        "text": "Mô hình đang dùng\nCó\nTrên các trang báo cáo",
+        "width": 340.546875,
+        "top": 261.328125
+      }
+    ],
+    "textInputBorders": []
+  },
+  "adminabsa-768": {
+    "viewport": [
+      768,
+      1024
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [],
+    "historyOverflow": [],
+    "kpis": [
+      {
+        "text": "Tập train\n4.237\nMẫu dùng để huấn luyện",
+        "width": 353.671875,
+        "top": 261.328125
+      },
+      {
+        "text": "Tập test\n300\nMẫu dùng để kiểm thử",
+        "width": 353.671875,
+        "top": 261.328125
+      },
+      {
+        "text": "Mô hình đang dùng\nCó\nTrên các trang báo cáo",
+        "width": 720.9375,
+        "top": 420.96875
+      }
+    ],
+    "textInputBorders": []
+  },
+  "adminabsa-detail-768": {
+    "viewport": [
+      768,
+      1024
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [],
+    "historyOverflow": [],
+    "kpis": [
+      {
+        "text": "Tập train\n4.237\nMẫu dùng để huấn luyện",
+        "width": 353.671875,
+        "top": 246.328125
+      },
+      {
+        "text": "Tập test\n300\nMẫu dùng để kiểm thử",
+        "width": 353.671875,
+        "top": 246.328125
+      },
+      {
+        "text": "Mô hình đang dùng\nCó\nTrên các trang báo cáo",
+        "width": 720.9375,
+        "top": 405.96875
+      }
+    ],
+    "textInputBorders": []
+  },
+  "adminabsa-375": {
+    "viewport": [
+      375,
+      900
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [],
+    "historyOverflow": [],
+    "kpis": [
+      {
+        "text": "Tập train\n4.237\nMẫu dùng để huấn luyện",
+        "width": 343,
+        "top": 298.328125
+      },
+      {
+        "text": "Tập test\n300\nMẫu dùng để kiểm thử",
+        "width": 343,
+        "top": 451.921875
+      },
+      {
+        "text": "Mô hình đang dùng\nCó\nTrên các trang báo cáo",
+        "width": 343,
+        "top": 605.515625
+      }
+    ],
+    "textInputBorders": []
+  },
+  "adminabsa-detail-375": {
+    "viewport": [
+      375,
+      900
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [],
+    "historyOverflow": [],
+    "kpis": [
+      {
+        "text": "Tập train\n4.237\nMẫu dùng để huấn luyện",
+        "width": 343,
+        "top": -209.671875
+      },
+      {
+        "text": "Tập test\n300\nMẫu dùng để kiểm thử",
+        "width": 343,
+        "top": -56.078125
+      },
+      {
+        "text": "Mô hình đang dùng\nCó\nTrên các trang báo cáo",
+        "width": 343,
+        "top": 97.515625
+      }
+    ],
+    "textInputBorders": []
+  },
+  "adminfiles-1440": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [],
+    "historyOverflow": [],
+    "kpis": [],
+    "textInputBorders": []
+  },
+  "adminfiles-768": {
+    "viewport": [
+      768,
+      1024
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [],
+    "historyOverflow": [],
+    "kpis": [],
+    "textInputBorders": []
+  },
+  "adminfiles-375": {
+    "viewport": [
+      375,
+      900
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "icons": 0,
+    "steps": [],
+    "historyOverflow": [],
+    "kpis": [],
+    "textInputBorders": []
+  }
+}

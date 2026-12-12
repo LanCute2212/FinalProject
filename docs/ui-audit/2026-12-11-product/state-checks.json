@@ -1,0 +1,12 @@
+{
+  "singlePickerKey": true,
+  "suggestionsPreserveDraftFilters": true,
+  "exactPlatformIdentity": true,
+  "immediateProductSelection": true,
+  "escapedHeader": true,
+  "categoryWithoutRepeatedName": true,
+  "ratingMeanAndHistogram": true,
+  "downloadRetained": true,
+  "noPredictionSuggestionState": true,
+  "pickerMatchesAppliedScopeAfterRejectedDraft": true
+}

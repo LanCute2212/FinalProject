@@ -1,0 +1,112 @@
+diff --git a/ui/sentiment_workflow.py b/ui/sentiment_workflow.py
+--- a/ui/sentiment_workflow.py
++++ b/ui/sentiment_workflow.py
+@@ -20,6 +20,7 @@
+     evaluate_experimental_holdout, predict_experimental_holdout,
+ )
+ from ui.presentation import format_number
++from ui.components import render_kpi
+ from src.storage.annotation_store import clean_annotations
+ from src.sentiment_schema import LABEL_NAMES, EXCLUDE_CHOICE, SCHEMA_ID, compatible_model
+ 
+@@ -79,7 +80,7 @@
+ def render_independent_test(*, training_path: Path, test_path: Path, processed_path: Path,
+                             reference_path: Path, model_path: Path, metadata_path: Path,
+                             output_dir: Path, repository=None) -> None:
+-    st.markdown("##### Tập kiểm thử độc lập")
++    st.markdown("### Tập kiểm thử độc lập")
+ 
+     try:
+         reserved = repository.load_bundle()["test"] if repository else load_reserved_test(test_path)
+@@ -110,8 +111,14 @@
+         st.caption("Tập kiểm thử và nhãn chuẩn được lưu trên SQL Server dùng chung.")
+         st.button("Tải lại nhãn kiểm thử", key="refresh_holdout_labels")
+     products = reserved[["platform", "product_id"]].drop_duplicates().shape[0] if "product_id" in reserved else 0
+-    st.write(f"Đã giữ riêng **{format_number(progress['total'])} nhận xét** của **{format_number(products)} sản phẩm**.")
+-    st.caption(f"{progress['labelled']} đã gán · {progress['pending']} chưa gán · {progress['excluded']} đã loại")
++    with st.container(key="admin_holdout_summary"):
++        total_col, labelled_col, pending_col = st.columns(3)
++        with total_col:
++            render_kpi("Mẫu kiểm thử", format_number(progress["total"]), delta=f"Từ {format_number(products)} sản phẩm")
++        with labelled_col:
++            render_kpi("Đã gán nhãn", format_number(progress["labelled"]), delta="Nhãn chuẩn dùng để đối chiếu")
++        with pending_col:
++            render_kpi("Còn chờ gán", format_number(progress["pending"]), delta=f"Đã loại {format_number(progress['excluded'])} mẫu")
+     accepted = accepted_test_label_sources(reserved)
+     labelled = (~reserved["annotation_status"].isin(("excluded", "needs_review"))
+                 & reserved["sentiment_manual"].isin(SENTIMENT_CHOICES) & accepted)
+@@ -175,8 +182,13 @@
+                 except Exception as exc:
+                     st.error(f"Chưa lưu được nhãn: {exc}")
+ 
+-    st.download_button("Tải tập kiểm thử (.csv)", clean_annotations(reserved).to_csv(index=False).encode("utf-8-sig"),
+-                       "test_data.csv", "text/csv", key="download_holdout")
++    with st.container(key="admin_holdout_actions"):
++        st.markdown("### Chạy kiểm thử")
++        st.caption("Dự đoán bằng mô hình đã huấn luyện; chấm điểm sau khi hoàn tất nhãn chuẩn.")
++        buttons = st.container(key="admin_holdout_action_buttons", horizontal=True)
++        st.download_button("Tải tập kiểm thử (.csv)", clean_annotations(reserved).to_csv(index=False).encode("utf-8-sig"),
++                           "test_data.csv", "text/csv", key="download_holdout")
++    quality = st.expander("Độ tin cậy mô hình kiểm thử", expanded=False)
+ 
+     ready = False
+     metadata = {}
+@@ -188,12 +200,15 @@
+             pass
+     experimental = metadata.get("label_source") == "ai_assisted"
+     if experimental:
+-        st.caption(f"Mô hình đã học từ {format_number(metadata.get('training_samples', 0))} mẫu (nguồn gốc AI hỗ trợ); dùng test riêng để đối chiếu.")
++        with quality:
++            st.caption(f"Mô hình đã học từ {format_number(metadata.get('training_samples', 0))} mẫu (nguồn gốc AI hỗ trợ); dùng test riêng để đối chiếu.")
++    with quality:
++        st.caption("Tập kiểm thử được giữ riêng với dữ liệu huấn luyện. Dự đoán và kết quả chấm điểm được lưu riêng với nhãn chuẩn.")
+     if not ready:
+         st.info("Hãy bổ sung nhãn Hỗn hợp và huấn luyện mô hình theo bộ nhãn mới trước khi dự đoán. Mô hình Trung tính cũ không dùng cho Hỗn hợp.")
+-    predict = st.button("Cho máy dự đoán tập kiểm thử", key="predict_holdout", disabled=not ready)
+-    score = st.button("Chấm điểm bằng nhãn chuẩn kiểm thử", key="score_holdout",
+-                      disabled=not ready or bool(progress["pending"]) or not progress["labelled"])
++    predict = buttons.button("Cho máy dự đoán tập kiểm thử", key="predict_holdout", disabled=not ready, type="primary")
++    score = buttons.button("Chấm điểm bằng nhãn chuẩn kiểm thử", key="score_holdout",
++                           disabled=not ready or bool(progress["pending"]) or not progress["labelled"])
+     paths = (training_path, test_path, processed_path, reference_path, model_path, metadata_path)
+     signature = _signature(paths)
+     if predict or score:
+@@ -220,17 +235,24 @@
+             st.session_state["holdout_result"] = result
+     if result and ready and result[0] == signature and result[1].get("label_schema") == SCHEMA_ID:
+         _, report, outcomes = result
+-        st.success(f"Đã dự đoán {len(outcomes)} nhận xét. Kết quả được lưu riêng, không sửa nhãn chuẩn.")
+-        if report["scored"]:
+-            st.write(f"Độ chính xác: **{report['accuracy']:.1%}** · F1 trung bình các lớp: **{report['macro_f1']:.3f}**")
+-            classes = LABEL_NAMES
+-            with st.expander("Chỉ số từng lớp và ma trận nhầm lẫn"):
+-                st.dataframe(pd.DataFrame(report["per_class"]).T.rename(index=classes, columns={"precision": "Độ chuẩn xác", "recall": "Tỷ lệ tìm đúng", "f1": "F1", "support": "Số mẫu"}))
+-                st.caption("Ma trận nhầm lẫn: hàng là nhãn chuẩn, cột là dự đoán.")
+-                st.dataframe(pd.DataFrame(report["confusion_matrix"], index=list(classes.values()), columns=list(classes.values())))
+-        st.download_button("Tải kết quả máy dự đoán (.csv)", outcomes.to_csv(index=False).encode("utf-8-sig"),
+-                           "ket_qua_kiem_thu.csv", "text/csv", key="download_holdout_predictions")
+-        with st.expander("Xem dự đoán của máy"):
+-            shown = outcomes[["review_id", "text", "sentiment_predicted"]].copy()
+-            shown["sentiment_predicted"] = shown["sentiment_predicted"].map(LABEL_NAMES)
+-            st.dataframe(shown.rename(columns={"review_id": "Mã đánh giá", "text": "Nhận xét", "sentiment_predicted": "Máy dự đoán"}), hide_index=True)
++        with st.container(key="admin_holdout_results"):
++            st.markdown("### Kết quả kiểm thử")
++            st.success(f"Đã dự đoán {format_number(len(outcomes))} nhận xét. Kết quả được lưu riêng, không sửa nhãn chuẩn.")
++            if report["scored"]:
++                accuracy_col, f1_col = st.columns(2)
++                with accuracy_col:
++                    render_kpi("Độ chính xác", f"{report['accuracy']:.1%}", delta="Trên tập kiểm thử độc lập")
++                with f1_col:
++                    render_kpi("F1 trung bình các lớp", f"{report['macro_f1']:.3f}", delta="Trung bình ba lớp cảm xúc")
++                classes = LABEL_NAMES
++                with st.expander("Chỉ số từng lớp và ma trận nhầm lẫn"):
++                    metrics = pd.DataFrame(report["per_class"]).T.rename(index=classes, columns={"precision": "Độ chuẩn xác", "recall": "Tỷ lệ tìm đúng", "f1": "F1", "support": "Số mẫu"})
++                    st.dataframe(metrics.style.format({"Số mẫu": format_number}))
++                    st.caption("Ma trận nhầm lẫn: hàng là nhãn chuẩn, cột là dự đoán.")
++                    st.dataframe(pd.DataFrame(report["confusion_matrix"], index=list(classes.values()), columns=list(classes.values())).style.format(format_number))
++            st.download_button("Tải kết quả máy dự đoán (.csv)", outcomes.to_csv(index=False).encode("utf-8-sig"),
++                               "ket_qua_kiem_thu.csv", "text/csv", key="download_holdout_predictions")
++            with st.expander("Xem dự đoán của máy"):
++                shown = outcomes[["review_id", "text", "sentiment_predicted"]].copy()
++                shown["sentiment_predicted"] = shown["sentiment_predicted"].map(LABEL_NAMES)
++                st.dataframe(shown.rename(columns={"review_id": "Mã đánh giá", "text": "Nhận xét", "sentiment_predicted": "Máy dự đoán"}), hide_index=True)

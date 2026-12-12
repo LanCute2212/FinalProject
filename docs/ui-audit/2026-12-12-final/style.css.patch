@@ -1,0 +1,165 @@
+diff --git a/ui/style.css b/ui/style.css
+--- a/ui/style.css
++++ b/ui/style.css
+@@ -938,6 +938,161 @@
+   .st-key-all_reviews_review_drawer [data-testid="stText"] { font-size: 0.875rem; }
+ }
+ 
++/* Collection makes each step and its confirmed state easy to follow. */
++.collection-steps {
++  display: grid;
++  grid-template-columns: repeat(4, minmax(0, 1fr));
++  gap: 0.65rem;
++  margin: 0 0 0.35rem;
++  padding: 0;
++  list-style: none;
++}
++[data-testid="stMarkdownContainer"] ol.collection-steps { margin: 0; padding: 0; list-style: none; }
++.collection-step {
++  display: flex;
++  align-items: center;
++  gap: 0.65rem;
++  min-width: 0;
++  min-height: 4rem;
++  padding: 0.8rem 0.9rem;
++  border: 1px solid #d2def0;
++  border-radius: 11px;
++  background: #f6f9fe;
++  color: #526580;
++}
++[data-testid="stMarkdownContainer"] ol.collection-steps > li.collection-step { margin: 0; padding: 0.8rem 0.9rem; list-style: none; }
++.collection-step-number {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  flex: 0 0 1.85rem;
++  width: 1.85rem;
++  height: 1.85rem;
++  border: 1px solid #becfe9;
++  border-radius: 50%;
++  background: #ffffff;
++  color: #415775;
++  font-size: 0.8125rem;
++  font-weight: 650;
++  font-variant-numeric: tabular-nums;
++}
++.collection-step-label { min-width: 0; font-size: 0.8125rem; font-weight: 550; line-height: 1.5; overflow-wrap: anywhere; }
++.collection-step.is-complete { color: #2346a0; background: #edf3fe; border-color: #c4d4f1; }
++.collection-step.is-complete .collection-step-number { color: #2346a0; background: #dfeaff; border-color: #b4c9f3; }
++.collection-step.is-current { color: #193c96; border-color: #92afe9; background: #ffffff; box-shadow: var(--shadow-subtle); }
++.collection-step.is-current .collection-step-number { color: #ffffff; background: #2454d6; border-color: #2454d6; }
++:is(.st-key-collection_form, .st-key-collection_confirmation_card, .st-key-collection_progress, .st-key-collection_history, .st-key-collection_admin_files) {
++  gap: 0.85rem;
++  padding: 1.1rem 1.25rem;
++  border: 1px solid #cddbf0;
++  border-radius: 14px;
++  background: #ffffff;
++  box-shadow: var(--shadow-card);
++}
++.st-key-collection_form { border-top: 3px solid #7197e6; }
++.st-key-collection_confirmation_card { border-left: 3px solid #6c90e2; background: #f8faff; }
++:is(.st-key-collection_form, .st-key-admin_workspace) [data-testid="stTextInputRootElement"],
++.st-key-admin_workspace [data-testid="stMultiSelect"] .react-aria-ComboBox > [role="group"] {
++  min-height: 2.6rem;
++  border: 1px solid #b8c9e1;
++  border-radius: 9px;
++  background: #ffffff;
++}
++:is(.st-key-collection_form, .st-key-admin_workspace) [data-testid="stTextInputRootElement"]:focus-within,
++.st-key-admin_workspace [data-testid="stMultiSelect"] .react-aria-ComboBox > [role="group"]:focus-within { border-color: #2454d6; }
++.collection-preview { min-width: 0; }
++.collection-preview-eyebrow { display: block; margin-bottom: 0.45rem; color: #526580; font-size: 0.6875rem; font-weight: 600; }
++.collection-preview-name,
++[data-testid="stMarkdownContainer"] h3.collection-preview-name { margin: 0 0 0.7rem; padding: 0; color: #142b4b; font-size: 1.15rem; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
++.collection-preview-meta,
++[data-testid="stMarkdownContainer"] p.collection-preview-meta { display: flex; flex-wrap: wrap; gap: 0.35rem 0.75rem; color: #2346a0; font-size: 0.8125rem; line-height: 1.6; overflow-wrap: anywhere; }
++.collection-preview-category,
++[data-testid="stMarkdownContainer"] p.collection-preview-category { margin-top: 0.45rem; color: #526580; font-size: 0.8125rem; line-height: 1.6; overflow-wrap: anywhere; }
++.collection-preview-note,
++[data-testid="stMarkdownContainer"] p.collection-preview-note { margin: 0.75rem 0 0; padding-top: 0.75rem; border-top: 1px solid #d9e3f3; color: #526580; font-size: 0.8125rem; line-height: 1.7; overflow-wrap: anywhere; }
++.st-key-collection_progress { background: #f6f9ff; }
++.collection-progress-label,
++[data-testid="stMarkdownContainer"] p.collection-progress-label { margin: 0 0 0.55rem; color: #2346a0; font-size: 0.875rem; font-weight: 550; line-height: 1.6; overflow-wrap: anywhere; }
++.collection-progress-bar { display: block; width: 100%; height: 0.5rem; border: 0; border-radius: 999px; overflow: hidden; appearance: none; background: linear-gradient(90deg, #dce8ff 25%, #6c90e2 50%, #dce8ff 75%); background-size: 200% 100%; animation: collection-progress-motion 1.8s linear infinite; }
++.collection-progress-bar::-webkit-progress-bar { background: transparent; border-radius: 999px; }
++.collection-progress-bar::-webkit-progress-value { background: #6c90e2; border-radius: 999px; }
++.collection-progress-bar::-moz-progress-bar { background: #6c90e2; border-radius: 999px; }
++@keyframes collection-progress-motion { from { background-position: 100% 0; } to { background-position: -100% 0; } }
++.st-key-collection_result .kpi-card { min-height: 8.75rem; padding: 1rem 1.1rem; }
++.st-key-collection_result .kpi-header { min-height: 1.7rem; }
++.st-key-collection_result .kpi-footer:empty { display: none; }
++.collection-history-table { max-width: 100%; overflow-x: auto; border: 1px solid #d5e0f0; border-radius: 10px; background: #ffffff; }
++.collection-history-table table { width: 100%; min-width: 64rem; margin: 0; border-collapse: collapse; text-align: left; font-size: 0.8125rem; }
++.collection-history-table caption { padding: 0.75rem 0.85rem; text-align: left; color: #526580; font-size: 0.75rem; }
++.collection-history-table th { padding: 0.75rem 0.85rem; background: #eef3fc; color: #415775; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
++.collection-history-table td { padding: 0.8rem 0.85rem; border-top: 1px solid #e2e9f4; color: #334766; line-height: 1.6; white-space: nowrap; vertical-align: top; font-variant-numeric: tabular-nums; }
++.collection-history-table td.collection-history-product_name { min-width: 16rem; max-width: 22rem; white-space: normal; overflow-wrap: break-word; }
++.collection-history-table tbody tr:hover td { background: #f8faff; }
++.collection-status { display: inline-block; padding: 0.2rem 0.55rem; border: 1px solid #c9d5e5; border-radius: 6px; color: #46546a; background: #f0f3f7; font-size: 0.6875rem; font-weight: 550; line-height: 1.6; white-space: nowrap; }
++.collection-status-completed { color: #2346a0; background: #eaf1ff; border-color: #bdcff4; }
++.collection-status-running { color: #2346a0; background: #f1f5ff; border-color: #c6d6f2; }
++:is(.collection-status-partial, .collection-status-no_reviews) { color: #7d4d06; background: #fff6df; border-color: #e6c67f; }
++.collection-status-failed { color: #9b2434; background: #fff0f1; border-color: #ecb2ba; }
++:is(.st-key-collection_form, .st-key-collection_confirmation_card, .st-key-collection_history, .st-key-collection_admin_files) [data-testid="stTooltipIcon"] button::after { content: none; }
++
++/* Admin tools share the same cards and heading levels as seller workspaces. */
++.st-key-admin_workspace { min-width: 0; gap: 1rem; }
++.st-key-admin_context { padding: 0.3rem 0.15rem; }
++.st-key-admin_context [data-testid="stHorizontalBlock"] { align-items: center; }
++.st-key-admin_context [data-testid="stCaptionContainer"] p { color: #526580; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.035em; }
++.st-key-admin_context [data-testid="stButton"] button { min-height: 2.4rem; color: #2346a0; border-color: #bdcdf6; background: #f7faff; }
++:is(.st-key-admin_absa_training, .st-key-admin_absa_models, .st-key-admin_holdout_actions, .st-key-admin_holdout_results) {
++  min-width: 0;
++  padding: 1.1rem 1.25rem;
++  border: 1px solid #cfddf3;
++  border-radius: 14px;
++  background: #ffffff;
++  box-shadow: var(--shadow-card);
++}
++.st-key-admin_absa_training { background: #f5f8ff; }
++.st-key-admin_workspace .kpi-card { min-height: 8.75rem; padding: 1rem 1.1rem; }
++.st-key-admin_workspace .kpi-header { min-height: 1.7rem; }
++.st-key-admin_workspace .kpi-footer:empty { display: none; }
++.st-key-admin_workspace [data-testid="stForm"] { padding: 1.1rem; border-color: #c9d9f1; border-radius: 12px; background: #f8faff; }
++.st-key-admin_workspace [data-testid="stWidgetLabel"] p { color: #415775; font-size: 0.8125rem; font-weight: 550; }
++.st-key-admin_workspace [data-testid="stTextArea"] textarea { border: 1px solid #b8c9e1; border-radius: 9px; background: #ffffff; }
++.st-key-admin_workspace [data-testid="stTooltipIcon"] button:has([data-testid="stMarkdownContainer"])::after { content: none; }
++.st-key-admin_workspace [data-testid="stCode"] { border: 1px solid #d2dff1; border-radius: 10px; }
++.st-key-admin_workspace [data-testid="stDataFrame"] { box-shadow: none; }
++
++@media (max-width: 900px) {
++  .collection-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  :is(.st-key-collection_result, .st-key-admin_absa_summary, .st-key-admin_holdout_summary) > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
++  :is(.st-key-collection_result, .st-key-admin_absa_summary, .st-key-admin_holdout_summary) > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { width: 100% !important; min-width: 0 !important; }
++  :is(.st-key-collection_result, .st-key-admin_absa_summary, .st-key-admin_holdout_summary) > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child:nth-child(odd) { grid-column: 1 / -1; }
++}
++@media (max-width: 640px) {
++  .collection-steps { gap: 0.45rem; }
++  .collection-step { gap: 0.45rem; min-height: 4rem; padding: 0.65rem; }
++  [data-testid="stMarkdownContainer"] ol.collection-steps > li.collection-step { padding: 0.65rem; }
++  .collection-step-number { flex-basis: 1.6rem; width: 1.6rem; height: 1.6rem; font-size: 0.75rem; }
++  .collection-step-label { font-size: 0.75rem; }
++  :is(.st-key-collection_form, .st-key-collection_confirmation_card, .st-key-collection_progress, .st-key-collection_history, .st-key-collection_admin_files, .st-key-admin_absa_training, .st-key-admin_absa_models, .st-key-admin_holdout_actions, .st-key-admin_holdout_results) { padding: 0.95rem; }
++  [data-testid="stMarkdownContainer"] h3.collection-preview-name { font-size: 1rem; }
++  :is(.st-key-collection_form, .st-key-collection_confirmation_card, .st-key-collection_progress, .st-key-collection_result, .st-key-collection_admin_files) > [data-testid="stElementContainer"]:has(> :is([data-testid="stButton"], [data-testid="stLinkButton"], [data-testid="stDownloadButton"])),
++  :is(.st-key-collection_form, .st-key-collection_confirmation_card, .st-key-collection_progress, .st-key-collection_result, .st-key-collection_admin_files) :is([data-testid="stButton"], [data-testid="stLinkButton"], [data-testid="stDownloadButton"]) { width: 100%; }
++  :is(.st-key-collection_form, .st-key-collection_confirmation_card, .st-key-collection_progress, .st-key-collection_result, .st-key-collection_admin_files) :is([data-testid="stButton"], [data-testid="stLinkButton"], [data-testid="stDownloadButton"]) :is(button, a) { width: 100%; }
++  .st-key-admin_workspace [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
++  .st-key-admin_context > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { flex-direction: column; align-items: stretch; gap: 0.5rem; }
++  .st-key-admin_context > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { width: 100% !important; flex: 1 1 100% !important; }
++  :is(.st-key-admin_absa_actions, .st-key-admin_holdout_action_buttons) { flex-direction: column; align-items: stretch; }
++  :is(.st-key-admin_absa_actions, .st-key-admin_holdout_action_buttons) [data-testid="stElementContainer"] { width: 100%; }
++  :is(.st-key-admin_context, .st-key-admin_absa_training, .st-key-admin_absa_models, .st-key-admin_holdout_actions) [data-testid="stElementContainer"]:has(> [data-testid="stButton"]),
++  :is(.st-key-admin_context, .st-key-admin_absa_training, .st-key-admin_absa_models, .st-key-admin_holdout_actions) [data-testid="stButton"] { width: 100%; }
++  .st-key-admin_holdout_actions > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { flex-direction: column; align-items: stretch; }
++  .st-key-admin_holdout_actions > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { width: 100% !important; flex: 1 1 100% !important; }
++  :is(.st-key-admin_absa_training, .st-key-admin_absa_models, .st-key-admin_holdout_actions) [data-testid="stButton"] button { width: 100%; }
++}
++@media (max-width: 420px) {
++  :is(.st-key-collection_result, .st-key-admin_absa_summary, .st-key-admin_holdout_summary) > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { grid-template-columns: minmax(0, 1fr); }
++}
++@media (prefers-reduced-motion: reduce) { .collection-progress-bar { animation: none; } }
++
+ [data-testid="stDataFrame"] {
+   max-width: 100%;
+   min-width: 0;

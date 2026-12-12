@@ -1,0 +1,8 @@
+{
+  "test_combined_search_quality_followup_exports_all_pages_with_original_values": true,
+  "test_evidence_product_roundtrip_preserves_exact_list_and_controls": true,
+  "test_new_evidence_explicitly_resets_remembered_query_and_followup": true,
+  "test_query_change_from_later_page_is_recoverable_and_keeps_toolbar": true,
+  "test_search_quality_and_sort_survive_widget_cleanup": true,
+  "test_table_merges_display_only_keeps_content_first_and_source_platforms": true
+}

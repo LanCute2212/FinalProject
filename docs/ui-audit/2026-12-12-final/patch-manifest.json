@@ -1,0 +1,47 @@
+{
+  "app.py": {
+    "new_file": false,
+    "before_sha256": "f6400a0708a09b51df94f29b21b4a1ef311c516e16c2b1f20de4a7b61f0a0d6e",
+    "after_sha256": "0cd0bd35692cf9de45781a6af1707d27587353ab40b2dbad1240274ed85b2285"
+  },
+  "ui/components.py": {
+    "new_file": true,
+    "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "after_sha256": "ac0ef047196b604f7c69e879f636f2291ea6219471d4791a50edbf48cd55e746"
+  },
+  "ui/collection.py": {
+    "new_file": false,
+    "before_sha256": "770343ad9dcc38fdfb6b4bfa48c573faf19776cdc576cecc8de3b497383b5543",
+    "after_sha256": "84a8e2e6294d4d85ae686c31b4f1c9db37070937ce3506ef69c18fbcee3b06f7"
+  },
+  "ui/absa_workflow.py": {
+    "new_file": false,
+    "before_sha256": "4772e4dd631b71068502865fafaa62282c3c6fb93bac96c8df174cde21df770c",
+    "after_sha256": "7b1f1762701a9522652478123399332ea14076193938c73e4d66d402e6721f3d"
+  },
+  "ui/sentiment_workflow.py": {
+    "new_file": false,
+    "before_sha256": "254a673d74d6c1b8053146c309df9bc9cf4cde3e89d29429541ed9963f3cf091",
+    "after_sha256": "beae27cfd02b3e928db92391e47a67a21eab2d7adee4c38b02e05e1a63bd6fe5"
+  },
+  "ui/style.css": {
+    "new_file": false,
+    "before_sha256": "d8ff99a42bb0655f25dfa7f11745d8a35a8bfba512d9647e32edf0c4fd8eb35d",
+    "after_sha256": "9aaa1ab3178e1bae113e9e10626a30bb28bbca6a2e6e9a77f7dcd75a056ed167"
+  },
+  "README.md": {
+    "new_file": false,
+    "before_sha256": "e869a01b0b5d7ac470b98a40c38e4657992e7e20568be7f66b487457ea9212ab",
+    "after_sha256": "9b5ba02d0d82aa83f1a6580c5951d51b576b31db1bf89691c249d6fbdd2b3ebd"
+  },
+  "tests/test_ui_collection_design.py": {
+    "new_file": true,
+    "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "after_sha256": "f6b2803c4fa68a570cd28f2640b049862faf3906e5e7b62db50192ed25eaf0a5"
+  },
+  "tests/test_ui_admin_workflow.py": {
+    "new_file": true,
+    "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "after_sha256": "d6e81f9e513b444973b33e51bf2230550b3d6f7ed193e26f61f3e89c4c4ea74f"
+  }
+}

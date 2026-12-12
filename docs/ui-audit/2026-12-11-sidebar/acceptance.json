@@ -1,0 +1,477 @@
+{
+  "desktop": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "nav": [
+      {
+        "text": "Tổng quan",
+        "width": 199,
+        "height": 45.171875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Sản phẩm",
+        "width": 199,
+        "height": 45.171875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Đánh giá cần chú ý",
+        "width": 199,
+        "height": 45.171875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Tất cả đánh giá",
+        "width": 199,
+        "height": 45.171875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Thêm đánh giá",
+        "width": 199,
+        "height": 45.171875,
+        "selected": true,
+        "color": "rgb(36, 84, 214)"
+      }
+    ],
+    "dataStatus": "Cập nhật lúc 19:11",
+    "project": "ĐỀ TÀI NGHIÊN CỨU\n\nPhân tích ý kiến người dùng\nthương mại điện tử",
+    "footerTop": 942.640625,
+    "footerBottom": 1060.796875,
+    "iconCount": 0,
+    "simulatedNotice": false,
+    "fontLoaded": true
+  },
+  "adminConfirmation": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "nav": [
+      {
+        "text": "Tổng quan",
+        "width": 199,
+        "height": 45.171875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Sản phẩm",
+        "width": 199,
+        "height": 45.171875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Đánh giá cần chú ý",
+        "width": 199,
+        "height": 45.171875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Tất cả đánh giá",
+        "width": 199,
+        "height": 45.171875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Thêm đánh giá",
+        "width": 199,
+        "height": 45.171875,
+        "selected": true,
+        "color": "rgb(36, 84, 214)"
+      }
+    ],
+    "dataStatus": "Cập nhật lúc 19:11",
+    "project": "ĐỀ TÀI NGHIÊN CỨU\n\nPhân tích ý kiến người dùng\nthương mại điện tử",
+    "footerTop": 839.25,
+    "footerBottom": 1060.796875,
+    "iconCount": 0,
+    "simulatedNotice": false,
+    "fontLoaded": true
+  },
+  "collectionNavigation": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "nav": [
+      {
+        "text": "Tổng quan",
+        "width": 199,
+        "height": 45.171875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Sản phẩm",
+        "width": 199,
+        "height": 45.171875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Đánh giá cần chú ý",
+        "width": 199,
+        "height": 45.171875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Tất cả đánh giá",
+        "width": 199,
+        "height": 45.171875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Thêm đánh giá",
+        "width": 199,
+        "height": 45.171875,
+        "selected": true,
+        "color": "rgb(36, 84, 214)"
+      }
+    ],
+    "dataStatus": "Cập nhật lúc 19:11",
+    "project": "ĐỀ TÀI NGHIÊN CỨU\n\nPhân tích ý kiến người dùng\nthương mại điện tử",
+    "footerTop": 942.640625,
+    "footerBottom": 1060.796875,
+    "iconCount": 0,
+    "simulatedNotice": false,
+    "fontLoaded": true
+  },
+  "statusPreservedOnNavigation": "Verified with isolated AppTest in status-checks.json",
+  "menu-768": {
+    "viewport": [
+      768,
+      1024
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "nav": [
+      {
+        "text": "Tổng quan",
+        "width": 199,
+        "height": 45.171875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Sản phẩm",
+        "width": 199,
+        "height": 45.171875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Đánh giá cần chú ý",
+        "width": 199,
+        "height": 45.171875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Tất cả đánh giá",
+        "width": 199,
+        "height": 45.171875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Thêm đánh giá",
+        "width": 199,
+        "height": 45.171875,
+        "selected": true,
+        "color": "rgb(36, 84, 214)"
+      }
+    ],
+    "dataStatus": "Cập nhật lúc 19:11",
+    "project": "ĐỀ TÀI NGHIÊN CỨU\n\nPhân tích ý kiến người dùng\nthương mại điện tử",
+    "footerTop": 866.640625,
+    "footerBottom": 984.796875,
+    "iconCount": 0,
+    "simulatedNotice": false,
+    "fontLoaded": true,
+    "footerReachable": true,
+    "menuTogglePassed": true
+  },
+  "page-768-1024": {
+    "viewport": [
+      768,
+      1024
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "nav": [
+      {
+        "text": "Tổng quan",
+        "width": 26,
+        "height": 201.90625,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Sản phẩm",
+        "width": 26,
+        "height": 179.515625,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Đánh giá cần chú ý",
+        "width": 26,
+        "height": 336.25,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Tất cả đánh giá",
+        "width": 26,
+        "height": 291.46875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Thêm đánh giá",
+        "width": 26,
+        "height": 269.078125,
+        "selected": true,
+        "color": "rgb(36, 84, 214)"
+      }
+    ],
+    "dataStatus": "Cập nhật lúc 19:11",
+    "project": "ĐỀ TÀI NGHIÊN CỨU\n\nPhân tích ý kiến người dùng\nthương mại điện tử",
+    "footerTop": 3613.4375,
+    "footerBottom": 4786.53125,
+    "iconCount": 0,
+    "simulatedNotice": false,
+    "fontLoaded": true
+  },
+  "menu-375": {
+    "viewport": [
+      375,
+      900
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "nav": [
+      {
+        "text": "Tổng quan",
+        "width": 199,
+        "height": 45.171875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Sản phẩm",
+        "width": 199,
+        "height": 45.171875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Đánh giá cần chú ý",
+        "width": 199,
+        "height": 45.171875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Tất cả đánh giá",
+        "width": 199,
+        "height": 45.171875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Thêm đánh giá",
+        "width": 199,
+        "height": 45.171875,
+        "selected": true,
+        "color": "rgb(36, 84, 214)"
+      }
+    ],
+    "dataStatus": "Cập nhật lúc 19:11",
+    "project": "ĐỀ TÀI NGHIÊN CỨU\n\nPhân tích ý kiến người dùng\nthương mại điện tử",
+    "footerTop": 742.640625,
+    "footerBottom": 860.796875,
+    "iconCount": 0,
+    "simulatedNotice": false,
+    "fontLoaded": true,
+    "footerReachable": true,
+    "menuTogglePassed": true
+  },
+  "page-375-900": {
+    "viewport": [
+      375,
+      900
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "nav": [
+      {
+        "text": "Tổng quan",
+        "width": 26,
+        "height": 201.90625,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Sản phẩm",
+        "width": 26,
+        "height": 179.515625,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Đánh giá cần chú ý",
+        "width": 26,
+        "height": 336.25,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Tất cả đánh giá",
+        "width": 26,
+        "height": 291.46875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Thêm đánh giá",
+        "width": 26,
+        "height": 269.078125,
+        "selected": true,
+        "color": "rgb(36, 84, 214)"
+      }
+    ],
+    "dataStatus": "Cập nhật lúc 19:11",
+    "project": "ĐỀ TÀI NGHIÊN CỨU\n\nPhân tích ý kiến người dùng\nthương mại điện tử",
+    "footerTop": 3613.4375,
+    "footerBottom": 4786.53125,
+    "iconCount": 0,
+    "simulatedNotice": false,
+    "fontLoaded": true
+  },
+  "menu-375-short": {
+    "viewport": [
+      375,
+      600
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "nav": [
+      {
+        "text": "Tổng quan",
+        "width": 199,
+        "height": 45.171875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Sản phẩm",
+        "width": 199,
+        "height": 45.171875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Đánh giá cần chú ý",
+        "width": 199,
+        "height": 45.171875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Tất cả đánh giá",
+        "width": 199,
+        "height": 45.171875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Thêm đánh giá",
+        "width": 199,
+        "height": 45.171875,
+        "selected": true,
+        "color": "rgb(36, 84, 214)"
+      }
+    ],
+    "dataStatus": "Cập nhật lúc 19:11",
+    "project": "ĐỀ TÀI NGHIÊN CỨU\n\nPhân tích ý kiến người dùng\nthương mại điện tử",
+    "footerTop": 586.53125,
+    "footerBottom": 704.6875,
+    "iconCount": 0,
+    "simulatedNotice": false,
+    "fontLoaded": true,
+    "footerReachable": true,
+    "menuTogglePassed": true
+  },
+  "page-375-600": {
+    "viewport": [
+      375,
+      600
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "nav": [
+      {
+        "text": "Tổng quan",
+        "width": 26,
+        "height": 201.90625,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Sản phẩm",
+        "width": 26,
+        "height": 179.515625,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Đánh giá cần chú ý",
+        "width": 26,
+        "height": 336.25,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Tất cả đánh giá",
+        "width": 26,
+        "height": 291.46875,
+        "selected": false,
+        "color": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "Thêm đánh giá",
+        "width": 26,
+        "height": 269.078125,
+        "selected": true,
+        "color": "rgb(36, 84, 214)"
+      }
+    ],
+    "dataStatus": "Cập nhật lúc 19:11",
+    "project": "ĐỀ TÀI NGHIÊN CỨU\n\nPhân tích ý kiến người dùng\nthương mại điện tử",
+    "footerTop": 3613.4375,
+    "footerBottom": 4786.53125,
+    "iconCount": 0,
+    "simulatedNotice": false,
+    "fontLoaded": true
+  }
+}

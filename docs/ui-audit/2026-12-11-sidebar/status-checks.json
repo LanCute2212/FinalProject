@@ -1,0 +1,9 @@
+{
+  "initialLoad": true,
+  "navigationPreservesTime": true,
+  "deferredRefresh": true,
+  "failedRefreshPreservesTime": true,
+  "privateErrorHidden": true,
+  "retryRecovers": true,
+  "navigationFailureRetryUpdatesTime": true
+}

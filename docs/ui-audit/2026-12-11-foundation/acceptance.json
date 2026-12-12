@@ -1,0 +1,215 @@
+{
+  "overview-1440": {
+    "icons": [],
+    "overflow": false,
+    "mainOverflow": false,
+    "kpiHeights": [
+      174,
+      174,
+      174,
+      174
+    ],
+    "header": "Tổng quan đánh giá",
+    "fontLoaded": true
+  },
+  "overview-768": {
+    "icons": [],
+    "overflow": false,
+    "mainOverflow": false,
+    "kpiHeights": [
+      168,
+      168,
+      168,
+      168
+    ],
+    "header": "Tổng quan đánh giá",
+    "fontLoaded": true,
+    "buttons": [
+      {
+        "test": "stBaseButton-secondary",
+        "label": null,
+        "text": "Cập nhật dữ liệu",
+        "after": "none"
+      },
+      {
+        "test": "stExpandSidebarButton",
+        "label": "Expand sidebar",
+        "text": "",
+        "after": "\"Mở menu\""
+      },
+      {
+        "test": "stPopoverButton",
+        "label": null,
+        "text": "Bộ lọc đánh giá",
+        "after": "none"
+      },
+      {
+        "test": "stBaseButton-primary",
+        "label": null,
+        "text": "Xem đánh giá cần chú ý",
+        "after": "none"
+      },
+      {
+        "test": null,
+        "label": "Open",
+        "text": "",
+        "after": "\"Chọn\""
+      },
+      {
+        "test": "stBaseButton-secondary",
+        "label": null,
+        "text": "Xem 1.509 đánh giá liên quan",
+        "after": "none"
+      },
+      {
+        "test": null,
+        "label": "Open",
+        "text": "",
+        "after": "\"Chọn\""
+      },
+      {
+        "test": "stBaseButton-secondary",
+        "label": null,
+        "text": "Xem 2.302 đánh giá liên quan",
+        "after": "none"
+      },
+      {
+        "test": null,
+        "label": "Open",
+        "text": "",
+        "after": "\"Chọn\""
+      },
+      {
+        "test": "stBaseButton-secondary",
+        "label": null,
+        "text": "",
+        "after": "none"
+      },
+      {
+        "test": null,
+        "label": "Open",
+        "text": "",
+        "after": "\"Chọn\""
+      },
+      {
+        "test": "stBaseButton-secondary",
+        "label": null,
+        "text": "",
+        "after": "none"
+      }
+    ],
+    "menuTogglePassed": true
+  },
+  "overview-375": {
+    "icons": [],
+    "overflow": false,
+    "mainOverflow": false,
+    "kpiHeights": [
+      136,
+      136,
+      136,
+      136
+    ],
+    "header": "Tổng quan đánh giá",
+    "fontLoaded": true,
+    "buttons": [
+      {
+        "test": "stBaseButton-secondary",
+        "label": null,
+        "text": "Cập nhật dữ liệu",
+        "after": "none"
+      },
+      {
+        "test": "stExpandSidebarButton",
+        "label": "Expand sidebar",
+        "text": "",
+        "after": "\"Mở menu\""
+      },
+      {
+        "test": "stPopoverButton",
+        "label": null,
+        "text": "Bộ lọc đánh giá",
+        "after": "none"
+      },
+      {
+        "test": "stBaseButton-primary",
+        "label": null,
+        "text": "Xem đánh giá cần chú ý",
+        "after": "none"
+      },
+      {
+        "test": null,
+        "label": "Open",
+        "text": "",
+        "after": "\"Chọn\""
+      },
+      {
+        "test": "stBaseButton-secondary",
+        "label": null,
+        "text": "Xem 1.509 đánh giá liên quan",
+        "after": "none"
+      },
+      {
+        "test": null,
+        "label": "Open",
+        "text": "",
+        "after": "\"Chọn\""
+      },
+      {
+        "test": "stBaseButton-secondary",
+        "label": null,
+        "text": "Xem 2.302 đánh giá liên quan",
+        "after": "none"
+      },
+      {
+        "test": null,
+        "label": "Open",
+        "text": "",
+        "after": "\"Chọn\""
+      },
+      {
+        "test": "stBaseButton-secondary",
+        "label": null,
+        "text": "",
+        "after": "none"
+      },
+      {
+        "test": null,
+        "label": "Open",
+        "text": "",
+        "after": "\"Chọn\""
+      },
+      {
+        "test": "stBaseButton-secondary",
+        "label": null,
+        "text": "",
+        "after": "none"
+      }
+    ],
+    "menuTogglePassed": true
+  },
+  "collection": {
+    "icons": [],
+    "overflow": false,
+    "mainOverflow": false,
+    "kpiHeights": [],
+    "header": "Thêm đánh giá",
+    "fontLoaded": true
+  },
+  "collection-preview": {
+    "icons": [],
+    "overflow": false,
+    "mainOverflow": false,
+    "kpiHeights": [],
+    "header": "Thêm đánh giá",
+    "fontLoaded": true
+  },
+  "reviews": {
+    "icons": [],
+    "overflow": false,
+    "mainOverflow": false,
+    "kpiHeights": [],
+    "header": "Tất cả đánh giá",
+    "fontLoaded": true
+  }
+}

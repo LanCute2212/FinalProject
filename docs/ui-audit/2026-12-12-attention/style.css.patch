@@ -1,0 +1,174 @@
+diff --git a/ui/style.css b/ui/style.css
+--- a/ui/style.css
++++ b/ui/style.css
+@@ -674,6 +674,170 @@
+ .product-suggestion > strong { color: #2346a0; font-size: 1.1rem; }
+ [data-testid="stMarkdownContainer"] .product-suggestion p { margin: 0.5rem 0 0; color: #526580; font-size: 0.75rem; }
+ .st-key-product_review_controls { padding: 0.85rem 1rem; background: #f4f7fd; border: 1px solid #d3e0f4; border-radius: 12px; }
++
++/* Attention keeps one counted selection and a bounded list of readable cards. */
++.st-key-attention_tabs { margin-top: 0.35rem; }
++.st-key-attention_tabs .st-key-risk_signal_filter_selection { min-width: 0; width: 100%; }
++.st-key-attention_tabs [data-testid="stRadioGroup"] {
++  display: grid;
++  grid-template-columns: repeat(4, minmax(0, 1fr));
++  gap: 0.35rem;
++  padding: 0.4rem;
++  border: 1px solid #c9d8f0;
++  border-radius: 12px;
++  background: #dfe9f8;
++}
++.st-key-attention_tabs [data-testid="stRadioGroup"] > div { min-width: 0; width: 100%; }
++.st-key-attention_tabs [data-testid="stRadioOption"] {
++  display: flex;
++  align-items: center;
++  justify-content: center;
++  min-width: 0;
++  width: 100%;
++  min-height: 2.8rem;
++  margin: 0;
++  padding: 0.55rem 0.7rem;
++  border: 1px solid transparent;
++  border-radius: 8px;
++  color: #415775;
++  cursor: pointer;
++}
++.st-key-attention_tabs [data-testid="stRadioOption"] > div { min-width: 0; gap: 0; }
++.st-key-attention_tabs [data-testid="stRadioOption"] > div > div:first-child { display: none; }
++.st-key-attention_tabs [data-testid="stRadioOption"] p {
++  margin: 0;
++  color: inherit;
++  font-size: 0.8125rem;
++  font-weight: 600;
++  line-height: 1.5;
++  text-align: center;
++  overflow-wrap: anywhere;
++}
++.st-key-attention_tabs [data-testid="stRadioOption"]:hover { background: #edf3fe; color: #2346a0; }
++.st-key-attention_tabs [data-testid="stRadioOption"]:is([data-selected="true"], :has(input:checked)) {
++  color: #1e45ad;
++  background: #ffffff;
++  border-color: #b9cdf4;
++  box-shadow: var(--shadow-subtle);
++}
++.st-key-attention_actions { gap: 0.85rem; margin: 0.35rem 0 0.75rem; }
++.st-key-attention_actions > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { align-items: stretch; gap: 0.85rem; }
++.st-key-attention_actions [data-testid="stColumn"] > [data-testid="stVerticalBlock"] { height: 100%; }
++.st-key-attention_actions [data-testid="stLayoutWrapper"]:has([class*="st-key-attention_action_"]) { height: 100%; }
++[class*="st-key-attention_action_"] {
++  height: 100%;
++  padding: 1rem 1.1rem;
++  border: 1px solid #cbd9ee;
++  border-top: 3px solid #6c90e2;
++  border-radius: 14px;
++  background: #ffffff;
++  box-shadow: var(--shadow-card);
++}
++[class*="st-key-attention_action_"]:has(.attention-action-high) { border-top-color: #2454d6; }
++[class*="st-key-attention_action_"]:has(.attention-action-info) { border-top-color: #b1c6ec; background: #f8faff; }
++.st-key-attention_actions [data-testid="stVerticalBlock"][class*="st-key-attention_action_"] > [data-testid="stElementContainer"]:has([data-testid="stButton"]) { margin-top: auto; }
++.attention-action { min-width: 0; min-height: 7.5rem; }
++.attention-action-label { display: block; margin-bottom: 0.45rem; color: #526580; font-size: 0.6875rem; font-weight: 600; }
++.attention-action-title,
++[data-testid="stMarkdownContainer"] :is(h3, h4).attention-action-title {
++  margin: 0 0 0.5rem;
++  padding: 0;
++  color: #142b4b;
++  font-size: 1rem;
++  font-weight: 650;
++  line-height: 1.5;
++  letter-spacing: -0.015em;
++  overflow-wrap: anywhere;
++}
++.attention-action-message,
++[data-testid="stMarkdownContainer"] p.attention-action-message { margin: 0; color: #526580; font-size: 0.8125rem; line-height: 1.65; overflow-wrap: anywhere; }
++.attention-category { display: inline-block; max-width: 100%; vertical-align: bottom; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
++[class*="st-key-attention_action_"] [data-testid="stButton"] button { width: 100%; color: #2346a0; background: #f4f7ff; border-color: #bdcdf6; }
++.st-key-attention_reviews_controls { padding: 0.85rem 1rem; border: 1px solid #d3e0f4; border-radius: 12px; background: #f4f7fd; }
++.st-key-attention_reviews_controls [data-testid="stHorizontalBlock"] { align-items: end; }
++[data-testid="stVerticalBlock"][class*="st-key-attention_reviews_card_"] {
++  padding: 1.1rem 1.25rem;
++  border: 1px solid #cfddf3;
++  border-left: 3px solid #93ade5;
++  border-radius: 14px;
++  background: #ffffff;
++  box-shadow: var(--shadow-card);
++}
++[data-testid="stVerticalBlock"][class*="st-key-attention_reviews_card_"]:hover { border-color: #a8bfe9; box-shadow: var(--shadow-card-hover); }
++.attention-review-card { min-width: 0; }
++.attention-review-topline { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1rem; margin-bottom: 0.7rem; }
++.attention-review-state { color: #526580; font-size: 0.75rem; font-weight: 500; line-height: 1.6; }
++.attention-review-text,
++[data-testid="stMarkdownContainer"] p.attention-review-text {
++  display: -webkit-box;
++  -webkit-line-clamp: 3;
++  -webkit-box-orient: vertical;
++  overflow: hidden;
++  margin: 0 0 0.9rem;
++  color: #263d5c;
++  font-size: 0.9375rem;
++  font-weight: 500;
++  line-height: 1.75;
++  white-space: pre-wrap;
++  overflow-wrap: anywhere;
++}
++.attention-review-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 0.75rem; margin-top: 0.4rem; color: #526580; font-size: 0.75rem; line-height: 1.6; }
++.attention-review-product,
++[data-testid="stMarkdownContainer"] :is(h3, h4, p).attention-review-product { margin: 0.75rem 0 0.4rem; padding: 0; color: #2346a0; font-size: 0.875rem; font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
++.attention-review-category { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 100%; color: #526580; font-size: 0.75rem; }
++.attention-review-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-top: 0.7rem; min-width: 0; }
++.attention-review-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.8rem; color: #526580; font-size: 0.75rem; }
++.attention-reason-chip { display: inline-block; max-width: 100%; padding: 0.2rem 0.5rem; border: 1px solid #cfddf3; border-radius: 6px; background: #f0f5ff; color: #385889; font-size: 0.6875rem; font-weight: 500; line-height: 1.6; overflow-wrap: anywhere; }
++:is(.attention-review-card, .st-key-attention_review_drawer) :is(.badge-positive, .badge-negative, .badge-mixed, .badge-unknown, .badge-neutral, .attention-aspect-chip) {
++  display: inline-block;
++  max-width: 100%;
++  padding: 0.2rem 0.55rem;
++  border: 1px solid;
++  border-radius: 6px;
++  font-size: 0.6875rem;
++  font-weight: 600;
++  line-height: 1.6;
++  overflow-wrap: anywhere;
++}
++:is(.attention-review-card, .st-key-attention_review_drawer) .badge-positive { color: var(--sentiment-pos-text); background: var(--sentiment-pos-bg); border-color: var(--sentiment-pos-border); }
++:is(.attention-review-card, .st-key-attention_review_drawer) .badge-negative { color: var(--sentiment-neg-text); background: var(--sentiment-neg-bg); border-color: var(--sentiment-neg-border); }
++:is(.attention-review-card, .st-key-attention_review_drawer) .badge-mixed { color: var(--sentiment-mix-text); background: var(--sentiment-mix-bg); border-color: var(--sentiment-mix-border); }
++:is(.attention-review-card, .st-key-attention_review_drawer) :is(.badge-unknown, .badge-neutral) { color: var(--sentiment-neu-text); background: var(--sentiment-neu-bg); border-color: var(--sentiment-neu-border); }
++[data-testid="stVerticalBlock"][class*="st-key-attention_reviews_card_"] [data-testid="stButton"] button { min-height: 2.4rem; margin-top: 0.15rem; color: #2346a0; border-color: #bdcdf6; background: #f4f7ff; }
++[data-testid="stDialog"]:has(.st-key-attention_review_drawer) { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
++.st-key-attention_review_drawer { min-width: 0; color: #334766; }
++.st-key-attention_review_drawer [data-testid="stText"] { white-space: pre-wrap; overflow-wrap: anywhere; color: #263d5c; font-family: inherit; font-size: 0.9375rem; line-height: 1.75; }
++.st-key-attention_review_drawer [data-testid="stForm"] { border-color: #cfddf3; background: #f8faff; border-radius: 12px; }
++.st-key-attention_review_drawer [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
++.st-key-attention_review_drawer [data-testid="stButton"] button { max-width: 100%; }
++
++@media (max-width: 1100px) {
++  .st-key-attention_actions > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  .st-key-attention_actions > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { width: 100% !important; min-width: 0 !important; }
++}
++@media (max-width: 900px) {
++  .st-key-attention_tabs [data-testid="stRadioGroup"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
++}
++@media (max-width: 768px) {
++  .st-key-attention_actions > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { flex-direction: column; align-items: stretch; }
++  .st-key-attention_actions > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { grid-template-columns: minmax(0, 1fr); }
++  .st-key-attention_actions > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { width: 100% !important; flex: 1 1 100% !important; }
++  .attention-action { min-height: 0; }
++}
++@media (max-width: 640px) {
++  .st-key-attention_tabs [data-testid="stRadioGroup"] { gap: 0.25rem; padding: 0.3rem; }
++  .st-key-attention_tabs [data-testid="stRadioOption"] { min-height: 3rem; padding: 0.45rem; }
++  .st-key-attention_tabs [data-testid="stRadioOption"] p { font-size: 0.75rem; }
++  [class*="st-key-attention_action_"] { padding: 0.9rem 1rem; }
++  .st-key-attention_reviews_controls { padding: 0.8rem; }
++  .st-key-attention_reviews_controls > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { flex-direction: column; align-items: stretch; }
++  .st-key-attention_reviews_controls > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { width: 100% !important; flex: 1 1 100% !important; }
++  [data-testid="stVerticalBlock"][class*="st-key-attention_reviews_card_"] { padding: 0.9rem 1rem; }
++  .attention-review-text, [data-testid="stMarkdownContainer"] p.attention-review-text { font-size: 0.875rem; }
++  [data-testid="stVerticalBlock"][class*="st-key-attention_reviews_card_"] [data-testid="stButton"] button { width: 100%; }
++  .st-key-attention_review_drawer [data-testid="stText"] { font-size: 0.875rem; }
++}
++
+ [data-testid="stDataFrame"] {
+   max-width: 100%;
+   min-width: 0;

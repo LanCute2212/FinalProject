@@ -1,0 +1,156 @@
+diff --git a/ui/review_workflow.py b/ui/review_workflow.py
+--- a/ui/review_workflow.py
++++ b/ui/review_workflow.py
+@@ -7,6 +7,7 @@
+ from __future__ import annotations
+ 
+ from hashlib import sha1
++from html import escape
+ import json
+ import logging
+ import math
+@@ -22,7 +23,7 @@
+     format_date, format_number, review_table_columns, review_table_data,
+     review_table_style,
+ )
+-from ui.reporting import CONTRADICTION_CODES
++from ui.reporting import CONTRADICTION_CODES, aspect_label_vn
+ 
+ 
+ logger = logging.getLogger(__name__)
+@@ -326,6 +327,74 @@
+             st.error("Chưa xác nhận được việc lưu. Ghi chú của bạn vẫn được giữ; kiểm tra trạng thái đã lưu hoặc thử lại.")
+ 
+ 
++def _select_attention_review(key, choice):
++    """Open a card through the same selection used by the table fallback."""
++    st.session_state[f"{key}_selected_review"] = choice
++    view = dict(st.session_state.get(f"{key}_view", {}))
++    view["selected_review"] = choice
++    st.session_state[f"{key}_view"] = view
++
++
++def _dismiss_attention_drawer():
++    _close_detail("attention_reviews")
++
++
++@st.dialog("Đọc và theo dõi đánh giá", position="right", width="medium", on_dismiss=_dismiss_attention_drawer)
++def _render_attention_drawer(row, key, factory, sql_server, database_name, on_open_product, origin_page):
++    # Dialog widgets rerun only this function. Closing or opening a product must
++    # rerun the app so its existing navigation and list state take effect.
++    if not st.session_state.get(f"{key}_selected_review") or st.session_state.get("seller_page") != origin_page:
++        st.rerun()
++    with st.container(key="attention_review_drawer"):
++        _render_review_detail(row, key, factory, sql_server, database_name, on_open_product)
++
++
++def _review_card_html(row) -> str:
++    """Presentation only: use existing labels, signals and ABSA predictions."""
++    sentiments = {"positive": "Tích cực", "negative": "Tiêu cực", "mixed": "Hỗn hợp"}
++    sentiment = _text(row.get("sentiment_predicted"))
++    sentiment_class = sentiment if sentiment in sentiments else "unknown"
++    sentiment_label = sentiments.get(sentiment, "Chưa có dự đoán")
++    name_parts = _text(row.get("reviewer_name")).split()
++    customer = " ".join([name_parts[-1], *(part[0] + "." for part in name_parts[:-1])]) if name_parts else "Khách hàng"
++    rating = pd.to_numeric(row.get("rating"), errors="coerce")
++    rating_label = f"{format_number(rating)} / 5 sao" if pd.notna(rating) else "Chưa có số sao"
++    likes = pd.to_numeric(row.get("like_count"), errors="coerce")
++    likes_label = f"{format_number(likes)} lượt thích" if pd.notna(likes) else "Chưa có số lượt thích"
++    reasons = []
++    if sentiment in ("negative", "mixed"):
++        reasons.append("Có ý tiêu cực")
++    if _text(row.get("rating_text_contradiction")).upper() in CONTRADICTION_CODES:
++        reasons.append("Số sao khác nội dung")
++    if pd.notna(rating) and 1 <= rating <= 2:
++        reasons.append("Khách chấm 1–2 sao")
++    if pd.notna(likes) and likes >= 5:
++        reasons.append("Từ 5 lượt thích")
++    chips = [f'<span class="attention-reason-chip">{escape(reason)}</span>' for reason in reasons]
++    if row.get("absa_prediction_status") == "predicted":
++        from src.modeling.absa_data import ASPECTS
++
++        for aspect in ASPECTS:
++            polarity = _text(row.get(f"pred_{aspect}_sentiment"))
++            if polarity in sentiments:
++                chips.append(f'<span class="attention-aspect-chip badge-{polarity}">{escape(aspect_label_vn(aspect))}: {escape(sentiments[polarity])}</span>')
++    category = _text(row.get("category"))
++    parts = [part.strip() for part in category.split(">") if part.strip()]
++    category_label = " / ".join([parts[0], "…", *parts[-2:]] if len(parts) > 3 else parts)
++    state_label = FOLLOWUP_LABELS.get(_text(row.get("followup_status")), "Chưa nạp được tình trạng")
++    return (
++        '<article class="attention-review-card">'
++        f'<div class="attention-review-topline"><span class="badge-{sentiment_class}">{escape(sentiment_label)}</span>'
++        f'<span class="attention-review-state">{escape(state_label)}</span></div>'
++        f'<p class="attention-review-text">{escape(review_text(row) or "Đánh giá này chưa có nội dung nhận xét.")}</p>'
++        f'<div class="attention-review-chips">{"".join(chips)}</div>'
++        f'<div class="attention-review-product">{escape(_text(row.get("product_name")) or "Sản phẩm chưa có tên")}</div>'
++        f'<div class="attention-review-category" title="{escape(category, quote=True)}">{escape(category_label)}</div>'
++        f'<div class="attention-review-meta">{escape(" · ".join(filter(None, [_text(row.get("platform")).capitalize(), customer, format_date(row.get("created_at")), rating_label, likes_label])))}</div>'
++        '</article>'
++    )
++
++
+ def render_review_browser(
+     frame: pd.DataFrame, columns=None, *, key: str,
+     sql_server=None, database_name=None, on_open_product=None, store_factory=None,
+@@ -343,6 +412,12 @@
+         st.info("Không có đánh giá trong danh sách này.")
+         return frame.copy()
+     followup_target = size_target = st
++    show_table = True
++    if key == "attention_reviews":
++        _restore_view(key)
++        with st.container(key="attention_reviews_controls"):
++            followup_target, size_target, table_target = st.columns([1.4, 1, 0.8], vertical_alignment="bottom")
++        show_table = table_target.checkbox("Xem dạng bảng", key=f"{key}_show_table")
+     if key == "product_reviews":
+         with st.container(key="product_review_controls"):
+             sort_target, followup_target, size_target = st.columns([1.2, 1.2, 1])
+@@ -406,10 +481,16 @@
+     current = listing.iloc[start:stop].copy()
+     if columns is None:
+         columns = ["created_at", "platform", "product_name", "reviewer_name", "rating", "like_count", "comment_text_raw", "comment_text"]
+-    visible = current.loc[:, [column for column in columns if column in current]].copy()
+-    visible["Tình trạng xử lý"] = current["followup_status"].map(FOLLOWUP_LABELS).fillna("Chưa nạp được")
+-    table = review_table_data(visible)
+-    st.dataframe(review_table_style(table), column_config=review_table_columns(table), hide_index=True, row_height=48, width="stretch", key=f"{key}_table")
++    if show_table:
++        visible = current.loc[:, [column for column in columns if column in current]].copy()
++        if key == "attention_reviews":
++            # Keep the original text in the first visible table column.
++            text_column = next((column for column in ("comment_text_raw", "comment_text") if column in visible), None)
++            if text_column:
++                visible = visible[[text_column, *[column for column in visible if column != text_column]]]
++        visible["Tình trạng xử lý"] = current["followup_status"].map(FOLLOWUP_LABELS).fillna("Chưa nạp được")
++        table = review_table_data(visible)
++        st.dataframe(review_table_style(table), column_config=review_table_columns(table), hide_index=True, row_height=48, width="stretch", key=f"{key}_table")
+     options = {}
+     labels = {}
+     for position, row in enumerate(current.to_dict("records"), start=start):
+@@ -420,12 +501,23 @@
+     selected_key = f"{key}_selected_review"
+     if st.session_state.get(selected_key, "") not in options:
+         st.session_state[selected_key] = ""
+-    selected = st.selectbox(
++    selector_target = st
++    if key == "attention_reviews":
++        if not show_table:
++            for choice, row in options.items():
++                card_key = f"{key}_card_{sha1(choice.encode('utf-8')).hexdigest()[:16]}"
++                with st.container(key=card_key):
++                    st.markdown(_review_card_html(row), unsafe_allow_html=True)
++                    st.button("Xem thêm và theo dõi", key=f"{card_key}_open", on_click=_select_attention_review, args=(key, choice))
++        selector_target = st.expander("Chọn đánh giá từ danh sách", expanded=False)
++    selected = selector_target.selectbox(
+         "Chọn đánh giá để đọc đầy đủ và theo dõi", ["", *options], key=selected_key,
+         format_func=lambda value: labels.get(value, "Chọn một đánh giá trong trang này"),
+     )
+-    if selected:
++    _remember_view(key)
++    if selected and key == "attention_reviews":
++        _render_attention_drawer(options[selected], key, factory, sql_server, database_name, on_open_product, st.session_state.get("seller_page"))
++    elif selected:
+         with st.container(border=True):
+             _render_review_detail(options[selected], key, factory, sql_server, database_name, on_open_product)
+-    _remember_view(key)
+     return listing.copy()

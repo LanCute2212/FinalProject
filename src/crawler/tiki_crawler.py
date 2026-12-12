@@ -97,6 +97,7 @@ class TikiCrawler(BaseCrawler):
         page = 1
         limit = 20
         collected_for_item = 0
+        seen_review_ids = set()
 
         while True:
             if max_reviews > 0 and collected_for_item >= max_reviews:
@@ -112,13 +113,22 @@ class TikiCrawler(BaseCrawler):
             try:
                 resp = self.session.get(self.BASE_REVIEW_URL, params=params, timeout=10)
                 if resp.status_code != 200:
-                    self.last_error = f"Tiki từ chối hoặc chưa trả được dữ liệu (HTTP {resp.status_code}). Hãy thử lại sau."
+                    if resp.status_code == 403:
+                        self.last_error = "Tiki từ chối truy cập API (HTTP 403); chưa thể lấy đánh giá từ kết nối hiện tại."
+                    else:
+                        self.last_error = f"Tiki từ chối hoặc chưa trả được dữ liệu (HTTP {resp.status_code}). Hãy thử lại sau."
                     logger.warning(f"Tiki API trả về mã lỗi {resp.status_code} tại page {page}.")
                     break
 
                 json_data = resp.json()
-                data_list = json_data.get("data", [])
-                paging = json_data.get("paging", {})
+                if not isinstance(json_data, dict) or json_data.get("error") or json_data.get("errors"):
+                    raise ValueError("API không trả danh sách đánh giá hợp lệ.")
+                data_list = json_data.get("data")
+                if not isinstance(data_list, list) or any(not isinstance(item, dict) for item in data_list):
+                    raise ValueError("Trường data không phải danh sách đánh giá hợp lệ.")
+                paging = json_data.get("paging") or {}
+                if not isinstance(paging, dict):
+                    raise ValueError("Thông tin phân trang không hợp lệ.")
                 total_on_tiki = paging.get("total", 0)
 
                 if page == 1 and total_on_tiki:
@@ -128,16 +138,28 @@ class TikiCrawler(BaseCrawler):
                     logger.info(f"Đã duyệt hết toàn bộ review tại page {page}.")
                     break
 
+                new_ids_on_page = 0
                 for item in data_list:
-                    review_id = str(item.get("id"))
-                    rating = item.get("rating", 5)
-                    content = item.get("content", "").strip()
+                    source_id = item.get("id")
+                    if (source_id is None or isinstance(source_id, (dict, list, bool))
+                            or not str(source_id).strip()):
+                        logger.warning("Bỏ qua review Tiki không có mã đánh giá.")
+                        continue
+                    review_id = str(source_id).strip()
+                    if review_id in seen_review_ids:
+                        continue
+                    seen_review_ids.add(review_id)
+                    new_ids_on_page += 1
+                    rating = item.get("rating")
+                    content = item.get("content")
                     
                     # Trích xuất số lượt thích / cảm ơn (BR yêu cầu thu thập like_count)
                     like_count = item.get("thank_count", 0)
 
                     # Trích xuất tên người đánh giá (hoặc mã định danh)
                     created_by = item.get("created_by") or {}
+                    if not isinstance(created_by, dict):
+                        created_by = {}
                     reviewer_name = (
                         created_by.get("name") 
                         or created_by.get("full_name") 
@@ -170,13 +192,32 @@ class TikiCrawler(BaseCrawler):
                             break
 
                 logger.info(f"Page {page}: Đã thu thập {collected_for_item} reviews...")
+                if not new_ids_on_page:
+                    self.last_error = "Tiki không trả thêm mã đánh giá mới; đã dừng phân trang để tránh thu thập trùng lặp."
+                    logger.warning(self.last_error)
+                    break
+                if max_reviews > 0 and collected_for_item >= max_reviews:
+                    break
+                try:
+                    last_page = int(paging.get("last_page"))
+                except (TypeError, ValueError):
+                    last_page = None
+                if last_page is not None and page >= last_page:
+                    break
                 page += 1
                 time.sleep(random.uniform(0.3, 0.7))  # Delay nhỏ tránh rate-limit
 
+            except ValueError as e:
+                self.last_error = "Tiki trả về phản hồi không hợp lệ; chưa xác nhận thu thập đầy đủ đánh giá."
+                logger.error(f"Phản hồi Tiki không hợp lệ tại page {page}: {e}")
+                break
             except Exception as e:
                 self.last_error = "Chưa đọc được phản hồi từ Tiki. Kiểm tra kết nối hoặc thử lại sau."
                 logger.error(f"Lỗi kết nối khi cào Tiki page {page}: {e}")
                 break
 
-        logger.info(f"Hoàn thành cào {collected_for_item} review cho sản phẩm {product_id}.")
+        if self.last_error:
+            logger.warning(f"Chưa hoàn tất cào Tiki; nhận được {collected_for_item} review cho sản phẩm {product_id}.")
+        else:
+            logger.info(f"Hoàn thành cào {collected_for_item} review cho sản phẩm {product_id}.")
         return self.reviews

@@ -1,0 +1,124 @@
+diff --git a/ui/style.css b/ui/style.css
+--- a/ui/style.css
++++ b/ui/style.css
+@@ -516,6 +516,89 @@
+   border-top: 1px solid var(--color-border-subtle);
+ }
+ .st-key-review_scope_summary { color: var(--color-text-muted); }
++.scope-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; min-width: 0; }
++.scope-chip {
++  display: inline-block;
++  min-width: 0;
++  max-width: 100%;
++  overflow: hidden;
++  text-overflow: ellipsis;
++  white-space: nowrap;
++  padding: 0.22rem 0.55rem;
++  border: 1px solid #d1def3;
++  border-radius: 6px;
++  color: #415a7d;
++  background: #f4f7fd;
++  font-size: 0.6875rem;
++  line-height: 1.5;
++}
++[data-testid="stPopoverBody"] .st-key-review_filter_submit {
++  position: sticky;
++  bottom: -1.25rem;
++  z-index: 2;
++  padding: 0.8rem 0 0.3rem;
++  border-top: 1px solid #d7e1ef;
++  background: #ffffff;
++}
++.st-key-overview_toolbar {
++  padding: 1.15rem 1.3rem;
++  border: 1px solid #cedbf4;
++  border-left: 4px solid #2454d6;
++  border-radius: 14px;
++  background: linear-gradient(105deg, #ffffff 0%, #e6eeff 100%);
++  box-shadow: var(--shadow-subtle);
++}
++.st-key-overview_toolbar .page-header {
++  padding: 0;
++  margin: 0;
++  border: 0;
++  background: transparent;
++  box-shadow: none;
++}
++.st-key-overview_toolbar [data-testid="stMarkdownContainer"] .page-header-title { font-size: 1.6rem; }
++.st-key-overview_toolbar [data-testid="stMarkdownContainer"] .page-header-desc { font-size: 0.75rem; }
++.st-key-overview_toolbar .st-key-filter_actions { gap: 0.45rem; padding: 0; }
++.st-key-overview_toolbar .st-key-filter_actions button { padding: 0.5rem 0.65rem; min-height: 2.4rem; }
++.st-key-overview_toolbar .st-key-filter_actions button p { font-size: 0.75rem; }
++.st-key-overview_toolbar .st-key-review_scope_summary { margin-top: -0.25rem; }
++.executive-banner {
++  display: grid;
++  grid-template-columns: minmax(12rem, 1fr) minmax(0, 2.8fr);
++  gap: 1.2rem;
++  padding: 0.85rem 1.15rem;
++  color: #243e65;
++  border: 1px solid #c5d6f6;
++  border-radius: 12px;
++  background: linear-gradient(110deg, #e2ecff, #f6f9ff);
++}
++.executive-lead { min-width: 0; padding-right: 1rem; border-right: 1px solid #c6d6f2; }
++.executive-eyebrow { display: block; color: #385a94; font-size: 0.625rem; font-weight: 650; letter-spacing: 0.03em; }
++.executive-value { display: block; margin: 0.2rem 0; color: #183b80; font-size: 1.2rem; line-height: 1.3; }
++.executive-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; min-width: 0; }
++.executive-context { min-width: 0; }
++.executive-mobile-context { display: none; }
++.executive-fact { min-width: 0; }
++.executive-fact > span { display: block; color: #526580; font-size: 0.625rem; line-height: 1.5; }
++.executive-fact > strong { display: block; margin: 0.25rem 0; color: #2346a0; font-size: 0.8125rem; line-height: 1.4; }
++[data-testid="stMarkdownContainer"] .executive-banner p {
++  margin: 0;
++  color: #526580;
++  font-size: 0.6875rem;
++  line-height: 1.5;
++  overflow-wrap: anywhere;
++}
++.st-key-metrics_overview .kpi-card { min-height: 8.75rem; padding: 0.9rem 1rem; }
++.st-key-metrics_overview .kpi-header { min-height: 2.2rem; margin-bottom: 0.25rem; }
++.st-key-metrics_overview .kpi-label { font-size: 0.75rem; }
++.st-key-metrics_overview .kpi-value { font-size: 1.8rem; margin-bottom: 0.2rem; }
++.st-key-metrics_overview .kpi-footer { min-height: 2rem; line-height: 1.4; }
++.st-key-metrics_overview .kpi-footer span { font-size: 0.6875rem; }
++.st-key-charts_overview [data-testid="stHorizontalBlock"] { align-items: stretch; }
++.st-key-charts_overview [data-testid="stColumn"] > [data-testid="stVerticalBlock"] { height: 100%; }
++.st-key-charts_overview [data-testid="stLayoutWrapper"]:has([class*="st-key-chart_"]) { height: 100%; }
++.st-key-charts_overview [class*="st-key-chart_"] { height: 100%; }
++.st-key-charts_overview .chart-header { min-height: 5rem; }
++.st-key-overview_comparisons { padding-top: 0.25rem; }
+ [data-testid="stDataFrame"] {
+   max-width: 100%;
+   min-width: 0;
+@@ -790,6 +873,10 @@
+ 
+ /* Responsive groups use their existing stable container keys. */
+ @media (max-width: 1100px) {
++  .st-key-overview_toolbar > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { flex-direction: column; align-items: stretch; }
++  .st-key-overview_toolbar > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { width: 100% !important; flex: 1 1 100% !important; }
++  .executive-banner { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
++  .executive-lead { padding: 0 0 0.75rem; border-right: 0; border-bottom: 1px solid #c6d6f2; }
+   :is(.st-key-metrics_overview, .st-key-metrics_product) [data-testid="stHorizontalBlock"] {
+     display: grid;
+     grid-template-columns: repeat(2, minmax(0, 1fr));
+@@ -815,6 +902,19 @@
+   }
+ }
+ @media (max-width: 640px) {
++  .st-key-overview_toolbar { padding: 1rem; }
++  .executive-banner { padding: 1rem; }
++  .executive-facts { grid-template-columns: minmax(0, 1fr); gap: 0.65rem; }
++  .executive-context { display: none; }
++  .executive-mobile-context { display: block; }
++  .executive-mobile-context > summary { display: flex; justify-content: space-between; list-style: none; color: #2346a0; font-size: 0.75rem; cursor: pointer; }
++  .executive-mobile-context > summary::-webkit-details-marker { display: none; }
++  .executive-mobile-context > summary::after { content: "Mở"; color: #526580; font-size: 0.6875rem; }
++  .executive-mobile-context[open] > summary::after { content: "Thu gọn"; }
++  .executive-mobile-context:not([open]) > .executive-facts { display: none; }
++  .executive-mobile-context[open] > .executive-facts { margin-top: 0.75rem; }
++  .executive-fact > strong { margin: 0.15rem 0; }
++  .executive-fact + .executive-fact { padding-top: 0.6rem; border-top: 1px solid #d5e0f3; }
+   [data-testid="stMainBlockContainer"] { padding: 3.5rem 1rem 2rem; }
+   .page-header { flex-direction: column; align-items: flex-start; padding: 1.1rem; gap: 0.65rem; }
+   .page-header-title, [data-testid="stMarkdownContainer"] :is(h1, h2).page-header-title { font-size: 1.5rem; }

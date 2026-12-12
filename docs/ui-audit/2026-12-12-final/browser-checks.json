@@ -1,0 +1,18 @@
+{
+  "captures": 48,
+  "viewports": [
+    375,
+    768,
+    1440
+  ],
+  "document_overflow": 0,
+  "main_overflow": 0,
+  "visible_icons": 0,
+  "scope": "Isolated browser preview with simulated collection states and admin layouts; live screenshots are in live/.",
+  "live_completed": [
+    "Collection input, local link confirmation, history",
+    "Admin labels, sentiment, holdout, ABSA"
+  ],
+  "live_limit": "Additional live navigation stopped when the audit script attempted to use a sidebar hidden after mobile resize. This is not a completed end-to-end route audit.",
+  "actions": "No real crawling, training, activation or SQL writes during browser checks."
+}

@@ -1,0 +1,9 @@
+{
+  "source_hashes": true,
+  "existing_signatures": true,
+  "three_source_files_only": true,
+  "complete_patches_match": true,
+  "reverse_apply_check": true,
+  "links_verified": 41,
+  "browser_evidence_valid": true
+}

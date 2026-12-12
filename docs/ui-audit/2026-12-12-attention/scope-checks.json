@@ -1,0 +1,13 @@
+{
+  "sameAttentionPopulationAndIdentity": true,
+  "tabCountsAndOverlap": true,
+  "originalSignalWidgetKey": true,
+  "likesThenNewestOrdering": true,
+  "strictMismatchCodes": true,
+  "exportFollowsSelectedReason": true,
+  "sourceFrameUnchanged": true,
+  "alertThresholds15And8And5Preserved": true,
+  "escapedAndShortCategoryKeepsEvidenceValue": true,
+  "informationalAspectWithoutLowSeverity": true,
+  "selectedTabSurvivesWidgetCleanup": true
+}

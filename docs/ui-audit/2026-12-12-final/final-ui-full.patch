@@ -1,0 +1,1314 @@
+diff --git a/app.py b/app.py
+--- a/app.py
++++ b/app.py
+@@ -503,19 +503,9 @@
+ # ==============================================================================
+ 
+ def render_page_header(title: str, description: str, action_label: str = "", action_help: str = "") -> None:
+-    action_html = ""
+-    if action_label:
+-        action_html = f'<div class="page-header-actions"><span class="badge-neu" title="{escape(str(action_help), quote=True)}">{escape(str(action_label))}</span></div>'
+-    st.markdown(
+-        f'<div class="page-header">'
+-        f'  <div>'
+-        f'    <h1 class="page-header-title">{escape(str(title))}</h1>'
+-        f'    <p class="page-header-desc">{escape(str(description))}</p>'
+-        f'  </div>'
+-        f'  {action_html}'
+-        f'</div>',
+-        unsafe_allow_html=True,
+-    )
++    from ui.components import render_page_header as render_shared_header
++
++    render_shared_header(title, description, action_label, action_help)
+ 
+ 
+ def render_kpi(
+@@ -526,24 +516,9 @@
+     delta_type: str = "neutral",
+     tooltip: str = "",
+ ) -> None:
+-    tooltip_attr = f'title="{escape(str(tooltip), quote=True)}"' if tooltip else ""
+-    delta_html = ""
+-    if delta:
+-        # Context notes are neutral; reserve semantic color for signed changes.
+-        true_delta = bool(re.match(r"^[+−-]\s*\d", str(delta)))
+-        tone = delta_type if true_delta and delta_type in {"good", "bad"} else "neutral"
+-        delta_html = f'<span class="kpi-delta-{tone}">{escape(str(delta))}</span>'
+-
+-    st.markdown(
+-        f'<div class="kpi-card" {tooltip_attr}>'
+-        f'  <div class="kpi-header">'
+-        f'    <span class="kpi-label">{escape(str(label))}</span>'
+-        f'  </div>'
+-        f'  <div class="kpi-value">{escape(str(value))}</div>'
+-        f'  <div class="kpi-footer">{delta_html}</div>'
+-        f'</div>',
+-        unsafe_allow_html=True,
+-    )
++    from ui.components import render_kpi as render_shared_kpi
++
++    render_shared_kpi(label, value, icon, delta, delta_type, tooltip)
+ 
+ 
+ def render_alert_card(level: str, title: str, message: str) -> None:
+@@ -1706,8 +1681,10 @@
+     metric_values = nested_metrics or best["metrics"]
+     st.markdown("##### Kết quả kiểm định chéo")
+     accuracy_col, f1_col = st.columns(2)
+-    accuracy_col.metric("Accuracy", f"{metric_values['accuracy_mean']:.1%}")
+-    f1_col.metric("Macro-F1", f"{metric_values['macro_f1_mean']:.1%}")
++    with accuracy_col:
++        render_kpi("Accuracy", f"{metric_values['accuracy_mean']:.1%}", delta="Trung bình kiểm định chéo")
++    with f1_col:
++        render_kpi("Macro-F1", f"{metric_values['macro_f1_mean']:.1%}", delta="Trung bình kiểm định chéo")
+     st.caption("Ước lượng trên train; kết quả test độc lập nằm ở Tập kiểm thử.")
+     with st.expander("So sánh mô hình, ma trận nhầm lẫn và chi tiết kiểm định"):
+         best_name = evaluation["best_model"]
+@@ -2770,6 +2747,40 @@
+     )
+ 
+ 
++def render_admin_workspace(page, renderer, *args, **kwargs) -> None:
++    """Give every admin tool the same visual shell and return action."""
++    groups = {
++        "Gán nhãn": "Dữ liệu và gán nhãn",
++        "Tệp thu thập": "Dữ liệu và gán nhãn",
++        "Huấn luyện / kiểm thử": "Mô hình và kiểm thử",
++        "Huấn luyện ABSA": "Mô hình và kiểm thử",
++        "Thử phân tích": "Mô hình và kiểm thử",
++        "Từ khóa khía cạnh": "Khía cạnh và báo cáo",
++        "Báo cáo đề tài": "Khía cạnh và báo cáo",
++    }
++    with st.container(key="admin_workspace"):
++        with st.container(key="admin_context"):
++            label, action = st.columns([2, 1], vertical_alignment="center")
++            label.markdown(
++                '<p class="admin-context-label">CÔNG CỤ QUẢN TRỊ</p>'
++                f'<p class="admin-context-group">{escape(groups.get(page, "Quản trị"))}</p>',
++                unsafe_allow_html=True,
++            )
++            action.button(
++                "Về không gian người bán", key="admin_return_to_reports", width="stretch",
++                on_click=open_seller_page, args=(st.session_state.get("seller_page", "Tổng quan"),),
++            )
++        renderer(*args, **kwargs)
++
++
++def render_collection_files() -> None:
++    from ui.collection import render_collection_admin_files
++
++    render_page_header("Tệp và nhật ký thu thập", "Tra cứu tệp gốc trên máy chủ và chi tiết lượt thu thập của phiên hiện tại.")
++    with st.container(key="collection_admin_files"):
++        render_collection_admin_files(str(ROOT / "data" / "raw"))
++
++
+ def main() -> None:
+     with st.sidebar:
+         with st.container(key="sidebar_shell"):
+@@ -2814,7 +2825,7 @@
+                         if admin:
+                             admin_page = st.selectbox(
+                                 "Công cụ quản trị",
+-                                ["Gán nhãn", "Huấn luyện / kiểm thử", "Huấn luyện ABSA", "Từ khóa khía cạnh", "Thử phân tích", "Báo cáo đề tài"],
++                                ["Gán nhãn", "Huấn luyện / kiểm thử", "Huấn luyện ABSA", "Từ khóa khía cạnh", "Thử phân tích", "Báo cáo đề tài", "Tệp thu thập"],
+                                 key="admin_page",
+                             )
+                 st.markdown(
+@@ -2827,7 +2838,11 @@
+     database_name = os.getenv("SQLSERVER_DATABASE") or DEFAULT_DATABASE_NAME
+ 
+     if admin and admin_page == "Huấn luyện ABSA":
+-        render_absa_training(root=ROOT, server=sql_server, database=database_name)
++        render_admin_workspace(admin_page, render_absa_training, root=ROOT, server=sql_server, database=database_name)
++        return
++
++    if admin and admin_page == "Tệp thu thập":
++        render_admin_workspace(admin_page, render_collection_files)
+         return
+ 
+     if not admin and nav_page == "Thêm đánh giá":
+@@ -2835,7 +2850,7 @@
+         return
+     if admin and admin_page == "Thử phân tích":
+ 
+-        render_absa_simulator(load_aspects(str(ASPECT_DATA)))
++        render_admin_workspace(admin_page, render_absa_simulator, load_aspects(str(ASPECT_DATA)))
+         return
+     if admin and admin_page == "Huấn luyện / kiểm thử":
+ 
+@@ -2854,7 +2869,7 @@
+             st.stop()
+         if not uses_ai_source:
+             render_sidebar_data_status(data_status, loaded=True)
+-        render_research_lab(research_reviews, processed=research_reviews)
++        render_admin_workspace(admin_page, render_research_lab, research_reviews, processed=research_reviews)
+         return
+     try:
+         df = load_data(str(DEFAULT_DATA), 0.0, data_source="SQL Server",
+@@ -2871,12 +2886,12 @@
+     if admin:
+ 
+         if admin_page == "Gán nhãn":
+-            render_research_labeling(df, aspects)
++            render_admin_workspace(admin_page, render_research_labeling, df, aspects)
+         elif admin_page == "Từ khóa khía cạnh":
+-            render_aspect_discovery(df, aspects)
++            render_admin_workspace(admin_page, render_aspect_discovery, df, aspects)
+         else:
+             try:
+-                render_research_report(_classify_dashboard_reviews(df), aspects)
++                render_admin_workspace(admin_page, render_research_report, _classify_dashboard_reviews(df), aspects)
+             except Exception:
+                 logger.exception("Không thể tạo báo cáo bằng mô hình đã huấn luyện.")
+                 st.error("Chưa tải được mô hình cảm xúc từ DB. Nhấn Cập nhật dữ liệu rồi thử lại.")
+diff --git a/ui/components.py b/ui/components.py
+new file mode 100644
+--- /dev/null
++++ b/ui/components.py
+@@ -0,0 +1,47 @@
++"""Shared, escaped presentation components for seller and admin screens."""
++
++from html import escape
++import re
++
++import streamlit as st
++
++
++def render_page_header(title: str, description: str, action_label: str = "", action_help: str = "") -> None:
++    action_html = ""
++    if action_label:
++        action_html = f'<div class="page-header-actions"><span class="badge-neu" title="{escape(str(action_help), quote=True)}">{escape(str(action_label))}</span></div>'
++    st.markdown(
++        f'<div class="page-header">'
++        f'  <div>'
++        f'    <h1 class="page-header-title">{escape(str(title))}</h1>'
++        f'    <p class="page-header-desc">{escape(str(description))}</p>'
++        f'  </div>'
++        f'  {action_html}'
++        f'</div>',
++        unsafe_allow_html=True,
++    )
++
++
++def render_kpi(
++    label: str,
++    value: str,
++    icon: str = "",
++    delta: str = "",
++    delta_type: str = "neutral",
++    tooltip: str = "",
++) -> None:
++    # Retain the legacy argument for callers; the application uses text only.
++    tooltip_attr = f'title="{escape(str(tooltip), quote=True)}"' if tooltip else ""
++    delta_html = ""
++    if delta:
++        true_delta = bool(re.match(r"^[+−-]\s*\d", str(delta)))
++        tone = delta_type if true_delta and delta_type in {"good", "bad"} else "neutral"
++        delta_html = f'<span class="kpi-delta-{tone}">{escape(str(delta))}</span>'
++    st.markdown(
++        f'<div class="kpi-card" {tooltip_attr}>'
++        f'  <div class="kpi-header"><span class="kpi-label">{escape(str(label))}</span></div>'
++        f'  <div class="kpi-value">{escape(str(value))}</div>'
++        f'  <div class="kpi-footer">{delta_html}</div>'
++        f'</div>',
++        unsafe_allow_html=True,
++    )
+diff --git a/ui/collection.py b/ui/collection.py
+--- a/ui/collection.py
++++ b/ui/collection.py
+@@ -3,6 +3,7 @@
+ from __future__ import annotations
+ 
+ from dataclasses import asdict
++from html import escape
+ import logging
+ from pathlib import Path
+ import queue
+@@ -13,6 +14,7 @@
+ import streamlit as st
+ 
+ from src.crawler.product_links import parse_product_link
++from ui.components import render_kpi
+ from ui.presentation import display_review_table, format_number, review_csv_bytes
+ 
+ 
+@@ -115,6 +117,82 @@
+     }
+ 
+ 
++def _collection_steps_html(state: MutableMapping, confirmed: bool) -> str:
++    """Describe the current form/job without inventing collection percentages."""
++    job = state.get("collection_job")
++    signature = _draft_signature(state.get("collection_draft", {}))
++    same_job = state.get("collection_started_signature", signature) == signature
++    current = 3 if collection_running(state) else 4 if job and confirmed and same_job else 2 if confirmed else 1
++    labels = ("Dán liên kết", "Xác nhận sản phẩm", "Thu thập", "Xem kết quả")
++    items = []
++    for number, label in enumerate(labels, start=1):
++        active = ' aria-current="step"' if number == current else ""
++        style = " is-current" if number == current else " is-complete" if number < current else ""
++        items.append(
++            f'<li class="collection-step{style}"{active}>'
++            f'<span class="collection-step-number">{number}</span>'
++            f'<span class="collection-step-label">{escape(label)}</span></li>'
++        )
++    return '<ol class="collection-steps" aria-label="Các bước thêm đánh giá">' + "".join(items) + "</ol>"
++
++
++def _product_preview_html(draft: dict, link: dict) -> str:
++    """Preview only locally recognized fields; no remote product claim."""
++    platform = "Tiki" if link["platform"] == "tiki" else "Shopee"
++    name = draft["name"].strip() or "Sản phẩm số " + link["product_id"]
++    category = draft["category"].strip()
++    category_html = f'<p class="collection-preview-category">{escape(category)}</p>' if category else ""
++    return (
++        '<article class="collection-preview">'
++        f'<span class="collection-preview-eyebrow">{escape(platform)} · Mã {escape(str(link["product_id"]))}</span>'
++        f'<h3 class="collection-preview-name">{escape(name)}</h3>'
++        f'{category_html}'
++        f'<p class="collection-preview-meta">Tối đa {escape(format_number(draft["maximum"]))} đánh giá · '
++        f'{"Chuẩn bị nội dung để phân tích" if draft["preprocess"] else "Chỉ lưu đánh giá gốc"}</p>'
++        '<p class="collection-preview-note">Đã nhận diện địa chỉ sản phẩm từ liên kết; '
++        'chưa xác nhận sản phẩm tồn tại hoặc số đánh giá trên sàn. '
++        'Tên Tiki được lấy khi thu thập nếu bạn để trống.</p></article>'
++    )
++
++
++def _history_table_html(history: pd.DataFrame) -> str:
++    """Render a display copy with escaped source values and text status badges."""
++    names = {"platform": "Sàn", "product_id": "Mã sản phẩm", "product_name": "Sản phẩm",
++             "requested_reviews": "Yêu cầu tối đa", "reviews_collected": "Nhận được",
++             "reviews_upserted": "Đã lưu hoặc cập nhật", "status": "Kết quả",
++             "started_at": "Bắt đầu", "completed_at": "Kết thúc"}
++    statuses = {"running": "Đang thực hiện", "completed": "Đã lưu", "no_reviews": "Không nhận được đánh giá",
++                "failed": "Chưa hoàn tất", "partial": "Lưu một phần"}
++    columns = [column for column in names if column in history]
++    shown = history.loc[:, columns].copy()
++    for column in ("started_at", "completed_at"):
++        if column in shown:
++            shown[column] = pd.to_datetime(shown[column], errors="coerce", utc=True).dt.tz_convert("Asia/Ho_Chi_Minh").dt.strftime("%d/%m/%Y %H:%M").fillna("—")
++    header = "".join(f'<th scope="col">{escape(names[column])}</th>' for column in columns)
++    rows = []
++    for record in shown.to_dict("records"):
++        cells = []
++        for column in columns:
++            value = record[column]
++            if column == "status":
++                code = str(value) if str(value) in statuses else "unknown"
++                label = statuses.get(code, "Chưa xác định")
++                cell = f'<span class="collection-status collection-status-{code}">{escape(label)}</span>'
++            elif column in ("requested_reviews", "reviews_collected", "reviews_upserted"):
++                cell = escape(format_number(value))
++            elif column == "platform":
++                cell = escape(str(value).capitalize()) if pd.notna(value) else "—"
++            else:
++                cell = escape(str(value)) if pd.notna(value) else "—"
++            cells.append(f'<td class="collection-history-{escape(column, quote=True)}">{cell}</td>')
++        rows.append('<tr>' + "".join(cells) + '</tr>')
++    return (
++        '<div class="collection-history-table" tabindex="0" role="region" aria-label="Lịch sử thu thập">'
++        '<table><caption>Các lượt thu thập gần đây</caption><thead><tr>'
++        + header + '</tr></thead><tbody>' + "".join(rows) + '</tbody></table></div>'
++    )
++
++
+ def _render_result(result: dict, open_product: Callable) -> None:
+     status = result.get("status")
+     if result.get("source_warning"):
+@@ -138,9 +216,12 @@
+         st.success("Đã lưu đánh giá gốc. Lượt này chưa chuẩn bị nội dung để phân tích.")
+ 
+     cols = st.columns(3)
+-    cols[0].metric("Nhận được", format_number(result.get("collected", 0)))
+-    cols[1].metric("Mới thêm", format_number(result["inserted"]) if result.get("inserted") is not None else "Chưa xác định")
+-    cols[2].metric("Đã có, cập nhật lại", format_number(result["updated"]) if result.get("updated") is not None else "Chưa xác định")
++    with cols[0]:
++        render_kpi("Nhận được", format_number(result.get("collected", 0)))
++    with cols[1]:
++        render_kpi("Mới thêm", format_number(result["inserted"]) if result.get("inserted") is not None else "Chưa xác định")
++    with cols[2]:
++        render_kpi("Đã có, cập nhật lại", format_number(result["updated"]) if result.get("updated") is not None else "Chưa xác định")
+     shortfall = result.get("not_received", 0)
+     st.caption(
+         f"Yêu cầu tối đa {format_number(result.get('requested', 0))} đánh giá; "
+@@ -159,7 +240,7 @@
+     if records:
+         with st.expander("Xem đánh giá nhận được trong lượt này"):
+             preview = pd.DataFrame(records)
+-            columns = [c for c in ("created_at", "rating", "sentiment_display", "reviewer_name", "comment_text_raw", "comment_text") if c in preview]
++            columns = [c for c in ("comment_text_raw", "comment_text", "created_at", "rating", "sentiment_display", "reviewer_name") if c in preview]
+             st.dataframe(display_review_table(preview[columns]), hide_index=True, width="stretch")
+             st.caption("Hiển thị tối đa 20 đánh giá của đúng lượt vừa chạy.")
+ 
+@@ -172,31 +253,34 @@
+     draft = state.get("collection_draft", {"url": "", "name": "", "category": "",
+                                             "maximum": 100, "preprocess": True})
+     running = collection_running(state)
+-    st.markdown("##### 1. Dán liên kết sản phẩm")
+-    st.text_input("Liên kết sản phẩm Tiki hoặc Shopee", value=draft["url"],
+-                  key="collection_url", on_change=_remember_draft, disabled=running,
+-                  placeholder="https://tiki.vn/ten-san-pham-p185076264.html")
+-    st.slider("Số đánh giá tối đa cần lấy", 10, 500, value=draft["maximum"], step=10,
+-              key="collection_maximum", on_change=_remember_draft, disabled=running)
+-    st.checkbox("Chuẩn bị nội dung để phân tích sau khi thu thập", value=draft["preprocess"],
+-                key="collection_preprocess", on_change=_remember_draft, disabled=running)
+-    with st.expander("Bổ sung tên và ngành hàng nếu cần"):
+-        st.text_input("Tên sản phẩm (tùy chọn)", value=draft["name"], key="collection_name",
+-                      on_change=_remember_draft, disabled=running)
+-        st.text_input("Ngành hàng (tùy chọn)", value=draft["category"], key="collection_category",
+-                      on_change=_remember_draft, disabled=running)
+-    _remember_draft()
+-    draft = state["collection_draft"]
+-    if st.button("Kiểm tra liên kết", key="collection_check", disabled=running):
+-        try:
+-            link = parse_product_link(draft["url"])
+-            state["collection_confirmation"] = {"signature": _draft_signature(draft), "link": asdict(link)}
+-            state.pop("collection_link_error", None)
+-        except ValueError as exc:
+-            state.pop("collection_confirmation", None)
+-            state["collection_link_error"] = str(exc)
+-    if state.get("collection_link_error"):
+-        st.error(state["collection_link_error"])
++    with st.container(key="collection_steps"):
++        steps_target = st.empty()
++    with st.container(key="collection_form"):
++        st.markdown("### Dán liên kết sản phẩm")
++        st.text_input("Liên kết sản phẩm Tiki hoặc Shopee", value=draft["url"],
++                      key="collection_url", on_change=_remember_draft, disabled=running,
++                      placeholder="https://tiki.vn/ten-san-pham-p185076264.html")
++        st.slider("Số đánh giá tối đa cần lấy", 10, 500, value=draft["maximum"], step=10,
++                  key="collection_maximum", on_change=_remember_draft, disabled=running)
++        st.checkbox("Chuẩn bị nội dung để phân tích sau khi thu thập", value=draft["preprocess"],
++                    key="collection_preprocess", on_change=_remember_draft, disabled=running)
++        with st.expander("Bổ sung tên và ngành hàng nếu cần"):
++            st.text_input("Tên sản phẩm (tùy chọn)", value=draft["name"], key="collection_name",
++                          on_change=_remember_draft, disabled=running)
++            st.text_input("Ngành hàng (tùy chọn)", value=draft["category"], key="collection_category",
++                          on_change=_remember_draft, disabled=running)
++        _remember_draft()
++        draft = state["collection_draft"]
++        if st.button("Kiểm tra liên kết", type="primary", key="collection_check", disabled=running):
++            try:
++                link = parse_product_link(draft["url"])
++                state["collection_confirmation"] = {"signature": _draft_signature(draft), "link": asdict(link)}
++                state.pop("collection_link_error", None)
++            except ValueError as exc:
++                state.pop("collection_confirmation", None)
++                state["collection_link_error"] = str(exc)
++        if state.get("collection_link_error"):
++            st.error(state["collection_link_error"])
+ 
+     confirmation = state.get("collection_confirmation")
+     confirmed = bool(confirmation and confirmation["signature"] == _draft_signature(draft))
+@@ -204,23 +288,25 @@
+         st.info("Thông tin đã thay đổi. Hãy kiểm tra lại liên kết trước khi xác nhận thu thập.")
+     if confirmed:
+         link = confirmation["link"]
+-        st.markdown("##### 2. Xác nhận sản phẩm")
+-        st.write(f"**Sàn:** {'Tiki' if link['platform'] == 'tiki' else 'Shopee'}")
+-        st.write(f"**Sản phẩm:** {draft['name'].strip() or 'Sản phẩm số ' + link['product_id']}")
+-        st.link_button("Mở liên kết để đối chiếu", link["canonical_url"])
+-        st.caption("Đã nhận diện địa chỉ sản phẩm từ liên kết; chưa xác nhận sản phẩm tồn tại hoặc số đánh giá trên sàn. Tên Tiki được lấy khi thu thập nếu bạn để trống.")
+-        if st.button("Xác nhận và bắt đầu thu thập", type="primary", key="collection_start", disabled=running):
+-            kwargs = dict(platform=link["platform"], product_id=link["product_id"], shop_id=link["shop_id"],
+-                          product_name=draft["name"].strip(), category=draft["category"].strip(),
+-                          max_reviews=draft["maximum"], output_dir=output_dir,
+-                          run_preprocess=draft["preprocess"], sql_server=sql_server, database_name=database_name)
+-            try:
+-                if start_collection_job(state, worker, kwargs):
+-                    state.pop("collection_history", None)
+-                    st.rerun()
+-            except Exception:
+-                logger.exception("Không khởi động được lượt thu thập")
+-                st.error("Chưa khởi động được lượt thu thập. Hãy thử lại; thông tin đã nhập vẫn được giữ.")
++        with st.container(key="collection_confirmation_card"):
++            st.markdown("### Xác nhận sản phẩm")
++            st.markdown(_product_preview_html(draft, link), unsafe_allow_html=True)
++            st.link_button("Mở liên kết để đối chiếu", link["canonical_url"])
++            if st.button("Xác nhận và bắt đầu thu thập", type="primary", key="collection_start", disabled=running):
++                kwargs = dict(platform=link["platform"], product_id=link["product_id"], shop_id=link["shop_id"],
++                              product_name=draft["name"].strip(), category=draft["category"].strip(),
++                              max_reviews=draft["maximum"], output_dir=output_dir,
++                              run_preprocess=draft["preprocess"], sql_server=sql_server, database_name=database_name)
++                try:
++                    if start_collection_job(state, worker, kwargs):
++                        state["collection_started_signature"] = _draft_signature(draft)
++                        state.pop("collection_history", None)
++                        st.rerun()
++                except Exception:
++                    logger.exception("Không khởi động được lượt thu thập")
++                    st.error("Chưa khởi động được lượt thu thập. Hãy thử lại; thông tin đã nhập vẫn được giữ.")
++
++    steps_target.markdown(_collection_steps_html(state, confirmed), unsafe_allow_html=True)
+ 
+     job = state.get("collection_job")
+     if job:
+@@ -231,23 +317,28 @@
+                 clear_data_cache()
+                 job["cache_cleared"] = True
+                 st.rerun(scope="app")
+-            st.markdown("##### 3. Kết quả lượt gần nhất")
+             if not job.get("done"):
+-                st.info(job["stage"])
+-                st.caption("Bạn có thể chuyển trang và quay lại. Lượt chạy tiếp tục trên máy chủ; không cần nhấn thu thập thêm lần nữa.")
++                with st.container(key="collection_progress"):
++                    st.markdown("### Đang thu thập đánh giá")
++                    stage = escape(str(job["stage"]), quote=True)
++                    st.markdown(
++                        f'<p class="collection-progress-label">{stage}</p>'
++                        f'<progress class="collection-progress-bar" aria-label="Tiến trình thu thập" '
++                        f'aria-valuetext="{stage}"></progress>',
++                        unsafe_allow_html=True,
++                    )
++                    st.caption("Bạn có thể chuyển trang và quay lại. Lượt chạy tiếp tục trên máy chủ; không cần nhấn thu thập thêm lần nữa.")
+             else:
+-                _render_result(job["result"], open_product)
+-                if st.button("Kiểm tra để thu thập lại", key="collection_retry"):
+-                    state.pop("collection_confirmation", None)
+-                    st.rerun(scope="app")
+-            if job["logs"] or (job.get("result") or {}).get("error"):
+-                with st.expander("Chi tiết thực thi (dành cho quản trị)"):
+-                    details = "\n".join(job["logs"])
+-                    error = (job.get("result") or {}).get("error")
+-                    st.code(details + ("\n" + str(error) if error else ""), language="text")
++                with st.container(key="collection_result"):
++                    st.markdown("### Kết quả lượt gần nhất")
++                    _render_result(job["result"], open_product)
++                    if st.button("Kiểm tra để thu thập lại", key="collection_retry"):
++                        state.pop("collection_confirmation", None)
++                        st.rerun(scope="app")
+         show_job()
+ 
+-    with st.expander("Lịch sử thu thập dùng chung"):
++    with st.container(key="collection_history"):
++        st.markdown("### Lịch sử thu thập")
+         st.caption("Lịch sử lưu trong cơ sở dữ liệu chung. Làm mới để xem lượt chạy từ phiên khác.")
+         if st.button("Tải lại lịch sử gần đây", key="collection_history_refresh"):
+             try:
+@@ -263,20 +354,19 @@
+             if history.empty:
+                 st.info("Chưa có lượt thu thập được lưu.")
+             else:
+-                shown = history.copy()
+-                statuses = {"running": "Đang thực hiện", "completed": "Đã lưu", "no_reviews": "Không nhận được đánh giá", "failed": "Chưa hoàn tất"}
+-                if "status" in shown:
+-                    shown["status"] = shown["status"].map(statuses).fillna("Chưa xác định")
+-                names = {"platform": "Sàn", "product_id": "Mã sản phẩm", "product_name": "Sản phẩm",
+-                         "requested_reviews": "Yêu cầu tối đa", "reviews_collected": "Nhận được",
+-                         "reviews_upserted": "Đã lưu hoặc cập nhật", "status": "Kết quả",
+-                         "started_at": "Bắt đầu", "completed_at": "Kết thúc"}
+-                shown = shown[[column for column in names if column in shown]].rename(columns=names)
+-                for column in ("Bắt đầu", "Kết thúc"):
+-                    if column in shown:
+-                        shown[column] = pd.to_datetime(shown[column], errors="coerce", utc=True).dt.tz_convert("Asia/Ho_Chi_Minh").dt.strftime("%d/%m/%Y %H:%M").fillna("—")
+-                st.dataframe(shown, width="stretch", hide_index=True)
+-
++                st.markdown(_history_table_html(history), unsafe_allow_html=True)
++        else:
++            st.caption("Nhấn Tải lại lịch sử gần đây để xem các lượt đã lưu.")
++
++
++def render_collection_admin_files(output_dir: str) -> None:
++    """Keep server files and the latest execution details in the admin area."""
++    job = st.session_state.get("collection_job")
++    if job and (job.get("logs") or (job.get("result") or {}).get("error")):
++        with st.expander("Chi tiết thực thi lượt gần nhất"):
++            details = "\n".join(job.get("logs", []))
++            error = (job.get("result") or {}).get("error")
++            st.code(details + ("\n" + str(error) if error else ""), language="text")
+     with st.expander("Tệp gốc trên máy chủ (dành cho quản trị)"):
+         if st.checkbox("Hiện các tệp đã lưu", key="collection_show_files"):
+             files = sorted(Path(output_dir).glob("*.csv"))
+diff --git a/ui/absa_workflow.py b/ui/absa_workflow.py
+--- a/ui/absa_workflow.py
++++ b/ui/absa_workflow.py
+@@ -3,6 +3,7 @@
+ 
+ from pathlib import Path
+ 
++import pandas as pd
+ import streamlit as st
+ 
+ from src.modeling.absa_workflow import train_shared_absa
+@@ -10,6 +11,7 @@
+ from src.storage.absa_store import AbsaAnnotationStore
+ from src.storage.sql_server_store import DEFAULT_DATABASE_NAME
+ from src.modeling.absa_runtime import clear_absa_runtime_cache
++from ui.components import render_kpi, render_page_header
+ from ui.presentation import format_number
+ from ui.reporting import aspect_label_vn
+ 
+@@ -32,8 +34,9 @@
+ 
+ 
+ def render_absa_training(*, root: Path, server: str, database: str) -> None:
+-    st.title("Huấn luyện ABSA — cảm xúc theo khía cạnh")
+-    st.caption("Bộ dữ liệu và mô hình được dùng chung qua SQL Server. Nhãn đã lưu không bị thay đổi khi huấn luyện.")
++    render_page_header(
++        "Huấn luyện ABSA", "Quản lý mô hình cảm xúc theo khía cạnh và chọn phiên bản dùng trên báo cáo.",
++    )
+     try:
+         with _store(server, database) as store:
+             bundle = store.load_absa_bundle()
+@@ -51,74 +54,93 @@
+     except ValueError as exc:
+         st.error(f"Dữ liệu cần kiểm tra trước khi huấn luyện: {exc}")
+         return
+-    c1, c2, c3 = st.columns(3)
+-    c1.metric("Tập train", format_number(len(train)))
+-    c2.metric("Tập test", format_number(len(test)))
+-    c3.metric("Mô hình đang dùng", "Có" if active else "Chưa chọn")
+-    st.info("Huấn luyện chọn trọng số bằng CV theo sản phẩm chỉ trên train. Test chỉ chấm sau khi chọn xong; các ô needs_review vẫn được mask.")
+-    if train is not None and not train.empty:
+-        pending = int((train["absa_complete"].astype("string").str.casefold() != "true").sum())
+-        st.caption(f"Train có {format_number(pending)} hàng còn pending và được mask ở đúng khía cạnh; không tự coi là tiêu cực.")
+-    with st.expander("Phân bố nhãn đã xác nhận theo từng khía cạnh"):
++    with st.container(key="admin_absa_summary"):
++        c1, c2, c3 = st.columns(3)
++        with c1:
++            render_kpi("Tập train", format_number(len(train)), delta="Mẫu dùng để huấn luyện")
++        with c2:
++            render_kpi("Tập test", format_number(len(test)), delta="Mẫu dùng để kiểm thử")
++        with c3:
++            render_kpi("Mô hình đang dùng", "Có" if active else "Chưa chọn", delta="Trên các trang báo cáo")
++    training_panel = st.container(key="admin_absa_training")
++    models_panel = st.container(key="admin_absa_models")
++    with st.container(key="admin_absa_quality"):
++        quality = st.expander("Độ tin cậy mô hình", expanded=False)
++    with quality:
++        st.caption("Bộ dữ liệu và mô hình được dùng chung qua SQL Server. Nhãn đã lưu không bị thay đổi khi huấn luyện.")
++        st.info("Huấn luyện chọn trọng số bằng CV theo sản phẩm chỉ trên train. Test chỉ chấm sau khi chọn xong; các ô needs_review vẫn được mask.")
++        if train is not None and not train.empty:
++            pending = int((train["absa_complete"].astype("string").str.casefold() != "true").sum())
++            st.caption(f"Train có {format_number(pending)} hàng còn pending và được mask ở đúng khía cạnh; không tự coi là tiêu cực.")
++        st.markdown("#### Phân bố nhãn đã xác nhận theo từng khía cạnh")
+         rows = []
+         for split, dataset in (("Train", train_data), ("Test", test_data)):
+             for aspect in ASPECTS:
+                 rows.append({"Tập": split, "Khía cạnh": aspect_label_vn(aspect), **dataset.summary["support"][aspect]})
+-        st.dataframe(rows, hide_index=True, width="stretch")
+-    if st.button("Huấn luyện baseline ABSA từ SQL", type="primary", key="train_absa_shared"):
+-        try:
+-            with _store(server, database) as store:
+-                with st.spinner("Đang CV theo sản phẩm, fit train-only và chấm test…"):
+-                    result = train_shared_absa(store, output_root=root)
+-            st.session_state["absa_train_result"] = result
+-            st.success(f"Đã lưu mô hình {result['run_id'][:12]}… vào SQL. Lựa chọn mô hình trên dashboard được giữ nguyên.")
+-            st.rerun()
+-        except Exception as exc:
+-            st.error(f"Huấn luyện ABSA thất bại: {exc}")
+-    result = st.session_state.get("absa_train_result")
+-    if result:
+-        st.success(f"Lần chạy vừa hoàn tất · test pair-F1 {_metric_text(result['test_report'])} · lựa chọn mô hình được giữ nguyên")
+-    st.markdown("#### Mô hình đã lưu")
+-    if not runs:
+-        st.warning("Chưa có artifact ABSA. Hãy huấn luyện từ SQL trước.")
+-        return
+-    options = [row["run_id"] for row in runs]
+-    # Prefer the active model on first visit; retained choices must still exist.
+-    if st.session_state.get("absa_selected_run") not in options:
+-        st.session_state["absa_selected_run"] = active["run_id"] if active and active["run_id"] in options else options[0]
+-    selected = st.selectbox("Chọn mô hình để xem hoặc bật", options, key="absa_selected_run",
+-                            format_func=lambda run_id: run_id[:12] + (" · đang dùng" if active and active["run_id"] == run_id else ""))
+-    current = next(row for row in runs if row["run_id"] == selected)
+-    report = current.get("report", {})
+-    st.caption(f"Run `{selected[:16]}…` · tạo {current.get('created_at', 'chưa rõ')} · Pair-F1 test: {_metric_text(report)}")
+-    if current.get("runtime_enabled"):
+-        st.success("Artifact này đang được dùng để dự đoán trên trang người dùng.")
+-    else:
+-        st.caption("Artifact này chỉ được lưu nghiên cứu cho đến khi quản trị viên bật rõ ràng.")
+-    if st.button("Bật mô hình đã chọn trên dashboard", key="activate_absa", disabled=bool(current.get("runtime_enabled"))):
+-        try:
+-            with _store(server, database) as store:
+-                store.select_active_model_run(selected, reason="Admin chọn mô hình ABSA trong Công cụ quản trị")
+-            _clear_prediction_caches()
+-            st.success("Đã bật mô hình ABSA. Các trang người dùng sẽ hiển thị cảm xúc theo khía cạnh sau khi tải lại dữ liệu.")
+-            st.rerun()
+-        except Exception as exc:
+-            st.error(f"Chưa bật được mô hình: {exc}")
+-    if active:
+-        if st.button("Tắt mô hình ABSA trên dashboard", key="disable_absa"):
++        distribution = pd.DataFrame(rows)
++        st.dataframe(distribution.style.format(format_number, subset=distribution.select_dtypes("number").columns), hide_index=True, width="stretch")
++    with training_panel:
++        st.markdown("### Huấn luyện mô hình")
++        st.caption("Tạo một phiên bản mới từ nhãn đã lưu, sau đó chọn mô hình để sử dụng trên báo cáo.")
++        if st.button("Huấn luyện baseline ABSA từ SQL", type="primary", key="train_absa_shared"):
+             try:
+                 with _store(server, database) as store:
+-                    store.disable_active_model(reason="Admin tắt mô hình ABSA trong Công cụ quản trị")
+-                _clear_prediction_caches()
+-                st.success("Đã tắt dự đoán ABSA; mô hình cảm xúc toàn bình luận vẫn giữ nguyên.")
++                    with st.spinner("Đang CV theo sản phẩm, fit train-only và chấm test…"):
++                        result = train_shared_absa(store, output_root=root)
++                st.session_state["absa_train_result"] = result
++                st.success("Đã lưu mô hình mới. Bạn có thể chọn phiên bản để sử dụng trên báo cáo.")
+                 st.rerun()
+             except Exception as exc:
+-                st.error(f"Chưa tắt được mô hình: {exc}")
+-    with st.expander("Hỗ trợ lớp và giới hạn hiện tại"):
++                st.error(f"Huấn luyện ABSA thất bại: {exc}")
++        result = st.session_state.get("absa_train_result")
++        if result:
++            st.success("Lượt huấn luyện vừa hoàn tất. Xem kết quả kiểm thử trong Độ tin cậy mô hình.")
++            with quality:
++                st.caption(f"Lượt vừa hoàn tất: {result['run_id'][:12]}… · Pair-F1 test {_metric_text(result['test_report'])}.")
++    with models_panel:
++        st.markdown("### Mô hình đã lưu")
++        if not runs:
++            st.info("Chưa có mô hình ABSA đã lưu. Hãy huấn luyện để tạo phiên bản đầu tiên.")
++            return
++        options = [row["run_id"] for row in runs]
++        # Prefer the active model on first visit; retained choices must still exist.
++        if st.session_state.get("absa_selected_run") not in options:
++            st.session_state["absa_selected_run"] = active["run_id"] if active and active["run_id"] in options else options[0]
++        selected = st.selectbox("Chọn mô hình để xem hoặc bật", options, key="absa_selected_run",
++                                format_func=lambda run_id: run_id[:12] + (" · đang dùng" if active and active["run_id"] == run_id else ""))
++        current = next(row for row in runs if row["run_id"] == selected)
++        report = current.get("report", {})
++        if current.get("runtime_enabled"):
++            st.success("Mô hình này đang được dùng để dự đoán trên các trang báo cáo.")
++        else:
++            st.caption("Mô hình này đã được lưu. Bấm Bật mô hình đã chọn để sử dụng trên báo cáo.")
++        actions = st.container(key="admin_absa_actions", horizontal=True)
++        if actions.button("Bật mô hình đã chọn trên dashboard", key="activate_absa", disabled=bool(current.get("runtime_enabled"))):
++            try:
++                with _store(server, database) as store:
++                    store.select_active_model_run(selected, reason="Admin chọn mô hình ABSA trong Công cụ quản trị")
++                _clear_prediction_caches()
++                st.success("Đã bật mô hình ABSA. Các trang người dùng sẽ hiển thị cảm xúc theo khía cạnh sau khi tải lại dữ liệu.")
++                st.rerun()
++            except Exception as exc:
++                st.error(f"Chưa bật được mô hình: {exc}")
++        if active:
++            if actions.button("Tắt mô hình ABSA trên dashboard", key="disable_absa"):
++                try:
++                    with _store(server, database) as store:
++                        store.disable_active_model(reason="Admin tắt mô hình ABSA trong Công cụ quản trị")
++                    _clear_prediction_caches()
++                    st.success("Đã tắt dự đoán ABSA; mô hình cảm xúc toàn bình luận vẫn giữ nguyên.")
++                    st.rerun()
++                except Exception as exc:
++                    st.error(f"Chưa tắt được mô hình: {exc}")
++    with quality:
++        st.markdown("#### Kết quả của mô hình đang chọn")
++        st.caption(f"Run `{selected[:16]}…` · tạo {current.get('created_at', 'chưa rõ')} · Pair-F1 test: {_metric_text(report)}")
+         st.write("Dự đoán chỉ phát cặp khía cạnh–cảm xúc khi mô hình có đủ vốn từ; không tự tạo evidence hoặc sửa nhãn gốc.")
+         if report.get("per_aspect"):
+             rows = []
+             for aspect, values in report["per_aspect"].items():
+                 rows.append({"Khía cạnh": aspect_label_vn(aspect), "Support": values.get("joint_pair", {}).get("support", 0),
+                              "Pair-F1": values.get("joint_pair", {}).get("f1")})
+-            st.dataframe(rows, hide_index=True, width="stretch")
++            st.dataframe(pd.DataFrame(rows).style.format({"Support": format_number}), hide_index=True, width="stretch")
+diff --git a/ui/sentiment_workflow.py b/ui/sentiment_workflow.py
+--- a/ui/sentiment_workflow.py
++++ b/ui/sentiment_workflow.py
+@@ -20,6 +20,7 @@
+     evaluate_experimental_holdout, predict_experimental_holdout,
+ )
+ from ui.presentation import format_number
++from ui.components import render_kpi
+ from src.storage.annotation_store import clean_annotations
+ from src.sentiment_schema import LABEL_NAMES, EXCLUDE_CHOICE, SCHEMA_ID, compatible_model
+ 
+@@ -79,7 +80,7 @@
+ def render_independent_test(*, training_path: Path, test_path: Path, processed_path: Path,
+                             reference_path: Path, model_path: Path, metadata_path: Path,
+                             output_dir: Path, repository=None) -> None:
+-    st.markdown("##### Tập kiểm thử độc lập")
++    st.markdown("### Tập kiểm thử độc lập")
+ 
+     try:
+         reserved = repository.load_bundle()["test"] if repository else load_reserved_test(test_path)
+@@ -110,8 +111,14 @@
+         st.caption("Tập kiểm thử và nhãn chuẩn được lưu trên SQL Server dùng chung.")
+         st.button("Tải lại nhãn kiểm thử", key="refresh_holdout_labels")
+     products = reserved[["platform", "product_id"]].drop_duplicates().shape[0] if "product_id" in reserved else 0
+-    st.write(f"Đã giữ riêng **{format_number(progress['total'])} nhận xét** của **{format_number(products)} sản phẩm**.")
+-    st.caption(f"{progress['labelled']} đã gán · {progress['pending']} chưa gán · {progress['excluded']} đã loại")
++    with st.container(key="admin_holdout_summary"):
++        total_col, labelled_col, pending_col = st.columns(3)
++        with total_col:
++            render_kpi("Mẫu kiểm thử", format_number(progress["total"]), delta=f"Từ {format_number(products)} sản phẩm")
++        with labelled_col:
++            render_kpi("Đã gán nhãn", format_number(progress["labelled"]), delta="Nhãn chuẩn dùng để đối chiếu")
++        with pending_col:
++            render_kpi("Còn chờ gán", format_number(progress["pending"]), delta=f"Đã loại {format_number(progress['excluded'])} mẫu")
+     accepted = accepted_test_label_sources(reserved)
+     labelled = (~reserved["annotation_status"].isin(("excluded", "needs_review"))
+                 & reserved["sentiment_manual"].isin(SENTIMENT_CHOICES) & accepted)
+@@ -175,8 +182,13 @@
+                 except Exception as exc:
+                     st.error(f"Chưa lưu được nhãn: {exc}")
+ 
+-    st.download_button("Tải tập kiểm thử (.csv)", clean_annotations(reserved).to_csv(index=False).encode("utf-8-sig"),
+-                       "test_data.csv", "text/csv", key="download_holdout")
++    with st.container(key="admin_holdout_actions"):
++        st.markdown("### Chạy kiểm thử")
++        st.caption("Dự đoán bằng mô hình đã huấn luyện; chấm điểm sau khi hoàn tất nhãn chuẩn.")
++        buttons = st.container(key="admin_holdout_action_buttons", horizontal=True)
++        st.download_button("Tải tập kiểm thử (.csv)", clean_annotations(reserved).to_csv(index=False).encode("utf-8-sig"),
++                           "test_data.csv", "text/csv", key="download_holdout")
++    quality = st.expander("Độ tin cậy mô hình kiểm thử", expanded=False)
+ 
+     ready = False
+     metadata = {}
+@@ -188,12 +200,15 @@
+             pass
+     experimental = metadata.get("label_source") == "ai_assisted"
+     if experimental:
+-        st.caption(f"Mô hình đã học từ {format_number(metadata.get('training_samples', 0))} mẫu (nguồn gốc AI hỗ trợ); dùng test riêng để đối chiếu.")
++        with quality:
++            st.caption(f"Mô hình đã học từ {format_number(metadata.get('training_samples', 0))} mẫu (nguồn gốc AI hỗ trợ); dùng test riêng để đối chiếu.")
++    with quality:
++        st.caption("Tập kiểm thử được giữ riêng với dữ liệu huấn luyện. Dự đoán và kết quả chấm điểm được lưu riêng với nhãn chuẩn.")
+     if not ready:
+         st.info("Hãy bổ sung nhãn Hỗn hợp và huấn luyện mô hình theo bộ nhãn mới trước khi dự đoán. Mô hình Trung tính cũ không dùng cho Hỗn hợp.")
+-    predict = st.button("Cho máy dự đoán tập kiểm thử", key="predict_holdout", disabled=not ready)
+-    score = st.button("Chấm điểm bằng nhãn chuẩn kiểm thử", key="score_holdout",
+-                      disabled=not ready or bool(progress["pending"]) or not progress["labelled"])
++    predict = buttons.button("Cho máy dự đoán tập kiểm thử", key="predict_holdout", disabled=not ready, type="primary")
++    score = buttons.button("Chấm điểm bằng nhãn chuẩn kiểm thử", key="score_holdout",
++                           disabled=not ready or bool(progress["pending"]) or not progress["labelled"])
+     paths = (training_path, test_path, processed_path, reference_path, model_path, metadata_path)
+     signature = _signature(paths)
+     if predict or score:
+@@ -220,17 +235,24 @@
+             st.session_state["holdout_result"] = result
+     if result and ready and result[0] == signature and result[1].get("label_schema") == SCHEMA_ID:
+         _, report, outcomes = result
+-        st.success(f"Đã dự đoán {len(outcomes)} nhận xét. Kết quả được lưu riêng, không sửa nhãn chuẩn.")
+-        if report["scored"]:
+-            st.write(f"Độ chính xác: **{report['accuracy']:.1%}** · F1 trung bình các lớp: **{report['macro_f1']:.3f}**")
+-            classes = LABEL_NAMES
+-            with st.expander("Chỉ số từng lớp và ma trận nhầm lẫn"):
+-                st.dataframe(pd.DataFrame(report["per_class"]).T.rename(index=classes, columns={"precision": "Độ chuẩn xác", "recall": "Tỷ lệ tìm đúng", "f1": "F1", "support": "Số mẫu"}))
+-                st.caption("Ma trận nhầm lẫn: hàng là nhãn chuẩn, cột là dự đoán.")
+-                st.dataframe(pd.DataFrame(report["confusion_matrix"], index=list(classes.values()), columns=list(classes.values())))
+-        st.download_button("Tải kết quả máy dự đoán (.csv)", outcomes.to_csv(index=False).encode("utf-8-sig"),
+-                           "ket_qua_kiem_thu.csv", "text/csv", key="download_holdout_predictions")
+-        with st.expander("Xem dự đoán của máy"):
+-            shown = outcomes[["review_id", "text", "sentiment_predicted"]].copy()
+-            shown["sentiment_predicted"] = shown["sentiment_predicted"].map(LABEL_NAMES)
+-            st.dataframe(shown.rename(columns={"review_id": "Mã đánh giá", "text": "Nhận xét", "sentiment_predicted": "Máy dự đoán"}), hide_index=True)
++        with st.container(key="admin_holdout_results"):
++            st.markdown("### Kết quả kiểm thử")
++            st.success(f"Đã dự đoán {format_number(len(outcomes))} nhận xét. Kết quả được lưu riêng, không sửa nhãn chuẩn.")
++            if report["scored"]:
++                accuracy_col, f1_col = st.columns(2)
++                with accuracy_col:
++                    render_kpi("Độ chính xác", f"{report['accuracy']:.1%}", delta="Trên tập kiểm thử độc lập")
++                with f1_col:
++                    render_kpi("F1 trung bình các lớp", f"{report['macro_f1']:.3f}", delta="Trung bình ba lớp cảm xúc")
++                classes = LABEL_NAMES
++                with st.expander("Chỉ số từng lớp và ma trận nhầm lẫn"):
++                    metrics = pd.DataFrame(report["per_class"]).T.rename(index=classes, columns={"precision": "Độ chuẩn xác", "recall": "Tỷ lệ tìm đúng", "f1": "F1", "support": "Số mẫu"})
++                    st.dataframe(metrics.style.format({"Số mẫu": format_number}))
++                    st.caption("Ma trận nhầm lẫn: hàng là nhãn chuẩn, cột là dự đoán.")
++                    st.dataframe(pd.DataFrame(report["confusion_matrix"], index=list(classes.values()), columns=list(classes.values())).style.format(format_number))
++            st.download_button("Tải kết quả máy dự đoán (.csv)", outcomes.to_csv(index=False).encode("utf-8-sig"),
++                               "ket_qua_kiem_thu.csv", "text/csv", key="download_holdout_predictions")
++            with st.expander("Xem dự đoán của máy"):
++                shown = outcomes[["review_id", "text", "sentiment_predicted"]].copy()
++                shown["sentiment_predicted"] = shown["sentiment_predicted"].map(LABEL_NAMES)
++                st.dataframe(shown.rename(columns={"review_id": "Mã đánh giá", "text": "Nhận xét", "sentiment_predicted": "Máy dự đoán"}), hide_index=True)
+diff --git a/ui/style.css b/ui/style.css
+--- a/ui/style.css
++++ b/ui/style.css
+@@ -938,6 +938,161 @@
+   .st-key-all_reviews_review_drawer [data-testid="stText"] { font-size: 0.875rem; }
+ }
+ 
++/* Collection makes each step and its confirmed state easy to follow. */
++.collection-steps {
++  display: grid;
++  grid-template-columns: repeat(4, minmax(0, 1fr));
++  gap: 0.65rem;
++  margin: 0 0 0.35rem;
++  padding: 0;
++  list-style: none;
++}
++[data-testid="stMarkdownContainer"] ol.collection-steps { margin: 0; padding: 0; list-style: none; }
++.collection-step {
++  display: flex;
++  align-items: center;
++  gap: 0.65rem;
++  min-width: 0;
++  min-height: 4rem;
++  padding: 0.8rem 0.9rem;
++  border: 1px solid #d2def0;
++  border-radius: 11px;
++  background: #f6f9fe;
++  color: #526580;
++}
++[data-testid="stMarkdownContainer"] ol.collection-steps > li.collection-step { margin: 0; padding: 0.8rem 0.9rem; list-style: none; }
++.collection-step-number {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  flex: 0 0 1.85rem;
++  width: 1.85rem;
++  height: 1.85rem;
++  border: 1px solid #becfe9;
++  border-radius: 50%;
++  background: #ffffff;
++  color: #415775;
++  font-size: 0.8125rem;
++  font-weight: 650;
++  font-variant-numeric: tabular-nums;
++}
++.collection-step-label { min-width: 0; font-size: 0.8125rem; font-weight: 550; line-height: 1.5; overflow-wrap: anywhere; }
++.collection-step.is-complete { color: #2346a0; background: #edf3fe; border-color: #c4d4f1; }
++.collection-step.is-complete .collection-step-number { color: #2346a0; background: #dfeaff; border-color: #b4c9f3; }
++.collection-step.is-current { color: #193c96; border-color: #92afe9; background: #ffffff; box-shadow: var(--shadow-subtle); }
++.collection-step.is-current .collection-step-number { color: #ffffff; background: #2454d6; border-color: #2454d6; }
++:is(.st-key-collection_form, .st-key-collection_confirmation_card, .st-key-collection_progress, .st-key-collection_history, .st-key-collection_admin_files) {
++  gap: 0.85rem;
++  padding: 1.1rem 1.25rem;
++  border: 1px solid #cddbf0;
++  border-radius: 14px;
++  background: #ffffff;
++  box-shadow: var(--shadow-card);
++}
++.st-key-collection_form { border-top: 3px solid #7197e6; }
++.st-key-collection_confirmation_card { border-left: 3px solid #6c90e2; background: #f8faff; }
++:is(.st-key-collection_form, .st-key-admin_workspace) [data-testid="stTextInputRootElement"],
++.st-key-admin_workspace [data-testid="stMultiSelect"] .react-aria-ComboBox > [role="group"] {
++  min-height: 2.6rem;
++  border: 1px solid #b8c9e1;
++  border-radius: 9px;
++  background: #ffffff;
++}
++:is(.st-key-collection_form, .st-key-admin_workspace) [data-testid="stTextInputRootElement"]:focus-within,
++.st-key-admin_workspace [data-testid="stMultiSelect"] .react-aria-ComboBox > [role="group"]:focus-within { border-color: #2454d6; }
++.collection-preview { min-width: 0; }
++.collection-preview-eyebrow { display: block; margin-bottom: 0.45rem; color: #526580; font-size: 0.6875rem; font-weight: 600; }
++.collection-preview-name,
++[data-testid="stMarkdownContainer"] h3.collection-preview-name { margin: 0 0 0.7rem; padding: 0; color: #142b4b; font-size: 1.15rem; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
++.collection-preview-meta,
++[data-testid="stMarkdownContainer"] p.collection-preview-meta { display: flex; flex-wrap: wrap; gap: 0.35rem 0.75rem; color: #2346a0; font-size: 0.8125rem; line-height: 1.6; overflow-wrap: anywhere; }
++.collection-preview-category,
++[data-testid="stMarkdownContainer"] p.collection-preview-category { margin-top: 0.45rem; color: #526580; font-size: 0.8125rem; line-height: 1.6; overflow-wrap: anywhere; }
++.collection-preview-note,
++[data-testid="stMarkdownContainer"] p.collection-preview-note { margin: 0.75rem 0 0; padding-top: 0.75rem; border-top: 1px solid #d9e3f3; color: #526580; font-size: 0.8125rem; line-height: 1.7; overflow-wrap: anywhere; }
++.st-key-collection_progress { background: #f6f9ff; }
++.collection-progress-label,
++[data-testid="stMarkdownContainer"] p.collection-progress-label { margin: 0 0 0.55rem; color: #2346a0; font-size: 0.875rem; font-weight: 550; line-height: 1.6; overflow-wrap: anywhere; }
++.collection-progress-bar { display: block; width: 100%; height: 0.5rem; border: 0; border-radius: 999px; overflow: hidden; appearance: none; background: linear-gradient(90deg, #dce8ff 25%, #6c90e2 50%, #dce8ff 75%); background-size: 200% 100%; animation: collection-progress-motion 1.8s linear infinite; }
++.collection-progress-bar::-webkit-progress-bar { background: transparent; border-radius: 999px; }
++.collection-progress-bar::-webkit-progress-value { background: #6c90e2; border-radius: 999px; }
++.collection-progress-bar::-moz-progress-bar { background: #6c90e2; border-radius: 999px; }
++@keyframes collection-progress-motion { from { background-position: 100% 0; } to { background-position: -100% 0; } }
++.st-key-collection_result .kpi-card { min-height: 8.75rem; padding: 1rem 1.1rem; }
++.st-key-collection_result .kpi-header { min-height: 1.7rem; }
++.st-key-collection_result .kpi-footer:empty { display: none; }
++.collection-history-table { max-width: 100%; overflow-x: auto; border: 1px solid #d5e0f0; border-radius: 10px; background: #ffffff; }
++.collection-history-table table { width: 100%; min-width: 64rem; margin: 0; border-collapse: collapse; text-align: left; font-size: 0.8125rem; }
++.collection-history-table caption { padding: 0.75rem 0.85rem; text-align: left; color: #526580; font-size: 0.75rem; }
++.collection-history-table th { padding: 0.75rem 0.85rem; background: #eef3fc; color: #415775; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
++.collection-history-table td { padding: 0.8rem 0.85rem; border-top: 1px solid #e2e9f4; color: #334766; line-height: 1.6; white-space: nowrap; vertical-align: top; font-variant-numeric: tabular-nums; }
++.collection-history-table td.collection-history-product_name { min-width: 16rem; max-width: 22rem; white-space: normal; overflow-wrap: break-word; }
++.collection-history-table tbody tr:hover td { background: #f8faff; }
++.collection-status { display: inline-block; padding: 0.2rem 0.55rem; border: 1px solid #c9d5e5; border-radius: 6px; color: #46546a; background: #f0f3f7; font-size: 0.6875rem; font-weight: 550; line-height: 1.6; white-space: nowrap; }
++.collection-status-completed { color: #2346a0; background: #eaf1ff; border-color: #bdcff4; }
++.collection-status-running { color: #2346a0; background: #f1f5ff; border-color: #c6d6f2; }
++:is(.collection-status-partial, .collection-status-no_reviews) { color: #7d4d06; background: #fff6df; border-color: #e6c67f; }
++.collection-status-failed { color: #9b2434; background: #fff0f1; border-color: #ecb2ba; }
++:is(.st-key-collection_form, .st-key-collection_confirmation_card, .st-key-collection_history, .st-key-collection_admin_files) [data-testid="stTooltipIcon"] button::after { content: none; }
++
++/* Admin tools share the same cards and heading levels as seller workspaces. */
++.st-key-admin_workspace { min-width: 0; gap: 1rem; }
++.st-key-admin_context { padding: 0.3rem 0.15rem; }
++.st-key-admin_context [data-testid="stHorizontalBlock"] { align-items: center; }
++.st-key-admin_context [data-testid="stCaptionContainer"] p { color: #526580; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.035em; }
++.st-key-admin_context [data-testid="stButton"] button { min-height: 2.4rem; color: #2346a0; border-color: #bdcdf6; background: #f7faff; }
++:is(.st-key-admin_absa_training, .st-key-admin_absa_models, .st-key-admin_holdout_actions, .st-key-admin_holdout_results) {
++  min-width: 0;
++  padding: 1.1rem 1.25rem;
++  border: 1px solid #cfddf3;
++  border-radius: 14px;
++  background: #ffffff;
++  box-shadow: var(--shadow-card);
++}
++.st-key-admin_absa_training { background: #f5f8ff; }
++.st-key-admin_workspace .kpi-card { min-height: 8.75rem; padding: 1rem 1.1rem; }
++.st-key-admin_workspace .kpi-header { min-height: 1.7rem; }
++.st-key-admin_workspace .kpi-footer:empty { display: none; }
++.st-key-admin_workspace [data-testid="stForm"] { padding: 1.1rem; border-color: #c9d9f1; border-radius: 12px; background: #f8faff; }
++.st-key-admin_workspace [data-testid="stWidgetLabel"] p { color: #415775; font-size: 0.8125rem; font-weight: 550; }
++.st-key-admin_workspace [data-testid="stTextArea"] textarea { border: 1px solid #b8c9e1; border-radius: 9px; background: #ffffff; }
++.st-key-admin_workspace [data-testid="stTooltipIcon"] button:has([data-testid="stMarkdownContainer"])::after { content: none; }
++.st-key-admin_workspace [data-testid="stCode"] { border: 1px solid #d2dff1; border-radius: 10px; }
++.st-key-admin_workspace [data-testid="stDataFrame"] { box-shadow: none; }
++
++@media (max-width: 900px) {
++  .collection-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  :is(.st-key-collection_result, .st-key-admin_absa_summary, .st-key-admin_holdout_summary) > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
++  :is(.st-key-collection_result, .st-key-admin_absa_summary, .st-key-admin_holdout_summary) > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { width: 100% !important; min-width: 0 !important; }
++  :is(.st-key-collection_result, .st-key-admin_absa_summary, .st-key-admin_holdout_summary) > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child:nth-child(odd) { grid-column: 1 / -1; }
++}
++@media (max-width: 640px) {
++  .collection-steps { gap: 0.45rem; }
++  .collection-step { gap: 0.45rem; min-height: 4rem; padding: 0.65rem; }
++  [data-testid="stMarkdownContainer"] ol.collection-steps > li.collection-step { padding: 0.65rem; }
++  .collection-step-number { flex-basis: 1.6rem; width: 1.6rem; height: 1.6rem; font-size: 0.75rem; }
++  .collection-step-label { font-size: 0.75rem; }
++  :is(.st-key-collection_form, .st-key-collection_confirmation_card, .st-key-collection_progress, .st-key-collection_history, .st-key-collection_admin_files, .st-key-admin_absa_training, .st-key-admin_absa_models, .st-key-admin_holdout_actions, .st-key-admin_holdout_results) { padding: 0.95rem; }
++  [data-testid="stMarkdownContainer"] h3.collection-preview-name { font-size: 1rem; }
++  :is(.st-key-collection_form, .st-key-collection_confirmation_card, .st-key-collection_progress, .st-key-collection_result, .st-key-collection_admin_files) > [data-testid="stElementContainer"]:has(> :is([data-testid="stButton"], [data-testid="stLinkButton"], [data-testid="stDownloadButton"])),
++  :is(.st-key-collection_form, .st-key-collection_confirmation_card, .st-key-collection_progress, .st-key-collection_result, .st-key-collection_admin_files) :is([data-testid="stButton"], [data-testid="stLinkButton"], [data-testid="stDownloadButton"]) { width: 100%; }
++  :is(.st-key-collection_form, .st-key-collection_confirmation_card, .st-key-collection_progress, .st-key-collection_result, .st-key-collection_admin_files) :is([data-testid="stButton"], [data-testid="stLinkButton"], [data-testid="stDownloadButton"]) :is(button, a) { width: 100%; }
++  .st-key-admin_workspace [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
++  .st-key-admin_context > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { flex-direction: column; align-items: stretch; gap: 0.5rem; }
++  .st-key-admin_context > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { width: 100% !important; flex: 1 1 100% !important; }
++  :is(.st-key-admin_absa_actions, .st-key-admin_holdout_action_buttons) { flex-direction: column; align-items: stretch; }
++  :is(.st-key-admin_absa_actions, .st-key-admin_holdout_action_buttons) [data-testid="stElementContainer"] { width: 100%; }
++  :is(.st-key-admin_context, .st-key-admin_absa_training, .st-key-admin_absa_models, .st-key-admin_holdout_actions) [data-testid="stElementContainer"]:has(> [data-testid="stButton"]),
++  :is(.st-key-admin_context, .st-key-admin_absa_training, .st-key-admin_absa_models, .st-key-admin_holdout_actions) [data-testid="stButton"] { width: 100%; }
++  .st-key-admin_holdout_actions > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { flex-direction: column; align-items: stretch; }
++  .st-key-admin_holdout_actions > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { width: 100% !important; flex: 1 1 100% !important; }
++  :is(.st-key-admin_absa_training, .st-key-admin_absa_models, .st-key-admin_holdout_actions) [data-testid="stButton"] button { width: 100%; }
++}
++@media (max-width: 420px) {
++  :is(.st-key-collection_result, .st-key-admin_absa_summary, .st-key-admin_holdout_summary) > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { grid-template-columns: minmax(0, 1fr); }
++}
++@media (prefers-reduced-motion: reduce) { .collection-progress-bar { animation: none; } }
++
+ [data-testid="stDataFrame"] {
+   max-width: 100%;
+   min-width: 0;
+diff --git a/README.md b/README.md
+--- a/README.md
++++ b/README.md
+@@ -15,6 +15,12 @@
+ Kiểm tra giao diện ngày 10/12/2026: [phạm vi chức năng, các lỗi đã sửa và bằng chứng](docs/ui-audit/2026-12-10-full/FULL_AUDIT.md). Dashboard dùng mô hình sentiment đã huấn luyện; bộ kiểm thử tự động hiện có 289 trường hợp đạt.
+ 
+ Cập nhật ABSA 11/12/2026: đã nhập nhãn theo khía cạnh của **4.237 train / 300 test** và huấn luyện baseline TF-IDF + Logistic Regression với trọng số chọn bằng CV theo sản phẩm. Xem SSMS tại `dbo.absa_training_data`, `dbo.absa_test_data`, `dbo.absa_aspect_labels`; model/báo cáo lưu ở `dbo.absa_model_runs`. [Quy trình và kết quả ABSA](docs/HUAN_LUYEN_ABSA_V3.md), [quy tắc gán nhãn v3](docs/QUY_TAC_GAN_NHAN_ABSA_V3.md). Trong giao diện, quản trị mở **Công cụ quản trị → Huấn luyện ABSA**, xem báo cáo rồi bấm **Bật mô hình đã chọn**; việc bật được lưu lịch sử trên SQL và không tự xảy ra khi chỉ mở trang. Sau đó các trang **Tổng quan**, **Sản phẩm**, **Đánh giá cần chú ý** và **Tất cả đánh giá** hiển thị cảm xúc theo từng khía cạnh bên cạnh cảm xúc toàn bình luận.
++
++## Giao diện người bán và quản trị
++
++Cập nhật 12/12/2026: hoàn thiện giao diện từ Tổng quan, Sản phẩm, Đánh giá cần chú ý, Tất cả đánh giá đến Thêm đánh giá và Khu quản trị. Giao diện dùng chữ thay icon, màu navy/cobalt, thẻ nhận xét và ngăn đọc đầy đủ; CSV vẫn tải toàn bộ kết quả sau lọc. Trang Thêm đánh giá có bốn bước, thẻ xác nhận, tiến trình và lịch sử; tệp gốc/nhật ký nằm tại **Công cụ quản trị → Tệp thu thập**. Mở trang quản trị không tự huấn luyện hoặc bật mô hình.
++
++Xem [bàn giao giao diện cuối](docs/ui-audit/2026-12-12-final/REVIEW.md), gồm ảnh 375/768/1440 px, diff theo tệp, lệnh chạy và kết quả kiểm thử. Lệnh chạy ứng dụng: `python -m streamlit run app.py`.
+ 
+ ## 1. Cấu trúc thư mục
+ 
+diff --git a/tests/test_ui_collection_design.py b/tests/test_ui_collection_design.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_ui_collection_design.py
+@@ -0,0 +1,196 @@
++"""Collection UI state checks; all workers, history and files are fixtures."""
++from __future__ import annotations
++
++import re
++import tempfile
++import unittest
++from pathlib import Path
++
++import pandas as pd
++from streamlit.testing.v1 import AppTest
++from ui.collection import _history_table_html, _product_preview_html
++
++
++SCRIPT = '''
++from unittest.mock import patch
++import queue
++import pandas as pd
++import streamlit as st
++import ui.collection as collection
++
++class FixtureThread:
++    def __init__(self, target, kwargs, daemon):
++        self.target, self.kwargs, self.alive = target, kwargs, True
++    def start(self):
++        self.target(**self.kwargs)
++    def is_alive(self):
++        return self.alive
++
++def worker(**kwargs):
++    st.session_state.worker_calls = st.session_state.get('worker_calls', 0) + 1
++    st.session_state.worker_kwargs = {k:v for k,v in kwargs.items() if k != 'log_queue'}
++    kwargs['log_queue'].put({'type':'progress','message':'Đang nhận dữ liệu <giữ nguyên> từ sàn'})
++    if st.session_state.get('outcome'):
++        kwargs['log_queue'].put({'type':'result', 'status': st.session_state.outcome,
++            'analysis_ready':st.session_state.get('analysis_ready',False),
++            'source_warning':'Tiki từ chối yêu cầu (HTTP 403).' if st.session_state.outcome == 'failed' else '',
++            'error':'FIXTURE_ERROR_FOR_ADMIN', 'platform':kwargs['platform'], 'product_id':kwargs['product_id'],
++            'collected':3 if st.session_state.outcome == 'partial' else 0,
++            'requested':kwargs['max_reviews'], 'inserted':None, 'updated':None,
++            'not_received':kwargs['max_reviews'], 'duplicates_in_batch':0, 'preview':[]})
++        kwargs['log_queue'].put('__DONE__')
++
++def clear_cache():
++    st.session_state.clear_calls = st.session_state.get('clear_calls',0) + 1
++
++def load_history():
++    return pd.DataFrame([{'platform':'tiki','product_id':'p1','product_name':'<img src=x onerror=alert(1)>',
++       'requested_reviews':1200,'reviews_collected':1000,'reviews_upserted':999,
++       'status':'partial','started_at':'2026-12-12T01:00:00Z','completed_at':None}])
++
++with patch.object(collection.threading,'Thread',FixtureThread):
++    if st.session_state.get('show_admin'):
++        collection.render_collection_admin_files(st.session_state.get('output_dir','no-fixture-files'))
++    else:
++        collection.render_collection(worker,lambda *args:None,sql_server='fixture',database_name='fixture',
++            output_dir='no-fixture-files',clear_data_cache=clear_cache,load_history=load_history)
++'''
++
++
++def markup(app):
++    return '\n'.join(item.value for item in app.markdown)
++
++
++def active_step(app):
++    text = next(item.value for item in app.markdown if 'collection-steps' in item.value)
++    return int(re.search(r'aria-current="step"><span class="collection-step-number">(\d)', text).group(1))
++
++
++def ready_app():
++    app = AppTest.from_string(SCRIPT, default_timeout=20).run()
++    app.text_input(key='collection_url').set_value('https://tiki.vn/a-p123.html').run()
++    app.button(key='collection_check').click().run()
++    assert not app.exception, app.exception
++    return app
++
++
++class FinalCollectionTests(unittest.TestCase):
++    def test_steps_follow_real_confirmation_job_completion_and_new_draft(self):
++        app = AppTest.from_string(SCRIPT, default_timeout=20).run()
++        self.assertEqual(active_step(app), 1)
++        self.assertEqual(app.button(key='collection_check').proto.type, 'primary')
++        app.text_input(key='collection_url').set_value('https://tiki.vn/a-p123.html').run()
++        app.button(key='collection_check').click().run()
++        self.assertEqual(active_step(app), 2)
++        self.assertNotIn('worker_calls', app.session_state)
++        app.button(key='collection_start').click().run()
++        self.assertFalse(app.exception)
++        self.assertEqual(active_step(app), 3)
++        self.assertTrue(app.text_input(key='collection_url').disabled)
++        self.assertTrue(app.button(key='collection_check').disabled)
++        self.assertEqual(app.session_state.worker_calls, 1)
++        job = app.session_state['collection_job']
++        job['events'].put({'type':'result', 'status':'completed','analysis_ready':True,
++            'platform':'tiki','product_id':'123','collected':100,'requested':100,
++            'inserted':90,'updated':10,'not_received':0,'duplicates_in_batch':0,'preview':[]})
++        job['events'].put('__DONE__')
++        app.run()
++        self.assertFalse(app.exception)
++        self.assertEqual(active_step(app), 4)
++        self.assertEqual(app.session_state.clear_calls, 1)
++        app.text_input(key='collection_url').set_value('https://tiki.vn/b-p456.html').run()
++        self.assertEqual(active_step(app), 1)
++        app.button(key='collection_check').click().run()
++        self.assertEqual(active_step(app), 2)
++        self.assertEqual(app.session_state.worker_calls, 1)
++
++    def test_progress_is_indeterminate_and_escapes_stage_text(self):
++        app = ready_app()
++        app.button(key='collection_start').click().run()
++        self.assertFalse(app.exception)
++        progress = next(item.value for item in app.markdown if '<progress ' in item.value)
++        self.assertNotRegex(progress, r'\svalue=')
++        self.assertNotIn('%', progress)
++        self.assertIn('&lt;giữ nguyên&gt;', progress)
++        self.assertEqual(active_step(app), 3)
++
++    def test_source_403_stays_failed_and_retry_keeps_draft_without_restarting(self):
++        app = ready_app()
++        app.session_state['outcome'] = 'failed'
++        app.button(key='collection_start').click().run()
++        self.assertFalse(app.exception)
++        self.assertTrue(any('HTTP 403' in item.value for item in app.warning))
++        self.assertTrue(any('Chưa hoàn tất' in item.value for item in app.error))
++        self.assertFalse(app.success)
++        self.assertNotIn('FIXTURE_ERROR_FOR_ADMIN', markup(app))
++        self.assertFalse(any(item.key == 'collection_open_product' for item in app.button))
++        app.button(key='collection_retry').click().run()
++        self.assertFalse(app.exception)
++        self.assertEqual(active_step(app), 1)
++        self.assertEqual(app.text_input(key='collection_url').value, 'https://tiki.vn/a-p123.html')
++        self.assertEqual(app.session_state.worker_calls, 1)
++
++    def test_partial_with_analysis_ready_can_open_and_has_truthful_counts(self):
++        app = ready_app()
++        app.session_state['outcome'] = 'partial'
++        app.session_state['analysis_ready'] = True
++        app.button(key='collection_start').click().run()
++        self.assertFalse(app.exception)
++        self.assertTrue(app.warning)
++        self.assertFalse(app.button(key='collection_open_product').disabled)
++        html = markup(app)
++        self.assertIn('Chưa xác định', html)
++        self.assertIn('kpi-card', html)
++        self.assertIn('Nhận được', html)
++
++    def test_preview_escapes_name_category_and_keeps_local_check_claim(self):
++        html = _product_preview_html({'name':'<img src=x onerror=alert(1)>','category':'<script>test</script>',
++            'maximum':100,'preprocess':False}, {'platform':'tiki','product_id':'123'})
++        self.assertNotIn('<img', html)
++        self.assertNotIn('<script>', html)
++        self.assertIn('&lt;img', html)
++        self.assertIn('chưa xác nhận sản phẩm tồn tại', html)
++        self.assertIn('Chỉ lưu đánh giá gốc', html)
++
++    def test_history_escapes_values_formats_numbers_and_leaves_source_unchanged(self):
++        history = pd.DataFrame([{'platform':'tiki','product_id':'<b>p1</b>',
++            'product_name':'<img src=x onerror=alert(1)>','requested_reviews':1200,
++            'reviews_collected':1000,'reviews_upserted':999,'status':'partial',
++            'started_at':'2026-12-12T01:00:00Z','completed_at':None},
++            {'platform':'shopee','status':'<svg onload=alert(1)>','reviews_collected':None}])
++        original = history.copy(deep=True)
++        html = _history_table_html(history)
++        pd.testing.assert_frame_equal(history, original)
++        self.assertNotIn('<img', html)
++        self.assertNotIn('<svg', html)
++        self.assertIn('&lt;img', html)
++        self.assertIn('collection-status-partial', html)
++        self.assertIn('collection-status-unknown', html)
++        self.assertIn('1.200', html)
++        self.assertIn('1.000', html)
++        self.assertIn('12/12/2026 08:00', html)
++        self.assertIn('Tiki', html)
++        self.assertIn('Shopee', html)
++
++    def test_files_and_execution_logs_are_only_in_admin_and_keys_still_work(self):
++        app = ready_app()
++        app.session_state['outcome'] = 'failed'
++        app.button(key='collection_start').click().run()
++        self.assertFalse(any(item.key == 'collection_show_files' for item in app.checkbox))
++        with tempfile.TemporaryDirectory() as folder:
++            Path(folder,'fixture.csv').write_text('review_id,comment_text\n1,Nguyên văn\n',encoding='utf-8-sig')
++            app.session_state['output_dir'] = folder
++            app.session_state['show_admin'] = True
++            app.run()
++            self.assertFalse(app.exception)
++            self.assertTrue(any('FIXTURE_ERROR_FOR_ADMIN' in item.value for item in app.code))
++            app.checkbox(key='collection_show_files').check().run()
++            self.assertFalse(app.exception)
++            self.assertEqual(app.selectbox(key='collection_raw_file').value.name, 'fixture.csv')
++            downloads = app.get('download_button')
++            self.assertEqual(len(downloads), 1)
++            self.assertEqual(downloads[0].label, 'Tải tệp gốc dưới dạng bảng tiếng Việt')
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/tests/test_ui_admin_workflow.py b/tests/test_ui_admin_workflow.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_ui_admin_workflow.py
+@@ -0,0 +1,111 @@
++"""UI regression for explicit ABSA admin actions; all storage stays in memory."""
++import unittest
++
++from streamlit.testing.v1 import AppTest
++
++SCRIPT = r'''
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import patch
++import pandas as pd
++import streamlit as st
++import ui.absa_workflow as workflow
++from src.modeling.absa_data import ASPECTS
++
++report = {"joint_pair_micro":{"f1":0.75},"per_aspect":{"quality":{"joint_pair":{"support":1234,"f1":0.6}}}}
++if "runs" not in st.session_state:
++    st.session_state.runs = [
++        {"run_id":"active-version-one", "report":report,"runtime_enabled":True,"created_at":"2026-12-12"},
++        {"run_id":"candidate-two", "report":report,"runtime_enabled":False,"created_at":"2026-12-11"},
++    ]
++    st.session_state.active = "active-version-one"
++    st.session_state.writes = []
++
++class Store:
++    def __enter__(self):
++        if st.session_state.get("broken"):
++            raise RuntimeError("fixture read failure")
++        return self
++    def __exit__(self, *args): pass
++    def load_absa_bundle(self):
++        return {"train":pd.DataFrame({"absa_complete":[True,False]}),"test":pd.DataFrame({"absa_complete":[True]})}
++    def list_model_runs(self, limit):
++        return st.session_state.runs
++    def active_model_run(self, include_model):
++        return next((r for r in st.session_state.runs if r["run_id"] == st.session_state.active), None)
++    def select_active_model_run(self, selected, reason):
++        st.session_state.writes = [*st.session_state.writes, ("activate",selected)]
++        st.session_state.active = selected
++        st.session_state.runs = [{**r,"runtime_enabled":r["run_id"] == selected} for r in st.session_state.runs]
++    def disable_active_model(self, reason):
++        st.session_state.writes = [*st.session_state.writes, ("disable",st.session_state.active)]
++        st.session_state.active = None
++        st.session_state.runs = [{**r,"runtime_enabled":False} for r in st.session_state.runs]
++
++def train(store, output_root):
++    st.session_state.writes = [*st.session_state.writes, ("train","new-version-three")]
++    st.session_state.runs = [*st.session_state.runs, {"run_id":"new-version-three","report":report,"runtime_enabled":False}]
++    return {"run_id":"new-version-three","test_report":report}
++
++support = {a:{"positive":1,"negative":0,"mixed":0} for a in ASPECTS}
++with patch.object(workflow,"_store",return_value=Store()), patch.object(workflow,"dataset_from_frame",return_value=SimpleNamespace(summary={"support":support})), patch.object(workflow,"train_shared_absa",side_effect=train), patch.object(workflow,"_clear_prediction_caches"):
++    workflow.render_absa_training(root=Path("not-a-real-folder"),server="fixture",database="fixture")
++'''
++
++
++class AdminActionTests(unittest.TestCase):
++    def new_app(self):
++        return AppTest.from_string(SCRIPT, default_timeout=20).run()
++
++    def test_open_and_choose_model_do_not_train_or_change_active_model(self):
++        app = self.new_app()
++        self.assertFalse(app.exception)
++        self.assertEqual(app.session_state["writes"], [])
++        self.assertEqual(app.selectbox(key="absa_selected_run").value, "active-version-one")
++        self.assertTrue(app.button(key="activate_absa").disabled)
++        app.selectbox(key="absa_selected_run").select("candidate-two").run()
++        self.assertFalse(app.exception)
++        self.assertEqual(app.session_state["writes"], [])
++        self.assertEqual(app.session_state["active"], "active-version-one")
++        self.assertFalse(app.button(key="activate_absa").disabled)
++        self.assertTrue(any(item.label == "Độ tin cậy mô hình" for item in app.expander))
++
++    def test_activation_still_requires_explicit_button_and_targets_selected_run(self):
++        app = self.new_app()
++        app.selectbox(key="absa_selected_run").select("candidate-two").run()
++        app.button(key="activate_absa").click().run()
++        self.assertFalse(app.exception)
++        self.assertEqual(app.session_state["writes"], [("activate","candidate-two")])
++        self.assertEqual(app.session_state["active"], "candidate-two")
++        self.assertTrue(app.button(key="activate_absa").disabled)
++
++    def test_disable_retains_saved_runs_and_does_not_start_training(self):
++        app = self.new_app()
++        app.button(key="disable_absa").click().run()
++        self.assertFalse(app.exception)
++        self.assertEqual(app.session_state["writes"], [("disable","active-version-one")])
++        self.assertEqual(len(app.session_state["runs"]), 2)
++        self.assertIsNone(app.session_state["active"])
++        self.assertFalse(any(button.key == "disable_absa" for button in app.button))
++
++    def test_training_saves_candidate_without_replacing_active_model(self):
++        app = self.new_app()
++        app.button(key="train_absa_shared").click().run()
++        self.assertFalse(app.exception)
++        self.assertEqual(app.session_state["writes"], [("train","new-version-three")])
++        self.assertEqual(app.session_state["active"], "active-version-one")
++        self.assertEqual(app.selectbox(key="absa_selected_run").value, "active-version-one")
++        self.assertEqual(app.session_state["absa_train_result"]["run_id"], "new-version-three")
++
++    def test_failed_read_shows_error_without_write_controls_or_mutation(self):
++        app = self.new_app()
++        app.session_state["broken"] = True
++        app.run()
++        self.assertFalse(app.exception)
++        self.assertTrue(app.error)
++        self.assertEqual(app.session_state["writes"], [])
++        self.assertFalse(any(button.key in ("activate_absa","train_absa_shared","disable_absa") for button in app.button))
++
++
++if __name__ == "__main__":
++    unittest.main()

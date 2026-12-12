@@ -40,6 +40,7 @@ class ShopeeCrawler(BaseCrawler):
     ) -> List[Dict[str, Any]]:
         """
         Cào review cho 1 sản phẩm của 1 Shop trên Shopee.
+        Nếu max_reviews <= 0: cào toàn bộ review hiện có trên sàn.
         """
         self.reset()
         self.last_error = None
@@ -55,8 +56,9 @@ class ShopeeCrawler(BaseCrawler):
         offset = 0
         limit = 20
         collected_for_item = 0
+        seen_review_ids = set()
 
-        while collected_for_item < max_reviews:
+        while max_reviews <= 0 or collected_for_item < max_reviews:
             params = {
                 "itemid": product_id,
                 "shopid": shop_id,
@@ -75,16 +77,39 @@ class ShopeeCrawler(BaseCrawler):
                     break
 
                 json_resp = resp.json()
-                data = json_resp.get("data", {})
-                ratings = data.get("ratings", [])
+                if not isinstance(json_resp, dict):
+                    self.last_error = "Shopee trả về dữ liệu không hợp lệ: phản hồi không phải object JSON."
+                    break
+                error_code = json_resp.get("error")
+                if error_code not in (None, 0, "0", "") or json_resp.get("error_msg"):
+                    self.last_error = f"Shopee trả về lỗi ứng dụng (mã {error_code}). Hãy thử lại sau."
+                    break
+                data = json_resp.get("data")
+                if not isinstance(data, dict) or not isinstance(data.get("ratings"), list):
+                    self.last_error = "Shopee trả về dữ liệu không hợp lệ: thiếu danh sách data.ratings."
+                    break
+                ratings = data["ratings"]
+                if any(not isinstance(rating, dict) for rating in ratings):
+                    self.last_error = "Shopee trả về dữ liệu không hợp lệ trong danh sách đánh giá."
+                    break
 
                 if not ratings:
                     logger.info("Không còn review nào tiếp theo.")
                     break
 
+                new_page_ids = 0
                 for r in ratings:
-                    review_id = str(r.get("cmtid", f"cm_{r.get('orderid', offset)}"))
-                    rating_star = r.get("rating_star", 5)
+                    raw_review_id = r.get("cmtid")
+                    if (raw_review_id is None or isinstance(raw_review_id, (dict, list, bool))
+                            or not str(raw_review_id).strip()):
+                        logger.warning("Bỏ qua review Shopee thiếu cmtid hợp lệ.")
+                        continue
+                    review_id = str(raw_review_id).strip()
+                    if review_id in seen_review_ids:
+                        continue
+                    seen_review_ids.add(review_id)
+                    new_page_ids += 1
+                    rating_star = r.get("rating_star")
                     comment = r.get("comment", "")
                     
                     # Trích xuất số lượt thích và tên người đánh giá Shopee
@@ -115,6 +140,11 @@ class ShopeeCrawler(BaseCrawler):
                         if max_reviews > 0 and collected_for_item >= max_reviews:
                             break
 
+                if max_reviews > 0 and collected_for_item >= max_reviews:
+                    break
+                if not new_page_ids:
+                    self.last_error = "Shopee không trả thêm mã đánh giá mới; trang bị lặp hoặc thiếu cmtid hợp lệ. Chưa hoàn tất thu thập."
+                    break
                 offset += limit
                 time.sleep(random.uniform(1.0, 2.0))
 
@@ -123,5 +153,8 @@ class ShopeeCrawler(BaseCrawler):
                 logger.error(f"Lỗi khi cào Shopee offset {offset}: {e}")
                 break
 
-        logger.info(f"Hoàn thành cào {collected_for_item} review từ Shopee cho sản phẩm {product_id}.")
+        if self.last_error:
+            logger.warning(f"Chưa hoàn tất cào Shopee cho sản phẩm {product_id}; đã nhận {collected_for_item} review. {self.last_error}")
+        else:
+            logger.info(f"Hoàn thành cào {collected_for_item} review từ Shopee cho sản phẩm {product_id}.")
         return self.reviews

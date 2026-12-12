@@ -1,0 +1,306 @@
+diff --git a/ui/collection.py b/ui/collection.py
+--- a/ui/collection.py
++++ b/ui/collection.py
+@@ -3,6 +3,7 @@
+ from __future__ import annotations
+ 
+ from dataclasses import asdict
++from html import escape
+ import logging
+ from pathlib import Path
+ import queue
+@@ -13,6 +14,7 @@
+ import streamlit as st
+ 
+ from src.crawler.product_links import parse_product_link
++from ui.components import render_kpi
+ from ui.presentation import display_review_table, format_number, review_csv_bytes
+ 
+ 
+@@ -115,6 +117,82 @@
+     }
+ 
+ 
++def _collection_steps_html(state: MutableMapping, confirmed: bool) -> str:
++    """Describe the current form/job without inventing collection percentages."""
++    job = state.get("collection_job")
++    signature = _draft_signature(state.get("collection_draft", {}))
++    same_job = state.get("collection_started_signature", signature) == signature
++    current = 3 if collection_running(state) else 4 if job and confirmed and same_job else 2 if confirmed else 1
++    labels = ("Dán liên kết", "Xác nhận sản phẩm", "Thu thập", "Xem kết quả")
++    items = []
++    for number, label in enumerate(labels, start=1):
++        active = ' aria-current="step"' if number == current else ""
++        style = " is-current" if number == current else " is-complete" if number < current else ""
++        items.append(
++            f'<li class="collection-step{style}"{active}>'
++            f'<span class="collection-step-number">{number}</span>'
++            f'<span class="collection-step-label">{escape(label)}</span></li>'
++        )
++    return '<ol class="collection-steps" aria-label="Các bước thêm đánh giá">' + "".join(items) + "</ol>"
++
++
++def _product_preview_html(draft: dict, link: dict) -> str:
++    """Preview only locally recognized fields; no remote product claim."""
++    platform = "Tiki" if link["platform"] == "tiki" else "Shopee"
++    name = draft["name"].strip() or "Sản phẩm số " + link["product_id"]
++    category = draft["category"].strip()
++    category_html = f'<p class="collection-preview-category">{escape(category)}</p>' if category else ""
++    return (
++        '<article class="collection-preview">'
++        f'<span class="collection-preview-eyebrow">{escape(platform)} · Mã {escape(str(link["product_id"]))}</span>'
++        f'<h3 class="collection-preview-name">{escape(name)}</h3>'
++        f'{category_html}'
++        f'<p class="collection-preview-meta">Tối đa {escape(format_number(draft["maximum"]))} đánh giá · '
++        f'{"Chuẩn bị nội dung để phân tích" if draft["preprocess"] else "Chỉ lưu đánh giá gốc"}</p>'
++        '<p class="collection-preview-note">Đã nhận diện địa chỉ sản phẩm từ liên kết; '
++        'chưa xác nhận sản phẩm tồn tại hoặc số đánh giá trên sàn. '
++        'Tên Tiki được lấy khi thu thập nếu bạn để trống.</p></article>'
++    )
++
++
++def _history_table_html(history: pd.DataFrame) -> str:
++    """Render a display copy with escaped source values and text status badges."""
++    names = {"platform": "Sàn", "product_id": "Mã sản phẩm", "product_name": "Sản phẩm",
++             "requested_reviews": "Yêu cầu tối đa", "reviews_collected": "Nhận được",
++             "reviews_upserted": "Đã lưu hoặc cập nhật", "status": "Kết quả",
++             "started_at": "Bắt đầu", "completed_at": "Kết thúc"}
++    statuses = {"running": "Đang thực hiện", "completed": "Đã lưu", "no_reviews": "Không nhận được đánh giá",
++                "failed": "Chưa hoàn tất", "partial": "Lưu một phần"}
++    columns = [column for column in names if column in history]
++    shown = history.loc[:, columns].copy()
++    for column in ("started_at", "completed_at"):
++        if column in shown:
++            shown[column] = pd.to_datetime(shown[column], errors="coerce", utc=True).dt.tz_convert("Asia/Ho_Chi_Minh").dt.strftime("%d/%m/%Y %H:%M").fillna("—")
++    header = "".join(f'<th scope="col">{escape(names[column])}</th>' for column in columns)
++    rows = []
++    for record in shown.to_dict("records"):
++        cells = []
++        for column in columns:
++            value = record[column]
++            if column == "status":
++                code = str(value) if str(value) in statuses else "unknown"
++                label = statuses.get(code, "Chưa xác định")
++                cell = f'<span class="collection-status collection-status-{code}">{escape(label)}</span>'
++            elif column in ("requested_reviews", "reviews_collected", "reviews_upserted"):
++                cell = escape(format_number(value))
++            elif column == "platform":
++                cell = escape(str(value).capitalize()) if pd.notna(value) else "—"
++            else:
++                cell = escape(str(value)) if pd.notna(value) else "—"
++            cells.append(f'<td class="collection-history-{escape(column, quote=True)}">{cell}</td>')
++        rows.append('<tr>' + "".join(cells) + '</tr>')
++    return (
++        '<div class="collection-history-table" tabindex="0" role="region" aria-label="Lịch sử thu thập">'
++        '<table><caption>Các lượt thu thập gần đây</caption><thead><tr>'
++        + header + '</tr></thead><tbody>' + "".join(rows) + '</tbody></table></div>'
++    )
++
++
+ def _render_result(result: dict, open_product: Callable) -> None:
+     status = result.get("status")
+     if result.get("source_warning"):
+@@ -138,9 +216,12 @@
+         st.success("Đã lưu đánh giá gốc. Lượt này chưa chuẩn bị nội dung để phân tích.")
+ 
+     cols = st.columns(3)
+-    cols[0].metric("Nhận được", format_number(result.get("collected", 0)))
+-    cols[1].metric("Mới thêm", format_number(result["inserted"]) if result.get("inserted") is not None else "Chưa xác định")
+-    cols[2].metric("Đã có, cập nhật lại", format_number(result["updated"]) if result.get("updated") is not None else "Chưa xác định")
++    with cols[0]:
++        render_kpi("Nhận được", format_number(result.get("collected", 0)))
++    with cols[1]:
++        render_kpi("Mới thêm", format_number(result["inserted"]) if result.get("inserted") is not None else "Chưa xác định")
++    with cols[2]:
++        render_kpi("Đã có, cập nhật lại", format_number(result["updated"]) if result.get("updated") is not None else "Chưa xác định")
+     shortfall = result.get("not_received", 0)
+     st.caption(
+         f"Yêu cầu tối đa {format_number(result.get('requested', 0))} đánh giá; "
+@@ -159,7 +240,7 @@
+     if records:
+         with st.expander("Xem đánh giá nhận được trong lượt này"):
+             preview = pd.DataFrame(records)
+-            columns = [c for c in ("created_at", "rating", "sentiment_display", "reviewer_name", "comment_text_raw", "comment_text") if c in preview]
++            columns = [c for c in ("comment_text_raw", "comment_text", "created_at", "rating", "sentiment_display", "reviewer_name") if c in preview]
+             st.dataframe(display_review_table(preview[columns]), hide_index=True, width="stretch")
+             st.caption("Hiển thị tối đa 20 đánh giá của đúng lượt vừa chạy.")
+ 
+@@ -172,31 +253,34 @@
+     draft = state.get("collection_draft", {"url": "", "name": "", "category": "",
+                                             "maximum": 100, "preprocess": True})
+     running = collection_running(state)
+-    st.markdown("##### 1. Dán liên kết sản phẩm")
+-    st.text_input("Liên kết sản phẩm Tiki hoặc Shopee", value=draft["url"],
+-                  key="collection_url", on_change=_remember_draft, disabled=running,
+-                  placeholder="https://tiki.vn/ten-san-pham-p185076264.html")
+-    st.slider("Số đánh giá tối đa cần lấy", 10, 500, value=draft["maximum"], step=10,
+-              key="collection_maximum", on_change=_remember_draft, disabled=running)
+-    st.checkbox("Chuẩn bị nội dung để phân tích sau khi thu thập", value=draft["preprocess"],
+-                key="collection_preprocess", on_change=_remember_draft, disabled=running)
+-    with st.expander("Bổ sung tên và ngành hàng nếu cần"):
+-        st.text_input("Tên sản phẩm (tùy chọn)", value=draft["name"], key="collection_name",
+-                      on_change=_remember_draft, disabled=running)
+-        st.text_input("Ngành hàng (tùy chọn)", value=draft["category"], key="collection_category",
+-                      on_change=_remember_draft, disabled=running)
+-    _remember_draft()
+-    draft = state["collection_draft"]
+-    if st.button("Kiểm tra liên kết", key="collection_check", disabled=running):
+-        try:
+-            link = parse_product_link(draft["url"])
+-            state["collection_confirmation"] = {"signature": _draft_signature(draft), "link": asdict(link)}
+-            state.pop("collection_link_error", None)
+-        except ValueError as exc:
+-            state.pop("collection_confirmation", None)
+-            state["collection_link_error"] = str(exc)
+-    if state.get("collection_link_error"):
+-        st.error(state["collection_link_error"])
++    with st.container(key="collection_steps"):
++        steps_target = st.empty()
++    with st.container(key="collection_form"):
++        st.markdown("### Dán liên kết sản phẩm")
++        st.text_input("Liên kết sản phẩm Tiki hoặc Shopee", value=draft["url"],
++                      key="collection_url", on_change=_remember_draft, disabled=running,
++                      placeholder="https://tiki.vn/ten-san-pham-p185076264.html")
++        st.slider("Số đánh giá tối đa cần lấy", 10, 500, value=draft["maximum"], step=10,
++                  key="collection_maximum", on_change=_remember_draft, disabled=running)
++        st.checkbox("Chuẩn bị nội dung để phân tích sau khi thu thập", value=draft["preprocess"],
++                    key="collection_preprocess", on_change=_remember_draft, disabled=running)
++        with st.expander("Bổ sung tên và ngành hàng nếu cần"):
++            st.text_input("Tên sản phẩm (tùy chọn)", value=draft["name"], key="collection_name",
++                          on_change=_remember_draft, disabled=running)
++            st.text_input("Ngành hàng (tùy chọn)", value=draft["category"], key="collection_category",
++                          on_change=_remember_draft, disabled=running)
++        _remember_draft()
++        draft = state["collection_draft"]
++        if st.button("Kiểm tra liên kết", type="primary", key="collection_check", disabled=running):
++            try:
++                link = parse_product_link(draft["url"])
++                state["collection_confirmation"] = {"signature": _draft_signature(draft), "link": asdict(link)}
++                state.pop("collection_link_error", None)
++            except ValueError as exc:
++                state.pop("collection_confirmation", None)
++                state["collection_link_error"] = str(exc)
++        if state.get("collection_link_error"):
++            st.error(state["collection_link_error"])
+ 
+     confirmation = state.get("collection_confirmation")
+     confirmed = bool(confirmation and confirmation["signature"] == _draft_signature(draft))
+@@ -204,23 +288,25 @@
+         st.info("Thông tin đã thay đổi. Hãy kiểm tra lại liên kết trước khi xác nhận thu thập.")
+     if confirmed:
+         link = confirmation["link"]
+-        st.markdown("##### 2. Xác nhận sản phẩm")
+-        st.write(f"**Sàn:** {'Tiki' if link['platform'] == 'tiki' else 'Shopee'}")
+-        st.write(f"**Sản phẩm:** {draft['name'].strip() or 'Sản phẩm số ' + link['product_id']}")
+-        st.link_button("Mở liên kết để đối chiếu", link["canonical_url"])
+-        st.caption("Đã nhận diện địa chỉ sản phẩm từ liên kết; chưa xác nhận sản phẩm tồn tại hoặc số đánh giá trên sàn. Tên Tiki được lấy khi thu thập nếu bạn để trống.")
+-        if st.button("Xác nhận và bắt đầu thu thập", type="primary", key="collection_start", disabled=running):
+-            kwargs = dict(platform=link["platform"], product_id=link["product_id"], shop_id=link["shop_id"],
+-                          product_name=draft["name"].strip(), category=draft["category"].strip(),
+-                          max_reviews=draft["maximum"], output_dir=output_dir,
+-                          run_preprocess=draft["preprocess"], sql_server=sql_server, database_name=database_name)
+-            try:
+-                if start_collection_job(state, worker, kwargs):
+-                    state.pop("collection_history", None)
+-                    st.rerun()
+-            except Exception:
+-                logger.exception("Không khởi động được lượt thu thập")
+-                st.error("Chưa khởi động được lượt thu thập. Hãy thử lại; thông tin đã nhập vẫn được giữ.")
++        with st.container(key="collection_confirmation_card"):
++            st.markdown("### Xác nhận sản phẩm")
++            st.markdown(_product_preview_html(draft, link), unsafe_allow_html=True)
++            st.link_button("Mở liên kết để đối chiếu", link["canonical_url"])
++            if st.button("Xác nhận và bắt đầu thu thập", type="primary", key="collection_start", disabled=running):
++                kwargs = dict(platform=link["platform"], product_id=link["product_id"], shop_id=link["shop_id"],
++                              product_name=draft["name"].strip(), category=draft["category"].strip(),
++                              max_reviews=draft["maximum"], output_dir=output_dir,
++                              run_preprocess=draft["preprocess"], sql_server=sql_server, database_name=database_name)
++                try:
++                    if start_collection_job(state, worker, kwargs):
++                        state["collection_started_signature"] = _draft_signature(draft)
++                        state.pop("collection_history", None)
++                        st.rerun()
++                except Exception:
++                    logger.exception("Không khởi động được lượt thu thập")
++                    st.error("Chưa khởi động được lượt thu thập. Hãy thử lại; thông tin đã nhập vẫn được giữ.")
++
++    steps_target.markdown(_collection_steps_html(state, confirmed), unsafe_allow_html=True)
+ 
+     job = state.get("collection_job")
+     if job:
+@@ -231,23 +317,28 @@
+                 clear_data_cache()
+                 job["cache_cleared"] = True
+                 st.rerun(scope="app")
+-            st.markdown("##### 3. Kết quả lượt gần nhất")
+             if not job.get("done"):
+-                st.info(job["stage"])
+-                st.caption("Bạn có thể chuyển trang và quay lại. Lượt chạy tiếp tục trên máy chủ; không cần nhấn thu thập thêm lần nữa.")
++                with st.container(key="collection_progress"):
++                    st.markdown("### Đang thu thập đánh giá")
++                    stage = escape(str(job["stage"]), quote=True)
++                    st.markdown(
++                        f'<p class="collection-progress-label">{stage}</p>'
++                        f'<progress class="collection-progress-bar" aria-label="Tiến trình thu thập" '
++                        f'aria-valuetext="{stage}"></progress>',
++                        unsafe_allow_html=True,
++                    )
++                    st.caption("Bạn có thể chuyển trang và quay lại. Lượt chạy tiếp tục trên máy chủ; không cần nhấn thu thập thêm lần nữa.")
+             else:
+-                _render_result(job["result"], open_product)
+-                if st.button("Kiểm tra để thu thập lại", key="collection_retry"):
+-                    state.pop("collection_confirmation", None)
+-                    st.rerun(scope="app")
+-            if job["logs"] or (job.get("result") or {}).get("error"):
+-                with st.expander("Chi tiết thực thi (dành cho quản trị)"):
+-                    details = "\n".join(job["logs"])
+-                    error = (job.get("result") or {}).get("error")
+-                    st.code(details + ("\n" + str(error) if error else ""), language="text")
++                with st.container(key="collection_result"):
++                    st.markdown("### Kết quả lượt gần nhất")
++                    _render_result(job["result"], open_product)
++                    if st.button("Kiểm tra để thu thập lại", key="collection_retry"):
++                        state.pop("collection_confirmation", None)
++                        st.rerun(scope="app")
+         show_job()
+ 
+-    with st.expander("Lịch sử thu thập dùng chung"):
++    with st.container(key="collection_history"):
++        st.markdown("### Lịch sử thu thập")
+         st.caption("Lịch sử lưu trong cơ sở dữ liệu chung. Làm mới để xem lượt chạy từ phiên khác.")
+         if st.button("Tải lại lịch sử gần đây", key="collection_history_refresh"):
+             try:
+@@ -263,20 +354,19 @@
+             if history.empty:
+                 st.info("Chưa có lượt thu thập được lưu.")
+             else:
+-                shown = history.copy()
+-                statuses = {"running": "Đang thực hiện", "completed": "Đã lưu", "no_reviews": "Không nhận được đánh giá", "failed": "Chưa hoàn tất"}
+-                if "status" in shown:
+-                    shown["status"] = shown["status"].map(statuses).fillna("Chưa xác định")
+-                names = {"platform": "Sàn", "product_id": "Mã sản phẩm", "product_name": "Sản phẩm",
+-                         "requested_reviews": "Yêu cầu tối đa", "reviews_collected": "Nhận được",
+-                         "reviews_upserted": "Đã lưu hoặc cập nhật", "status": "Kết quả",
+-                         "started_at": "Bắt đầu", "completed_at": "Kết thúc"}
+-                shown = shown[[column for column in names if column in shown]].rename(columns=names)
+-                for column in ("Bắt đầu", "Kết thúc"):
+-                    if column in shown:
+-                        shown[column] = pd.to_datetime(shown[column], errors="coerce", utc=True).dt.tz_convert("Asia/Ho_Chi_Minh").dt.strftime("%d/%m/%Y %H:%M").fillna("—")
+-                st.dataframe(shown, width="stretch", hide_index=True)
+-
++                st.markdown(_history_table_html(history), unsafe_allow_html=True)
++        else:
++            st.caption("Nhấn Tải lại lịch sử gần đây để xem các lượt đã lưu.")
++
++
++def render_collection_admin_files(output_dir: str) -> None:
++    """Keep server files and the latest execution details in the admin area."""
++    job = st.session_state.get("collection_job")
++    if job and (job.get("logs") or (job.get("result") or {}).get("error")):
++        with st.expander("Chi tiết thực thi lượt gần nhất"):
++            details = "\n".join(job.get("logs", []))
++            error = (job.get("result") or {}).get("error")
++            st.code(details + ("\n" + str(error) if error else ""), language="text")
+     with st.expander("Tệp gốc trên máy chủ (dành cho quản trị)"):
+         if st.checkbox("Hiện các tệp đã lưu", key="collection_show_files"):
+             files = sorted(Path(output_dir).glob("*.csv"))

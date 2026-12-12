@@ -1,0 +1,38 @@
+{
+  "app.py": {
+    "added": 55,
+    "removed": 40
+  },
+  "ui/components.py": {
+    "added": 47,
+    "removed": 0
+  },
+  "ui/collection.py": {
+    "added": 163,
+    "removed": 73
+  },
+  "ui/absa_workflow.py": {
+    "added": 81,
+    "removed": 59
+  },
+  "ui/sentiment_workflow.py": {
+    "added": 45,
+    "removed": 23
+  },
+  "ui/style.css": {
+    "added": 155,
+    "removed": 0
+  },
+  "README.md": {
+    "added": 6,
+    "removed": 0
+  },
+  "tests/test_ui_collection_design.py": {
+    "added": 196,
+    "removed": 0
+  },
+  "tests/test_ui_admin_workflow.py": {
+    "added": 111,
+    "removed": 0
+  }
+}

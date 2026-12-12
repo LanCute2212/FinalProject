@@ -1,0 +1,197 @@
+{
+  "text": "Tổng quan đánh giá\n\nXem tình hình đánh giá và chọn phản hồi cần đọc trước.\n\ntune\n\nBộ lọc đánh giá\n\nexpand_more\n\nĐang áp dụng: Tất cả sản phẩm · Tất cả sàn · Tất cả thời gian · Đủ nội dung phân tích\n\nXem đánh giá cần chú ý\n\nĐánh giá đang xem\n📊\n9.037\nTheo bộ lọc hiện tại\nĐiểm đánh giá trung bình\n⭐\n4,39 / 5\nTrung bình số sao\nCó ý tiêu cực\n⚠️\n3.291\n36,7% đã dự đoán\nĐánh giá nên xem trước\n⚡\n3.330\nMỗi đánh giá chỉ tính một lần\n\n2.146 đánh giá có số sao khác cảm xúc dự đoán · 2.107 đồng thời có ý tiêu cực.\n\nĐã dự đoán 8.976/9.037 đánh giá hợp lệ; 61 chưa đủ vốn từ. Tỷ lệ cảm xúc tính trên phần đã dự đoán.\n\nCảm xúc từ nội dung\nDự đoán của mô hình đã huấn luyện; số sao được hiển thị riêng.\n1.509(16,8%)\n1.782(19,9%)\n5.685(63,3%)\nTiêu cực\nHỗn hợp\nTích cực\n0\n1.000\n2.000\n3.000\n4.000\n5.000\n6.000\n7.000\nSố đánh giá\n\nChọn nhóm để đọc\n\nXem 1.509 đánh giá liên quan\n\nNội dung được khách hàng nhắc tới\nLượt nhắc theo từ khóa; có thể là khen, chê hoặc nhận xét trung tính.\n2.461\n2.302\n1.883\n1.621\n1.466\n307\n211\n0\n1.000\n2.000\n3.000\nGiao hàng\nChất lượng\nThiết kế\nĐóng gói\nGiá cả\nChăm sóc kháchhàng\nĐộ bền\nSố lần được đề cập\n\nChọn nhóm để đọc\n\nXem 2.302 đánh giá liên quan\n\nkeyboard_arrow_right\n\nXu hướng theo thời gian\n\nkeyboard_arrow_right\n\nThông tin dữ liệu đang xem\n\nCảm xúc theo từng khía cạnh\n\nMô hình ABSA dự đoán 13.859 cặp khía cạnh–cảm xúc từ 9.022 đánh giá. Một đánh giá có thể góp vào nhiều khía cạnh. Hỗn hợp nghĩa là vừa khen vừa chê trên cùng khía cạnh.\n\nBaseline TF-IDF + Logistic Regression · Phiên bản 2bcf793869d7 · Pair-F1 trên test: 62,65%. Kết quả là dự đoán; các lớp Hỗn hợp ít mẫu cần đọc đối chiếu.\n\n15 đánh giá chưa có dự đoán ABSA do điều kiện nội dung hoặc vốn từ.\n\n0\n500\n1.000\n1.500\n2.000\n2.500\n3.000\n3.500\n4.000\n4.500\nChăm sóc khách hàng\nGiao hàng\nĐóng gói\nĐộ bền\nThiết kế\nGiá cả\nChất lượng\nCảm xúc của khía cạnh\nHỗn hợp\nTiêu cực\nTích cực\nSố cặp khía cạnh–cảm xúc\nkeyboard_arrow_right\n\nXem số lượng theo khía cạnh\n\nkeyboard_arrow_right\n\nĐọc đánh giá và cảm xúc của từng khía cạnh\n\nkeyboard_arrow_right\n\nSo sánh theo ngành hàng và sàn",
+  "svg_count": 71,
+  "icons": [
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<button kind=\"headerNoPadding\" data-testid=\"stMainMenuButton\" aria-label=\"Main menu\" aria-haspopup=\"menu\" aria-expanded=\"false\" class=\"st-emotion-cache-1p4cycb e1w3uk7w15\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" class=\"e1fmktau1 st-emotion-cache-nsoqg8 ex0cdmw0\"><path fill=\"none\" d=\"M0 0h24v24H0V0z\"></path><path d=\"M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z\"></path></svg></button>"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<a href=\"#tong-quan-danh-gia\" aria-label=\"Link to heading\" class=\"st-emotion-cache-b3azwp e12uj6qz1\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3\"></path><line x1=\"8\" y1=\"12\" x2=\"16\" y2=\"12\"></line></svg></a>"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<div class=\"user-select-none svg-container\" style=\"position: relative; width: 486.812px; height: 360px;\"><svg class=\"main-svg\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"486.8125\" height=\"360\" style=\"background: rgba(0, 0, 0, 0);\"><defs id=\"defs-841bf2\"><g class=\"clips\"><clipPath id=\"clip841bf2xyplot\" class=\"plotclip\"><rect width=\"404\" height=\"290\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip841bf2x\"><rect x=\"59\" y=\"0\" width=\"404\" height=\"360\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip841bf2y\"><rect x=\"0\" y=\"28\" width=\"486.8125\" height=\"290\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip841bf2xy\"><rect x=\"59\" y=\"28\" width=\"404\" height=\"290\"></rect></clipPath></g><g class=\"gradients\"></g><g class=\"patterns\"></g></defs><g c"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<div class=\"user-select-none svg-container\" style=\"position: relative; width: 486.812px; height: 360px;\"><svg class=\"main-svg\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"486.8125\" height=\"360\" style=\"background: rgba(0, 0, 0, 0);\"><defs id=\"defs-841bf2\"><g class=\"clips\"><clipPath id=\"clip841bf2xyplot\" class=\"plotclip\"><rect width=\"404\" height=\"290\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip841bf2x\"><rect x=\"59\" y=\"0\" width=\"404\" height=\"360\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip841bf2y\"><rect x=\"0\" y=\"28\" width=\"486.8125\" height=\"290\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip841bf2xy\"><rect x=\"59\" y=\"28\" width=\"404\" height=\"290\"></rect></clipPath></g><g class=\"gradients\"></g><g class=\"patterns\"></g></defs><g c"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<div class=\"user-select-none svg-container\" style=\"position: relative; width: 486.812px; height: 360px;\"><svg class=\"main-svg\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"486.8125\" height=\"360\" style=\"background: rgba(0, 0, 0, 0);\"><defs id=\"defs-841bf2\"><g class=\"clips\"><clipPath id=\"clip841bf2xyplot\" class=\"plotclip\"><rect width=\"404\" height=\"290\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip841bf2x\"><rect x=\"59\" y=\"0\" width=\"404\" height=\"360\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip841bf2y\"><rect x=\"0\" y=\"28\" width=\"486.8125\" height=\"290\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip841bf2xy\"><rect x=\"59\" y=\"28\" width=\"404\" height=\"290\"></rect></clipPath></g><g class=\"gradients\"></g><g class=\"patterns\"></g></defs><g c"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<button id=\"react-aria9373237059-:r1b:\" class=\"st-emotion-cache-1i8gnpk e1oobldh2\" data-rac=\"\" type=\"button\" tabindex=\"-1\" data-react-aria-pressable=\"true\" aria-label=\"Open\" aria-haspopup=\"listbox\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" height=\"1.25rem\" width=\"1.25rem\" aria-hidden=\"true\" focusable=\"false\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" class=\"st-emotion-cache-1eamic5 ex0cdmw0\"><path fill=\"none\" d=\"M0 0h24v24H0V0z\"></path><path d=\"M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z\"></path></svg></button>"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<div class=\"user-select-none svg-container\" style=\"position: relative; width: 486.812px; height: 376px;\"><svg class=\"main-svg\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"486.8125\" height=\"376\" style=\"background: rgba(0, 0, 0, 0);\"><defs id=\"defs-034aba\"><g class=\"clips\"><clipPath id=\"clip034abaxyplot\" class=\"plotclip\"><rect width=\"299\" height=\"306\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip034abax\"><rect x=\"123\" y=\"0\" width=\"299\" height=\"376\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip034abay\"><rect x=\"0\" y=\"28\" width=\"486.8125\" height=\"306\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip034abaxy\"><rect x=\"123\" y=\"28\" width=\"299\" height=\"306\"></rect></clipPath></g><g class=\"gradients\"></g><g class=\"patterns\"></g></defs><g"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<div class=\"user-select-none svg-container\" style=\"position: relative; width: 486.812px; height: 376px;\"><svg class=\"main-svg\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"486.8125\" height=\"376\" style=\"background: rgba(0, 0, 0, 0);\"><defs id=\"defs-034aba\"><g class=\"clips\"><clipPath id=\"clip034abaxyplot\" class=\"plotclip\"><rect width=\"299\" height=\"306\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip034abax\"><rect x=\"123\" y=\"0\" width=\"299\" height=\"376\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip034abay\"><rect x=\"0\" y=\"28\" width=\"486.8125\" height=\"306\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip034abaxy\"><rect x=\"123\" y=\"28\" width=\"299\" height=\"306\"></rect></clipPath></g><g class=\"gradients\"></g><g class=\"patterns\"></g></defs><g"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<div class=\"user-select-none svg-container\" style=\"position: relative; width: 486.812px; height: 376px;\"><svg class=\"main-svg\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"486.8125\" height=\"376\" style=\"background: rgba(0, 0, 0, 0);\"><defs id=\"defs-034aba\"><g class=\"clips\"><clipPath id=\"clip034abaxyplot\" class=\"plotclip\"><rect width=\"299\" height=\"306\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip034abax\"><rect x=\"123\" y=\"0\" width=\"299\" height=\"376\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip034abay\"><rect x=\"0\" y=\"28\" width=\"486.8125\" height=\"306\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip034abaxy\"><rect x=\"123\" y=\"28\" width=\"299\" height=\"306\"></rect></clipPath></g><g class=\"gradients\"></g><g class=\"patterns\"></g></defs><g"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<button id=\"react-aria9373237059-:rt:\" class=\"st-emotion-cache-1i8gnpk e1oobldh2\" data-rac=\"\" type=\"button\" tabindex=\"-1\" data-react-aria-pressable=\"true\" aria-label=\"Open\" aria-haspopup=\"listbox\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" height=\"1.25rem\" width=\"1.25rem\" aria-hidden=\"true\" focusable=\"false\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" class=\"st-emotion-cache-1eamic5 ex0cdmw0\"><path fill=\"none\" d=\"M0 0h24v24H0V0z\"></path><path d=\"M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z\"></path></svg></button>"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<div class=\"user-select-none svg-container\" style=\"position: relative; width: 987.625px; height: 340px;\"><svg class=\"main-svg\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"987.625\" height=\"340\" style=\"background: rgba(0, 0, 0, 0);\"><defs id=\"defs-be03c9\"><g class=\"clips\"><clipPath id=\"clipbe03c9xyplot\" class=\"plotclip\"><rect width=\"916\" height=\"205\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clipbe03c9x\"><rect x=\"48\" y=\"0\" width=\"916\" height=\"340\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clipbe03c9y\"><rect x=\"0\" y=\"28\" width=\"987.625\" height=\"205\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clipbe03c9xy\"><rect x=\"48\" y=\"28\" width=\"916\" height=\"205\"></rect></clipPath></g><g class=\"gradients\"></g><g class=\"patterns\"></g></defs><g cla"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<div class=\"user-select-none svg-container\" style=\"position: relative; width: 987.625px; height: 340px;\"><svg class=\"main-svg\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"987.625\" height=\"340\" style=\"background: rgba(0, 0, 0, 0);\"><defs id=\"defs-be03c9\"><g class=\"clips\"><clipPath id=\"clipbe03c9xyplot\" class=\"plotclip\"><rect width=\"916\" height=\"205\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clipbe03c9x\"><rect x=\"48\" y=\"0\" width=\"916\" height=\"340\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clipbe03c9y\"><rect x=\"0\" y=\"28\" width=\"987.625\" height=\"205\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clipbe03c9xy\"><rect x=\"48\" y=\"28\" width=\"916\" height=\"205\"></rect></clipPath></g><g class=\"gradients\"></g><g class=\"patterns\"></g></defs><g cla"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<div class=\"user-select-none svg-container\" style=\"position: relative; width: 987.625px; height: 340px;\"><svg class=\"main-svg\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"987.625\" height=\"340\" style=\"background: rgba(0, 0, 0, 0);\"><defs id=\"defs-be03c9\"><g class=\"clips\"><clipPath id=\"clipbe03c9xyplot\" class=\"plotclip\"><rect width=\"916\" height=\"205\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clipbe03c9x\"><rect x=\"48\" y=\"0\" width=\"916\" height=\"340\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clipbe03c9y\"><rect x=\"0\" y=\"28\" width=\"987.625\" height=\"205\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clipbe03c9xy\"><rect x=\"48\" y=\"28\" width=\"916\" height=\"205\"></rect></clipPath></g><g class=\"gradients\"></g><g class=\"patterns\"></g></defs><g cla"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<button id=\"react-aria9373237059-:r1p:\" class=\"st-emotion-cache-1i8gnpk e1oobldh2\" data-rac=\"\" type=\"button\" tabindex=\"-1\" data-react-aria-pressable=\"true\" aria-label=\"Open\" aria-haspopup=\"listbox\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" height=\"1.25rem\" width=\"1.25rem\" aria-hidden=\"true\" focusable=\"false\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" class=\"st-emotion-cache-1eamic5 ex0cdmw0\"><path fill=\"none\" d=\"M0 0h24v24H0V0z\"></path><path d=\"M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z\"></path></svg></button>"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<div class=\"user-select-none svg-container\" style=\"position: relative; width: 987.625px; height: 280px;\"><svg class=\"main-svg\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"987.625\" height=\"280\" style=\"background: rgba(0, 0, 0, 0);\"><defs id=\"defs-da08c3\"><g class=\"clips\"><clipPath id=\"clipda08c3xyplot\" class=\"plotclip\"><rect width=\"791\" height=\"210\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clipda08c3x\"><rect x=\"132\" y=\"0\" width=\"791\" height=\"280\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clipda08c3y\"><rect x=\"0\" y=\"28\" width=\"987.625\" height=\"210\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clipda08c3xy\"><rect x=\"132\" y=\"28\" width=\"791\" height=\"210\"></rect></clipPath></g><g class=\"gradients\"></g><g class=\"patterns\"></g></defs><g c"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<div class=\"user-select-none svg-container\" style=\"position: relative; width: 987.625px; height: 280px;\"><svg class=\"main-svg\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"987.625\" height=\"280\" style=\"background: rgba(0, 0, 0, 0);\"><defs id=\"defs-da08c3\"><g class=\"clips\"><clipPath id=\"clipda08c3xyplot\" class=\"plotclip\"><rect width=\"791\" height=\"210\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clipda08c3x\"><rect x=\"132\" y=\"0\" width=\"791\" height=\"280\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clipda08c3y\"><rect x=\"0\" y=\"28\" width=\"987.625\" height=\"210\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clipda08c3xy\"><rect x=\"132\" y=\"28\" width=\"791\" height=\"210\"></rect></clipPath></g><g class=\"gradients\"></g><g class=\"patterns\"></g></defs><g c"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<div class=\"user-select-none svg-container\" style=\"position: relative; width: 987.625px; height: 280px;\"><svg class=\"main-svg\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"987.625\" height=\"280\" style=\"background: rgba(0, 0, 0, 0);\"><defs id=\"defs-da08c3\"><g class=\"clips\"><clipPath id=\"clipda08c3xyplot\" class=\"plotclip\"><rect width=\"791\" height=\"210\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clipda08c3x\"><rect x=\"132\" y=\"0\" width=\"791\" height=\"280\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clipda08c3y\"><rect x=\"0\" y=\"28\" width=\"987.625\" height=\"210\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clipda08c3xy\"><rect x=\"132\" y=\"28\" width=\"791\" height=\"210\"></rect></clipPath></g><g class=\"gradients\"></g><g class=\"patterns\"></g></defs><g c"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<button id=\"react-aria9373237059-:r27:\" class=\"st-emotion-cache-1i8gnpk e1oobldh2\" data-rac=\"\" type=\"button\" tabindex=\"-1\" data-react-aria-pressable=\"true\" aria-label=\"Open\" aria-haspopup=\"listbox\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" height=\"1.25rem\" width=\"1.25rem\" aria-hidden=\"true\" focusable=\"false\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" class=\"st-emotion-cache-1eamic5 ex0cdmw0\"><path fill=\"none\" d=\"M0 0h24v24H0V0z\"></path><path d=\"M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z\"></path></svg></button>"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<a href=\"#cam-xuc-theo-tung-khia-canh\" aria-label=\"Link to heading\" class=\"st-emotion-cache-b3azwp e12uj6qz1\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3\"></path><line x1=\"8\" y1=\"12\" x2=\"16\" y2=\"12\"></line></svg></a>"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<div class=\"user-select-none svg-container\" style=\"position: relative; width: 1053.62px; height: 380px;\"><svg class=\"main-svg\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"1053.625\" height=\"380\" style=\"background: rgba(0, 0, 0, 0);\"><defs id=\"defs-002967\"><g class=\"clips\"><clipPath id=\"clip002967xyplot\" class=\"plotclip\"><rect width=\"884\" height=\"232\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip002967x\"><rect x=\"150\" y=\"0\" width=\"884\" height=\"380\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip002967y\"><rect x=\"0\" y=\"25\" width=\"1053.625\" height=\"232\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip002967xy\"><rect x=\"150\" y=\"25\" width=\"884\" height=\"232\"></rect></clipPath></g><g class=\"gradients\"></g><g class=\"patterns\"></g></defs><g"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<div class=\"user-select-none svg-container\" style=\"position: relative; width: 1053.62px; height: 380px;\"><svg class=\"main-svg\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"1053.625\" height=\"380\" style=\"background: rgba(0, 0, 0, 0);\"><defs id=\"defs-002967\"><g class=\"clips\"><clipPath id=\"clip002967xyplot\" class=\"plotclip\"><rect width=\"884\" height=\"232\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip002967x\"><rect x=\"150\" y=\"0\" width=\"884\" height=\"380\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip002967y\"><rect x=\"0\" y=\"25\" width=\"1053.625\" height=\"232\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip002967xy\"><rect x=\"150\" y=\"25\" width=\"884\" height=\"232\"></rect></clipPath></g><g class=\"gradients\"></g><g class=\"patterns\"></g></defs><g"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<button type=\"button\" rel=\"tooltip\" class=\"modebar-btn\" data-title=\"Download plot as a PNG\" aria-label=\"Download plot as a PNG\" data-toggle=\"false\" data-gravity=\"n\" data-btn-style-event-added=\"true\"><svg viewBox=\"0 0 1000 1000\" class=\"icon\" height=\"1em\" width=\"1em\"><path d=\"m500 450c-83 0-150-67-150-150 0-83 67-150 150-150 83 0 150 67 150 150 0 83-67 150-150 150z m400 150h-120c-16 0-34 13-39 29l-31 93c-6 15-23 28-40 28h-340c-16 0-34-13-39-28l-31-94c-6-15-23-28-40-28h-120c-55 0-100-45-100-100v-450c0-55 45-100 100-100h800c55 0 100 45 100 100v450c0 55-45 100-100 100z m-400-550c-138 0-250 112-250 250 0 138 112 250 250 250 138 0 250-112 250-250 0-138-112-250-250-250z m365 380c-19 0-35 16-35 35 0 19 16 35 35 35 19 0 35-16 35-35 0-19-16-35-35-35z\" transform=\"matrix(1 0 0 -1 0 850)\" style=\"fill: r"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<button type=\"button\" rel=\"tooltip\" class=\"modebar-btn active\" data-title=\"Zoom\" aria-label=\"Zoom\" data-attr=\"dragmode\" data-val=\"zoom\" data-toggle=\"false\" data-gravity=\"n\" data-btn-style-event-added=\"true\"><svg viewBox=\"0 0 1000 1000\" class=\"icon\" height=\"1em\" width=\"1em\"><path d=\"m1000-25l-250 251c40 63 63 138 63 218 0 224-182 406-407 406-224 0-406-182-406-406s183-406 407-406c80 0 155 22 218 62l250-250 125 125z m-812 250l0 438 437 0 0-438-437 0z m62 375l313 0 0-312-313 0 0 312z\" transform=\"matrix(1 0 0 -1 0 850)\" style=\"fill: rgba(255, 255, 255, 0.7);\"></path></svg></button>"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<button type=\"button\" rel=\"tooltip\" class=\"modebar-btn\" data-title=\"Pan\" aria-label=\"Pan\" data-attr=\"dragmode\" data-val=\"pan\" data-toggle=\"false\" data-gravity=\"n\" data-btn-style-event-added=\"true\"><svg viewBox=\"0 0 1000 1000\" class=\"icon\" height=\"1em\" width=\"1em\"><path d=\"m1000 350l-187 188 0-125-250 0 0 250 125 0-188 187-187-187 125 0 0-250-250 0 0 125-188-188 186-187 0 125 252 0 0-250-125 0 187-188 188 188-125 0 0 250 250 0 0-126 187 188z\" transform=\"matrix(1 0 0 -1 0 850)\" style=\"fill: rgba(255, 255, 255, 0.3);\"></path></svg></button>"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<button type=\"button\" rel=\"tooltip\" class=\"modebar-btn\" data-title=\"Zoom in\" aria-label=\"Zoom in\" data-attr=\"zoom\" data-val=\"in\" data-toggle=\"false\" data-gravity=\"n\" data-btn-style-event-added=\"true\"><svg viewBox=\"0 0 875 1000\" class=\"icon\" height=\"1em\" width=\"1em\"><path d=\"m1 787l0-875 875 0 0 875-875 0z m687-500l-187 0 0-187-125 0 0 187-188 0 0 125 188 0 0 187 125 0 0-187 187 0 0-125z\" transform=\"matrix(1 0 0 -1 0 850)\" style=\"fill: rgba(255, 255, 255, 0.3);\"></path></svg></button>"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<button type=\"button\" rel=\"tooltip\" class=\"modebar-btn\" data-title=\"Zoom out\" aria-label=\"Zoom out\" data-attr=\"zoom\" data-val=\"out\" data-toggle=\"false\" data-gravity=\"n\" data-btn-style-event-added=\"true\"><svg viewBox=\"0 0 875 1000\" class=\"icon\" height=\"1em\" width=\"1em\"><path d=\"m0 788l0-876 875 0 0 876-875 0z m688-500l-500 0 0 125 500 0 0-125z\" transform=\"matrix(1 0 0 -1 0 850)\" style=\"fill: rgba(255, 255, 255, 0.3);\"></path></svg></button>"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<button type=\"button\" rel=\"tooltip\" class=\"modebar-btn\" data-title=\"Autoscale\" aria-label=\"Autoscale\" data-attr=\"zoom\" data-val=\"auto\" data-toggle=\"false\" data-gravity=\"n\" data-btn-style-event-added=\"true\"><svg viewBox=\"0 0 1000 1000\" class=\"icon\" height=\"1em\" width=\"1em\"><path d=\"m250 850l-187 0-63 0 0-62 0-188 63 0 0 188 187 0 0 62z m688 0l-188 0 0-62 188 0 0-188 62 0 0 188 0 62-62 0z m-875-938l0 188-63 0 0-188 0-62 63 0 187 0 0 62-187 0z m875 188l0-188-188 0 0-62 188 0 62 0 0 62 0 188-62 0z m-125 188l-1 0-93-94-156 156 156 156 92-93 2 0 0 250-250 0 0-2 93-92-156-156-156 156 94 92 0 2-250 0 0-250 0 0 93 93 157-156-157-156-93 94 0 0 0-250 250 0 0 0-94 93 156 157 156-157-93-93 0 0 250 0 0 250z\" transform=\"matrix(1 0 0 -1 0 850)\" style=\"fill: rgba(255, 255, 255, 0.3);\"></path></svg></button"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<button type=\"button\" rel=\"tooltip\" class=\"modebar-btn\" data-title=\"Reset axes\" aria-label=\"Reset axes\" data-attr=\"zoom\" data-val=\"reset\" data-toggle=\"false\" data-gravity=\"n\" data-btn-style-event-added=\"true\"><svg viewBox=\"0 0 928.6 1000\" class=\"icon\" height=\"1em\" width=\"1em\"><path d=\"m786 296v-267q0-15-11-26t-25-10h-214v214h-143v-214h-214q-15 0-25 10t-11 26v267q0 1 0 2t0 2l321 264 321-264q1-1 1-4z m124 39l-34-41q-5-5-12-6h-2q-7 0-12 3l-386 322-386-322q-7-4-13-4-7 2-12 7l-35 41q-4 5-3 13t6 12l401 334q18 15 42 15t43-15l136-114v109q0 8 5 13t13 5h107q8 0 13-5t5-13v-227l122-102q5-5 6-12t-4-13z\" transform=\"matrix(1 0 0 -1 0 850)\" style=\"fill: rgba(255, 255, 255, 0.3);\"></path></svg></button>"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<button type=\"button\" rel=\"tooltip\" class=\"modebar-btn\" data-title=\"Fullscreen\" aria-label=\"Fullscreen\" data-toggle=\"false\" data-gravity=\"n\" data-btn-style-event-added=\"true\"><svg viewBox=\"0 0 600 470\" class=\"icon\" height=\"1em\" width=\"1em\"><path d=\"M32 32C14.3 32 0 46.3 0 64v96c0 17.7 14.3 32 32 32s32-14.3 32-32V96h64c17.7 0 32-14.3 32-32s-14.3-32-32-32H32zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v96c0 17.7 14.3 32 32 32h96c17.7 0 32-14.3 32-32s-14.3-32-32-32H64V352zM320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32h64v64c0 17.7 14.3 32 32 32s32-14.3 32-32V64c0-17.7-14.3-32-32-32H320zM448 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v64H320c-17.7 0-32 14.3-32 32s14.3 32 32 32h96c17.7 0 32-14.3 32-32V352z\" style=\"fill: rgba(255, 255, 255, 0.3);\"></path></svg></button>"
+    },
+    {
+      "tag": "svg",
+      "test": null,
+      "label": null,
+      "ancestor": "<div class=\"user-select-none svg-container\" style=\"position: relative; width: 1053.62px; height: 380px;\"><svg class=\"main-svg\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"1053.625\" height=\"380\" style=\"background: rgba(0, 0, 0, 0);\"><defs id=\"defs-002967\"><g class=\"clips\"><clipPath id=\"clip002967xyplot\" class=\"plotclip\"><rect width=\"884\" height=\"232\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip002967x\"><rect x=\"150\" y=\"0\" width=\"884\" height=\"380\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip002967y\"><rect x=\"0\" y=\"25\" width=\"1053.625\" height=\"232\"></rect></clipPath><clipPath class=\"axesclip\" id=\"clip002967xy\"><rect x=\"150\" y=\"25\" width=\"884\" height=\"232\"></rect></clipPath></g><g class=\"gradients\"></g><g class=\"patterns\"></g></defs><g"
+    }
+  ],
+  "material": [
+    "<span color=\"rgba(15, 23, 42, 0.6)\" data-testid=\"stIconMaterial\" aria-hidden=\"true\" translate=\"no\" class=\"st-emotion-cache-1dh9z34 e1vmumty0\">keyboard_double_arrow_left</span>",
+    "<span color=\"inherit\" data-testid=\"stIconMaterial\" aria-hidden=\"true\" translate=\"no\" class=\"st-emotion-cache-1dkvzay e1vmumty0\">keyboard_arrow_right</span>",
+    "<span color=\"inherit\" data-testid=\"stIconMaterial\" aria-hidden=\"true\" translate=\"no\" class=\"st-emotion-cache-1dkvzay e1vmumty0\">tune</span>",
+    "<span color=\"inherit\" data-testid=\"stIconMaterial\" aria-hidden=\"true\" translate=\"no\" class=\"st-emotion-cache-1dkvzay e1vmumty0\">expand_more</span>",
+    "<span color=\"inherit\" data-testid=\"stIconMaterial\" aria-hidden=\"true\" translate=\"no\" class=\"st-emotion-cache-1dkvzay e1vmumty0\">keyboard_arrow_right</span>",
+    "<span color=\"inherit\" data-testid=\"stIconMaterial\" aria-hidden=\"true\" translate=\"no\" class=\"st-emotion-cache-1dkvzay e1vmumty0\">keyboard_arrow_right</span>",
+    "<span color=\"inherit\" data-testid=\"stIconMaterial\" aria-hidden=\"true\" translate=\"no\" class=\"st-emotion-cache-1dkvzay e1vmumty0\">keyboard_arrow_right</span>",
+    "<span color=\"inherit\" data-testid=\"stIconMaterial\" aria-hidden=\"true\" translate=\"no\" class=\"st-emotion-cache-1dkvzay e1vmumty0\">keyboard_arrow_right</span>",
+    "<span color=\"inherit\" data-testid=\"stIconMaterial\" aria-hidden=\"true\" translate=\"no\" class=\"st-emotion-cache-1dkvzay e1vmumty0\">keyboard_arrow_right</span>"
+  ]
+}

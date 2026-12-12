@@ -209,6 +209,59 @@ class DashboardCrawlerPersistenceTests(unittest.TestCase):
         for call in self.store.upsert_reviews.call_args_list:
             self.assertEqual([row["review_id"] for row in call.args[0]], ["r1"])
 
+    def test_editing_canonical_review_restores_historical_duplicate_without_overwriting_metadata(self):
+        text = "Chất lượng sản phẩm tốt, dùng ổn định"
+        source = [
+            {"platform": "tiki", "product_id": "p1", "review_id": review_id,
+             "shop_id": "s1", "product_name": "Product", "category": "Electronics",
+             "rating": 5, "comment_text": content, "raw_payload": '{"source":"original"}'}
+            for review_id, content in (("r1", text), ("r2", text),
+                                       ("r3", "Đóng gói cẩn thận, giao hàng đúng hẹn"))
+        ]
+        pipeline = app.PreprocessingPipeline()
+        database = {row["review_id"]: row for row in pipeline.process_dataframe(pd.DataFrame(source)).to_dict("records")}
+        database["r2"].update(sentiment_manual="positive", sentiment_source="manual",
+                              sentiment_predicted="positive", sentiment_model_sha256="historical-model",
+                              followup_note="Đã đối chiếu", last_seen_run_id="old-run")
+        historical_before = database["r2"].copy()
+        unrelated_before = database["r3"].copy()
+
+        def write_rows(records):
+            for record in records:
+                database[record["review_id"]].update(record)
+            return len(records)
+
+        def write_pending(records, crawl_run_id):
+            write_rows(records)
+            return {"received": 1, "unique": 1, "inserted": 0, "updated": 1,
+                    "duplicates_in_batch": 0, "processed": 1}
+
+        self.store.load_reviews_dataframe.side_effect = lambda: pd.DataFrame(list(database.values())).copy(deep=True)
+        self.store.upsert_reviews_with_stats.side_effect = write_pending
+        self.store.upsert_reviews.side_effect = write_rows
+        self.crawler.reviews = [{**source[0], "comment_text": "Sản phẩm bị hỏng sau một tuần sử dụng"}]
+        with patch("app.PreprocessingPipeline", return_value=pipeline):
+            result = self.run_worker(preprocess=True)
+
+        self.assertEqual(result["status"], "completed")
+        self.assertTrue(result["analysis_ready"])
+        self.assertFalse(database["r2"]["is_duplicate"])
+        self.assertTrue(database["r2"]["is_valid_for_analysis"])
+        self.assertTrue(database["r2"]["is_valid_for_text_analysis"])
+        self.assertEqual(database["r2"]["filter_status"], "VALID")
+        self.assertEqual(database["r3"], unrelated_before)
+        prepared = self.store.upsert_reviews.call_args.args[0]
+        self.assertEqual([row["review_id"] for row in prepared], ["r1", "r2"])
+        historical_patch = prepared[1]
+        for column in ("comment_text", "comment_text_raw", "raw_payload", "sentiment_manual", "sentiment_source",
+                       "sentiment_predicted", "sentiment_model_sha256", "followup_note", "last_seen_run_id"):
+            self.assertNotIn(column, historical_patch)
+            self.assertEqual(database["r2"][column], historical_before[column])
+        self.assertEqual((result["collected"], result["updated"], result["inserted"]), (1, 1, 0))
+        self.assertEqual(result["predicted_reviews"], 1)
+        self.assertEqual(len(result["preview"]), 1)
+        self.assertEqual(self.store.finish_crawl_run.call_args.kwargs["reviews_upserted"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

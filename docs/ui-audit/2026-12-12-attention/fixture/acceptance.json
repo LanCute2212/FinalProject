@@ -1,0 +1,551 @@
+{
+  "desktop": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "iconCount": 0,
+    "tabs": [
+      {
+        "text": "Tất cả · 48",
+        "top": 875.6875,
+        "height": 44.796875
+      },
+      {
+        "text": "Có ý tiêu cực · 48",
+        "top": 875.6875,
+        "height": 44.796875
+      },
+      {
+        "text": "Số sao khác nội dung · 16",
+        "top": 875.6875,
+        "height": 44.796875
+      },
+      {
+        "text": "Nhiều lượt thích · 27",
+        "top": 875.6875,
+        "height": 44.796875
+      }
+    ],
+    "actions": [
+      {
+        "text": "Nên xem trước\nTỷ lệ phản hồi có ý tiêu cực cao\n\nCó 60,0% đánh giá hợp lệ có ý Tiêu cực hoặc Hỗn hợp, đạt ngưỡng cảnh báo mặc định 15%. Đọc nguyên văn để xác định nguyên nhân.",
+        "height": 197.59375
+      },
+      {
+        "text": "Cần đối chiếu\nSố sao có dấu hiệu khác nội dung\n\nCó 16 đánh giá có số sao khác cảm xúc mô hình dự đoán. Hãy đọc nguyên văn trước khi kết luận hoặc chỉnh dữ liệu.",
+        "height": 197.59375
+      },
+      {
+        "text": "Điểm đáng chú ý\nNội dung được nhắc nhiều nhất\n\n'Chất lượng' xuất hiện trong 48 đánh giá hợp lệ (60,0%). Lượt nhắc có thể là khen, chê hoặc nhận xét trung tính.",
+        "height": 197.59375
+      },
+      {
+        "text": "Nên xem trước\nNgành hàng nên đọc đánh giá trước\n\n'Điện tử / … / Tai nghe không dây và phụ kiện âm thanh dành cho máy tính và điện thoại' có tỷ lệ có ý tiêu cực cao nhất: 60,0% trên 80 đánh giá hợp lệ. Ngưỡng cảnh báo mặc định: 8%. Đọc nội dung trước khi quyết định.",
+        "height": 219.03125
+      },
+      {
+        "text": "Nên xem trước\nPhản hồi có ý tiêu cực, nhiều lượt thích\n\nCó 27 phản hồi có ý tiêu cực nhận từ 5 lượt thích trở lên trong dữ liệu đang xem. Bạn có thể đọc các đánh giá này trước để tìm hiểu điều khách hàng phản ánh.",
+        "height": 219.03125
+      }
+    ],
+    "cardCount": 25,
+    "firstCard": "Hỗn hợp\nChưa xem\n\nÂm thanh tốt nhưng pin dùng chưa lâu như mô tả. Thiết kế đẹp, đeo thoải mái. Mình muốn được hướng dẫn cách kiểm tra pin và điều kiện bảo hành.\n\nCó ý tiêu cực\nSố sao khác nội dung\nTừ 5 lượt thích\nChất lượng: Hỗn hợp\nĐóng gói: Tiêu cực\nGiao hàng: Tiêu cực\nBộ loa để bàn có kết nối không dây\nĐiện tử / Thiết bị âm thanh / Tai nghe không dây và phụ kiện âm thanh dành cho máy tính và điện thoại\nShopee · Mai N. T. · 13/03/2026 · 5 / 5 sao · 11 lượt thích",
+    "firstCardText": "Âm thanh tốt nhưng pin dùng chưa lâu như mô tả. Thiết kế đẹp, đeo thoải mái. Mình muốn được hướng dẫn cách kiểm tra pin và điều kiện bảo hành.",
+    "drawer": false,
+    "drawerOverflow": false,
+    "fontLoaded": true
+  },
+  "listDesktop": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "iconCount": 0,
+    "tabs": [
+      {
+        "text": "Tất cả · 48",
+        "top": 83.6875,
+        "height": 44.796875
+      },
+      {
+        "text": "Có ý tiêu cực · 48",
+        "top": 83.6875,
+        "height": 44.796875
+      },
+      {
+        "text": "Số sao khác nội dung · 16",
+        "top": 83.6875,
+        "height": 44.796875
+      },
+      {
+        "text": "Nhiều lượt thích · 27",
+        "top": 83.6875,
+        "height": 44.796875
+      }
+    ],
+    "actions": [
+      {
+        "text": "Nên xem trước\nTỷ lệ phản hồi có ý tiêu cực cao\n\nCó 60,0% đánh giá hợp lệ có ý Tiêu cực hoặc Hỗn hợp, đạt ngưỡng cảnh báo mặc định 15%. Đọc nguyên văn để xác định nguyên nhân.",
+        "height": 197.59375
+      },
+      {
+        "text": "Cần đối chiếu\nSố sao có dấu hiệu khác nội dung\n\nCó 16 đánh giá có số sao khác cảm xúc mô hình dự đoán. Hãy đọc nguyên văn trước khi kết luận hoặc chỉnh dữ liệu.",
+        "height": 197.59375
+      },
+      {
+        "text": "Điểm đáng chú ý\nNội dung được nhắc nhiều nhất\n\n'Chất lượng' xuất hiện trong 48 đánh giá hợp lệ (60,0%). Lượt nhắc có thể là khen, chê hoặc nhận xét trung tính.",
+        "height": 197.59375
+      },
+      {
+        "text": "Nên xem trước\nNgành hàng nên đọc đánh giá trước\n\n'Điện tử / … / Tai nghe không dây và phụ kiện âm thanh dành cho máy tính và điện thoại' có tỷ lệ có ý tiêu cực cao nhất: 60,0% trên 80 đánh giá hợp lệ. Ngưỡng cảnh báo mặc định: 8%. Đọc nội dung trước khi quyết định.",
+        "height": 219.03125
+      },
+      {
+        "text": "Nên xem trước\nPhản hồi có ý tiêu cực, nhiều lượt thích\n\nCó 27 phản hồi có ý tiêu cực nhận từ 5 lượt thích trở lên trong dữ liệu đang xem. Bạn có thể đọc các đánh giá này trước để tìm hiểu điều khách hàng phản ánh.",
+        "height": 219.03125
+      }
+    ],
+    "cardCount": 25,
+    "firstCard": "Hỗn hợp\nChưa xem\n\nÂm thanh tốt nhưng pin dùng chưa lâu như mô tả. Thiết kế đẹp, đeo thoải mái. Mình muốn được hướng dẫn cách kiểm tra pin và điều kiện bảo hành.\n\nCó ý tiêu cực\nSố sao khác nội dung\nTừ 5 lượt thích\nChất lượng: Hỗn hợp\nĐóng gói: Tiêu cực\nGiao hàng: Tiêu cực\nBộ loa để bàn có kết nối không dây\nĐiện tử / Thiết bị âm thanh / Tai nghe không dây và phụ kiện âm thanh dành cho máy tính và điện thoại\nShopee · Mai N. T. · 13/03/2026 · 5 / 5 sao · 11 lượt thích",
+    "firstCardText": "Âm thanh tốt nhưng pin dùng chưa lâu như mô tả. Thiết kế đẹp, đeo thoải mái. Mình muốn được hướng dẫn cách kiểm tra pin và điều kiện bảo hành.",
+    "drawer": false,
+    "drawerOverflow": false,
+    "fontLoaded": true
+  },
+  "drawerDesktop": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "iconCount": 0,
+    "tabs": [
+      {
+        "text": "Tất cả · 48",
+        "top": -283.3125,
+        "height": 44.796875
+      },
+      {
+        "text": "Có ý tiêu cực · 48",
+        "top": -283.3125,
+        "height": 44.796875
+      },
+      {
+        "text": "Số sao khác nội dung · 16",
+        "top": -283.3125,
+        "height": 44.796875
+      },
+      {
+        "text": "Nhiều lượt thích · 27",
+        "top": -283.3125,
+        "height": 44.796875
+      }
+    ],
+    "actions": [
+      {
+        "text": "Nên xem trước\nTỷ lệ phản hồi có ý tiêu cực cao\n\nCó 60,0% đánh giá hợp lệ có ý Tiêu cực hoặc Hỗn hợp, đạt ngưỡng cảnh báo mặc định 15%. Đọc nguyên văn để xác định nguyên nhân.",
+        "height": 197.59375
+      },
+      {
+        "text": "Cần đối chiếu\nSố sao có dấu hiệu khác nội dung\n\nCó 16 đánh giá có số sao khác cảm xúc mô hình dự đoán. Hãy đọc nguyên văn trước khi kết luận hoặc chỉnh dữ liệu.",
+        "height": 197.59375
+      },
+      {
+        "text": "Điểm đáng chú ý\nNội dung được nhắc nhiều nhất\n\n'Chất lượng' xuất hiện trong 48 đánh giá hợp lệ (60,0%). Lượt nhắc có thể là khen, chê hoặc nhận xét trung tính.",
+        "height": 197.59375
+      },
+      {
+        "text": "Nên xem trước\nNgành hàng nên đọc đánh giá trước\n\n'Điện tử / … / Tai nghe không dây và phụ kiện âm thanh dành cho máy tính và điện thoại' có tỷ lệ có ý tiêu cực cao nhất: 60,0% trên 80 đánh giá hợp lệ. Ngưỡng cảnh báo mặc định: 8%. Đọc nội dung trước khi quyết định.",
+        "height": 219.03125
+      },
+      {
+        "text": "Nên xem trước\nPhản hồi có ý tiêu cực, nhiều lượt thích\n\nCó 27 phản hồi có ý tiêu cực nhận từ 5 lượt thích trở lên trong dữ liệu đang xem. Bạn có thể đọc các đánh giá này trước để tìm hiểu điều khách hàng phản ánh.",
+        "height": 219.03125
+      }
+    ],
+    "cardCount": 25,
+    "firstCard": "Hỗn hợp\nChưa xem\n\nÂm thanh tốt nhưng pin dùng chưa lâu như mô tả. Thiết kế đẹp, đeo thoải mái. Mình muốn được hướng dẫn cách kiểm tra pin và điều kiện bảo hành.\n\nCó ý tiêu cực\nSố sao khác nội dung\nTừ 5 lượt thích\nChất lượng: Hỗn hợp\nĐóng gói: Tiêu cực\nGiao hàng: Tiêu cực\nBộ loa để bàn có kết nối không dây\nĐiện tử / Thiết bị âm thanh / Tai nghe không dây và phụ kiện âm thanh dành cho máy tính và điện thoại\nShopee · Mai N. T. · 13/03/2026 · 5 / 5 sao · 11 lượt thích",
+    "firstCardText": "Âm thanh tốt nhưng pin dùng chưa lâu như mô tả. Thiết kế đẹp, đeo thoải mái. Mình muốn được hướng dẫn cách kiểm tra pin và điều kiện bảo hành.",
+    "drawer": true,
+    "drawerOverflow": false,
+    "fontLoaded": true
+  },
+  "evidence": {
+    "viewport": [
+      1440,
+      1100
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "iconCount": 0,
+    "tabs": [],
+    "actions": [],
+    "cardCount": 0,
+    "firstCard": null,
+    "firstCardText": null,
+    "drawer": false,
+    "drawerOverflow": false,
+    "fontLoaded": true
+  },
+  "evidenceReturn": true,
+  "width-768": {
+    "viewport": [
+      768,
+      1024
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "iconCount": 0,
+    "tabs": [
+      {
+        "text": "Tất cả · 48",
+        "top": 1351.34375,
+        "height": 44.796875
+      },
+      {
+        "text": "Có ý tiêu cực · 48",
+        "top": 1351.34375,
+        "height": 44.796875
+      },
+      {
+        "text": "Số sao khác nội dung · 16",
+        "top": 1401.734375,
+        "height": 44.796875
+      },
+      {
+        "text": "Nhiều lượt thích · 27",
+        "top": 1401.734375,
+        "height": 44.796875
+      }
+    ],
+    "actions": [
+      {
+        "text": "Nên xem trước\nTỷ lệ phản hồi có ý tiêu cực cao\n\nCó 60,0% đánh giá hợp lệ có ý Tiêu cực hoặc Hỗn hợp, đạt ngưỡng cảnh báo mặc định 15%. Đọc nguyên văn để xác định nguyên nhân.",
+        "height": 176.15625
+      },
+      {
+        "text": "Cần đối chiếu\nSố sao có dấu hiệu khác nội dung\n\nCó 16 đánh giá có số sao khác cảm xúc mô hình dự đoán. Hãy đọc nguyên văn trước khi kết luận hoặc chỉnh dữ liệu.",
+        "height": 154.71875
+      },
+      {
+        "text": "Điểm đáng chú ý\nNội dung được nhắc nhiều nhất\n\n'Chất lượng' xuất hiện trong 48 đánh giá hợp lệ (60,0%). Lượt nhắc có thể là khen, chê hoặc nhận xét trung tính.",
+        "height": 154.71875
+      },
+      {
+        "text": "Nên xem trước\nNgành hàng nên đọc đánh giá trước\n\n'Điện tử / … / Tai nghe không dây và phụ kiện âm thanh dành cho máy tính và điện thoại' có tỷ lệ có ý tiêu cực cao nhất: 60,0% trên 80 đánh giá hợp lệ. Ngưỡng cảnh báo mặc định: 8%. Đọc nội dung trước khi quyết định.",
+        "height": 176.15625
+      },
+      {
+        "text": "Nên xem trước\nPhản hồi có ý tiêu cực, nhiều lượt thích\n\nCó 27 phản hồi có ý tiêu cực nhận từ 5 lượt thích trở lên trong dữ liệu đang xem. Bạn có thể đọc các đánh giá này trước để tìm hiểu điều khách hàng phản ánh.",
+        "height": 176.15625
+      }
+    ],
+    "cardCount": 25,
+    "firstCard": "Hỗn hợp\nChưa xem\n\nÂm thanh tốt nhưng pin dùng chưa lâu như mô tả. Thiết kế đẹp, đeo thoải mái. Mình muốn được hướng dẫn cách kiểm tra pin và điều kiện bảo hành.\n\nCó ý tiêu cực\nSố sao khác nội dung\nTừ 5 lượt thích\nChất lượng: Hỗn hợp\nĐóng gói: Tiêu cực\nGiao hàng: Tiêu cực\nBộ loa để bàn có kết nối không dây\nĐiện tử / Thiết bị âm thanh / Tai nghe không dây và phụ kiện âm thanh dành cho máy tính và điện thoại\nShopee · Mai N. T. · 13/03/2026 · 5 / 5 sao · 11 lượt thích",
+    "firstCardText": "Âm thanh tốt nhưng pin dùng chưa lâu như mô tả. Thiết kế đẹp, đeo thoải mái. Mình muốn được hướng dẫn cách kiểm tra pin và điều kiện bảo hành.",
+    "drawer": false,
+    "drawerOverflow": false,
+    "fontLoaded": true
+  },
+  "list-768": {
+    "viewport": [
+      768,
+      1024
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "iconCount": 0,
+    "tabs": [
+      {
+        "text": "Tất cả · 48",
+        "top": 83.34375,
+        "height": 44.796875
+      },
+      {
+        "text": "Có ý tiêu cực · 48",
+        "top": 83.34375,
+        "height": 44.796875
+      },
+      {
+        "text": "Số sao khác nội dung · 16",
+        "top": 133.734375,
+        "height": 44.796875
+      },
+      {
+        "text": "Nhiều lượt thích · 27",
+        "top": 133.734375,
+        "height": 44.796875
+      }
+    ],
+    "actions": [
+      {
+        "text": "Nên xem trước\nTỷ lệ phản hồi có ý tiêu cực cao\n\nCó 60,0% đánh giá hợp lệ có ý Tiêu cực hoặc Hỗn hợp, đạt ngưỡng cảnh báo mặc định 15%. Đọc nguyên văn để xác định nguyên nhân.",
+        "height": 176.15625
+      },
+      {
+        "text": "Cần đối chiếu\nSố sao có dấu hiệu khác nội dung\n\nCó 16 đánh giá có số sao khác cảm xúc mô hình dự đoán. Hãy đọc nguyên văn trước khi kết luận hoặc chỉnh dữ liệu.",
+        "height": 154.71875
+      },
+      {
+        "text": "Điểm đáng chú ý\nNội dung được nhắc nhiều nhất\n\n'Chất lượng' xuất hiện trong 48 đánh giá hợp lệ (60,0%). Lượt nhắc có thể là khen, chê hoặc nhận xét trung tính.",
+        "height": 154.71875
+      },
+      {
+        "text": "Nên xem trước\nNgành hàng nên đọc đánh giá trước\n\n'Điện tử / … / Tai nghe không dây và phụ kiện âm thanh dành cho máy tính và điện thoại' có tỷ lệ có ý tiêu cực cao nhất: 60,0% trên 80 đánh giá hợp lệ. Ngưỡng cảnh báo mặc định: 8%. Đọc nội dung trước khi quyết định.",
+        "height": 176.15625
+      },
+      {
+        "text": "Nên xem trước\nPhản hồi có ý tiêu cực, nhiều lượt thích\n\nCó 27 phản hồi có ý tiêu cực nhận từ 5 lượt thích trở lên trong dữ liệu đang xem. Bạn có thể đọc các đánh giá này trước để tìm hiểu điều khách hàng phản ánh.",
+        "height": 176.15625
+      }
+    ],
+    "cardCount": 25,
+    "firstCard": "Hỗn hợp\nChưa xem\n\nÂm thanh tốt nhưng pin dùng chưa lâu như mô tả. Thiết kế đẹp, đeo thoải mái. Mình muốn được hướng dẫn cách kiểm tra pin và điều kiện bảo hành.\n\nCó ý tiêu cực\nSố sao khác nội dung\nTừ 5 lượt thích\nChất lượng: Hỗn hợp\nĐóng gói: Tiêu cực\nGiao hàng: Tiêu cực\nBộ loa để bàn có kết nối không dây\nĐiện tử / Thiết bị âm thanh / Tai nghe không dây và phụ kiện âm thanh dành cho máy tính và điện thoại\nShopee · Mai N. T. · 13/03/2026 · 5 / 5 sao · 11 lượt thích",
+    "firstCardText": "Âm thanh tốt nhưng pin dùng chưa lâu như mô tả. Thiết kế đẹp, đeo thoải mái. Mình muốn được hướng dẫn cách kiểm tra pin và điều kiện bảo hành.",
+    "drawer": false,
+    "drawerOverflow": false,
+    "fontLoaded": true
+  },
+  "drawer-768": {
+    "viewport": [
+      768,
+      1024
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "iconCount": 0,
+    "tabs": [
+      {
+        "text": "Tất cả · 48",
+        "top": -333.65625,
+        "height": 44.796875
+      },
+      {
+        "text": "Có ý tiêu cực · 48",
+        "top": -333.65625,
+        "height": 44.796875
+      },
+      {
+        "text": "Số sao khác nội dung · 16",
+        "top": -283.265625,
+        "height": 44.796875
+      },
+      {
+        "text": "Nhiều lượt thích · 27",
+        "top": -283.265625,
+        "height": 44.796875
+      }
+    ],
+    "actions": [
+      {
+        "text": "Nên xem trước\nTỷ lệ phản hồi có ý tiêu cực cao\n\nCó 60,0% đánh giá hợp lệ có ý Tiêu cực hoặc Hỗn hợp, đạt ngưỡng cảnh báo mặc định 15%. Đọc nguyên văn để xác định nguyên nhân.",
+        "height": 176.15625
+      },
+      {
+        "text": "Cần đối chiếu\nSố sao có dấu hiệu khác nội dung\n\nCó 16 đánh giá có số sao khác cảm xúc mô hình dự đoán. Hãy đọc nguyên văn trước khi kết luận hoặc chỉnh dữ liệu.",
+        "height": 154.71875
+      },
+      {
+        "text": "Điểm đáng chú ý\nNội dung được nhắc nhiều nhất\n\n'Chất lượng' xuất hiện trong 48 đánh giá hợp lệ (60,0%). Lượt nhắc có thể là khen, chê hoặc nhận xét trung tính.",
+        "height": 154.71875
+      },
+      {
+        "text": "Nên xem trước\nNgành hàng nên đọc đánh giá trước\n\n'Điện tử / … / Tai nghe không dây và phụ kiện âm thanh dành cho máy tính và điện thoại' có tỷ lệ có ý tiêu cực cao nhất: 60,0% trên 80 đánh giá hợp lệ. Ngưỡng cảnh báo mặc định: 8%. Đọc nội dung trước khi quyết định.",
+        "height": 176.15625
+      },
+      {
+        "text": "Nên xem trước\nPhản hồi có ý tiêu cực, nhiều lượt thích\n\nCó 27 phản hồi có ý tiêu cực nhận từ 5 lượt thích trở lên trong dữ liệu đang xem. Bạn có thể đọc các đánh giá này trước để tìm hiểu điều khách hàng phản ánh.",
+        "height": 176.15625
+      }
+    ],
+    "cardCount": 25,
+    "firstCard": "Hỗn hợp\nChưa xem\n\nÂm thanh tốt nhưng pin dùng chưa lâu như mô tả. Thiết kế đẹp, đeo thoải mái. Mình muốn được hướng dẫn cách kiểm tra pin và điều kiện bảo hành.\n\nCó ý tiêu cực\nSố sao khác nội dung\nTừ 5 lượt thích\nChất lượng: Hỗn hợp\nĐóng gói: Tiêu cực\nGiao hàng: Tiêu cực\nBộ loa để bàn có kết nối không dây\nĐiện tử / Thiết bị âm thanh / Tai nghe không dây và phụ kiện âm thanh dành cho máy tính và điện thoại\nShopee · Mai N. T. · 13/03/2026 · 5 / 5 sao · 11 lượt thích",
+    "firstCardText": "Âm thanh tốt nhưng pin dùng chưa lâu như mô tả. Thiết kế đẹp, đeo thoải mái. Mình muốn được hướng dẫn cách kiểm tra pin và điều kiện bảo hành.",
+    "drawer": true,
+    "drawerOverflow": false,
+    "fontLoaded": true
+  },
+  "width-375": {
+    "viewport": [
+      375,
+      900
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "iconCount": 0,
+    "tabs": [
+      {
+        "text": "Tất cả · 48",
+        "top": 1523.0625,
+        "height": 48
+      },
+      {
+        "text": "Có ý tiêu cực · 48",
+        "top": 1523.0625,
+        "height": 48
+      },
+      {
+        "text": "Số sao khác nội dung · 16",
+        "top": 1575.0625,
+        "height": 48
+      },
+      {
+        "text": "Nhiều lượt thích · 27",
+        "top": 1575.0625,
+        "height": 48
+      }
+    ],
+    "actions": [
+      {
+        "text": "Nên xem trước\nTỷ lệ phản hồi có ý tiêu cực cao\n\nCó 60,0% đánh giá hợp lệ có ý Tiêu cực hoặc Hỗn hợp, đạt ngưỡng cảnh báo mặc định 15%. Đọc nguyên văn để xác định nguyên nhân.",
+        "height": 194.375
+      },
+      {
+        "text": "Cần đối chiếu\nSố sao có dấu hiệu khác nội dung\n\nCó 16 đánh giá có số sao khác cảm xúc mô hình dự đoán. Hãy đọc nguyên văn trước khi kết luận hoặc chỉnh dữ liệu.",
+        "height": 194.375
+      },
+      {
+        "text": "Điểm đáng chú ý\nNội dung được nhắc nhiều nhất\n\n'Chất lượng' xuất hiện trong 48 đánh giá hợp lệ (60,0%). Lượt nhắc có thể là khen, chê hoặc nhận xét trung tính.",
+        "height": 172.9375
+      },
+      {
+        "text": "Nên xem trước\nNgành hàng nên đọc đánh giá trước\n\n'Điện tử / … / Tai nghe không dây và phụ kiện âm thanh dành cho máy tính và điện thoại' có tỷ lệ có ý tiêu cực cao nhất: 60,0% trên 80 đánh giá hợp lệ. Ngưỡng cảnh báo mặc định: 8%. Đọc nội dung trước khi quyết định.",
+        "height": 215.8125
+      },
+      {
+        "text": "Nên xem trước\nPhản hồi có ý tiêu cực, nhiều lượt thích\n\nCó 27 phản hồi có ý tiêu cực nhận từ 5 lượt thích trở lên trong dữ liệu đang xem. Bạn có thể đọc các đánh giá này trước để tìm hiểu điều khách hàng phản ánh.",
+        "height": 194.375
+      }
+    ],
+    "cardCount": 25,
+    "firstCard": "Hỗn hợp\nChưa xem\n\nÂm thanh tốt nhưng pin dùng chưa lâu như mô tả. Thiết kế đẹp, đeo thoải mái. Mình muốn được hướng dẫn cách kiểm tra pin và điều kiện bảo hành.\n\nCó ý tiêu cực\nSố sao khác nội dung\nTừ 5 lượt thích\nChất lượng: Hỗn hợp\nĐóng gói: Tiêu cực\nGiao hàng: Tiêu cực\nBộ loa để bàn có kết nối không dây\nĐiện tử / Thiết bị âm thanh / Tai nghe không dây và phụ kiện âm thanh dành cho máy tính và điện thoại\nShopee · Mai N. T. · 13/03/2026 · 5 / 5 sao · 11 lượt thích",
+    "firstCardText": "Âm thanh tốt nhưng pin dùng chưa lâu như mô tả. Thiết kế đẹp, đeo thoải mái. Mình muốn được hướng dẫn cách kiểm tra pin và điều kiện bảo hành.",
+    "drawer": false,
+    "drawerOverflow": false,
+    "fontLoaded": true
+  },
+  "list-375": {
+    "viewport": [
+      375,
+      900
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "iconCount": 0,
+    "tabs": [
+      {
+        "text": "Tất cả · 48",
+        "top": 82.0625,
+        "height": 48
+      },
+      {
+        "text": "Có ý tiêu cực · 48",
+        "top": 82.0625,
+        "height": 48
+      },
+      {
+        "text": "Số sao khác nội dung · 16",
+        "top": 134.0625,
+        "height": 48
+      },
+      {
+        "text": "Nhiều lượt thích · 27",
+        "top": 134.0625,
+        "height": 48
+      }
+    ],
+    "actions": [
+      {
+        "text": "Nên xem trước\nTỷ lệ phản hồi có ý tiêu cực cao\n\nCó 60,0% đánh giá hợp lệ có ý Tiêu cực hoặc Hỗn hợp, đạt ngưỡng cảnh báo mặc định 15%. Đọc nguyên văn để xác định nguyên nhân.",
+        "height": 194.375
+      },
+      {
+        "text": "Cần đối chiếu\nSố sao có dấu hiệu khác nội dung\n\nCó 16 đánh giá có số sao khác cảm xúc mô hình dự đoán. Hãy đọc nguyên văn trước khi kết luận hoặc chỉnh dữ liệu.",
+        "height": 194.375
+      },
+      {
+        "text": "Điểm đáng chú ý\nNội dung được nhắc nhiều nhất\n\n'Chất lượng' xuất hiện trong 48 đánh giá hợp lệ (60,0%). Lượt nhắc có thể là khen, chê hoặc nhận xét trung tính.",
+        "height": 172.9375
+      },
+      {
+        "text": "Nên xem trước\nNgành hàng nên đọc đánh giá trước\n\n'Điện tử / … / Tai nghe không dây và phụ kiện âm thanh dành cho máy tính và điện thoại' có tỷ lệ có ý tiêu cực cao nhất: 60,0% trên 80 đánh giá hợp lệ. Ngưỡng cảnh báo mặc định: 8%. Đọc nội dung trước khi quyết định.",
+        "height": 215.8125
+      },
+      {
+        "text": "Nên xem trước\nPhản hồi có ý tiêu cực, nhiều lượt thích\n\nCó 27 phản hồi có ý tiêu cực nhận từ 5 lượt thích trở lên trong dữ liệu đang xem. Bạn có thể đọc các đánh giá này trước để tìm hiểu điều khách hàng phản ánh.",
+        "height": 194.375
+      }
+    ],
+    "cardCount": 25,
+    "firstCard": "Hỗn hợp\nChưa xem\n\nÂm thanh tốt nhưng pin dùng chưa lâu như mô tả. Thiết kế đẹp, đeo thoải mái. Mình muốn được hướng dẫn cách kiểm tra pin và điều kiện bảo hành.\n\nCó ý tiêu cực\nSố sao khác nội dung\nTừ 5 lượt thích\nChất lượng: Hỗn hợp\nĐóng gói: Tiêu cực\nGiao hàng: Tiêu cực\nBộ loa để bàn có kết nối không dây\nĐiện tử / Thiết bị âm thanh / Tai nghe không dây và phụ kiện âm thanh dành cho máy tính và điện thoại\nShopee · Mai N. T. · 13/03/2026 · 5 / 5 sao · 11 lượt thích",
+    "firstCardText": "Âm thanh tốt nhưng pin dùng chưa lâu như mô tả. Thiết kế đẹp, đeo thoải mái. Mình muốn được hướng dẫn cách kiểm tra pin và điều kiện bảo hành.",
+    "drawer": false,
+    "drawerOverflow": false,
+    "fontLoaded": true
+  },
+  "drawer-375": {
+    "viewport": [
+      375,
+      900
+    ],
+    "overflow": false,
+    "mainOverflow": false,
+    "iconCount": 0,
+    "tabs": [
+      {
+        "text": "Tất cả · 48",
+        "top": -485.9375,
+        "height": 48
+      },
+      {
+        "text": "Có ý tiêu cực · 48",
+        "top": -485.9375,
+        "height": 48
+      },
+      {
+        "text": "Số sao khác nội dung · 16",
+        "top": -433.9375,
+        "height": 48
+      },
+      {
+        "text": "Nhiều lượt thích · 27",
+        "top": -433.9375,
+        "height": 48
+      }
+    ],
+    "actions": [
+      {
+        "text": "Nên xem trước\nTỷ lệ phản hồi có ý tiêu cực cao\n\nCó 60,0% đánh giá hợp lệ có ý Tiêu cực hoặc Hỗn hợp, đạt ngưỡng cảnh báo mặc định 15%. Đọc nguyên văn để xác định nguyên nhân.",
+        "height": 194.375
+      },
+      {
+        "text": "Cần đối chiếu\nSố sao có dấu hiệu khác nội dung\n\nCó 16 đánh giá có số sao khác cảm xúc mô hình dự đoán. Hãy đọc nguyên văn trước khi kết luận hoặc chỉnh dữ liệu.",
+        "height": 194.375
+      },
+      {
+        "text": "Điểm đáng chú ý\nNội dung được nhắc nhiều nhất\n\n'Chất lượng' xuất hiện trong 48 đánh giá hợp lệ (60,0%). Lượt nhắc có thể là khen, chê hoặc nhận xét trung tính.",
+        "height": 172.9375
+      },
+      {
+        "text": "Nên xem trước\nNgành hàng nên đọc đánh giá trước\n\n'Điện tử / … / Tai nghe không dây và phụ kiện âm thanh dành cho máy tính và điện thoại' có tỷ lệ có ý tiêu cực cao nhất: 60,0% trên 80 đánh giá hợp lệ. Ngưỡng cảnh báo mặc định: 8%. Đọc nội dung trước khi quyết định.",
+        "height": 215.8125
+      },
+      {
+        "text": "Nên xem trước\nPhản hồi có ý tiêu cực, nhiều lượt thích\n\nCó 27 phản hồi có ý tiêu cực nhận từ 5 lượt thích trở lên trong dữ liệu đang xem. Bạn có thể đọc các đánh giá này trước để tìm hiểu điều khách hàng phản ánh.",
+        "height": 194.375
+      }
+    ],
+    "cardCount": 25,
+    "firstCard": "Hỗn hợp\nChưa xem\n\nÂm thanh tốt nhưng pin dùng chưa lâu như mô tả. Thiết kế đẹp, đeo thoải mái. Mình muốn được hướng dẫn cách kiểm tra pin và điều kiện bảo hành.\n\nCó ý tiêu cực\nSố sao khác nội dung\nTừ 5 lượt thích\nChất lượng: Hỗn hợp\nĐóng gói: Tiêu cực\nGiao hàng: Tiêu cực\nBộ loa để bàn có kết nối không dây\nĐiện tử / Thiết bị âm thanh / Tai nghe không dây và phụ kiện âm thanh dành cho máy tính và điện thoại\nShopee · Mai N. T. · 13/03/2026 · 5 / 5 sao · 11 lượt thích",
+    "firstCardText": "Âm thanh tốt nhưng pin dùng chưa lâu như mô tả. Thiết kế đẹp, đeo thoải mái. Mình muốn được hướng dẫn cách kiểm tra pin và điều kiện bảo hành.",
+    "drawer": true,
+    "drawerOverflow": false,
+    "fontLoaded": true
+  }
+}

@@ -1,0 +1,130 @@
+diff --git a/app.py b/app.py
+--- a/app.py
++++ b/app.py
+@@ -1350,36 +1350,48 @@
+ 
+ def render_risk_explorer(view: pd.DataFrame, *, show_header: bool = True) -> None:
+     from ui.presentation import display_review_table, format_number, review_csv_bytes, status_label_vn
++    from ui.review_workflow import review_browser_layout, review_browser_layout_targets
+ 
+     if show_header:
+         render_page_header(
+             title="Tất cả đánh giá",
+             description="Tìm nhận xét theo nội dung, chọn cách sắp xếp và tải đúng danh sách đang xem.",
+         )
+-    col_search, col_sort = st.columns([3, 1])
+-    with col_search:
+-        search = st.text_input("Tìm trong nhận xét:", placeholder="Ví dụ: giao hàng chậm, chất lượng kém...", key="risk_review_search")
+-    with col_sort:
+-        sort_by = searchable_selectbox(
+-            "Sắp xếp theo:",
+-            ["Mới nhất", "Nhiều lượt thích nhất", "Ít sao nhất", "Nhiều sao nhất"],
+-            key="risk_review_sort",
+-        )
+-        if sort_by is None:
+-            return
+-
++    # Widget values are cleaned when leaving this page. Keep a separate UI
++    # snapshot so returning from a product restores the same reading context.
++    saved_controls = st.session_state.get("all_reviews_explorer_view", {})
++    for widget_key in ("risk_review_search", "risk_review_sort_selection", "risk_review_statuses"):
++        if widget_key not in st.session_state and widget_key in saved_controls:
++            st.session_state[widget_key] = saved_controls[widget_key]
+     status_options = sorted(view["filter_status"].dropna().astype(str).unique()) if "filter_status" in view else []
+     if "risk_review_statuses" in st.session_state:
+         st.session_state["risk_review_statuses"] = [
+             value for value in st.session_state["risk_review_statuses"] if value in status_options
+         ]
+-    statuses = st.multiselect(
+-        "Trạng thái đánh giá:",
+-        status_options,
+-        key="risk_review_statuses",
+-        format_func=status_label_vn,
+-        placeholder="Tất cả trạng thái",
+-    )
++    toolbar = review_browser_layout_targets().get("toolbar")
++    if toolbar is None:
++        toolbar = st.container(key="all_reviews_toolbar")
++    with toolbar:
++        with st.container(key="all_reviews_search_controls"):
++            col_search, col_sort = st.columns([2.5, 1], vertical_alignment="bottom")
++            search = col_search.text_input(
++                "Tìm trong nhận xét", placeholder="Nhập nội dung cần tìm…", key="risk_review_search",
++            )
++            sort_by = searchable_selectbox(
++                "Sắp xếp theo", ["Mới nhất", "Nhiều lượt thích nhất", "Ít sao nhất", "Nhiều sao nhất"],
++                key="risk_review_sort", container=col_sort,
++            )
++        with st.container(key="all_reviews_filter_controls"):
++            quality_target, followup_target, size_target = st.columns([1.4, 1.2, 0.8], vertical_alignment="bottom")
++            statuses = quality_target.multiselect(
++                "Chất lượng dữ liệu", status_options, key="risk_review_statuses",
++                format_func=status_label_vn, placeholder="Tất cả chất lượng",
++            )
++    st.session_state["all_reviews_explorer_view"] = {
++        "risk_review_search": search,
++        "risk_review_sort_selection": sort_by,
++        "risk_review_statuses": list(statuses),
++    }
+     table = view.copy(deep=True)
+     if "comment_text_raw" not in table:
+         table["comment_text_raw"] = table.get("comment_text", pd.Series("", index=table.index))
+@@ -1426,15 +1438,17 @@
+     st.caption(f"Tìm thấy **{format_number(len(table))}** đánh giá phù hợp")
+     if table.empty:
+         st.info("Không tìm thấy nhận xét phù hợp. Hãy đổi từ khóa hoặc bỏ bớt điều kiện lọc.")
+-    visible_reviews = render_review_browser(table, visible_columns, key="all_reviews")
++    with review_browser_layout(followup=followup_target, size=size_target, empty_notice_rendered=table.empty):
++        visible_reviews = render_review_browser(table, visible_columns, key="all_reviews")
+     if not visible_reviews.empty:
+-        st.download_button(
+-            "Tải danh sách đang xem",
+-            review_csv_bytes(visible_reviews[visible_columns]),
+-            "ket_qua_tra_cuu_danh_gia.csv",
+-            "text/csv",
+-            help="Tệp bảng tính (.csv) chứa đúng các đánh giá phù hợp với bộ lọc và từ khóa hiện tại.",
+-        )
++        with st.container(key="all_reviews_export"):
++            st.download_button(
++                "Tải danh sách đang xem",
++                review_csv_bytes(visible_reviews[visible_columns]),
++                "ket_qua_tra_cuu_danh_gia.csv",
++                "text/csv",
++                help="Tệp bảng tính (.csv) chứa đúng các đánh giá phù hợp với bộ lọc và từ khóa hiện tại.",
++            )
+ 
+ 
+ # ==========================================
+@@ -2888,6 +2902,7 @@
+         st.info("Chưa có đánh giá thực tế để lập báo cáo. Hãy thêm đánh giá để bắt đầu.")
+         st.button("Thêm đánh giá", type="primary", on_click=open_seller_page, args=("Thêm đánh giá",))
+         return
++    all_reviews_controls = None
+     if nav_page == "Tổng quan":
+         with st.container(key="overview_toolbar"):
+             heading, controls = st.columns([1, 1.55], vertical_alignment="center")
+@@ -2895,6 +2910,12 @@
+                 render_page_header(*titles[nav_page])
+             with controls:
+                 view, applied = render_review_filters(df)
++    elif nav_page == "Tất cả đánh giá":
++        # Populate local controls later, inside the same panel as scope chips.
++        # Keep the existing filtering, evidence and model order unchanged.
++        with st.container(key="all_reviews_toolbar"):
++            all_reviews_controls = st.container(key="all_reviews_local_controls")
++            view, applied = render_review_filters(df)
+     else:
+         view, applied = render_review_filters(df)
+     if nav_page == "Tất cả đánh giá" and st.session_state.get("review_evidence"):
+@@ -2939,7 +2960,10 @@
+         render_risk_alerts(view, aspects)
+         render_risk_attention(view, aspects, show_header=False)
+     elif nav_page == "Tất cả đánh giá":
+-        render_risk_explorer(view, show_header=False)
++        from ui.review_workflow import review_browser_layout
++
++        with review_browser_layout(toolbar=all_reviews_controls):
++            render_risk_explorer(view, show_header=False)
+ 
+ if __name__ == "__main__":
+     main()

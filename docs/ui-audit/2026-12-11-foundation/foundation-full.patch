@@ -1,0 +1,1891 @@
+diff --git a/.streamlit/config.toml b/.streamlit/config.toml
+--- a/.streamlit/config.toml
++++ b/.streamlit/config.toml
+@@ -1,9 +1,9 @@
+ [theme]
+ base = "light"
+-primaryColor = "#2563eb"
+-backgroundColor = "#f8fafc"
++primaryColor = "#2454d6"
++backgroundColor = "#edf3fb"
+ secondaryBackgroundColor = "#ffffff"
+-textColor = "#0f172a"
++textColor = "#142b4b"
+ font = "sans serif"
+ 
+ [server]
+@@ -13,3 +13,6 @@
+ 
+ [browser]
+ gatherUsageStats = false
++
++[client]
++toolbarMode = "minimal"
+diff --git a/ui/style.css b/ui/style.css
+--- a/ui/style.css
++++ b/ui/style.css
+@@ -1,577 +1,706 @@
+-/* ==========================================================================
+-   CUSTOMER VOICE AI - SAAS DESIGN SYSTEM
+-   Tham chiếu: Stripe Dashboard, Linear, Shopify Admin, Metabase
+-   ========================================================================== */
++@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;750&display=swap");
+ 
++/* Shared visual foundation. Native Streamlit controls retain their behavior. */
+ :root {
+-  /* 1. Bảng màu chủ đạo (Brand Primary) */
+-  --color-primary: #2563eb;
+-  --color-primary-hover: #1d4ed8;
+-  --color-primary-light: #eff6ff;
+-  --color-primary-border: #bfdbfe;
+-
+-  /* 2. Bảng màu trung tính (Slate Neutrals) */
+-  --color-bg-app: #f8fafc;
++  --color-primary: #2454d6;
++  --color-primary-hover: #1b43b2;
++  --color-primary-light: #eaf0ff;
++  --color-primary-border: #bdcdf6;
++  --color-bg-app: #edf3fb;
+   --color-bg-surface: #ffffff;
+-  --color-bg-subtle: #f1f5f9;
+-  --color-bg-muted: #e2e8f0;
+-  
+-  --color-text-main: #0f172a;
+-  --color-text-body: #334155;
+-  --color-text-muted: #475569;
+-  --color-text-subtle: #64748b;
++  --color-bg-subtle: #f5f8fd;
++  --color-bg-muted: #e4ecf7;
++  --color-text-main: #142b4b;
++  --color-text-body: #334766;
++  --color-text-muted: #526580;
++  --color-text-subtle: #5f7089;
+   --color-text-inverse: #ffffff;
+-
+-  --color-border-subtle: #f1f5f9;
+-  --color-border-default: #e2e8f0;
+-  --color-border-strong: #cbd5e1;
+-
+-  /* 3. Màu ngữ nghĩa cho Cảm xúc (Semantic Sentiment Colors) */
+-  --sentiment-pos-bg: #ecfdf5;
+-  --sentiment-pos-text: #065f46;
+-  --sentiment-pos-border: #a7f3d0;
+-  --sentiment-pos-solid: #10b981;
+-
+-  --sentiment-neu-bg: #f1f5f9;
+-  --sentiment-neu-text: #334155;
+-  --sentiment-neu-border: #cbd5e1;
+-  --sentiment-neu-solid: #64748b;
+-
+-  --sentiment-mix-bg: #fffbeb;
+-  --sentiment-mix-text: #92400e;
+-  --sentiment-mix-border: #fde68a;
+-  --sentiment-mix-solid: #f59e0b;
+-
+-  --sentiment-neg-bg: #fef2f2;
+-  --sentiment-neg-text: #991b1b;
+-  --sentiment-neg-border: #fecaca;
+-  --sentiment-neg-solid: #ef4444;
+-
+-  /* 4. Mức độ Cảnh báo (Alert Severity) */
+-  --alert-high-bg: #fef2f2;
+-  --alert-high-text: #991b1b;
+-  --alert-high-border: #f87171;
+-  --alert-high-accent: #dc2626;
+-
+-  --alert-med-bg: #fffbeb;
+-  --alert-med-text: #92400e;
+-  --alert-med-border: #fcd34d;
+-  --alert-med-accent: #d97706;
+-
+-  --alert-low-bg: #eff6ff;
+-  --alert-low-text: #1e40af;
+-  --alert-low-border: #93c5fd;
+-  --alert-low-accent: #2563eb;
+-
+-  /* 5. Khoảng cách (Spacing) */
++  --color-border-subtle: #e8eef7;
++  --color-border-default: #d7e1ef;
++  --color-border-strong: #a9bedb;
++  --sidebar-bg: #10233f;
++  --sidebar-text: #e6eefb;
++  --sidebar-muted: #b2c3df;
++  --sentiment-pos-bg: #eaf7f0;
++  --sentiment-pos-text: #145c40;
++  --sentiment-pos-border: #acd9c0;
++  --sentiment-pos-solid: #087f5b;
++  --sentiment-neu-bg: #f0f3f7;
++  --sentiment-neu-text: #46546a;
++  --sentiment-neu-border: #c9d2df;
++  --sentiment-neu-solid: #59677d;
++  --sentiment-mix-bg: #fff6df;
++  --sentiment-mix-text: #7d4d06;
++  --sentiment-mix-border: #e6c67f;
++  --sentiment-mix-solid: #a56507;
++  --sentiment-neg-bg: #fff0f1;
++  --sentiment-neg-text: #9b2434;
++  --sentiment-neg-border: #ecb2ba;
++  --sentiment-neg-solid: #c43d4c;
++  --alert-high-bg: var(--sentiment-neg-bg);
++  --alert-high-text: var(--sentiment-neg-text);
++  --alert-high-border: var(--sentiment-neg-border);
++  --alert-high-accent: var(--sentiment-neg-solid);
++  --alert-med-bg: var(--sentiment-mix-bg);
++  --alert-med-text: var(--sentiment-mix-text);
++  --alert-med-border: var(--sentiment-mix-border);
++  --alert-med-accent: var(--sentiment-mix-solid);
++  --alert-low-bg: var(--color-primary-light);
++  --alert-low-text: #2346a0;
++  --alert-low-border: var(--color-primary-border);
++  --alert-low-accent: var(--color-primary);
+   --space-xs: 0.25rem;
+   --space-sm: 0.5rem;
+   --space-md: 0.75rem;
+   --space-lg: 1rem;
+   --space-xl: 1.5rem;
+   --space-2xl: 2rem;
++  --radius-xs: 5px;
++  --radius-sm: 8px;
++  --radius-md: 12px;
++  --radius-lg: 16px;
++  --radius-full: 9999px;
++  --shadow-subtle: 0 2px 5px rgb(20 43 75 / 4%);
++  --shadow-card: 0 4px 18px rgb(20 43 75 / 5%), 0 1px 2px rgb(20 43 75 / 3%);
++  --shadow-card-hover: 0 8px 24px rgb(20 43 75 / 9%);
++}
+ 
+-  /* 6. Bo góc (Border Radius) */
+-  --radius-xs: 4px;
+-  --radius-sm: 6px;
+-  --radius-md: 8px;
+-  --radius-lg: 12px;
+-  --radius-full: 9999px;
+-
+-  /* 7. Bóng đổ (Elevation / Shadows) */
+-  --shadow-subtle: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+-  --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.06);
+-  --shadow-card-hover: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.06);
+-}
+-
+-/* Base App Layout */
+-html, body, [data-testid="stApp"] {
+-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+-  color: var(--color-text-body);
++/* App canvas and three heading levels: page, section, card. */
++html, body, [data-testid="stApp"], [data-testid="stPopoverBody"] {
++  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+   font-size: 16px;
+   line-height: 1.5;
+-}
+-
++  color: var(--color-text-body);
++}
++[data-testid="stApp"] {
++  background: var(--color-bg-app);
++}
++[data-testid="stMain"] {
++  background: linear-gradient(135deg, #e7effc 0%, #edf3fb 38%, #f4f7fc 100%);
++}
+ [data-testid="stMainBlockContainer"] {
+-  padding-top: 4.5rem;
+-  padding-bottom: 3rem;
+-  padding-inline: clamp(1rem, 3vw, 3rem);
+   max-width: 1440px;
+-}
+-
++  padding: 3.25rem clamp(1.1rem, 3vw, 2.75rem) 3rem;
++}
++[data-testid="stHeader"] {
++  background: rgb(237 243 251 / 95%);
++  border-bottom: 1px solid rgb(189 205 230 / 40%);
++}
++:is([data-testid="stMain"], [data-testid="stPopoverBody"]) :is(button, input, textarea, select) {
++  font-family: inherit;
++}
++[data-testid="stMarkdownContainer"] :is(h1, h2) {
++  color: var(--color-text-main);
++  font-size: 1.85rem;
++  font-weight: 750;
++  letter-spacing: -0.045em;
++  line-height: 1.25;
++  padding: 0.2rem 0 0.65rem;
++}
++[data-testid="stMarkdownContainer"] :is(h3, h4) {
++  color: var(--color-text-main);
++  font-size: 1.2rem;
++  font-weight: 700;
++  letter-spacing: -0.025em;
++  line-height: 1.4;
++  padding: 0.6rem 0 0.4rem;
++}
++[data-testid="stMarkdownContainer"] :is(h5, h6) {
++  color: var(--color-text-main);
++  font-size: 1rem;
++  font-weight: 650;
++  line-height: 1.5;
++  padding: 0.35rem 0;
++}
+ [data-testid="stMarkdownContainer"] p,
+ [data-testid="stWidgetLabel"] p,
+ [data-testid="stRadioOption"] p,
+ [data-testid="stCheckbox"] p {
+-  font-size: 1rem;
+-  line-height: 1.5;
++  font-size: 0.9375rem;
++  line-height: 1.6;
++}
++[data-testid="stCaptionContainer"],
++[data-testid="stCaptionContainer"] p {
++  color: var(--color-text-muted);
++  font-size: 0.8125rem;
++  line-height: 1.6;
++  opacity: 1;
++}
++:is([data-testid="stMainBlockContainer"], [data-testid="stColumn"], [data-testid="stVerticalBlock"], [data-testid="stElementContainer"]) {
++  min-width: 0;
++}
++:is([data-testid="stMain"], [data-testid="stSidebar"], [data-testid="stPopoverBody"]) :is(button, a, input, textarea, select, summary):focus-visible,
++[data-testid="stRadioOption"]:focus-within,
++[data-testid="stCheckbox"]:focus-within {
++  outline: 3px solid #668ff0;
++  outline-offset: 3px;
++}
++a {
++  color: var(--color-primary);
++  text-underline-offset: 3px;
++}
++hr {
++  border-color: var(--color-border-default);
+ }
+ 
+-[data-testid="stApp"] [data-testid="stCaptionContainer"],
+-[data-testid="stPopoverBody"] [data-testid="stCaptionContainer"] {
+-  color: var(--color-text-muted);
+-  opacity: 1;
+-}
+-
+-[data-testid="stApp"] [data-testid="stCaptionContainer"] p,
+-[data-testid="stPopoverBody"] [data-testid="stCaptionContainer"] p {
+-  color: var(--color-text-muted);
+-  font-size: 0.875rem;
+-  line-height: 1.5;
+-}
+-
+-[data-testid="stMainBlockContainer"],
+-[data-testid="stColumn"],
+-[data-testid="stVerticalBlock"],
+-[data-testid="stElementContainer"] {
+-  min-width: 0;
+-}
+-
+-[data-testid="stMain"] :is(button, a, input, textarea, select, summary):focus-visible,
+-[data-testid="stSidebar"] :is(button, a, input, textarea, select, summary):focus-visible,
+-[data-testid="stPopoverBody"] :is(button, a, input, textarea, select, summary):focus-visible {
+-  outline: 3px solid var(--color-primary);
+-  outline-offset: 3px;
+-}
+-
+-/* Page Header */
++/* A tinted header creates a clear start to each workspace. */
+ .page-header {
+   display: flex;
+   justify-content: space-between;
+-  align-items: flex-start;
+-  gap: var(--space-lg);
+-  padding-bottom: var(--space-lg);
+-  margin-bottom: var(--space-lg);
+-  border-bottom: 1px solid var(--color-border-default);
+-}
+-
+-.page-header-title {
+-  font-size: 1.75rem;
+-  font-weight: 700;
+-  color: var(--color-text-main);
+-  letter-spacing: -0.02em;
+-  line-height: 1.3;
++  align-items: center;
++  gap: 1rem;
++  padding: 1.35rem 1.6rem;
++  margin-bottom: 0.15rem;
++  background: linear-gradient(105deg, #ffffff 0%, #e6eeff 100%);
++  border: 1px solid #cedbf4;
++  border-left: 4px solid var(--color-primary);
++  border-radius: var(--radius-lg);
++  box-shadow: var(--shadow-subtle);
++}
++.page-header-title,
++[data-testid="stMarkdownContainer"] :is(h1, h2).page-header-title {
++  font-size: 1.85rem;
++  font-weight: 750;
++  color: var(--color-text-main);
++  letter-spacing: -0.045em;
++  line-height: 1.25;
++  padding: 0;
++  margin: 0 0 0.4rem;
+   overflow-wrap: anywhere;
+-  margin: 0 0 var(--space-xs) 0;
+-}
+-
+-/* Native Markdown headings otherwise add their own H2 size and block padding. */
+-[data-testid="stMarkdownContainer"] h2.page-header-title {
+-  font-size: 1.75rem;
+-  line-height: 1.3;
+-  font-weight: 700;
+-  color: var(--color-text-main);
+-  margin: 0 0 var(--space-xs) 0;
+-  padding: 0;
+-}
+-
+-.page-header-desc {
+-  font-size: 0.875rem;
+-  color: var(--color-text-muted);
+-  margin: 0;
+-  line-height: 1.5;
+-}
+-
++}
++.page-header-desc,
+ [data-testid="stMarkdownContainer"] p.page-header-desc {
+   font-size: 0.875rem;
++  color: #445c7d;
++  margin: 0;
++  padding: 0;
++  line-height: 1.6;
++}
++.page-header-actions {
++  display: flex;
++  align-items: center;
++  flex-wrap: wrap;
++  gap: var(--space-sm);
++}
++/* Reused headers inside secondary content use the section level. */
++:is([data-testid="stExpander"], [data-testid="stTabContent"]) .page-header {
++  padding: 0 0 0.75rem;
++  margin: 0;
++  background: transparent;
++  border: 0;
++  border-bottom: 1px solid var(--color-border-default);
++  border-radius: 0;
++  box-shadow: none;
++}
++:is([data-testid="stExpander"], [data-testid="stTabContent"]) .page-header-title {
++  font-size: 1.2rem;
++  letter-spacing: -0.025em;
++}
++[data-testid="stMarkdownContainer"]:has(> :is(.page-header, .kpi-card, .chart-header, .info-strip, .empty-state, .alert-card, .insight-card)) {
++  margin-bottom: 0;
++}
++
++/* Shared cards. Notes describe metrics; only real deltas receive semantic color. */
++.kpi-card {
++  height: 100%;
++  min-height: 10.5rem;
++  padding: 1.2rem 1.35rem;
++  display: flex;
++  flex-direction: column;
++  justify-content: space-between;
++  gap: 0.4rem;
++  background: var(--color-bg-surface);
++  border: 1px solid var(--color-border-default);
++  border-top: 3px solid #89a9ed;
++  border-radius: var(--radius-lg);
++  box-shadow: var(--shadow-card);
++  transition: border-color 150ms ease, box-shadow 150ms ease;
++}
++.kpi-card:hover {
++  border-color: #a7bce9;
++  box-shadow: var(--shadow-card-hover);
++}
++.kpi-header {
++  display: flex;
++  align-items: flex-start;
++  min-height: 2.6rem;
++}
++.kpi-label {
++  font-size: 0.8125rem;
++  font-weight: 600;
+   line-height: 1.5;
+   color: var(--color-text-muted);
+-  margin: 0;
+-  padding: 0;
+-}
+-
+-/* Streamlit compensates paragraph margins by -1rem. Custom HTML blocks have
+-   no paragraph margin, so retaining that compensation shortens their rows. */
+-[data-testid="stMarkdownContainer"]:has(> :is(.page-header, .kpi-card, .chart-header, .info-strip, .empty-state, .alert-card, .insight-card)) {
+-  margin-bottom: 0;
+-}
+-
+-.page-header-actions {
++  overflow-wrap: anywhere;
++}
++.kpi-value {
++  font-size: clamp(1.65rem, 2.25vw, 2.3rem);
++  font-weight: 750;
++  letter-spacing: -0.055em;
++  line-height: 1.2;
++  color: var(--color-text-main);
++  font-variant-numeric: tabular-nums;
++  overflow-wrap: anywhere;
++}
++.kpi-footer {
++  min-height: 2.4rem;
+   display: flex;
+-  gap: var(--space-sm);
+-  align-items: center;
+-  flex-wrap: wrap;
+-}
+-
+-/* KPI Card */
+-.kpi-card {
++  align-items: flex-start;
++  font-size: 0.8125rem;
++  line-height: 1.5;
++  color: var(--color-text-muted);
++}
++.kpi-note, .kpi-delta-neutral {
++  color: var(--color-text-muted);
++}
++.kpi-delta-good, .kpi-delta-bad {
++  padding: 2px 7px;
++  border-radius: var(--radius-xs);
++  font-weight: 600;
++}
++.kpi-delta-good {
++  color: var(--sentiment-pos-text);
++  background: var(--sentiment-pos-bg);
++}
++.kpi-delta-bad {
++  color: var(--sentiment-neg-text);
++  background: var(--sentiment-neg-bg);
++}
++.insight-card {
++  height: 100%;
++  min-height: 10rem;
++  padding: 1.15rem 1.3rem;
+   background: var(--color-bg-surface);
+   border: 1px solid var(--color-border-default);
+   border-radius: var(--radius-lg);
+-  padding: var(--space-lg) var(--space-xl);
+-  box-shadow: var(--shadow-card);
+-  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+-  height: 100%;
+-  min-height: 10.25rem;
+-  display: flex;
+-  flex-direction: column;
+-  justify-content: space-between;
+-  gap: var(--space-xs);
+-}
+-
+-.kpi-card:hover {
+-  box-shadow: var(--shadow-card-hover);
+-  border-color: var(--color-border-strong);
+-}
+-
+-.kpi-header {
+-  display: flex;
+-  justify-content: space-between;
+-  align-items: flex-start;
+-  gap: var(--space-sm);
+-  min-height: 2.625rem;
+-  margin-bottom: var(--space-xs);
+-}
+-
+-.kpi-label {
+-  font-size: 0.875rem;
++  box-shadow: var(--shadow-subtle);
++  overflow: hidden;
++}
++.insight-card-primary { border-top: 3px solid var(--color-primary); }
++.insight-card-warning { border-top: 3px solid var(--sentiment-mix-solid); }
++.insight-card-danger { border-top: 3px solid var(--sentiment-neg-solid); }
++.insight-card-success { border-top: 3px solid var(--sentiment-pos-solid); }
++.insight-label {
++  margin-bottom: 0.4rem;
++  font-size: 0.8125rem;
+   font-weight: 600;
+   color: var(--color-text-muted);
+-  text-transform: none;
+-  letter-spacing: 0;
+-  line-height: 1.4;
+-  overflow-wrap: anywhere;
+-}
+-
+-.kpi-icon {
+-  color: var(--color-primary);
+-  font-size: 1rem;
+-  flex-shrink: 0;
+-}
+-
+-.kpi-value {
+-  font-size: clamp(1.5rem, 2.1vw, 2rem);
++}
++.insight-value {
++  margin-bottom: 0.4rem;
++  font-size: 1.4rem;
+   font-weight: 700;
+-  color: var(--color-text-main);
+-  line-height: 1.15;
+   letter-spacing: -0.03em;
+-  margin: var(--space-xs) 0;
+-  font-variant-numeric: tabular-nums;
+-  overflow-wrap: anywhere;
+-}
+-
+-.kpi-footer {
+-  display: flex;
+-  align-items: flex-start;
+-  gap: var(--space-xs);
++  color: var(--color-text-main);
++}
++.insight-desc {
++  margin: 0;
+   font-size: 0.875rem;
+-  color: var(--color-text-muted);
+-  line-height: 1.4;
+-  min-height: 2.45rem;
+-  overflow-wrap: anywhere;
+-}
+-
+-.kpi-delta-good {
+-  color: var(--sentiment-pos-text);
+-  background: var(--sentiment-pos-bg);
+-  padding: 1px 6px;
+-  border-radius: var(--radius-xs);
+-  font-weight: 600;
+-}
+-
+-.kpi-delta-bad {
+-  color: var(--sentiment-neg-text);
+-  background: var(--sentiment-neg-bg);
+-  padding: 1px 6px;
+-  border-radius: var(--radius-xs);
+-  font-weight: 600;
+-}
+-
+-.kpi-delta-neutral {
+-  color: var(--sentiment-neu-text);
+-  background: var(--sentiment-neu-bg);
+-  padding: 1px 6px;
+-  border-radius: var(--radius-xs);
+-  font-weight: 600;
+-}
+-
+-/* Executive Summary Card Grid */
+-.insight-card {
++  line-height: 1.65;
++  color: var(--color-text-body);
++}
++.chart-card, [class*="st-key-chart_"] {
+   background: var(--color-bg-surface);
+   border: 1px solid var(--color-border-default);
+   border-radius: var(--radius-lg);
+-  padding: var(--space-lg);
+   box-shadow: var(--shadow-card);
+-  position: relative;
+-  overflow: hidden;
+-  height: 100%;
+-}
++}
++.chart-card { padding: 1.3rem; }
++[class*="st-key-chart_"] > [data-testid="stVerticalBlock"] { padding: 0.25rem; }
++[class*="st-key-chart_"] [data-testid="stPlotlyChart"] { max-width: 100%; min-width: 0; }
++.chart-header {
++  min-height: 4.5rem;
++  margin-bottom: 0.25rem;
++  padding-bottom: 0.85rem;
++  border-bottom: 1px solid var(--color-border-subtle);
++}
++.chart-title,
++[data-testid="stMarkdownContainer"] h3.chart-title,
++.empty-state-title, .alert-title {
++  font-size: 1rem;
++  font-weight: 650;
++  line-height: 1.5;
++  color: var(--color-text-main);
++  margin: 0 0 0.35rem;
++  padding: 0;
++  overflow-wrap: anywhere;
++}
++.chart-subtitle,
++[data-testid="stMarkdownContainer"] p.chart-subtitle,
++.empty-state-desc, .alert-message {
++  font-size: 0.8125rem;
++  line-height: 1.6;
++  color: var(--color-text-muted);
++  margin: 0;
++  overflow-wrap: anywhere;
++}
++.info-strip {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  gap: 0.5rem 1rem;
++  padding: 0.85rem 1.1rem;
++  background: #f7faff;
++  border: 1px solid #cfddf3;
++  border-radius: var(--radius-md);
++  color: var(--color-text-body);
++  font-size: 0.8125rem;
++  line-height: 1.6;
++}
++.info-strip > span, .page-header > div, .alert-card > div { min-width: 0; overflow-wrap: anywhere; }
++.alert-card {
++  padding: 1rem 1.15rem;
++  margin-bottom: 0.75rem;
++  border: 1px solid;
++  border-left-width: 4px;
++  border-radius: var(--radius-md);
++}
++.alert-card-high { background: var(--alert-high-bg); border-color: var(--alert-high-border); border-left-color: var(--alert-high-accent); }
++.alert-card-med { background: var(--alert-med-bg); border-color: var(--alert-med-border); border-left-color: var(--alert-med-accent); }
++.alert-card-low { background: var(--alert-low-bg); border-color: var(--alert-low-border); border-left-color: var(--alert-low-accent); }
++.alert-card-high :is(.alert-title, .alert-message) { color: var(--alert-high-text); }
++.alert-card-med :is(.alert-title, .alert-message) { color: var(--alert-med-text); }
++.alert-card-low :is(.alert-title, .alert-message) { color: var(--alert-low-text); }
++.empty-state {
++  text-align: center;
++  padding: 2.75rem 1.5rem;
++  background: linear-gradient(120deg, #ffffff, #eef4ff);
++  border: 1px dashed #a9bedb;
++  border-radius: var(--radius-lg);
++  margin: 0.75rem 0;
++}
++.empty-state-desc { max-width: 31rem; margin: 0 auto; }
++:is(.badge-pos, .badge-neu, .badge-mix, .badge-neg) {
++  display: inline-block;
++  padding: 3px 9px;
++  border: 1px solid;
++  border-radius: var(--radius-full);
++  font-size: 0.75rem;
++  font-weight: 600;
++  line-height: 1.5;
++}
++.badge-pos { background: var(--sentiment-pos-bg); color: var(--sentiment-pos-text); border-color: var(--sentiment-pos-border); }
++.badge-neu { background: var(--sentiment-neu-bg); color: var(--sentiment-neu-text); border-color: var(--sentiment-neu-border); }
++.badge-mix { background: var(--sentiment-mix-bg); color: var(--sentiment-mix-text); border-color: var(--sentiment-mix-border); }
++.badge-neg { background: var(--sentiment-neg-bg); color: var(--sentiment-neg-text); border-color: var(--sentiment-neg-border); }
+ 
+-.insight-card-primary {
+-  border-top: 3px solid var(--color-primary);
+-}
+-
+-.insight-card-warning {
+-  border-top: 3px solid var(--sentiment-mix-solid);
+-}
+-
+-.insight-card-danger {
+-  border-top: 3px solid var(--sentiment-neg-solid);
+-}
+-
+-.insight-card-success {
+-  border-top: 3px solid var(--sentiment-pos-solid);
+-}
+-
+-.insight-label {
++/* Default widgets participate in the same visual system. */
++:is([data-testid="stButton"], [data-testid="stDownloadButton"], [data-testid="stLinkButton"], [data-testid="stPopover"]) :is(button, a) {
++  min-height: 2.6rem;
++  border-radius: 9px;
+   font-size: 0.875rem;
+   font-weight: 600;
+-  text-transform: none;
+-  color: var(--color-text-muted);
+-  letter-spacing: 0;
+-  margin-bottom: var(--space-xs);
+-}
+-
+-.insight-value {
+-  font-size: 1.5rem;
+-  font-weight: 700;
+-  color: var(--color-text-main);
+-  margin-bottom: var(--space-xs);
+-}
+-
+-.insight-desc {
++  transition: background-color 150ms ease, border-color 150ms ease;
++}
++:is([data-testid="stButton"], [data-testid="stDownloadButton"], [data-testid="stLinkButton"], [data-testid="stPopover"]) :is(button, a)[kind="secondary"] {
++  color: #294364;
++  background: var(--color-bg-surface);
++  border: 1px solid #bacbe2;
++  box-shadow: var(--shadow-subtle);
++}
++:is([data-testid="stButton"], [data-testid="stDownloadButton"], [data-testid="stLinkButton"], [data-testid="stPopover"]) :is(button, a)[kind="secondary"]:hover {
++  color: var(--color-primary);
++  background: #f0f5ff;
++  border-color: #8ca8e4;
++}
++:is([data-testid="stButton"], [data-testid="stDownloadButton"], [data-testid="stLinkButton"]) :is(button, a)[kind="primary"] {
++  color: #ffffff;
++  background: var(--color-primary);
++  border: 1px solid var(--color-primary);
++  box-shadow: 0 3px 8px rgb(36 84 214 / 17%);
++}
++:is([data-testid="stButton"], [data-testid="stDownloadButton"], [data-testid="stLinkButton"]) :is(button, a)[kind="primary"]:hover {
++  background: var(--color-primary-hover);
++  border-color: var(--color-primary-hover);
++}
++button:disabled { opacity: 0.6; box-shadow: none; }
++[data-testid="stWidgetLabel"] { color: var(--color-text-body); font-weight: 500; }
++:is([data-testid="stTextInput"], [data-testid="stTextArea"], [data-testid="stNumberInput"], [data-testid="stDateInput"]) input,
++[data-testid="stTextArea"] textarea {
++  color: var(--color-text-main);
++  background: #ffffff;
+   font-size: 0.875rem;
+-  color: var(--color-text-body);
+-  line-height: 1.5;
+-  margin: 0;
+-}
+-
+-/* Chart Container Card */
+-.chart-card {
+-  background: var(--color-bg-surface);
++  caret-color: var(--color-primary);
++}
++:is([data-testid="stTextInput"], [data-testid="stTextArea"], [data-testid="stNumberInput"], [data-testid="stDateInput"]) [data-baseweb="input"],
++[data-testid="stTextArea"] [data-baseweb="textarea"],
++[data-testid="stSelectbox"] [data-baseweb="select"] > div,
++[data-testid="stMultiSelect"] [data-baseweb="select"] > div {
++  background: #ffffff;
++  border: 1px solid #b8c9e1;
++  border-radius: 9px;
++}
++[data-testid="stSelectbox"] [role="combobox"],
++[data-testid="stMultiSelect"] [role="combobox"] {
++  font-size: 0.875rem;
++  color: var(--color-text-main);
++}
++[data-testid="stSelectbox"] .react-aria-ComboBox > [role="group"],
++[data-testid="stMultiSelect"] [role="group"]:has(> [role="combobox"]),
++[data-testid="stDateInputField"] {
++  background: #ffffff;
++  border: 1px solid #b8c9e1;
++  border-radius: 9px;
++  min-height: 2.6rem;
++}
++[data-testid="stSelectbox"] .react-aria-ComboBox > [role="group"]:focus-within,
++[data-testid="stDateInputField"]:focus-within { border-color: var(--color-primary); }
++[data-testid="stSelectbox"] [role="combobox"]:focus-within,
++[data-testid="stMultiSelect"] [role="combobox"]:focus-within,
++[data-testid="stTextInput"]:focus-within input,
++[data-testid="stTextArea"]:focus-within textarea { outline-color: var(--color-primary); }
++[data-testid="stMultiSelect"] [data-baseweb="tag"] { background: var(--color-primary-light); color: #2346a0; }
++[role="listbox"] {
++  background: #ffffff;
+   border: 1px solid var(--color-border-default);
+-  border-radius: var(--radius-lg);
+-  padding: var(--space-lg) var(--space-lg) var(--space-md) var(--space-lg);
+-  box-shadow: var(--shadow-card);
+-  margin-bottom: var(--space-xl);
+-}
+-
+-.chart-header {
+-  margin-bottom: var(--space-xs);
+-}
+-
+-.chart-title {
+-  font-size: 1rem;
+-  font-weight: 600;
+-  color: var(--color-text-main);
+-  margin: 0 0 0.25rem 0;
+-  line-height: 1.4;
+-  overflow-wrap: anywhere;
+-}
+-
+-.chart-subtitle {
++  border-radius: 10px;
++  box-shadow: var(--shadow-card-hover);
++}
++[role="option"] { color: var(--color-text-main); font-size: 0.875rem; }
++[role="option"][aria-selected="true"] { background: var(--color-primary-light); color: #2346a0; }
++[data-testid="stTabs"] [role="tablist"] {
++  gap: 0.35rem;
++  padding: 0.4rem;
++  border-radius: 12px;
++  background: #dfe9f8;
++  border: 1px solid #cfdbef;
++}
++[data-testid="stTabs"] [role="tab"] {
++  padding: 0.55rem 0.95rem;
++  border-radius: 8px;
++  color: #415775;
+   font-size: 0.875rem;
+-  color: var(--color-text-muted);
+-  margin: 0;
+-  line-height: 1.5;
+-  overflow-wrap: anywhere;
+-}
+-
+-/* The native container holds both the heading and its editable Plotly chart. */
+-[class*="st-key-chart_"] {
+-  background: var(--color-bg-surface);
+-  border-color: var(--color-border-default);
+-  border-radius: var(--radius-lg);
++  font-weight: 500;
++  white-space: nowrap;
++}
++[data-testid="stTabs"] [role="tab"][aria-selected="true"] {
++  color: #1e45ad;
++  background: #ffffff;
+   box-shadow: var(--shadow-subtle);
+-}
+-
+-[class*="st-key-chart_"] [data-testid="stPlotlyChart"] {
+-  max-width: 100%;
+-  min-width: 0;
+-}
+-
+-/* Semantic Badges */
+-.badge-pos {
+-  display: inline-block;
+-  background: var(--sentiment-pos-bg);
+-  color: var(--sentiment-pos-text);
+-  border: 1px solid var(--sentiment-pos-border);
+-  padding: 2px 8px;
+-  border-radius: var(--radius-full);
+-  font-size: 0.875rem;
+-  font-weight: 600;
+-}
+-
+-.badge-neu {
+-  display: inline-block;
+-  background: var(--sentiment-neu-bg);
+-  color: var(--sentiment-neu-text);
+-  border: 1px solid var(--sentiment-neu-border);
+-  padding: 2px 8px;
+-  border-radius: var(--radius-full);
+-  font-size: 0.875rem;
+-  font-weight: 600;
+-}
+-
+-.badge-mix {
+-  display: inline-block;
+-  background: var(--sentiment-mix-bg);
+-  color: var(--sentiment-mix-text);
+-  border: 1px solid var(--sentiment-mix-border);
+-  padding: 2px 8px;
+-  border-radius: var(--radius-full);
+-  font-size: 0.875rem;
+-  font-weight: 600;
+-}
+-
+-.badge-neg {
+-  display: inline-block;
+-  background: var(--sentiment-neg-bg);
+-  color: var(--sentiment-neg-text);
+-  border: 1px solid var(--sentiment-neg-border);
+-  padding: 2px 8px;
+-  border-radius: var(--radius-full);
+-  font-size: 0.875rem;
+-  font-weight: 600;
+-}
+-
+-/* Custom Alert Card */
+-.alert-card {
+-  border-radius: var(--radius-md);
+-  padding: var(--space-md) var(--space-lg);
+-  margin-bottom: var(--space-md);
+-  display: flex;
+-  align-items: flex-start;
+-  gap: var(--space-md);
+-}
+-
+-.alert-card-high {
+-  background: var(--alert-high-bg);
+-  border: 1px solid var(--alert-high-border);
+-  border-left: 4px solid var(--alert-high-accent);
+-  color: var(--alert-high-text);
+-}
+-
+-.alert-card-med {
+-  background: var(--alert-med-bg);
+-  border: 1px solid var(--alert-med-border);
+-  border-left: 4px solid var(--alert-med-accent);
+-  color: var(--alert-med-text);
+-}
+-
+-.alert-card-low {
+-  background: var(--alert-low-bg);
+-  border: 1px solid var(--alert-low-border);
+-  border-left: 4px solid var(--alert-low-accent);
+-  color: var(--alert-low-text);
+-}
+-
+-.alert-title {
+-  font-weight: 700;
+-  font-size: 1rem;
+-  margin-bottom: 2px;
+-}
+-
+-.alert-message {
+-  font-size: 0.875rem;
+-  line-height: 1.5;
+-  margin: 0;
+-}
+-
+-/* Empty State Component */
+-.empty-state {
+-  text-align: center;
+-  padding: 3rem 1.5rem;
+-  background: var(--color-bg-surface);
+-  border: 1px dashed var(--color-border-strong);
+-  border-radius: var(--radius-lg);
+-  margin: var(--space-xl) 0;
+-}
+-
+-.empty-state-icon {
+-  font-size: 2.25rem;
+-  color: var(--color-text-subtle);
+-  margin-bottom: var(--space-sm);
+-}
+-
+-.empty-state-title {
+-  font-size: 1rem;
+-  font-weight: 600;
+-  color: var(--color-text-main);
+-  margin-bottom: var(--space-xs);
+-}
+-
+-.empty-state-desc {
+-  font-size: 0.875rem;
+-  color: var(--color-text-muted);
+-  max-width: 420px;
+-  margin: 0 auto var(--space-md) auto;
+-}
+-
+-/* Context Badge Info */
+-.info-strip {
+-  background: var(--color-bg-surface);
++  font-weight: 650;
++}
++[data-testid="stTabs"] [data-baseweb="tab-highlight"],
++[data-testid="stTabs"] [data-baseweb="tab-border"] { display: none; }
++[data-testid="stExpander"] > details {
++  background: #ffffff;
+   border: 1px solid var(--color-border-default);
+   border-radius: var(--radius-md);
+-  padding: var(--space-sm) var(--space-lg);
+-  margin-bottom: var(--space-lg);
+-  display: flex;
+-  flex-wrap: wrap;
+-  gap: var(--space-md);
+-  align-items: center;
+-  font-size: 0.875rem;
+-  color: var(--color-text-body);
+-  line-height: 1.5;
+-}
+-
+-.info-strip > span,
+-.page-header > div,
+-.alert-card > div {
+-  min-width: 0;
+-  overflow-wrap: anywhere;
+-}
+-
+-/* Sidebar Footer */
+-.sidebar-footer {
+-  margin-top: var(--space-2xl);
+-  padding-top: var(--space-lg);
+-  border-top: 1px solid var(--color-border-default);
+-  font-size: 0.875rem;
+-  color: var(--color-text-muted);
+-  line-height: 1.5;
+-}
+-
+-/* Data tables scroll inside their own region instead of widening the page. */
+-[data-testid="stDataFrame"] {
+-  max-width: 100%;
+-  min-width: 0;
+-}
+-
++  box-shadow: var(--shadow-subtle);
++}
++[data-testid="stExpander"] summary {
++  padding: 0.85rem 1rem;
++  color: var(--color-text-main);
++}
++[data-testid="stExpander"] summary:hover { color: var(--color-primary); background: #f7faff; }
++[data-testid="stExpander"] [data-testid="stExpanderDetails"] { padding: 0.3rem 1rem 1rem; }
+ [data-testid="stPopoverBody"] {
++  padding: 1.25rem;
+   width: min(40rem, calc(100vw - 2rem));
+   max-width: calc(100vw - 2rem);
+   max-height: 85vh;
+   max-height: 85dvh;
+   overflow-y: auto;
+   overscroll-behavior: contain;
++  border: 1px solid #becfeb;
++  border-radius: 15px;
++  background: #ffffff;
++  box-shadow: 0 15px 50px rgb(20 43 75 / 18%);
+   box-sizing: border-box;
+ }
++.st-key-filter_actions { padding: 0.2rem 0; }
++[data-testid="stPopoverBody"] .st-key-filter_actions {
++  position: sticky;
++  bottom: -1.25rem;
++  padding: 0.85rem 0 0.3rem;
++  background: #ffffff;
++  z-index: 1;
++  border-top: 1px solid var(--color-border-subtle);
++}
++.st-key-review_scope_summary { color: var(--color-text-muted); }
++[data-testid="stDataFrame"] {
++  max-width: 100%;
++  min-width: 0;
++  border: 1px solid #cfdded;
++  border-radius: var(--radius-md);
++  overflow: hidden;
++  box-shadow: var(--shadow-subtle);
++}
++[data-testid="stTable"] { border-radius: var(--radius-md); overflow: auto; }
++[data-testid="stTable"] th { background: #eaf0fc; color: var(--color-text-main); }
++[data-testid="stTable"] :is(td, th) { padding: 0.7rem; border-color: var(--color-border-default); }
++[data-testid="stAlert"] { border-radius: var(--radius-md); border: 1px solid rgb(82 101 128 / 15%); }
++[data-testid="stMetric"] {
++  padding: 1rem 1.15rem;
++  background: #ffffff;
++  border: 1px solid var(--color-border-default);
++  border-top: 3px solid #89a9ed;
++  border-radius: var(--radius-md);
++  box-shadow: var(--shadow-subtle);
++}
++[data-testid="stMetricLabel"] p { color: var(--color-text-muted); font-size: 0.8125rem; }
++[data-testid="stMetricValue"] { color: var(--color-text-main); font-size: 1.8rem; font-weight: 700; }
++[data-testid="stProgress"] [role="progressbar"] { border-radius: var(--radius-full); }
+ 
+-/* Limit responsive column overrides to the metric groups and chart rows. */
++/* Dark navigation surface; the same native radio remains keyboard-operable. */
++[data-testid="stSidebar"] {
++  background: var(--sidebar-bg);
++  border-right: 1px solid #1d365a;
++  box-shadow: 6px 0 25px rgb(16 35 63 / 6%);
++  --color-text-main: #f2f6ff;
++  --color-text-body: #e6eefb;
++  --color-text-muted: #b2c3df;
++  --color-text-subtle: #b2c3df;
++  --color-border-default: #304969;
++  color: var(--sidebar-text);
++}
++[data-testid="stSidebarUserContent"] { padding: 0.3rem 1.25rem 1.5rem; }
++[data-testid="stSidebar"] :is([data-testid="stMarkdownContainer"], [data-testid="stWidgetLabel"], [data-testid="stCaptionContainer"]) p {
++  color: inherit;
++}
++[data-testid="stSidebar"] [data-testid="stWidgetLabel"] { color: var(--sidebar-muted); }
++[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p { color: var(--sidebar-muted); }
++.brand-block { padding: 0.25rem 0.25rem 1.15rem; }
++.brand-wordmark {
++  max-width: 13rem;
++  color: #ffffff;
++  font-size: 1.35rem;
++  font-weight: 750;
++  line-height: 1.3;
++  letter-spacing: -0.04em;
++}
++.brand-kicker { margin-top: 0.5rem; color: #afc6ee; font-size: 0.8125rem; line-height: 1.6; }
++[data-testid="stSidebar"] [data-testid="stRadioGroup"] { gap: 0.4rem; }
++[data-testid="stSidebar"] [data-testid="stRadioGroup"] > div { width: 100%; }
++[data-testid="stSidebar"] [data-testid="stRadioOption"] {
++  display: flex;
++  padding: 0.65rem 0.85rem;
++  margin: 0;
++  width: 100%;
++  min-height: 2.85rem;
++  border: 1px solid transparent;
++  border-radius: 9px;
++  color: #bfcfe7;
++  transition: background-color 150ms ease;
++}
++[data-testid="stSidebar"] [data-testid="stRadioOption"] > div > div:first-child { display: none; }
++[data-testid="stSidebar"] [data-testid="stRadioOption"] p { font-size: 0.875rem; font-weight: 500; }
++[data-testid="stSidebar"] [data-testid="stRadioOption"]:hover { color: #ffffff; background: #1b3557; }
++[data-testid="stSidebar"] [data-testid="stRadioOption"][data-selected="true"],
++[data-testid="stSidebar"] [data-testid="stRadioOption"]:has(input:checked) {
++  color: #ffffff;
++  background: #2454d6;
++  border-color: #4a76e0;
++  box-shadow: 0 3px 10px rgb(0 0 0 / 10%);
++}
++[data-testid="stSidebar"] [data-testid="stRadioOption"] > div { gap: 0; }
++[data-testid="stSidebar"] [data-testid="stButton"] button[kind="secondary"] {
++  color: #e6eefb;
++  background: #1b3557;
++  border-color: #3d577b;
++  box-shadow: none;
++}
++[data-testid="stSidebar"] [data-testid="stButton"] button[kind="secondary"]:hover { background: #28466d; border-color: #7292be; }
++[data-testid="stSidebar"] [data-testid="stExpander"] > details { background: #162d4b; border-color: #365174; }
++[data-testid="stSidebar"] [data-testid="stExpander"] summary { color: #e6eefb; }
++[data-testid="stSidebar"] [data-testid="stExpander"] summary:hover { background: #1b3557; color: #ffffff; }
++[data-testid="stSidebar"] [data-testid="stCheckbox"] { color: #e6eefb; }
++.sidebar-footer { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #365174; color: var(--sidebar-muted); font-size: 0.75rem; line-height: 1.6; }
++
++/* No decorative, font, or SVG icons. Plotly's data SVG is intentionally kept. */
++:is([data-testid="stApp"], [data-testid="stPopoverBody"], [role="dialog"], [data-baseweb="popover"]) [data-testid="stIconMaterial"],
++:is([data-testid="stApp"], [data-testid="stPopoverBody"], [role="dialog"], [data-baseweb="popover"]) svg:not([data-testid="stPlotlyChart"] svg):not([data-testid="stVegaLiteChart"] svg),
++.kpi-icon, .empty-state-icon, .modebar,
++[data-testid="stMainMenu"], [data-testid="stMainMenuButton"],
++[data-testid="stDecoration"], [data-testid="stStatusWidget"],
++[data-testid="stElementToolbar"],
++[data-testid="stMarkdownContainer"] a[aria-label="Link to heading"] { display: none !important; }
++/* Text remains visible and controls retain their original accessible names. */
++[data-testid="stSidebarCollapseButton"] button::after,
++[data-testid="stExpandSidebarButton"]::after {
++  font-family: "Inter", sans-serif;
++  font-size: 0.75rem;
++  font-weight: 600;
++  white-space: nowrap;
++}
++[data-testid="stSidebarCollapseButton"] { visibility: visible; opacity: 1; }
++[data-testid="stSidebarCollapseButton"] button {
++  width: auto;
++  height: 2rem;
++  min-width: 5rem;
++  padding: 0.3rem 0.65rem;
++  color: #d9e5fa;
++  border: 1px solid #365174;
++  border-radius: 7px;
++}
++[data-testid="stSidebarCollapseButton"] button::after { content: "Ẩn menu"; }
++[data-testid="stExpandSidebarButton"] {
++  width: auto;
++  min-width: 5.2rem;
++  height: 2rem;
++  padding: 0.3rem 0.7rem;
++  color: #2346a0;
++  background: #ffffff;
++  border: 1px solid #bacbe2;
++  border-radius: 7px;
++}
++[data-testid="stExpandSidebarButton"]::after { content: "Mở menu"; }
++[data-testid="stExpander"] summary::after {
++  content: "Mở";
++  margin-left: auto;
++  padding-left: 0.8rem;
++  flex-shrink: 0;
++  font-size: 0.75rem;
++  font-weight: 500;
++  color: var(--color-text-muted);
++}
++[data-testid="stExpander"] details[open] > summary::after { content: "Thu gọn"; }
++:is([data-testid="stSelectbox"], [data-testid="stMultiSelect"]) button[aria-haspopup="listbox"]::after {
++  content: "Chọn";
++  font-size: 0.75rem;
++  color: #526580;
++  padding: 0 0.35rem;
++}
++:is([data-testid="stSelectbox"], [data-testid="stMultiSelect"]) button[aria-label="Clear selection"]::after,
++:is([data-testid="stSelectbox"], [data-testid="stMultiSelect"]) button[aria-label="Clear"]::after { content: "Xóa"; font-size: 0.75rem; }
++[data-testid="stTooltipIcon"] { width: auto; height: auto; }
++[data-testid="stTooltipIcon"] button::after { content: "Thông tin"; font-size: 0.7rem; font-weight: 500; color: var(--color-text-muted); white-space: nowrap; }
++[data-testid="stNumberInput"] button[data-testid="stNumberInputStepDown"]::after { content: "Giảm"; font-size: 0.7rem; }
++[data-testid="stNumberInput"] button[data-testid="stNumberInputStepUp"]::after { content: "Tăng"; font-size: 0.7rem; }
++[data-testid="stNumberInput"] button { width: auto; min-width: 2.6rem; }
++[data-testid="stDateInput"] button[aria-label="Show date picker"]::after { content: "Lịch"; font-size: 0.75rem; }
++[data-testid="stDateInputCalendarButton"] { width: auto; min-width: 2.8rem; }
++[data-testid="stDateInputCalendarButton"]::after { content: "Lịch"; font-size: 0.75rem; color: #526580; }
++[data-testid="stDateInputCalendar"] button[slot="previous"],
++[data-testid="stDateInputCalendar"] button[slot="next"] {
++  width: auto;
++  min-width: 3.5rem;
++  padding: 0.25rem;
++  font-size: 0.6875rem;
++  color: #334766;
++}
++[data-testid="stDateInputCalendar"] button[slot="previous"]::after { content: "Trước"; }
++[data-testid="stDateInputCalendar"] button[slot="next"]::after { content: "Sau"; }
++[data-testid="stDialog"] button[aria-label="Close"]::after { content: "Đóng"; font-size: 0.75rem; }
++[data-testid="stCheckbox"] label:has(input:checked) > div:first-of-type { box-shadow: inset 0 0 0 3px #ffffff; }
++
++/* Responsive groups use their existing stable container keys. */
+ @media (max-width: 1100px) {
+   :is(.st-key-metrics_overview, .st-key-metrics_product) [data-testid="stHorizontalBlock"] {
+     display: grid;
+     grid-template-columns: repeat(2, minmax(0, 1fr));
+     align-items: stretch;
+-    gap: var(--space-md);
++    gap: 0.85rem;
+   }
+-
+   :is(.st-key-metrics_overview, .st-key-metrics_product) [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+     width: 100% !important;
+     min-width: 0 !important;
+     flex: none !important;
+   }
+-
+-  .st-key-metrics_product [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child:nth-child(odd) {
+-    grid-column: 1 / -1;
+-  }
+-
++  .st-key-metrics_product [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child:nth-child(odd) { grid-column: 1 / -1; }
+   :is(.st-key-charts_overview, .st-key-charts_product) [data-testid="stHorizontalBlock"],
+   [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] [class*="st-key-chart_"]) {
+     flex-direction: column;
+     align-items: stretch;
+   }
+-
+   :is(.st-key-charts_overview, .st-key-charts_product) [data-testid="stHorizontalBlock"] > [data-testid="stColumn"],
+   [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] [class*="st-key-chart_"]) > [data-testid="stColumn"] {
+     width: 100% !important;
+@@ -579,50 +708,26 @@
+     flex: 1 1 100% !important;
+   }
+ }
+-
+ @media (max-width: 640px) {
+-  [data-testid="stMainBlockContainer"] {
+-    padding-top: 4rem;
+-    padding-inline: 1rem;
+-    padding-bottom: 2rem;
+-  }
+-
+-  .page-header {
+-    flex-direction: column;
+-    gap: var(--space-sm);
+-    margin-bottom: var(--space-md);
+-  }
+-
+-  .page-header-title,
+-  [data-testid="stMarkdownContainer"] h2.page-header-title {
+-    font-size: 1.5rem;
+-  }
+-
+-  .kpi-card {
+-    min-height: 9.75rem;
+-    padding: var(--space-md);
+-  }
+-
+-  .kpi-value {
+-    font-size: 1.5rem;
+-  }
+-
+-  .kpi-icon {
+-    display: none;
+-  }
+-
+-  .info-strip {
+-    padding: var(--space-md);
+-    gap: var(--space-sm);
+-  }
+-
+-  .empty-state {
+-    padding: 2rem 1rem;
+-  }
+-}
+-
++  [data-testid="stMainBlockContainer"] { padding: 3.5rem 1rem 2rem; }
++  .page-header { flex-direction: column; align-items: flex-start; padding: 1.1rem; gap: 0.65rem; }
++  .page-header-title, [data-testid="stMarkdownContainer"] :is(h1, h2).page-header-title { font-size: 1.5rem; }
++  .page-header-desc { font-size: 0.8125rem; }
++  .kpi-card { min-height: 10rem; padding: 1rem; }
++  .kpi-value { font-size: 1.65rem; }
++  .info-strip { padding: 0.85rem; gap: 0.4rem; }
++  .empty-state { padding: 2rem 1rem; }
++  .chart-header { padding-bottom: 0.65rem; }
++  [data-testid="stTabs"] [role="tab"] { padding: 0.5rem 0.7rem; }
++  [data-testid="stPopoverBody"] { padding: 1rem; }
++  [data-testid="stExpander"] summary { padding: 0.75rem; }
++}
++@media (max-width: 420px) {
++  :is(.st-key-metrics_overview, .st-key-metrics_product) [data-testid="stHorizontalBlock"] { grid-template-columns: minmax(0, 1fr); }
++  .kpi-card { min-height: 8.5rem; }
++  .kpi-header { min-height: auto; }
++  .kpi-footer { min-height: auto; }
++}
+ @media (prefers-reduced-motion: reduce) {
+-  .kpi-card {
+-    transition: none;
+-  }
+-}
++  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
++}
+diff --git a/app.py b/app.py
+--- a/app.py
++++ b/app.py
+@@ -18,6 +18,7 @@
+ import time
+ import unicodedata
+ from datetime import datetime
++from html import escape
+ from pathlib import Path
+ from typing import Dict, List, Optional, Tuple
+ 
+@@ -96,7 +97,7 @@
+ # ==============================================================================
+ st.set_page_config(
+     page_title="Lắng nghe khách hàng",
+-    page_icon="✦",
++    page_icon="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=",
+     layout="wide",
+     initial_sidebar_state="auto",
+ )
+@@ -504,12 +505,12 @@
+ def render_page_header(title: str, description: str, action_label: str = "", action_help: str = "") -> None:
+     action_html = ""
+     if action_label:
+-        action_html = f'<div class="page-header-actions"><span class="badge-neu" title="{action_help}">{action_label}</span></div>'
++        action_html = f'<div class="page-header-actions"><span class="badge-neu" title="{escape(str(action_help), quote=True)}">{escape(str(action_label))}</span></div>'
+     st.markdown(
+         f'<div class="page-header">'
+         f'  <div>'
+-        f'    <h2 class="page-header-title">{title}</h2>'
+-        f'    <p class="page-header-desc">{description}</p>'
++        f'    <h1 class="page-header-title">{escape(str(title))}</h1>'
++        f'    <p class="page-header-desc">{escape(str(description))}</p>'
+         f'  </div>'
+         f'  {action_html}'
+         f'</div>',
+@@ -525,25 +526,20 @@
+     delta_type: str = "neutral",
+     tooltip: str = "",
+ ) -> None:
+-    tooltip_attr = f'title="{tooltip}"' if tooltip else ""
++    tooltip_attr = f'title="{escape(str(tooltip), quote=True)}"' if tooltip else ""
+     delta_html = ""
+     if delta:
+-        delta_class = f"kpi-delta-{delta_type}"
+-        delta_html = f'<span class="{delta_class}">{delta}</span>'
+-    if icon.startswith(":material/"):
+-        icon = {
+-            ":material/check_circle:": "✓", ":material/storefront:": "🛒",
+-            ":material/update:": "↻", ":material/download:": "↓",
+-        }.get(icon, "")
+-    icon_html = f'<span class="kpi-icon">{icon}</span>' if icon else ""
++        # Context notes are neutral; reserve semantic color for signed changes.
++        true_delta = bool(re.match(r"^[+−-]\s*\d", str(delta)))
++        tone = delta_type if true_delta and delta_type in {"good", "bad"} else "neutral"
++        delta_html = f'<span class="kpi-delta-{tone}">{escape(str(delta))}</span>'
+ 
+     st.markdown(
+         f'<div class="kpi-card" {tooltip_attr}>'
+         f'  <div class="kpi-header">'
+-        f'    <span class="kpi-label">{label}</span>'
+-        f'    {icon_html}'
++        f'    <span class="kpi-label">{escape(str(label))}</span>'
+         f'  </div>'
+-        f'  <div class="kpi-value">{value}</div>'
++        f'  <div class="kpi-value">{escape(str(value))}</div>'
+         f'  <div class="kpi-footer">{delta_html}</div>'
+         f'</div>',
+         unsafe_allow_html=True,
+@@ -552,27 +548,22 @@
+ 
+ def render_alert_card(level: str, title: str, message: str) -> None:
+     level_class = "alert-card-high" if level == "Cao" else "alert-card-med" if level == "Trung bình" else "alert-card-low"
+-    icon = "🚨" if level == "Cao" else "⚠️" if level == "Trung bình" else "ℹ️"
+     st.markdown(
+         f'<div class="alert-card {level_class}">'
+-        f'  <div style="font-size:1.15rem;line-height:1;">{icon}</div>'
+         f'  <div>'
+-        f'    <div class="alert-title">{level}: {title}</div>'
+-        f'    <p class="alert-message">{message}</p>'
++        f'    <div class="alert-title">{escape(str(level))}: {escape(str(title))}</div>'
++        f'    <p class="alert-message">{escape(str(message))}</p>'
+         f'  </div>'
+         f'</div>',
+         unsafe_allow_html=True,
+     )
+ 
+ 
+-def render_empty_state(title: str, description: str, icon_text: str = "📭") -> None:
+-    if icon_text.startswith(":material/"):
+-        icon_text = "📭"
++def render_empty_state(title: str, description: str, icon_text: str = "") -> None:
+     st.markdown(
+         f'<div class="empty-state">'
+-        f'  <div class="empty-state-icon">{icon_text}</div>'
+-        f'  <div class="empty-state-title">{title}</div>'
+-        f'  <p class="empty-state-desc">{description}</p>'
++        f'  <div class="empty-state-title">{escape(str(title))}</div>'
++        f'  <p class="empty-state-desc">{escape(str(description))}</p>'
+         f'</div>',
+         unsafe_allow_html=True,
+     )
+@@ -657,16 +648,16 @@
+     with st.container(key="metrics_overview"):
+         cols = st.columns(4)
+     with cols[0]:
+-        render_kpi("Đánh giá đang xem", format_number(len(view)), icon="📊", delta="Theo bộ lọc hiện tại", tooltip="Số đánh giá sau khi áp dụng bộ lọc phía trên")
++        render_kpi("Đánh giá đang xem", format_number(len(view)), delta="Theo bộ lọc hiện tại", tooltip="Số đánh giá sau khi áp dụng bộ lọc phía trên")
+     with cols[1]:
+         delta_type = "good" if avg_rating >= 4.2 else "bad" if avg_rating < 3.5 else "neutral"
+-        render_kpi("Điểm đánh giá trung bình", f"{format_number(avg_rating, 2)} / 5", icon="⭐", delta="Trung bình số sao", delta_type=delta_type, tooltip="Trung bình số sao của các đánh giá đang xem")
++        render_kpi("Điểm đánh giá trung bình", f"{format_number(avg_rating, 2)} / 5", delta="Trung bình số sao", delta_type=delta_type, tooltip="Trung bình số sao của các đánh giá đang xem")
+     with cols[2]:
+         delta_type = "bad" if neg_pct >= 10 else "good"
+-        render_kpi("Có ý tiêu cực", format_number(negative), icon="⚠️", delta=f"{format_number(neg_pct, 1)}% đã dự đoán", delta_type=delta_type, tooltip="Mô hình dự đoán Tiêu cực hoặc Hỗn hợp từ nội dung")
++        render_kpi("Có ý tiêu cực", format_number(negative), delta=f"{format_number(neg_pct, 1)}% đã dự đoán", delta_type=delta_type, tooltip="Mô hình dự đoán Tiêu cực hoặc Hỗn hợp từ nội dung")
+     with cols[3]:
+         attention_count = attention_counts["count"] if attention_counts is not None else None
+-        render_kpi("Đánh giá nên xem trước", format_number(attention_count) if attention_count is not None else "Chưa xác định", icon="⚡", delta="Mỗi đánh giá chỉ tính một lần" if attention_counts is not None else "Chưa tạo được kết quả", delta_type="bad" if attention_count else "neutral", tooltip="Cảm xúc Tiêu cực, Hỗn hợp hoặc có số sao khác cảm xúc dự đoán")
++        render_kpi("Đánh giá nên xem trước", format_number(attention_count) if attention_count is not None else "Chưa xác định", delta="Mỗi đánh giá chỉ tính một lần" if attention_counts is not None else "Chưa tạo được kết quả", delta_type="bad" if attention_count else "neutral", tooltip="Cảm xúc Tiêu cực, Hỗn hợp hoặc có số sao khác cảm xúc dự đoán")
+     if attention_counts is not None and attention_counts["mismatch_count"]:
+         st.caption(f"{format_number(attention_counts['mismatch_count'])} đánh giá có số sao khác cảm xúc dự đoán · {format_number(attention_counts['overlap_count'])} đồng thời có ý tiêu cực.")
+     if predicted_count < len(valid):
+@@ -879,10 +870,10 @@
+     product_details = st.expander("Thông tin thêm về sản phẩm")
+     product_details.markdown(
+         f'<div class="info-strip">'
+-        f'  <span>📦 <b>Sản phẩm:</b> <span style="color:var(--color-primary);font-weight:600;">{escape(str(selected_product))}</span></span>'
+-        f'  <span>📁 <b>Ngành hàng:</b> {escape(str(cat_val))}</span>'
+-        f'  <span>🛒 <b>Sàn:</b> {escape(str(plat_val))}</span>'
+-        f'  <span>👍 <b>Nhiều lượt thích nhất:</b> {format_number(max_likes)} lượt</span>'
++        f'  <span><b>Sản phẩm:</b> <span style="color:var(--color-primary);font-weight:600;">{escape(str(selected_product))}</span></span>'
++        f'  <span><b>Ngành hàng:</b> {escape(str(cat_val))}</span>'
++        f'  <span><b>Sàn:</b> {escape(str(plat_val))}</span>'
++        f'  <span><b>Nhiều lượt thích nhất:</b> {format_number(max_likes)} lượt</span>'
+         f'</div>',
+         unsafe_allow_html=True,
+     )
+@@ -890,15 +881,15 @@
+     with st.container(key="metrics_product"):
+         cols = st.columns(3)
+     with cols[0]:
+-        render_kpi("Đánh giá đang xem", format_number(len(selected)), icon="📦", delta=f"{format_number(len(valid))} hợp lệ", tooltip="Số đánh giá sản phẩm trong bộ lọc hiện tại")
++        render_kpi("Đánh giá đang xem", format_number(len(selected)), delta=f"{format_number(len(valid))} hợp lệ", tooltip="Số đánh giá sản phẩm trong bộ lọc hiện tại")
+     with cols[1]:
+         p_avg = selected["rating"].mean() if not selected.empty else 0.0
+         p_delta = "good" if p_avg >= 4.0 else "bad"
+-        render_kpi("Điểm đánh giá trung bình", f"{format_number(p_avg, 2)} / 5", icon="⭐", delta="Trung bình số sao", delta_type=p_delta, tooltip="Trung bình số sao của sản phẩm trong bộ lọc hiện tại")
++        render_kpi("Điểm đánh giá trung bình", f"{format_number(p_avg, 2)} / 5", delta="Trung bình số sao", delta_type=p_delta, tooltip="Trung bình số sao của sản phẩm trong bộ lọc hiện tại")
+     with cols[2]:
+         p_neg = int(selected.get("sentiment_predicted", pd.Series(dtype=str)).isin(("negative", "mixed")).sum())
+         p_neg_pct = (p_neg / len(selected) * 100) if len(selected) else 0.0
+-        render_kpi("Có ý tiêu cực", format_number(p_neg), icon="⚠️", delta=f"{format_number(p_neg_pct, 1)}% đang xem", delta_type="bad" if p_neg > 0 else "good", tooltip="Mô hình dự đoán Tiêu cực hoặc Hỗn hợp từ nội dung")
++        render_kpi("Có ý tiêu cực", format_number(p_neg), delta=f"{format_number(p_neg_pct, 1)}% đang xem", delta_type="bad" if p_neg > 0 else "good", tooltip="Mô hình dự đoán Tiêu cực hoặc Hỗn hợp từ nội dung")
+ 
+     with st.container(key="charts_product"):
+         c1, c2 = st.columns(2)
+@@ -1149,7 +1140,7 @@
+         "Tích cực": "Sản phẩm dùng rất tốt, đóng gói cẩn thận và giao hàng siêu nhanh.",
+         "Tiêu cực": "Hàng bị lỗi nặng, giao hàng quá chậm và shop phản hồi rất thiếu trách nhiệm.",
+         "Hỗn hợp": "Sản phẩm xài ổn áp nhưng giao hàng chậm, hộp bị móp méo và giá hơi đắt.",
+-        "Tiếng lóng": "sp okela lắm nha mn, ship nhanh cực ưng bụng luôn ❤️",
++        "Tiếng lóng": "sp okela lắm nha mn, ship nhanh cực ưng bụng luôn",
+         "Nội dung rác": "hình ảnh và video chỉ mang tính chất nhận xu ạ",
+     }
+     choice = st.selectbox("Ví dụ", ["Tự nhập", *examples], key="simulator_example")
+@@ -1177,7 +1168,7 @@
+     if result and result[0] == text:
+         row = result[1]
+         if row.get("sentiment_predicted"):
+-            render_kpi("Cảm xúc dự đoán", row["sentiment_display"], icon="🤖", delta="Mô hình đã huấn luyện")
++            render_kpi("Cảm xúc dự đoán", row["sentiment_display"], delta="Mô hình đã huấn luyện")
+         else:
+             st.info("Chưa thể dự đoán: nội dung rác, quá ít thông tin hoặc ngoài vốn từ của mô hình.")
+         st.markdown("##### Cảm xúc theo từng khía cạnh")
+@@ -1249,7 +1240,7 @@
+         attention = attention[attention["rating_text_contradiction"].ne("NONE")]
+ 
+     with col_c1:
+-        render_kpi("Đánh giá trong danh sách", format_number(len(attention)), icon="📋", delta="Mỗi đánh giá được tính một lần")
++        render_kpi("Đánh giá trong danh sách", format_number(len(attention)), delta="Mỗi đánh giá được tính một lần")
+ 
+     if attention.empty:
+         render_empty_state("Chưa có đánh giá cần xem trước", "Không có đánh giá đáp ứng lý do đã chọn trong phạm vi hiện tại.")
+@@ -1461,7 +1452,7 @@
+         title="Mô hình cảm xúc",
+         description="Huấn luyện và kiểm thử bằng dữ liệu dùng chung trên DB.",
+     )
+-    st.info("Mục này huấn luyện cảm xúc toàn bình luận. Để huấn luyện và chọn mô hình cảm xúc theo từng khía cạnh, mở Công cụ quản trị → Huấn luyện ABSA.")
++    st.info("Mục này huấn luyện cảm xúc toàn bình luận. Để huấn luyện và chọn mô hình cảm xúc theo từng khía cạnh, mở Công cụ quản trị, mục Huấn luyện ABSA.")
+     try:
+         experiment = _selected_training_experiment()
+     except (OSError, ValueError, KeyError) as exc:
+@@ -1508,7 +1499,7 @@
+         st.caption("Bộ train đang dùng: reviews_clean_ai_provisional_4237.csv · bản chụp lưu trong dự án, nguồn nhãn AI hỗ trợ.")
+         st.caption(f"Tệp đang nạp: {experiment['training'].name}")
+     else:
+-        st.caption("Nhãn huấn luyện được lưu chung trên SQL Server. Bổ sung nhãn ở Quản trị → Gán nhãn rồi quay lại đây để huấn luyện.")
++        st.caption("Nhãn huấn luyện được lưu chung trên SQL Server. Bổ sung nhãn ở Quản trị, mục Gán nhãn rồi quay lại đây để huấn luyện.")
+     model_names = {
+         "majority_baseline": "Mốc so sánh: luôn chọn lớp nhiều mẫu nhất",
+         "logistic_word": "Hồi quy logistic — đặc trưng từ",
+@@ -1719,28 +1710,24 @@
+                 render_kpi(
+                     "Độ chính xác tổng thể",
+                     metric_range(nested_metrics, "accuracy"),
+-                    icon="🎯",
+                     delta="Kiểm định vòng ngoài",
+                 )
+             with nested_kpis[1]:
+                 render_kpi(
+                     "Độ chuẩn xác trung bình các lớp",
+                     metric_range(nested_metrics, "macro_precision"),
+-                    icon="🔍",
+                     delta="Kiểm định vòng ngoài",
+                 )
+             with nested_kpis[2]:
+                 render_kpi(
+                     "Tỷ lệ tìm đúng trung bình các lớp",
+                     metric_range(nested_metrics, "macro_recall"),
+-                    icon="📡",
+                     delta="Kiểm định vòng ngoài",
+                 )
+             with nested_kpis[3]:
+                 render_kpi(
+                     "F1 trung bình các lớp",
+                     metric_range(nested_metrics, "macro_f1"),
+-                    icon="⚖️",
+                     delta="Kiểm định vòng ngoài",
+                 )
+ 
+@@ -1768,13 +1755,13 @@
+         metrics = best_result["metrics"]
+         kpis = st.columns(4)
+         with kpis[0]:
+-            render_kpi("Độ chính xác tổng thể", format_number(metrics['accuracy_mean'], 3), icon="🎯", delta="Trung bình kiểm định chéo")
++            render_kpi("Độ chính xác tổng thể", format_number(metrics['accuracy_mean'], 3), delta="Trung bình kiểm định chéo")
+         with kpis[1]:
+-            render_kpi("Độ chuẩn xác trung bình các lớp", format_number(metrics['macro_precision_mean'], 3), icon="🔍", delta="Trung bình kiểm định chéo")
++            render_kpi("Độ chuẩn xác trung bình các lớp", format_number(metrics['macro_precision_mean'], 3), delta="Trung bình kiểm định chéo")
+         with kpis[2]:
+-            render_kpi("Tỷ lệ tìm đúng trung bình các lớp", format_number(metrics['macro_recall_mean'], 3), icon="📡", delta="Trung bình kiểm định chéo")
++            render_kpi("Tỷ lệ tìm đúng trung bình các lớp", format_number(metrics['macro_recall_mean'], 3), delta="Trung bình kiểm định chéo")
+         with kpis[3]:
+-            render_kpi("F1 trung bình các lớp", format_number(metrics['macro_f1_mean'], 3), icon="⚖️", delta="Trung bình kiểm định chéo")
++            render_kpi("F1 trung bình các lớp", format_number(metrics['macro_f1_mean'], 3), delta="Trung bình kiểm định chéo")
+ 
+         labels = list(LABELS)
+         labels_vn = [LABEL_NAMES[label] for label in LABELS]
+@@ -1853,7 +1840,7 @@
+     remaining_count = len(candidates)
+     status_col.caption(f"Cần gán hoặc xem lại: **{format_number(remaining_count)}** · {format_number(review_count)} nhãn cũ đang chờ rà soát")
+     with st.expander("Hướng dẫn gán nhãn", expanded=False):
+-        st.markdown("Chỉ khen → **Tích cực** · Chỉ chê → **Tiêu cực** · Có cả khen và chê → **Hỗn hợp**. Không có cảm xúc hoặc chưa đủ thông tin → **Bỏ qua**. Đọc nội dung, không suy nhãn từ số sao.")
++        st.markdown("Chỉ khen: **Tích cực** · Chỉ chê: **Tiêu cực** · Có cả khen và chê: **Hỗn hợp**. Không có cảm xúc hoặc chưa đủ thông tin: **Bỏ qua**. Đọc nội dung, không suy nhãn từ số sao.")
+ 
+     if candidates.empty:
+         if show_labeled:
+@@ -1867,11 +1854,11 @@
+         page_key = "training_annotation_page"
+         current_page = min(max(int(st.session_state.get(page_key, 0)), 0), page_count - 1)
+         pager_left, pager_status, pager_right = st.columns([1, 3, 1])
+-        if pager_left.button("← Trước", key="previous_training_annotation_page", disabled=current_page == 0):
++        if pager_left.button("Trước", key="previous_training_annotation_page", disabled=current_page == 0):
+             st.session_state[page_key] = current_page - 1
+             _rerun_annotation_panel()
+         pager_status.caption(f"Nhận xét {current_page * batch_size + 1}–{min((current_page + 1) * batch_size, remaining_count)} / {format_number(remaining_count)} · mỗi trang {batch_size}")
+-        if pager_right.button("Tiếp →", key="next_training_annotation_page", disabled=current_page >= page_count - 1):
++        if pager_right.button("Tiếp", key="next_training_annotation_page", disabled=current_page >= page_count - 1):
+             st.session_state[page_key] = current_page + 1
+             _rerun_annotation_panel()
+         candidates = candidates.iloc[current_page * batch_size:(current_page + 1) * batch_size].copy()
+@@ -1910,9 +1897,9 @@
+ 
+         st.markdown(
+             f'<div class="info-strip">'
+-            f'  <span>📦 <b>Sản phẩm:</b> {prod_name}</span>'
+-            f'  <span>📁 <b>Ngành hàng:</b> {cat_name}</span>'
+-            f'  <span>👤 <b>Khách hàng:</b> {user} ({format_number(likes)} lượt thích)</span>'
++            f'  <span><b>Sản phẩm:</b> {escape(str(prod_name))}</span>'
++            f'  <span><b>Ngành hàng:</b> {escape(str(cat_name))}</span>'
++            f'  <span><b>Khách hàng:</b> {escape(str(user))} ({format_number(likes)} lượt thích)</span>'
+             f'</div>',
+             unsafe_allow_html=True,
+         )
+@@ -2365,7 +2352,7 @@
+         worst_rate = cat_neg.max()
+         category_count = int(valid["category"].eq(worst_cat).sum())
+         card2_val = f"{format_number(worst_rate, 1)}% chấm 1–2 sao"
+-        card2_desc = f"Ngành hàng <b>{worst_cat}</b>, trên {format_number(category_count)} đánh giá hợp lệ; tỷ lệ cao nhất trong mẫu đang xem."
++        card2_desc = f"Ngành hàng <b>{escape(str(worst_cat))}</b>, trên {format_number(category_count)} đánh giá hợp lệ; tỷ lệ cao nhất trong mẫu đang xem."
+ 
+     # 3. Sàn hài lòng hơn (Tính toán động từ dữ liệu nền tảng)
+     if "platform" in valid.columns and valid["platform"].nunique() >= 2:
+@@ -2374,12 +2361,12 @@
+         worst_plat = plat_means.idxmin()
+         diff = plat_means.max() - plat_means.min()
+         card3_val = f"{best_plat.upper()}"
+-        card3_desc = f"Trung bình <b>{format_number(plat_means.max(), 2)}★</b>, cao hơn {worst_plat.upper()} <b>{format_number(diff, 2)}★</b> trong mẫu đang xem. Số lượng mẫu giữa các sàn có thể khác nhau."
++        card3_desc = f"Trung bình <b>{format_number(plat_means.max(), 2)} sao</b>, cao hơn {escape(str(worst_plat).upper())} <b>{format_number(diff, 2)} sao</b> trong mẫu đang xem. Số lượng mẫu giữa các sàn có thể khác nhau."
+     elif "platform" in valid.columns and valid["platform"].nunique() == 1:
+         single_plat = str(valid["platform"].dropna().iloc[0])
+         p_mean = valid["rating"].mean()
+         card3_val = f"{single_plat.upper()}"
+-        card3_desc = f"Trung bình <b>{format_number(p_mean, 2)}★</b> / 5 trong mẫu đang xem. Chưa có dữ liệu sàn khác để so sánh."
++        card3_desc = f"Trung bình <b>{format_number(p_mean, 2)} sao</b> / 5 trong mẫu đang xem. Chưa có dữ liệu sàn khác để so sánh."
+     else:
+         card3_val = "Chưa có thông tin"
+         card3_desc = "Chưa có thông tin nền tảng."
+@@ -2397,7 +2384,7 @@
+         st.markdown(
+             f'<div class="insight-card insight-card-warning">'
+             f'  <div class="insight-label">Nội dung được nhắc nhiều nhất</div>'
+-            f'  <div class="insight-value">{card1_val}</div>'
++            f'  <div class="insight-value">{escape(str(card1_val))}</div>'
+             f'  <p class="insight-desc">{card1_desc}</p>'
+             f'</div>',
+             unsafe_allow_html=True,
+@@ -2406,7 +2393,7 @@
+         st.markdown(
+             f'<div class="insight-card insight-card-danger">'
+             f'  <div class="insight-label">Ngành hàng có tỷ lệ ít sao cao nhất</div>'
+-            f'  <div class="insight-value">{card2_val}</div>'
++            f'  <div class="insight-value">{escape(str(card2_val))}</div>'
+             f'  <p class="insight-desc">{card2_desc}</p>'
+             f'</div>',
+             unsafe_allow_html=True,
+@@ -2415,7 +2402,7 @@
+         st.markdown(
+             f'<div class="insight-card insight-card-success">'
+             f'  <div class="insight-label">Điểm đánh giá theo sàn</div>'
+-            f'  <div class="insight-value">{card3_val}</div>'
++            f'  <div class="insight-value">{escape(str(card3_val))}</div>'
+             f'  <p class="insight-desc">{card3_desc}</p>'
+             f'</div>',
+             unsafe_allow_html=True,
+@@ -2424,7 +2411,7 @@
+         st.markdown(
+             f'<div class="insight-card insight-card-primary">'
+             f'  <div class="insight-label">Đánh giá nên xem trước</div>'
+-            f'  <div class="insight-value">{card4_val}</div>'
++            f'  <div class="insight-value">{escape(str(card4_val))}</div>'
+             f'  <p class="insight-desc">{card4_desc}</p>'
+             f'</div>',
+             unsafe_allow_html=True,
+@@ -2505,7 +2492,7 @@
+             st.session_state[key] = ALL
+ 
+     filter_actions = st.container(horizontal=True, key="filter_actions")
+-    with filter_actions.popover("Bộ lọc đánh giá", icon=":material/tune:", key="filters_popover"):
++    with filter_actions.popover("Bộ lọc đánh giá", key="filters_popover"):
+         st.markdown("**Chọn phạm vi đánh giá**")
+         st.caption("Thay đổi lựa chọn rồi nhấn Áp dụng. Nhấn ra ngoài để đóng bộ lọc.")
+         with st.form("review_filters", border=False):
+@@ -2657,9 +2644,9 @@
+ 
+ def main() -> None:
+     st.sidebar.markdown(
+-        '<div style="padding:0.25rem 0 0.85rem 0;">'
+-        '<div style="font-size:1.15rem;font-weight:700;color:var(--color-text-main);">Lắng nghe khách hàng</div>'
+-        '<div style="font-size:0.875rem;color:var(--color-text-muted);">Hiểu đánh giá, cải thiện bán hàng</div>'
++        '<div class="brand-block">'
++        '<div class="brand-wordmark">Lắng nghe<br>khách hàng</div>'
++        '<div class="brand-kicker">Hiểu đánh giá, cải thiện bán hàng</div>'
+         '</div>', unsafe_allow_html=True,
+     )
+     pages = ["Tổng quan", "Sản phẩm", "Đánh giá cần chú ý", "Tất cả đánh giá", "Thêm đánh giá"]
+diff --git a/ui/charts.py b/ui/charts.py
+--- a/ui/charts.py
++++ b/ui/charts.py
+@@ -20,16 +20,16 @@
+ # HỆ THỐNG MÀU CHUẨN CẢM XÚC & THƯƠNG HIỆU
+ # ==============================================================================
+ SENTIMENT_COLORS = {
+-    "Tích cực": "#10b981",    # Xanh lá ngọc (Emerald 500)
+-    "Trung tính": "#64748b",   # Xám Slate (Slate 500)
+-    "Chưa rõ cảm xúc": "#64748b",
+-    "Hỗn hợp": "#f59e0b",     # Vàng cam (Amber 500)
+-    "Tiêu cực": "#ef4444",     # Đỏ san hô (Red 500)
++    "Tích cực": "#087F5B",
++    "Trung tính": "#59677D",
++    "Chưa rõ cảm xúc": "#59677D",
++    "Hỗn hợp": "#A56507",
++    "Tiêu cực": "#C43D4C",
+ }
+ 
+-BRAND_PRIMARY = "#2563eb"     # Xanh hoàng gia (Blue 600)
+-BRAND_SECONDARY = "#0284c7"   # Xanh cyan (Sky 600)
+-CATEGORY_PALETTE = ["#2563eb", "#0284c7", "#0d9488", "#10b981", "#f59e0b", "#6366f1", "#8b5cf6"]
++BRAND_PRIMARY = "#2454D6"
++BRAND_SECONDARY = "#3877E4"
++CATEGORY_PALETTE = ["#183B80", "#2454D6", "#3877E4", "#5498E8", "#89B7F0", "#B8D2F7", "#D7E5FA"]
+ LABEL_COLOR = "#334155"
+ 
+ 
+@@ -70,15 +70,16 @@
+         plot_bgcolor="rgba(0,0,0,0)",
+         height=height,
+         separators=",.",
+-        font=dict(family="Inter, -apple-system, sans-serif", size=14, color=LABEL_COLOR),
++        font=dict(family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif", size=14, color=LABEL_COLOR),
++        colorway=CATEGORY_PALETTE,
+         margin=dict(t=28, r=24, l=20, b=42),
+         autosize=True,
+         hoverlabel=dict(
+             bgcolor="#ffffff",
+-            bordercolor="#e2e8f0",
++            bordercolor="#D7E1EF",
+             font_size=14,
+             font_family="Inter, sans-serif",
+-            font_color="#0f172a",
++            font_color="#10233F",
+         ),
+         legend=dict(
+             orientation="h",
+@@ -93,7 +94,7 @@
+     fig.update_xaxes(
+         showline=False,
+         zeroline=False,
+-        gridcolor="#f1f5f9",
++        gridcolor="#E8EEF6",
+         tickfont=dict(size=13, color="#475569"),
+         title_font=dict(size=13, color=LABEL_COLOR),
+         separatethousands=True,
+@@ -102,7 +103,7 @@
+     fig.update_yaxes(
+         showline=False,
+         zeroline=False,
+-        gridcolor="#f1f5f9",
++        gridcolor="#E8EEF6",
+         tickfont=dict(size=13, color="#475569"),
+         title_font=dict(size=13, color=LABEL_COLOR),
+         separatethousands=True,
+@@ -117,8 +118,8 @@
+     with st.container(border=True, key=card_key):
+         st.markdown(
+             f'<div class="chart-header">'
+-            f'<div class="chart-title">{escape(title)}</div>'
+-            f'<div class="chart-subtitle">{escape(subtitle)}</div>'
++            f'<h3 class="chart-title">{escape(title)}</h3>'
++            f'<p class="chart-subtitle">{escape(subtitle)}</p>'
+             f'</div>',
+             unsafe_allow_html=True,
+         )
+@@ -176,9 +177,10 @@
+                 y=labels,
+                 x=values,
+                 orientation="h",
+-                marker=dict(color="#0ea5e9", line=dict(width=0)),
++                marker=dict(color=BRAND_SECONDARY, line=dict(width=0)),
++                hovertext=[escape(str(label)) for label in labels],
+                 customdata=pcts,
+-                hovertemplate="<b>%{y}</b><br>Số lượng: %{x:,.0f} dòng<br>Tỷ lệ: %{customdata:.1f}%<extra></extra>",
++                hovertemplate="<b>%{hovertext}</b><br>Số lượng: %{x:,.0f} dòng<br>Tỷ lệ: %{customdata:.1f}%<extra></extra>",
+                 text=[f"{format_number(v)} ({format_number(p, 1)}%)" for v, p in zip(values, pcts)],
+                 textposition="outside",
+                 textfont=dict(size=13, color=LABEL_COLOR),
+@@ -210,7 +212,8 @@
+                     mode="lines+markers",
+                     line=dict(color=color, width=2.5),
+                     marker=dict(size=5, color=color),
+-                    hovertemplate=f"<b>{label}</b> (%{{x}})<br>Số đánh giá: %{{y:,.0f}}<extra></extra>",
++                    hovertext=[escape(str(month)) for month in trend_df.index],
++                    hovertemplate=f"<b>{escape(label)}</b> (%{{hovertext}})<br>Số đánh giá: %{{y:,.0f}}<extra></extra>",
+                 )
+             )
+     fig.update_layout(yaxis_title="Số đánh giá / tháng", xaxis_title="Tháng đánh giá")
+@@ -223,7 +226,7 @@
+         tick_text = []
+         for value in ticks:
+             month = pd.to_datetime(str(value), errors="coerce")
+-            tick_text.append(str(value) if pd.isna(month) else month.strftime("%m/%Y"))
++            tick_text.append(escape(str(value)) if pd.isna(month) else month.strftime("%m/%Y"))
+         fig.update_xaxes(tickmode="array", tickvals=ticks, ticktext=tick_text)
+     return fig
+ 
+@@ -237,7 +240,8 @@
+                 y=cat_counts.index,
+                 orientation="h",
+                 marker=dict(color=BRAND_PRIMARY, line=dict(width=0)),
+-                hovertemplate="<b>%{y}</b><br>Số đánh giá: %{x:,.0f}<extra></extra>",
++                hovertext=[escape(str(label)) for label in cat_counts.index],
++                hovertemplate="<b>%{hovertext}</b><br>Số đánh giá: %{x:,.0f}<extra></extra>",
+                 text=[format_number(v) for v in cat_counts.values],
+                 textposition="outside",
+                 textfont=dict(size=13, color=LABEL_COLOR),
+@@ -258,8 +262,9 @@
+                 x=cat_rating.values,
+                 y=cat_rating.index,
+                 orientation="h",
+-                marker=dict(color="#f59e0b", line=dict(width=0)),
+-                hovertemplate="<b>%{y}</b><br>Điểm trung bình: %{x:.2f} / 5 sao<extra></extra>",
++                marker=dict(color=BRAND_PRIMARY, line=dict(width=0)),
++                hovertext=[escape(str(label)) for label in cat_rating.index],
++                hovertemplate="<b>%{hovertext}</b><br>Điểm trung bình: %{x:.2f} / 5 sao<extra></extra>",
+                 text=[f"{format_number(v, 2)} sao" for v in cat_rating.values],
+                 textposition="outside",
+                 textfont=dict(size=13, color=LABEL_COLOR),
+@@ -267,7 +272,7 @@
+             )
+         ]
+     )
+-    fig.add_vline(x=4.0, line_dash="dash", line_color="#64748b")
++    fig.add_vline(x=4.0, line_dash="dash", line_color="#59677D")
+     fig.update_layout(xaxis_title="Điểm trung bình (1–5 sao)", yaxis_title="", yaxis=dict(autorange="reversed"))
+     fig.update_xaxes(range=[0, 6], tickvals=[0, 1, 2, 3, 4, 5])
+     return _horizontal_labels(apply_saas_theme(fig, height=height), cat_rating.index, height)
+@@ -281,9 +286,11 @@
+                 labels=plat_counts.index,
+                 values=plat_counts.values,
+                 hole=0.55,
+-                marker=dict(colors=["#6366f1", "#0ea5e9", "#14b8a6"]),
+-                hovertemplate="<b>%{label}</b><br>Số đánh giá: %{value:,.0f}<br>Tỷ lệ: %{percent:.1%}<extra></extra>",
+-                textinfo="label+percent",
++                marker=dict(colors=CATEGORY_PALETTE),
++                hovertext=[escape(str(label)) for label in plat_counts.index],
++                hovertemplate="<b>%{hovertext}</b><br>Số đánh giá: %{value:,.0f}<br>Tỷ lệ: %{percent:.1%}<extra></extra>",
++                text=[escape(str(label)) for label in plat_counts.index],
++                textinfo="text+percent",
+                 textposition="outside",
+                 textfont=dict(size=14, color=LABEL_COLOR),
+                 automargin=True,
+@@ -301,8 +308,9 @@
+             go.Bar(
+                 x=plat_rating.index,
+                 y=plat_rating.values,
+-                marker=dict(color="#10b981", line=dict(width=0)),
+-                hovertemplate="<b>%{x}</b><br>Điểm trung bình: %{y:.2f} / 5 sao<extra></extra>",
++                marker=dict(color=BRAND_PRIMARY, line=dict(width=0)),
++                hovertext=[escape(str(label)) for label in plat_rating.index],
++                hovertemplate="<b>%{hovertext}</b><br>Điểm trung bình: %{y:.2f} / 5 sao<extra></extra>",
+                 text=[f"{format_number(v, 2)} sao" for v in plat_rating.values],
+                 textposition="outside",
+                 textfont=dict(size=13, color=LABEL_COLOR),
+@@ -311,6 +319,8 @@
+         ]
+     )
+     fig.update_layout(yaxis_title="Điểm trung bình (1–5 sao)", xaxis_title="", yaxis=dict(range=[0, 5.9], tickvals=[0, 1, 2, 3, 4, 5]))
++    fig.update_xaxes(tickmode="array", tickvals=list(plat_rating.index),
++                     ticktext=[escape(str(label)) for label in plat_rating.index])
+     return apply_saas_theme(fig, height=height)
+ 
+ 
+@@ -336,10 +346,11 @@
+                     orientation="h",
+                     marker=dict(color=SENTIMENT_COLORS[sentiment], line=dict(width=0)),
+                     customdata=custom,
++                    hovertext=[escape(str(label)) for label in counts_df.index],
+                     text=[f"{format_number(cnt)}<br>{format_number(pct, 1)}%" if pct >= 8 else "" for cnt, pct in zip(counts, pcts)],
+                     textposition="inside",
+-                    textfont=dict(size=13, color="#ffffff" if sentiment == "Trung tính" else "#0f172a"),
+-                    hovertemplate=f"<b>%{{y}}</b> - {sentiment}<br>Số lượng: %{{customdata[0]:,.0f}} nhận xét<br>Tỷ trọng: %{{customdata[1]:.1f}}%<extra></extra>",
++                    textfont=dict(size=13, color="#ffffff"),
++                    hovertemplate=f"<b>%{{hovertext}}</b> - {escape(sentiment)}<br>Số lượng: %{{customdata[0]:,.0f}} nhận xét<br>Tỷ trọng: %{{customdata[1]:.1f}}%<extra></extra>",
+                 )
+             )
+ 
+@@ -361,8 +372,9 @@
+                 x=aspect_counts["Số lượt nhắc"],
+                 y=aspect_counts["Khía cạnh"],
+                 orientation="h",
+-                marker=dict(color="#2563eb", line=dict(width=0)),
+-                hovertemplate="<b>%{y}</b><br>Số lượt nhắc: %{x:,.0f}<extra></extra>",
++                marker=dict(color=BRAND_PRIMARY, line=dict(width=0)),
++                hovertext=[escape(str(label)) for label in aspect_counts["Khía cạnh"]],
++                hovertemplate="<b>%{hovertext}</b><br>Số lượt nhắc: %{x:,.0f}<extra></extra>",
+                 text=[format_number(value) for value in aspect_counts["Số lượt nhắc"]],
+                 textposition="outside",
+                 textfont=dict(size=13, color=LABEL_COLOR),
+diff --git a/tests/test_ui_chart_layout.py b/tests/test_ui_chart_layout.py
+--- a/tests/test_ui_chart_layout.py
++++ b/tests/test_ui_chart_layout.py
+@@ -6,6 +6,7 @@
+ import pandas as pd
+ 
+ from ui.charts import (
++    BRAND_PRIMARY,
+     chart_absa_stacked_matrix,
+     chart_aspect_frequency,
+     chart_category_rating,
+@@ -65,7 +66,7 @@
+         self.assertEqual(list(counts.data[0].y), names)
+         self.assertEqual(list(counts.data[0].x), list(series.values))
+         self.assertGreater(counts.layout.height, 280)
+-        self.assertEqual(counts.data[0].marker.color, "#2563eb")
++        self.assertEqual(counts.data[0].marker.color, BRAND_PRIMARY)
+         ratings = chart_category_rating(pd.Series([4.38, 3.9], index=names[:2]))
+         self.assertEqual(ratings.data[0].orientation, "h")
+         self.assertEqual(list(ratings.data[0].x), [4.38, 3.9])

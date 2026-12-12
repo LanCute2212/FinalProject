@@ -1,0 +1,193 @@
+diff --git a/app.py b/app.py
+--- a/app.py
++++ b/app.py
+@@ -1201,8 +1201,9 @@
+ def render_risk_attention(
+     view: pd.DataFrame, aspects: dict, *, show_header: bool = True
+ ) -> None:
+-    from ui.presentation import display_review_table, format_number, review_csv_bytes
++    from ui.presentation import format_number, review_csv_bytes
+     from ui.review_workflow import review_text
++    from ui.reporting import CONTRADICTION_CODES
+ 
+     if show_header:
+         render_page_header(
+@@ -1221,30 +1222,42 @@
+     attention["comment_text_raw"] = [
+         review_text(row) for row in attention.to_dict("records")
+     ]
++    unfavorable = attention.get("sentiment_predicted", pd.Series("", index=attention.index)).isin(("negative", "mixed"))
++    mismatch = attention.get("rating_text_contradiction", pd.Series("", index=attention.index)).astype("string").fillna("").str.strip().str.upper().isin(CONTRADICTION_CODES)
++    liked = pd.to_numeric(attention.get("like_count", pd.Series(0, index=attention.index)), errors="coerce").ge(5)
+     attention["loai_tin_hieu"] = [
+-        "Có ý tiêu cực; số sao khác nội dung" if row.get("sentiment_predicted") in ("negative", "mixed") and row["rating_text_contradiction"] != "NONE"
+-        else "Số sao khác nội dung" if row["rating_text_contradiction"] != "NONE"
+-        else "Có ý tiêu cực"
+-        for _, row in attention.iterrows()
++        "; ".join(filter(None, [
++            "Có ý tiêu cực" if negative else "",
++            "Số sao khác nội dung" if different else "",
++        ])) or "Đánh giá 1–2 sao"
++        for negative, different in zip(unfavorable, mismatch)
+     ]
+-
+-    col_c1, col_c2 = st.columns([1, 2])
+-    with col_c2:
+-        sig_choice = searchable_selectbox(
+-            "Lý do cần xem:",
+-            ["Tất cả", "Có ý tiêu cực", "Số sao khác nội dung"],
+-            key="risk_signal_filter",
+-        )
+-    if sig_choice is None:
+-        return
+-
+-    if sig_choice == "Có ý tiêu cực":
+-        attention = attention[attention.get("sentiment_predicted", pd.Series("", index=attention.index)).isin(("negative", "mixed"))]
+-    elif sig_choice == "Số sao khác nội dung":
+-        attention = attention[attention["rating_text_contradiction"].ne("NONE")]
+-
+-    with col_c1:
+-        render_kpi("Đánh giá trong danh sách", format_number(len(attention)), delta="Mỗi đánh giá được tính một lần")
++    tab_masks = {
++        "Tất cả": pd.Series(True, index=attention.index),
++        "Có ý tiêu cực": unfavorable,
++        "Số sao khác nội dung": mismatch,
++        "Nhiều lượt thích": liked,
++    }
++    selection_key = "risk_signal_filter_selection"
++    if st.session_state.get(selection_key) not in tab_masks:
++        remembered = st.session_state.get("attention_signal_view", "Tất cả")
++        st.session_state[selection_key] = remembered if remembered in tab_masks else "Tất cả"
++    with st.container(key="attention_tabs"):
++        sig_choice = st.radio(
++            "Lý do cần xem", list(tab_masks), key=selection_key,
++            format_func=lambda name: f"{name} · {format_number(int(tab_masks[name].sum()))}",
++            horizontal=True, label_visibility="collapsed",
++        )
++        st.caption("Mỗi đánh giá được tính một lần trong Tất cả; các nhóm có thể trùng nhau. Nhiều lượt thích: từ 5 lượt.")
++    st.session_state["attention_signal_view"] = sig_choice
++    attention = attention.loc[tab_masks[sig_choice]].copy()
++    # Presentation order only: keep the selected population and exported values.
++    sort_columns = [column for column in ("like_count", "created_at") if column in attention]
++    if sort_columns:
++        attention = attention.sort_values(
++            sort_columns, ascending=False, kind="stable", na_position="last",
++            key=lambda column: pd.to_numeric(column, errors="coerce") if column.name == "like_count" else pd.to_datetime(column, errors="coerce", utc=True),
++        )
+ 
+     if attention.empty:
+         render_empty_state("Chưa có đánh giá cần xem trước", "Không có đánh giá đáp ứng lý do đã chọn trong phạm vi hiện tại.")
+@@ -1259,17 +1272,14 @@
+             review_csv_bytes(visible_reviews[attention_columns]),
+             "danh_sach_danh_gia_can_chu_y.csv",
+             "text/csv",
+-            help="Tệp bảng tính (.csv) chứa các đánh giá sau khi áp dụng cả bộ lọc chung và lý do cần xem.",
++            help="Tệp bảng tính (.csv) chứa toàn bộ đánh giá sau bộ lọc chung, tab lý do và tình trạng theo dõi, gồm tất cả các trang.",
+         )
+ 
+ 
+ def render_risk_alerts(view: pd.DataFrame, aspects: dict) -> None:
+     from ui.presentation import format_number
+ 
+-    render_page_header(
+-        title="Gợi ý đánh giá cần kiểm tra",
+-        description="Ưu tiên phản hồi có ý tiêu cực theo mô hình đã huấn luyện.",
+-    )
++    st.markdown("### Việc nên làm")
+     valid = valid_rows(view)
+     if valid.empty:
+         render_empty_state("Chưa có dữ liệu", "Không có đánh giá hợp lệ để tạo gợi ý kiểm tra.")
+@@ -1280,7 +1290,7 @@
+     alerts = []
+ 
+     if negative_rate >= 15:
+-        alerts.append(("Cao", "Tỷ lệ phản hồi có ý tiêu cực cao", f"Có {format_number(negative_rate, 1)}% đánh giá hợp lệ được mô hình dự đoán Tiêu cực hoặc Hỗn hợp, vượt mốc 15% do nhóm thiết lập. Hãy đọc các đánh giá này để xác định nguyên nhân.", {"kind": "sentiment", "value": "unfavorable"}))
++        alerts.append(("Cao", "Tỷ lệ phản hồi có ý tiêu cực cao", f"Có {format_number(negative_rate, 1)}% đánh giá hợp lệ có ý Tiêu cực hoặc Hỗn hợp, đạt ngưỡng cảnh báo mặc định 15%. Đọc nguyên văn để xác định nguyên nhân.", {"kind": "sentiment", "value": "unfavorable"}))
+     mismatch_count = attention_summary(details)["mismatch_count"]
+     if mismatch_count > 0:
+         alerts.append(("Trung bình", "Số sao có dấu hiệu khác nội dung", f"Có {format_number(mismatch_count)} đánh giá có số sao khác cảm xúc mô hình dự đoán. Hãy đọc nguyên văn trước khi kết luận hoặc chỉnh dữ liệu.", {"kind": "mismatch"}))
+@@ -1288,7 +1298,7 @@
+     coverage = summary["aspect_coverage"]
+     if coverage and any(item["reviews"] > 0 for item in coverage.values()):
+         top_aspect = max(coverage, key=lambda name: coverage[name]["reviews"])
+-        alerts.append(("Thấp", "Nội dung được nhắc nhiều nhất", f"'{aspect_label_vn(top_aspect)}' xuất hiện trong {format_number(coverage[top_aspect]['reviews'])} đánh giá hợp lệ ({format_number(coverage[top_aspect]['rate_percent'], 1)}%). Các lượt nhắc có thể là lời khen, lời chê hoặc nhận xét trung tính.", {"kind": "aspect", "value": top_aspect, "aspect_method": "report"}))
++        alerts.append(("Thông tin", "Nội dung được nhắc nhiều nhất", f"'{aspect_label_vn(top_aspect)}' xuất hiện trong {format_number(coverage[top_aspect]['reviews'])} đánh giá hợp lệ ({format_number(coverage[top_aspect]['rate_percent'], 1)}%). Lượt nhắc có thể là khen, chê hoặc nhận xét trung tính.", {"kind": "aspect", "value": top_aspect, "aspect_method": "report"}))
+ 
+     if "category" in valid.columns:
+         cat_neg = valid.assign(_unfavorable=valid.get("sentiment_predicted", pd.Series("", index=valid.index)).isin(("negative", "mixed"))).groupby("category")["_unfavorable"].mean() * 100
+@@ -1297,7 +1307,11 @@
+             worst_rate = cat_neg.max()
+             if worst_rate >= 8:
+                 category_count = int(valid["category"].eq(worst_cat).sum())
+-                alerts.append(("Cao", "Ngành hàng nên đọc đánh giá trước", f"'{worst_cat}' có tỷ lệ phản hồi có ý tiêu cực cao nhất trong dữ liệu đang xem: {format_number(worst_rate, 1)}% trên {format_number(category_count)} đánh giá hợp lệ. Mốc gợi ý là 8% do nhóm thiết lập; hãy kiểm tra nội dung cụ thể trước khi quyết định.", {"kind": "category_unfavorable", "value": str(worst_cat)}))
++                category_parts = [part.strip() for part in str(worst_cat).split(">") if part.strip()]
++                category_display = " / ".join(category_parts if len(category_parts) <= 2 else [category_parts[0], "…", category_parts[-1]])
++                if len(category_display) > 100:
++                    category_display = category_display[:97].rstrip() + "…"
++                alerts.append(("Cao", "Ngành hàng nên đọc đánh giá trước", f"'{category_display}' có tỷ lệ có ý tiêu cực cao nhất: {format_number(worst_rate, 1)}% trên {format_number(category_count)} đánh giá hợp lệ. Ngưỡng cảnh báo mặc định: 8%. Đọc nội dung trước khi quyết định.", {"kind": "category_unfavorable", "value": str(worst_cat)}))
+ 
+     if "like_count" in valid.columns:
+         high_like_neg = valid[valid.get("sentiment_predicted", pd.Series("", index=valid.index)).isin(("negative", "mixed")) & (pd.to_numeric(valid["like_count"], errors="coerce") >= 5)]
+@@ -1305,25 +1319,33 @@
+             alerts.append(("Cao", "Phản hồi có ý tiêu cực, nhiều lượt thích", f"Có {format_number(len(high_like_neg))} phản hồi có ý tiêu cực nhận từ 5 lượt thích trở lên trong dữ liệu đang xem. Bạn có thể đọc các đánh giá này trước để tìm hiểu điều khách hàng phản ánh.", {"kind": "liked_unfavorable"}))
+ 
+     if not alerts:
+-        render_alert_card("Thấp", "Chưa có gợi ý cần kiểm tra", "Các đánh giá đang xem chưa vượt các mốc gợi ý đã thiết lập. Bạn vẫn có thể đọc từng nhận xét để kiểm tra.")
++        render_empty_state("Chưa có gợi ý cần kiểm tra", "Các đánh giá đang xem chưa đạt ngưỡng cảnh báo mặc định. Bạn vẫn có thể đọc các nhận xét bên dưới.")
+     else:
+-        for index, (level, title, message, criterion) in enumerate(alerts):
+-            render_alert_card(level, title, message)
+-            count = len(evidence_rows(valid, criterion, aspects, aspect_matcher=build_aspect_mentions))
+-            st.button(
+-                f"Đọc {format_number(count)} đánh giá liên quan", key=f"alert_{index}_evidence",
+-                disabled=count == 0, on_click=open_review_evidence,
+-                args=(criterion, title),
+-            )
+-
+-    st.markdown("##### Cách kiểm tra tiếp theo")
+-    st.markdown(
+-        """
+-        - **Đọc nguyên văn** các đánh giá ít sao để xác định điều khách hàng chưa hài lòng.
+-        - **Kiểm tra theo sản phẩm** để biết phản ánh tập trung ở mặt hàng nào và có bao nhiêu đánh giá liên quan.
+-        - **Xác nhận nguyên nhân** trước khi thay đổi cách đóng gói, vận chuyển hoặc chăm sóc khách hàng.
+-        """
+-    )
++        with st.container(key="attention_actions"):
++            for start in range(0, len(alerts), 3):
++                columns = st.columns(3)
++                for index in range(start, min(start + 3, len(alerts))):
++                    level, title, message, criterion = alerts[index]
++                    tone = "info" if level == "Thông tin" else "med" if level == "Trung bình" else "high"
++                    label = "Điểm đáng chú ý" if level == "Thông tin" else "Cần đối chiếu" if level == "Trung bình" else "Nên xem trước"
++                    category_attr = f' title="{escape(criterion["value"], quote=True)}"' if criterion["kind"] == "category_unfavorable" else ""
++                    with columns[index - start]:
++                        with st.container(border=True, key=f"attention_action_{index}"):
++                            st.markdown(
++                                f'<div class="attention-action attention-action-{tone}">'
++                                f'<span class="attention-action-label">{label}</span>'
++                                f'<h3 class="attention-action-title">{escape(title)}</h3>'
++                                f'<p class="attention-action-message"{category_attr}>{escape(message)}</p>'
++                                '</div>', unsafe_allow_html=True,
++                            )
++                            count = len(evidence_rows(valid, criterion, aspects, aspect_matcher=build_aspect_mentions))
++                            st.button(
++                                f"Đọc {format_number(count)} đánh giá liên quan", key=f"alert_{index}_evidence",
++                                disabled=count == 0, on_click=open_review_evidence,
++                                args=(criterion, title), width="stretch",
++                            )
++    with st.expander("Cách kiểm tra tiếp theo"):
++        st.markdown("Đọc nguyên văn, đối chiếu theo sản phẩm và xác nhận nguyên nhân trước khi thay đổi cách đóng gói, vận chuyển hoặc chăm sóc khách hàng.")
+ 
+ 
+ def render_risk_explorer(view: pd.DataFrame, *, show_header: bool = True) -> None:
+@@ -2914,9 +2936,8 @@
+     elif nav_page == "Sản phẩm":
+         render_absa_product(view, aspects, show_header=False)
+     elif nav_page == "Đánh giá cần chú ý":
++        render_risk_alerts(view, aspects)
+         render_risk_attention(view, aspects, show_header=False)
+-        with st.expander("Gợi ý kiểm tra thêm"):
+-            render_risk_alerts(view, aspects)
+     elif nav_page == "Tất cả đánh giá":
+         render_risk_explorer(view, show_header=False)
+ 

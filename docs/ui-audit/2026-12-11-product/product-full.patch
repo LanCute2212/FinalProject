@@ -1,0 +1,439 @@
+diff --git a/app.py b/app.py
+--- a/app.py
++++ b/app.py
+@@ -64,7 +64,7 @@
+     review_attention_rows,
+ )
+ from ui.filters import (
+-    ALL, default_filters, filter_reviews, product_catalog, review_dates,
++    ALL, default_filters, filter_reviews, product_catalog, product_keys, review_dates,
+     valid_review_mask, validate_dates,
+ )
+ from ui.presentation import (
+@@ -871,26 +871,44 @@
+     plat_val = selected["platform"].dropna().iloc[0] if "platform" in selected.columns and not selected["platform"].dropna().empty else "Chưa rõ"
+     max_likes = int(selected["like_count"].max()) if "like_count" in selected.columns and not selected["like_count"].dropna().empty else 0
+ 
+-    product_details = st.expander("Thông tin thêm về sản phẩm")
+-    product_details.markdown(
+-        f'<div class="info-strip">'
+-        f'  <span><b>Sản phẩm:</b> <span style="color:var(--color-primary);font-weight:600;">{escape(str(selected_product))}</span></span>'
+-        f'  <span><b>Ngành hàng:</b> {escape(str(cat_val))}</span>'
+-        f'  <span><b>Sàn:</b> {escape(str(plat_val))}</span>'
+-        f'  <span><b>Nhiều lượt thích nhất:</b> {format_number(max_likes)} lượt</span>'
+-        f'</div>',
+-        unsafe_allow_html=True,
+-    )
++    p_avg = selected["rating"].mean() if not selected.empty else 0.0
++    category_text = str(cat_val).strip()
++    product_text = str(selected_product).strip()
++    if product_text and category_text.casefold().endswith(product_text.casefold()):
++        category_text = category_text[:-len(product_text)].rstrip(" >")
++    category_parts = [part.strip() for part in category_text.split(">") if part.strip()]
++    category_parts = list(dict.fromkeys(part for part in category_parts if _search_normalize(part) != _search_normalize(selected_product)))
++    if len(category_parts) > 3:
++        category_parts = [category_parts[0], "…", *category_parts[-2:]]
++    category_path = " / ".join(category_parts) or "Chưa phân loại"
++    rating_counts = selected["rating"].value_counts().reindex(range(1, 6), fill_value=0)
++    rating_total = int(rating_counts.sum())
++    histogram = "".join(
++        '<div class="product-rating-row">'
++        f'<span>{stars} sao</span><div class="product-rating-track"><span style="width:{(int(rating_counts[stars]) / rating_total * 100) if rating_total else 0:.2f}%"></span></div>'
++        f'<span>{format_number(int(rating_counts[stars]))}</span></div>'
++        for stars in range(5, 0, -1)
++    )
++    with st.container(key="product_identity"):
++        st.markdown(
++            '<div class="product-hero">'
++            '<div class="product-identity">'
++            f'<span class="product-platform">{escape(str(plat_val).capitalize())}</span>'
++            f'<h2 class="product-name">{escape(str(selected_product))}</h2>'
++            f'<p class="product-category" title="{escape(category_path, quote=True)}">{escape(category_path)}</p>'
++            f'<p class="product-meta">Nhiều lượt thích nhất: {format_number(max_likes)} lượt · Theo bộ lọc hiện tại</p>'
++            '</div><div class="product-rating-summary">'
++            '<span class="product-rating-label">Điểm đánh giá trung bình</span>'
++            f'<div class="product-rating-value">{format_number(p_avg, 2)}<span> / 5</span></div>'
++            f'<div class="product-rating-histogram" aria-label="Phân bố số sao">{histogram}</div>'
++            '</div></div>', unsafe_allow_html=True,
++        )
+ 
+     with st.container(key="metrics_product"):
+-        cols = st.columns(3)
++        cols = st.columns(2)
+     with cols[0]:
+         render_kpi("Đánh giá đang xem", format_number(len(selected)), delta=f"{format_number(len(valid))} hợp lệ", tooltip="Số đánh giá sản phẩm trong bộ lọc hiện tại")
+     with cols[1]:
+-        p_avg = selected["rating"].mean() if not selected.empty else 0.0
+-        p_delta = "good" if p_avg >= 4.0 else "bad"
+-        render_kpi("Điểm đánh giá trung bình", f"{format_number(p_avg, 2)} / 5", delta="Trung bình số sao", delta_type=p_delta, tooltip="Trung bình số sao của sản phẩm trong bộ lọc hiện tại")
+-    with cols[2]:
+         p_neg = int(selected.get("sentiment_predicted", pd.Series(dtype=str)).isin(("negative", "mixed")).sum())
+         p_neg_pct = (p_neg / len(selected) * 100) if len(selected) else 0.0
+         render_kpi("Có ý tiêu cực", format_number(p_neg), delta=f"{format_number(p_neg_pct, 1)}% đang xem", delta_type="bad" if p_neg > 0 else "good", tooltip="Mô hình dự đoán Tiêu cực hoặc Hỗn hợp từ nội dung")
+@@ -924,25 +942,7 @@
+     render_absa_matrix(selected, aspects)
+ 
+     st.markdown("##### Đọc đánh giá của sản phẩm")
+-    c_sort, _ = st.columns([2, 2])
+-    with c_sort:
+-        sort_p = searchable_selectbox(
+-            "Sắp xếp đánh giá:",
+-            ["Nhiều lượt thích nhất", "Ít sao nhất", "Nhiều sao nhất", "Mới nhất"],
+-            key="absa_review_sort",
+-        )
+-    if sort_p is None:
+-        return
+-
+     prod_reviews = selected.copy()
+-    if sort_p == "Nhiều lượt thích nhất" and "like_count" in prod_reviews.columns:
+-        prod_reviews = prod_reviews.sort_values(by="like_count", ascending=False)
+-    elif sort_p == "Ít sao nhất":
+-        prod_reviews = prod_reviews.sort_values(by="rating", ascending=True)
+-    elif sort_p == "Nhiều sao nhất":
+-        prod_reviews = prod_reviews.sort_values(by="rating", ascending=False)
+-    elif sort_p == "Mới nhất" and "created_at" in prod_reviews.columns:
+-        prod_reviews = prod_reviews.sort_values(by="created_at", ascending=False)
+ 
+     display_cols = [c for c in ["created_at", "reviewer_name", "rating", "sentiment_display", "absa_sentiment_display", "like_count", "comment_text_raw"] if c in prod_reviews.columns]
+     visible_reviews = render_review_browser(prod_reviews, display_cols, key="product_reviews")
+@@ -2455,6 +2455,57 @@
+         st.session_state[key] = value
+ 
+ 
++def select_report_product(product: str) -> None:
++    """Apply a product choice while preserving the other filters and their drafts."""
++    selection = st.session_state.get("review_scope", default_filters()).copy()
++    selection["product"] = product
++    st.session_state["review_scope"] = selection
++    st.session_state["scope_product"] = product
++
++
++def on_product_picker_change() -> None:
++    select_report_product(st.session_state.get("scope_product", ALL))
++
++
++def render_product_suggestions(frame: pd.DataFrame) -> None:
++    """Offer entry points from the current scope without changing report criteria."""
++    if frame.empty:
++        render_empty_state("Chưa có sản phẩm phù hợp", "Hãy mở rộng phạm vi hoặc đặt lại bộ lọc để chọn sản phẩm.")
++        return
++    catalog = product_catalog(frame)
++    grouped = frame.assign(_product_key=product_keys(frame)).groupby("_product_key", sort=False)
++    counts = grouped.size()
++    rates = frame.assign(
++        _product_key=product_keys(frame),
++        _negative=frame.get("sentiment_predicted", pd.Series("", index=frame.index)).isin(("negative", "mixed")),
++    ).groupby("_product_key", sort=False)["_negative"].mean() * 100
++    suggestions = [("Nhiều đánh giá nhất", counts.idxmax(), "volume")]
++    has_sentiment = frame.get("sentiment_predicted", pd.Series("", index=frame.index)).isin(LABELS).any()
++    if has_sentiment and rates.max() > 0:
++        suggestions.append(("Tỷ lệ có ý tiêu cực cao nhất", rates.idxmax(), "negative"))
++    st.markdown("### Chọn sản phẩm để bắt đầu")
++    st.caption("Tìm tên trong ô phía trên hoặc mở một gợi ý trong phạm vi bộ lọc hiện tại.")
++    with st.container(key="product_suggestions"):
++        columns = st.columns(len(suggestions))
++        for column, (label, product, reason) in zip(columns, suggestions):
++            with column:
++                with st.container(border=True, key=f"product_suggestion_{reason}"):
++                    value = f"{format_number(int(counts[product]))} đánh giá" if reason == "volume" else f"{format_number(float(rates[product]), 1)}% có ý tiêu cực"
++                    st.markdown(
++                        f'<div class="product-suggestion"><span>{escape(label)}</span>'
++                        f'<h3>{escape(catalog.get(product, "Sản phẩm chưa có tên"))}</h3>'
++                        f'<strong>{escape(value)}</strong>'
++                        f'<p>{format_number(int(counts[product]))} đánh giá trong phạm vi đang xem</p></div>',
++                        unsafe_allow_html=True,
++                    )
++                    st.button("Xem sản phẩm", key=f"product_suggestion_{reason}_open", on_click=select_report_product, args=(product,), width="stretch")
++    st.caption("Có ý tiêu cực gồm Tiêu cực và Hỗn hợp; tỷ lệ gợi ý tính trên đánh giá đang xem của từng sản phẩm. Nhóm ít đánh giá cần đọc đối chiếu với nhận xét gốc.")
++    if not has_sentiment:
++        st.caption("Chưa có kết quả cảm xúc để gợi ý sản phẩm theo tỷ lệ có ý tiêu cực.")
++    elif rates.max() == 0:
++        st.caption("Chưa ghi nhận ý tiêu cực trong phạm vi đang xem.")
++
++
+ def render_review_filters(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+     """Draft form values are applied together and retained across seller pages."""
+     if "review_scope" not in st.session_state:
+@@ -2481,16 +2532,34 @@
+         if st.session_state[key] and st.session_state[key] not in options:
+             st.session_state[key] = ALL
+ 
++    product_page = st.session_state.get("seller_page") == "Sản phẩm"
++    if product_page:
++        # The immediate picker must show the applied product, including after
++        # a rejected form submission on another page left an unapplied draft.
++        current_product = applied.get("product", ALL)
++        if current_product not in catalog:
++            current_product = ALL
++            st.session_state["review_scope"] = {**applied, "product": ALL}
++        st.session_state["scope_product"] = current_product
++        with st.container(key="product_picker"):
++            st.selectbox(
++                "Sản phẩm", [ALL, *catalog], key="scope_product",
++                format_func=lambda key: catalog.get(key, "Tất cả sản phẩm"),
++                placeholder="Nhập tên để tìm sản phẩm", on_change=on_product_picker_change,
++            )
+     filter_actions = st.container(horizontal=True, key="filter_actions")
+     with filter_actions.popover("Bộ lọc đánh giá", key="filters_popover"):
+         st.markdown("**Chọn phạm vi đánh giá**")
+         st.caption("Thay đổi lựa chọn rồi nhấn Áp dụng. Nhấn ra ngoài để đóng bộ lọc.")
+         with st.form("review_filters", border=False):
+-            product = st.selectbox(
+-                "Sản phẩm", [ALL, *catalog], key="scope_product",
+-                format_func=lambda key: catalog.get(key, "Tất cả sản phẩm"),
+-                placeholder="Nhập tên để tìm sản phẩm",
+-            )
++            if product_page:
++                product = st.session_state.get("scope_product", ALL)
++            else:
++                product = st.selectbox(
++                    "Sản phẩm", [ALL, *catalog], key="scope_product",
++                    format_func=lambda key: catalog.get(key, "Tất cả sản phẩm"),
++                    placeholder="Nhập tên để tìm sản phẩm",
++                )
+             platform_col, period_col = st.columns(2)
+             with platform_col:
+                 platform = st.selectbox(
+@@ -2819,6 +2888,9 @@
+     if view.empty:
+         st.info("Không có đánh giá phù hợp với bộ lọc đang áp dụng. Hãy mở rộng lựa chọn hoặc nhấn Đặt lại.")
+         return
++    if nav_page == "Sản phẩm" and not applied.get("product"):
++        render_product_suggestions(view)
++        return
+     try:
+         with st.spinner("Đang phân tích cảm xúc theo từng khía cạnh…"):
+             view = attach_absa_predictions(view, server=sql_server, database=database_name)
+@@ -2840,9 +2912,6 @@
+             with platform_tab:
+                 render_overview_platform(view, valid)
+     elif nav_page == "Sản phẩm":
+-        if not applied.get("product"):
+-            st.info("Chọn một sản phẩm trong Bộ lọc đánh giá rồi nhấn Áp dụng để xem chi tiết.")
+-            return
+         render_absa_product(view, aspects, show_header=False)
+     elif nav_page == "Đánh giá cần chú ý":
+         render_risk_attention(view, aspects, show_header=False)
+diff --git a/ui/style.css b/ui/style.css
+--- a/ui/style.css
++++ b/ui/style.css
+@@ -599,6 +599,81 @@
+ .st-key-charts_overview [class*="st-key-chart_"] { height: 100%; }
+ .st-key-charts_overview .chart-header { min-height: 5rem; }
+ .st-key-overview_comparisons { padding-top: 0.25rem; }
++
++/* Product selection and its report share the existing review scope. */
++.st-key-product_picker {
++  padding: 0.85rem 1rem;
++  border: 1px solid #c7d8f5;
++  border-radius: 12px;
++  background: #f8faff;
++  box-shadow: var(--shadow-subtle);
++}
++.st-key-product_picker [data-testid="stWidgetLabel"] p { color: #284b87; font-weight: 600; }
++.product-hero {
++  display: grid;
++  grid-template-columns: minmax(0, 1.6fr) minmax(15rem, 1fr);
++  gap: 1.5rem;
++  padding: 1.4rem 1.5rem;
++  border: 1px solid #c7d8f5;
++  border-top: 4px solid #2454d6;
++  border-radius: 15px;
++  background: linear-gradient(115deg, #ffffff 0%, #ffffff 55%, #eef4ff 100%);
++  box-shadow: var(--shadow-card);
++}
++.product-identity { min-width: 0; }
++.product-platform {
++  display: inline-block;
++  padding: 0.22rem 0.65rem;
++  border: 1px solid #bdcdf6;
++  border-radius: 6px;
++  color: #2346a0;
++  background: #eaf0ff;
++  font-size: 0.75rem;
++  font-weight: 650;
++}
++[data-testid="stMarkdownContainer"] h2.product-name {
++  margin: 0.75rem 0 0.65rem;
++  padding: 0;
++  color: #142b4b;
++  font-size: 1.35rem;
++  font-weight: 700;
++  line-height: 1.4;
++  letter-spacing: -0.025em;
++  overflow-wrap: anywhere;
++}
++[data-testid="stMarkdownContainer"] p.product-category {
++  margin: 0;
++  color: #526580;
++  font-size: 0.8125rem;
++  line-height: 1.6;
++  overflow-wrap: anywhere;
++}
++[data-testid="stMarkdownContainer"] p.product-meta { margin: 0.9rem 0 0; color: #526580; font-size: 0.6875rem; line-height: 1.6; }
++.product-rating-summary { min-width: 0; padding-left: 1.5rem; border-left: 1px solid #d7e1ef; }
++.product-rating-label { color: #526580; font-size: 0.75rem; }
++.product-rating-value { margin: 0.2rem 0 0.65rem; color: #183b80; font-size: 2.4rem; line-height: 1.2; font-weight: 750; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
++.product-rating-value > span { font-size: 1rem; font-weight: 500; color: #526580; }
++.product-rating-histogram { display: grid; gap: 0.35rem; }
++.product-rating-row { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) 3rem; align-items: center; gap: 0.5rem; color: #526580; font-size: 0.6875rem; font-variant-numeric: tabular-nums; }
++.product-rating-row > span:last-child { text-align: right; }
++.product-rating-track { height: 0.4rem; border-radius: 3px; background: #dce7f8; overflow: hidden; }
++.product-rating-track > span { display: block; height: 100%; border-radius: 3px; background: #3877e4; }
++.st-key-metrics_product .kpi-card { min-height: 8.5rem; padding: 0.9rem 1.1rem; }
++.st-key-metrics_product .kpi-header { min-height: 1.75rem; }
++.st-key-metrics_product .kpi-footer { min-height: 1.6rem; }
++.st-key-charts_product [data-testid="stHorizontalBlock"] { align-items: stretch; }
++.st-key-charts_product [data-testid="stColumn"] > [data-testid="stVerticalBlock"] { height: 100%; }
++.st-key-charts_product [data-testid="stLayoutWrapper"]:has([class*="st-key-chart_"]) { height: 100%; }
++.st-key-charts_product [class*="st-key-chart_"] { height: 100%; }
++.st-key-charts_product .chart-header { min-height: 5rem; }
++.st-key-product_suggestions > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { align-items: stretch; }
++.st-key-product_suggestions [data-testid="stVerticalBlockBorderWrapper"] { background: #ffffff; border-color: #cfddf3; border-radius: 12px; box-shadow: var(--shadow-card); }
++.product-suggestion { min-height: 9rem; }
++.product-suggestion > span { color: #526580; font-size: 0.75rem; }
++[data-testid="stMarkdownContainer"] .product-suggestion h3 { margin: 0.5rem 0; padding: 0; font-size: 1.05rem; line-height: 1.5; overflow-wrap: anywhere; }
++.product-suggestion > strong { color: #2346a0; font-size: 1.1rem; }
++[data-testid="stMarkdownContainer"] .product-suggestion p { margin: 0.5rem 0 0; color: #526580; font-size: 0.75rem; }
++.st-key-product_review_controls { padding: 0.85rem 1rem; background: #f4f7fd; border: 1px solid #d3e0f4; border-radius: 12px; }
+ [data-testid="stDataFrame"] {
+   max-width: 100%;
+   min-width: 0;
+@@ -902,6 +977,13 @@
+   }
+ }
+ @media (max-width: 640px) {
++  .product-hero { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; padding: 1.1rem; }
++  .product-rating-summary { padding: 1rem 0 0; border-left: 0; border-top: 1px solid #d7e1ef; }
++  [data-testid="stMarkdownContainer"] h2.product-name { font-size: 1.2rem; }
++  .st-key-product_review_controls > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"],
++  .st-key-product_suggestions > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { flex-direction: column; align-items: stretch; }
++  .st-key-product_review_controls > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"],
++  .st-key-product_suggestions > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { width: 100% !important; flex: 1 1 100% !important; }
+   .st-key-overview_toolbar { padding: 1rem; }
+   .executive-banner { padding: 1rem; }
+   .executive-facts { grid-template-columns: minmax(0, 1fr); gap: 0.65rem; }
+diff --git a/ui/trained_absa.py b/ui/trained_absa.py
+--- a/ui/trained_absa.py
++++ b/ui/trained_absa.py
+@@ -73,12 +73,20 @@
+ 
+ def render_aspect_sentiments(frame: pd.DataFrame, *, key: str, details=True) -> None:
+     overview = key == "overview_absa"
+-    if not overview:
++    product = key == "product_absa"
++    if not overview and not product:
+         st.markdown("##### Cảm xúc theo từng khía cạnh")
+     statuses = frame.get("absa_prediction_status", pd.Series("unavailable", index=frame.index))
+     if not statuses.isin(("predicted", "no_vocabulary")).any():
+         if overview:
+             st.info("Chưa có kết quả cảm xúc theo khía cạnh trong phạm vi đang chọn.")
++            with st.expander("Độ tin cậy mô hình", expanded=False):
++                if statuses.eq("unavailable").any():
++                    st.caption("Chưa có mô hình ABSA đang sử dụng. Người quản trị có thể kiểm tra tại mục Huấn luyện ABSA.")
++                else:
++                    st.caption("Chưa có nội dung đủ điều kiện phân tích khía cạnh trong bộ lọc này.")
++        elif product:
++            st.info("Chưa có kết quả cảm xúc theo khía cạnh cho sản phẩm đang chọn.")
+             with st.expander("Độ tin cậy mô hình", expanded=False):
+                 if statuses.eq("unavailable").any():
+                     st.caption("Chưa có mô hình ABSA đang sử dụng. Người quản trị có thể kiểm tra tại mục Huấn luyện ABSA.")
+@@ -115,6 +123,26 @@
+             if excluded:
+                 st.caption(f"{format_number(excluded)} đánh giá chưa có dự đoán ABSA do điều kiện nội dung hoặc vốn từ.")
+             st.caption("Kết quả là dự đoán. Nhóm có ít nhận xét và cảm xúc Hỗn hợp cần đọc đối chiếu với bình luận gốc.")
++    elif product:
++        chart_counts = counts.rename(index=aspect_label_vn, columns=SENTIMENT_NAMES)
++        figure = charts.chart_absa_stacked_matrix(chart_counts, height=400)
++        figure.update_layout(meta={"streamlit_key": f"{key}_chart"})
++        charts.render_chart_card(
++            "Cảm xúc của sản phẩm theo khía cạnh",
++            "Tỷ lệ ý kiến trong từng khía cạnh, xếp theo tỷ lệ tiêu cực. n là số nhận xét có ý kiến; nhóm n < 10 được làm mờ.",
++            figure,
++        )
++        st.caption("Một đánh giá có thể nhắc nhiều khía cạnh. Hỗn hợp nghĩa là vừa khen vừa chê cùng một khía cạnh.")
++        with st.expander("Độ tin cậy mô hình", expanded=False):
++            st.caption(f"Mô hình ABSA dự đoán {format_number(pairs)} cặp khía cạnh–cảm xúc từ "
++                       f"{format_number(predicted)} đánh giá.")
++            if model_info:
++                score = model_info.get("report", {}).get("joint_pair_micro", {}).get("f1")
++                score_text = f" · Pair-F1 trên test: {format_number(score * 100, 2)}%" if score is not None else ""
++                st.caption(f"Baseline TF-IDF + Logistic Regression · Phiên bản {str(model_info.get('run_id', ''))[:12]}{score_text}.")
++            if excluded:
++                st.caption(f"{format_number(excluded)} đánh giá chưa có dự đoán ABSA do điều kiện nội dung hoặc vốn từ.")
++            st.caption("Kết quả là dự đoán. Nhóm có ít nhận xét và cảm xúc Hỗn hợp cần đọc đối chiếu với bình luận gốc.")
+     else:
+         st.caption(f"Mô hình ABSA dự đoán {format_number(pairs)} cặp khía cạnh–cảm xúc từ "
+                    f"{format_number(predicted)} đánh giá. Một đánh giá có thể góp vào nhiều khía cạnh. "
+@@ -137,11 +165,19 @@
+                              legend_title_text="Cảm xúc của khía cạnh", margin=dict(l=135, r=20, t=25, b=50))
+         figure.update_yaxes(autorange="reversed", automargin=True)
+         st.plotly_chart(figure, width="stretch", key=f"{key}_chart")
+-    with st.expander("Xem số lượng theo khía cạnh"):
+-        table = counts.rename(columns=SENTIMENT_NAMES).copy()
+-        table.index = labels
+-        table.index.name = "Khía cạnh"
+-        st.dataframe(table.style.format(format_number) if overview else table, width="stretch")
++    if product:
++        show_table = st.checkbox("Xem dạng bảng", key=f"{key}_show_table")
++        if show_table:
++            table = counts.rename(columns=SENTIMENT_NAMES).copy()
++            table.index = labels
++            table.index.name = "Khía cạnh"
++            st.dataframe(table.style.format(format_number), width="stretch")
++    else:
++        with st.expander("Xem số lượng theo khía cạnh"):
++            table = counts.rename(columns=SENTIMENT_NAMES).copy()
++            table.index = labels
++            table.index.name = "Khía cạnh"
++            st.dataframe(table.style.format(format_number) if overview else table, width="stretch")
+     if not details or not pairs:
+         return
+     rows = absa_prediction_rows(frame)
+diff --git a/ui/review_workflow.py b/ui/review_workflow.py
+--- a/ui/review_workflow.py
++++ b/ui/review_workflow.py
+@@ -342,6 +342,27 @@
+     if frame.empty:
+         st.info("Không có đánh giá trong danh sách này.")
+         return frame.copy()
++    followup_target = size_target = st
++    if key == "product_reviews":
++        with st.container(key="product_review_controls"):
++            sort_target, followup_target, size_target = st.columns([1.2, 1.2, 1])
++        sort_options = ["Nhiều lượt thích nhất", "Ít sao nhất", "Nhiều sao nhất", "Mới nhất"]
++        sort_key = "absa_review_sort_selection"
++        if st.session_state.get(sort_key) not in sort_options:
++            st.session_state[sort_key] = sort_options[0]
++        sort_p = sort_target.selectbox(
++            "Sắp xếp đánh giá:", sort_options, key=sort_key,
++            placeholder="Nhập tên để tìm và chọn",
++        )
++        # Keep the product page's existing ordering before review deduplication.
++        if sort_p == "Nhiều lượt thích nhất" and "like_count" in frame.columns:
++            frame = frame.sort_values(by="like_count", ascending=False)
++        elif sort_p == "Ít sao nhất":
++            frame = frame.sort_values(by="rating", ascending=True)
++        elif sort_p == "Nhiều sao nhất":
++            frame = frame.sort_values(by="rating", ascending=False)
++        elif sort_p == "Mới nhất" and "created_at" in frame.columns:
++            frame = frame.sort_values(by="created_at", ascending=False)
+     frame = distinct_review_rows(frame)
+     _restore_view(key)
+     try:
+@@ -359,13 +380,13 @@
+     filter_key = f"{key}_followup_filter"
+     if not states_ready:
+         st.session_state[filter_key] = ""
+-    followup_filter = st.selectbox(
++    followup_filter = followup_target.selectbox(
+         "Lọc tình trạng xử lý", ["", *FOLLOWUP_LABELS], key=filter_key,
+         format_func=lambda value: FOLLOWUP_LABELS.get(value, "Tất cả tình trạng"), disabled=not states_ready,
+     )
+     if followup_filter:
+         listing = listing.loc[listing["followup_status"].eq(followup_filter)].copy()
+-    size = st.selectbox("Số đánh giá mỗi trang", PAGE_SIZES, key=f"{key}_page_size")
++    size = size_target.selectbox("Số đánh giá mỗi trang", PAGE_SIZES, key=f"{key}_page_size")
+     signature = (review_scope_fingerprint(listing), size, followup_filter)
+     if st.session_state.get(f"{key}_scope") != signature:
+         st.session_state[f"{key}_scope"] = signature

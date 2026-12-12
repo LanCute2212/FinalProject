@@ -1,0 +1,11 @@
+{
+  "tests": 400,
+  "seconds": 55.678,
+  "passed": true,
+  "command": ".venv/Scripts/python.exe -m unittest discover -s tests -p test_*.py",
+  "added_tests": {
+    "collection": 7,
+    "admin": 5
+  },
+  "storage_for_new_ui_tests": "in_memory"
+}

@@ -1,0 +1,10 @@
+{
+  "test_card_opens_drawer_exact_identity_and_closes": true,
+  "test_cards_bounded_raw_escaped_and_full_scope_returned": true,
+  "test_dismiss_callback_clears_same_selection_without_page_reset": true,
+  "test_drawer_conflict_preserves_draft_and_explicit_reload": true,
+  "test_drawer_save_obeys_status_filter_and_export": true,
+  "test_drawer_write_and_read_failure": true,
+  "test_platform_identity_in_drawer_and_product_action": true,
+  "test_table_fallback_and_text_first": true
+}

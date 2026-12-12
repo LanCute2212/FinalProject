@@ -1,0 +1,47 @@
+diff --git a/ui/review_workflow.py b/ui/review_workflow.py
+--- a/ui/review_workflow.py
++++ b/ui/review_workflow.py
+@@ -342,6 +342,27 @@
+     if frame.empty:
+         st.info("Không có đánh giá trong danh sách này.")
+         return frame.copy()
++    followup_target = size_target = st
++    if key == "product_reviews":
++        with st.container(key="product_review_controls"):
++            sort_target, followup_target, size_target = st.columns([1.2, 1.2, 1])
++        sort_options = ["Nhiều lượt thích nhất", "Ít sao nhất", "Nhiều sao nhất", "Mới nhất"]
++        sort_key = "absa_review_sort_selection"
++        if st.session_state.get(sort_key) not in sort_options:
++            st.session_state[sort_key] = sort_options[0]
++        sort_p = sort_target.selectbox(
++            "Sắp xếp đánh giá:", sort_options, key=sort_key,
++            placeholder="Nhập tên để tìm và chọn",
++        )
++        # Keep the product page's existing ordering before review deduplication.
++        if sort_p == "Nhiều lượt thích nhất" and "like_count" in frame.columns:
++            frame = frame.sort_values(by="like_count", ascending=False)
++        elif sort_p == "Ít sao nhất":
++            frame = frame.sort_values(by="rating", ascending=True)
++        elif sort_p == "Nhiều sao nhất":
++            frame = frame.sort_values(by="rating", ascending=False)
++        elif sort_p == "Mới nhất" and "created_at" in frame.columns:
++            frame = frame.sort_values(by="created_at", ascending=False)
+     frame = distinct_review_rows(frame)
+     _restore_view(key)
+     try:
+@@ -359,13 +380,13 @@
+     filter_key = f"{key}_followup_filter"
+     if not states_ready:
+         st.session_state[filter_key] = ""
+-    followup_filter = st.selectbox(
++    followup_filter = followup_target.selectbox(
+         "Lọc tình trạng xử lý", ["", *FOLLOWUP_LABELS], key=filter_key,
+         format_func=lambda value: FOLLOWUP_LABELS.get(value, "Tất cả tình trạng"), disabled=not states_ready,
+     )
+     if followup_filter:
+         listing = listing.loc[listing["followup_status"].eq(followup_filter)].copy()
+-    size = st.selectbox("Số đánh giá mỗi trang", PAGE_SIZES, key=f"{key}_page_size")
++    size = size_target.selectbox("Số đánh giá mỗi trang", PAGE_SIZES, key=f"{key}_page_size")
+     signature = (review_scope_fingerprint(listing), size, followup_filter)
+     if st.session_state.get(f"{key}_scope") != signature:
+         st.session_state[f"{key}_scope"] = signature

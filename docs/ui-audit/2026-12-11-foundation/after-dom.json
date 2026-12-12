@@ -1,0 +1,94 @@
+{
+  "errors": [],
+  "icons": [
+    "<svg id=\"js-plotly-tester\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" style=\"position: absolute; left: -10000px; top: -10000px; width: 9000px; height: 9000px; z-index: 1;\"><path class=\"js-reference-point\" d=\"M0,0H1V1H0Z\" style=\"stroke-width: 0; fill: black;\"></path></svg>"
+  ],
+  "sidebar": "Lắng nghe\nkhách hàng\nHiểu đánh giá, cải thiện bán hàng\n\nBạn muốn làm gì?\n\nTổng quan\n\nSản phẩm\n\nĐánh giá cần chú ý\n\nTất cả đánh giá\n\nThêm đánh giá\n\nCập nhật dữ liệu\n\nMở công cụ quản trị\n\nĐề tài: Phân tích ý kiến người dùng thương mại điện tử\n\nĐã tách 500 đánh giá mô phỏng khỏi báo cáo.\n\nHướng dẫn sử dụng",
+  "sidebarLabels": [
+    "<label data-testid=\"stWidgetLabel\" class=\"st-emotion-cache-psegli eu1rstf0\"><span aria-hidden=\"true\"><div class=\"st-emotion-cache-1wbjuqu e12uj6qz0\" data-testid=\"stMarkdownContainer\"><p>Bạn muốn làm gì?</p></div></span></label>",
+    "<label data-testid=\"stRadioOption\" data-react-aria-pressable=\"true\" class=\"st-emotion-cache-1xusxe9 e1dm8mpf2\" data-rac=\"\" data-selected=\"true\"><span style=\"border: 0px; clip: rect(0px, 0px, 0px, 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;\"><input data-react-aria-pressable=\"true\" tabindex=\"0\" type=\"radio\" name=\"react-aria1458171103-:rb:\" value=\"0\" checked=\"\" title=\"\" style=\"\"></span><div class=\"st-emotion-cache-19nzcwv e1dm8mpf3\"><div class=\"st-emotion-cache-1frfvin e1dm8mpf4\"><div class=\"st-emotion-cache-16jqfj2 e1dm8mpf5\"></div></div><div class=\"st-emotion-cache-1wbjuqu e12uj6qz0\" data-testid=\"stMarkdownContainer\"><p>Tổng quan</p></div></div></label>",
+    "<label data-testid=\"stRadioOption\" data-react-aria-pressable=\"true\" class=\"st-emotion-cache-1xusxe9 e1dm8mpf2\" data-rac=\"\"><span style=\"border: 0px; clip: rect(0px, 0px, 0px, 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;\"><input data-react-aria-pressable=\"true\" tabindex=\"-1\" type=\"radio\" name=\"react-aria1458171103-:rb:\" value=\"1\" title=\"\" style=\"\"></span><div class=\"st-emotion-cache-19nzcwv e1dm8mpf3\"><div class=\"st-emotion-cache-dfpxl4 e1dm8mpf4\"><div class=\"st-emotion-cache-1ng6qx7 e1dm8mpf5\"></div></div><div class=\"st-emotion-cache-1wbjuqu e12uj6qz0\" data-testid=\"stMarkdownContainer\"><p>Sản phẩm</p></div></div></label>",
+    "<label data-testid=\"stRadioOption\" data-react-aria-pressable=\"true\" class=\"st-emotion-cache-1xusxe9 e1dm8mpf2\" data-rac=\"\"><span style=\"border: 0px; clip: rect(0px, 0px, 0px, 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;\"><input data-react-aria-pressable=\"true\" tabindex=\"-1\" type=\"radio\" name=\"react-aria1458171103-:rb:\" value=\"2\" title=\"\" style=\"\"></span><div class=\"st-emotion-cache-19nzcwv e1dm8mpf3\"><div class=\"st-emotion-cache-dfpxl4 e1dm8mpf4\"><div class=\"st-emotion-cache-1ng6qx7 e1dm8mpf5\"></div></div><div class=\"st-emotion-cache-1wbjuqu e12uj6qz0\" data-testid=\"stMarkdownContainer\"><p>Đánh giá cần chú ý</p></div></div></label>",
+    "<label data-testid=\"stRadioOption\" data-react-aria-pressable=\"true\" class=\"st-emotion-cache-1xusxe9 e1dm8mpf2\" data-rac=\"\"><span style=\"border: 0px; clip: rect(0px, 0px, 0px, 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;\"><input data-react-aria-pressable=\"true\" tabindex=\"-1\" type=\"radio\" name=\"react-aria1458171103-:rb:\" value=\"3\" title=\"\" style=\"\"></span><div class=\"st-emotion-cache-19nzcwv e1dm8mpf3\"><div class=\"st-emotion-cache-dfpxl4 e1dm8mpf4\"><div class=\"st-emotion-cache-1ng6qx7 e1dm8mpf5\"></div></div><div class=\"st-emotion-cache-1wbjuqu e12uj6qz0\" data-testid=\"stMarkdownContainer\"><p>Tất cả đánh giá</p></div></div></label>",
+    "<label data-testid=\"stRadioOption\" data-react-aria-pressable=\"true\" class=\"st-emotion-cache-1xusxe9 e1dm8mpf2\" data-rac=\"\"><span style=\"border: 0px; clip: rect(0px, 0px, 0px, 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;\"><input data-react-aria-pressable=\"true\" tabindex=\"-1\" type=\"radio\" name=\"react-aria1458171103-:rb:\" value=\"4\" title=\"\" style=\"\"></span><div class=\"st-emotion-cache-19nzcwv e1dm8mpf3\"><div class=\"st-emotion-cache-dfpxl4 e1dm8mpf4\"><div class=\"st-emotion-cache-1ng6qx7 e1dm8mpf5\"></div></div><div class=\"st-emotion-cache-1wbjuqu e12uj6qz0\" data-testid=\"stMarkdownContainer\"><p>Thêm đánh giá</p></div></div></label>",
+    "<label data-react-aria-pressable=\"true\" class=\"st-emotion-cache-p9boct e1ap2qgk4\" data-rac=\"\"><span style=\"border: 0px; clip: rect(0px, 0px, 0px, 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;\"><input aria-label=\"Mở công cụ quản trị\" type=\"checkbox\" data-react-aria-pressable=\"true\" tabindex=\"0\" title=\"\" style=\"\"></span><div class=\"st-emotion-cache-1xyelga e1ap2qgk5\"></div><div visibility=\"0\" data-testid=\"stWidgetLabel\" class=\"st-emotion-cache-x5jhx8 e1ap2qgk2\"><div class=\"st-emotion-cache-1obf64m e1ap2qgk3\"><span style=\"display: contents;\"><div class=\"st-emotion-cache-1wbjuqu e12uj6qz0\" data-testid=\"stMarkdownContainer\"><p>Mở công cụ quản trị</p></div></span></div></div></label>"
+  ],
+  "headings": [
+    {
+      "text": "Tổng quan đánh giá",
+      "size": "29.6px"
+    },
+    {
+      "text": "Cảm xúc từ nội dung",
+      "size": "16px"
+    },
+    {
+      "text": "Nội dung được khách hàng nhắc tới",
+      "size": "16px"
+    },
+    {
+      "text": "",
+      "size": "16px"
+    },
+    {
+      "text": "",
+      "size": "16px"
+    },
+    {
+      "text": "Cảm xúc theo từng khía cạnh",
+      "size": "16px"
+    },
+    {
+      "text": "",
+      "size": "29.6px"
+    },
+    {
+      "text": "",
+      "size": "16px"
+    },
+    {
+      "text": "",
+      "size": "16px"
+    },
+    {
+      "text": "",
+      "size": "16px"
+    },
+    {
+      "text": "",
+      "size": "29.6px"
+    },
+    {
+      "text": "",
+      "size": "16px"
+    },
+    {
+      "text": "",
+      "size": "16px"
+    },
+    {
+      "text": "",
+      "size": "16px"
+    }
+  ],
+  "overflow": false,
+  "kpis": [
+    {
+      "text": "Đánh giá đang xem\n9.037\nTheo bộ lọc hiện tại",
+      "height": 174.015625
+    },
+    {
+      "text": "Điểm đánh giá trung bình\n4,39 / 5\nTrung bình số sao",
+      "height": 174.015625
+    },
+    {
+      "text": "Có ý tiêu cực\n3.291\n36,7% đã dự đoán",
+      "height": 174.015625
+    },
+    {
+      "text": "Đánh giá nên xem trước\n3.330\nMỗi đánh giá chỉ tính một lần",
+      "height": 174.015625
+    }
+  ],
+  "fonts": true
+}

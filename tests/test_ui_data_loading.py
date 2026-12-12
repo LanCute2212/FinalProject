@@ -56,6 +56,9 @@ with patch.object(app, "cached_build_report", return_value=(frame, {})), \\
     app.render_risk_attention(frame, {}, show_header=False)
 ''', default_timeout=20).run()
         self.assertFalse(app_test.exception)
+        self.assertTrue(any("Nhận xét cũ cần được hiển thị" in item.value for item in app_test.markdown))
+        app_test.checkbox(key="attention_reviews_show_table").check().run()
+        self.assertFalse(app_test.exception)
         self.assertEqual(len(app_test.dataframe), 1)
         self.assertEqual(
             app_test.dataframe[0].value["Nội dung nhận xét"].tolist(),
@@ -97,6 +100,8 @@ with patch.object(app, "cached_build_report", return_value=(frame, {})), patch("
     app.render_risk_attention(frame, {})
 ''', default_timeout=20).run()
         self.assertFalse(app_test.exception)
+        app_test.checkbox(key="attention_reviews_show_table").check().run()
+        self.assertFalse(app_test.exception)
         self.assertEqual(len(app_test.dataframe[0].value), 3)
         self.assertTrue(pd.api.types.is_numeric_dtype(app_test.dataframe[0].value["Số sao"]))
         self.assertTrue(pd.api.types.is_datetime64_any_dtype(app_test.dataframe[0].value["Ngày đánh giá"]))
@@ -105,11 +110,11 @@ with patch.object(app, "cached_build_report", return_value=(frame, {})), patch("
             ("Có ý tiêu cực", {"both", "low"}),
             ("Số sao khác nội dung", {"both", "mismatch"}),
         ):
-            app_test.selectbox(key="risk_signal_filter_selection").select(reason).run()
+            app_test.radio(key="risk_signal_filter_selection").set_value(reason).run()
             self.assertFalse(app_test.exception)
             table = app_test.dataframe[0].value
             self.assertEqual(set(table["Nội dung nhận xét"]), expected)
-            self.assertTrue(any('class="kpi-value">2<' in item.value for item in app_test.markdown))
+            self.assertEqual(app_test.radio(key="risk_signal_filter_selection").value, reason)
 
     def test_connection_error_hides_details_and_retry_recovers(self):
         app_test = AppTest.from_string('''

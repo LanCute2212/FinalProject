@@ -7,6 +7,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+import ui.charts as charts
 from src.modeling.absa_data import ASPECTS, POLARITIES
 from src.modeling.absa_runtime import apply_absa_model, absa_prediction_rows, load_active_absa
 from src.storage.sql_server_store import DEFAULT_DATABASE_NAME
@@ -71,10 +72,27 @@ def aspect_sentiment_counts(frame: pd.DataFrame) -> pd.DataFrame:
 
 
 def render_aspect_sentiments(frame: pd.DataFrame, *, key: str, details=True) -> None:
-    st.markdown("##### Cảm xúc theo từng khía cạnh")
+    overview = key == "overview_absa"
+    product = key == "product_absa"
+    if not overview and not product:
+        st.markdown("##### Cảm xúc theo từng khía cạnh")
     statuses = frame.get("absa_prediction_status", pd.Series("unavailable", index=frame.index))
     if not statuses.isin(("predicted", "no_vocabulary")).any():
-        if statuses.eq("unavailable").any():
+        if overview:
+            st.info("Chưa có kết quả cảm xúc theo khía cạnh trong phạm vi đang chọn.")
+            with st.expander("Độ tin cậy mô hình", expanded=False):
+                if statuses.eq("unavailable").any():
+                    st.caption("Chưa có mô hình ABSA đang sử dụng. Người quản trị có thể kiểm tra tại mục Huấn luyện ABSA.")
+                else:
+                    st.caption("Chưa có nội dung đủ điều kiện phân tích khía cạnh trong bộ lọc này.")
+        elif product:
+            st.info("Chưa có kết quả cảm xúc theo khía cạnh cho sản phẩm đang chọn.")
+            with st.expander("Độ tin cậy mô hình", expanded=False):
+                if statuses.eq("unavailable").any():
+                    st.caption("Chưa có mô hình ABSA đang sử dụng. Người quản trị có thể kiểm tra tại mục Huấn luyện ABSA.")
+                else:
+                    st.caption("Chưa có nội dung đủ điều kiện phân tích khía cạnh trong bộ lọc này.")
+        elif statuses.eq("unavailable").any():
             st.info("Chưa có mô hình ABSA đang sử dụng. Chọn mô hình tại Quản trị → Huấn luyện ABSA.")
         else:
             st.info("Chưa có nội dung đủ điều kiện phân tích khía cạnh trong bộ lọc này.")
@@ -82,35 +100,84 @@ def render_aspect_sentiments(frame: pd.DataFrame, *, key: str, details=True) -> 
     counts = aspect_sentiment_counts(frame)
     predicted = int(statuses.eq("predicted").sum())
     pairs = int(counts.to_numpy().sum())
-    st.caption(f"Mô hình ABSA dự đoán {format_number(pairs)} cặp khía cạnh–cảm xúc từ "
-               f"{format_number(predicted)} đánh giá. Một đánh giá có thể góp vào nhiều khía cạnh. "
-               "Hỗn hợp nghĩa là vừa khen vừa chê trên cùng khía cạnh.")
     model_info = frame.attrs.get("absa_model_info", {})
-    if model_info:
-        score = model_info.get("report", {}).get("joint_pair_micro", {}).get("f1")
-        score_text = f" · Pair-F1 trên test: {format_number(score * 100, 2)}%" if score is not None else ""
-        st.caption(f"Baseline TF-IDF + Logistic Regression · Phiên bản {model_info['run_id'][:12]}{score_text}. "
-                   "Kết quả là dự đoán; các lớp Hỗn hợp ít mẫu cần đọc đối chiếu.")
     excluded = len(frame) - predicted
-    if excluded:
-        st.caption(f"{format_number(excluded)} đánh giá chưa có dự đoán ABSA do điều kiện nội dung hoặc vốn từ.")
-    figure = go.Figure()
     labels = [aspect_label_vn(a) for a in counts.index]
-    for sentiment in POLARITIES:
-        name = SENTIMENT_NAMES[sentiment]
-        figure.add_trace(go.Bar(name=name, y=labels, x=counts[sentiment], orientation="h",
-                                marker_color=SENTIMENT_COLORS[name],
-                                hovertemplate="%{y}<br>" + name + ": %{x} đánh giá<extra></extra>"))
-    apply_saas_theme(figure, height=380)
-    figure.update_layout(barmode="stack", xaxis_title="Số cặp khía cạnh–cảm xúc", yaxis_title=None,
-                         legend_title_text="Cảm xúc của khía cạnh", margin=dict(l=135, r=20, t=25, b=50))
-    figure.update_yaxes(autorange="reversed", automargin=True)
-    st.plotly_chart(figure, width="stretch", key=f"{key}_chart")
-    with st.expander("Xem số lượng theo khía cạnh"):
-        table = counts.rename(columns=SENTIMENT_NAMES).copy()
-        table.index = labels
-        table.index.name = "Khía cạnh"
-        st.dataframe(table, width="stretch")
+    if overview:
+        chart_counts = counts.rename(index=aspect_label_vn, columns=SENTIMENT_NAMES)
+        figure = charts.chart_absa_stacked_matrix(chart_counts, height=400)
+        figure.update_layout(meta={"streamlit_key": f"{key}_chart"})
+        charts.render_chart_card(
+            "Cảm xúc theo từng khía cạnh",
+            "Tỷ lệ trong từng khía cạnh, xếp theo tỷ lệ tiêu cực. n là số nhận xét có ý kiến; hàng có n < 10 được làm mờ.",
+            figure,
+        )
+        st.caption("Một đánh giá có thể nhắc nhiều khía cạnh. Hỗn hợp nghĩa là vừa khen vừa chê cùng một khía cạnh.")
+        with st.expander("Độ tin cậy mô hình", expanded=False):
+            st.caption(f"Mô hình ABSA dự đoán {format_number(pairs)} cặp khía cạnh–cảm xúc từ "
+                       f"{format_number(predicted)} đánh giá.")
+            if model_info:
+                score = model_info.get("report", {}).get("joint_pair_micro", {}).get("f1")
+                score_text = f" · Pair-F1 trên test: {format_number(score * 100, 2)}%" if score is not None else ""
+                st.caption(f"Baseline TF-IDF + Logistic Regression · Phiên bản {str(model_info.get('run_id', ''))[:12]}{score_text}.")
+            if excluded:
+                st.caption(f"{format_number(excluded)} đánh giá chưa có dự đoán ABSA do điều kiện nội dung hoặc vốn từ.")
+            st.caption("Kết quả là dự đoán. Nhóm có ít nhận xét và cảm xúc Hỗn hợp cần đọc đối chiếu với bình luận gốc.")
+    elif product:
+        chart_counts = counts.rename(index=aspect_label_vn, columns=SENTIMENT_NAMES)
+        figure = charts.chart_absa_stacked_matrix(chart_counts, height=400)
+        figure.update_layout(meta={"streamlit_key": f"{key}_chart"})
+        charts.render_chart_card(
+            "Cảm xúc của sản phẩm theo khía cạnh",
+            "Tỷ lệ ý kiến trong từng khía cạnh, xếp theo tỷ lệ tiêu cực. n là số nhận xét có ý kiến; nhóm n < 10 được làm mờ.",
+            figure,
+        )
+        st.caption("Một đánh giá có thể nhắc nhiều khía cạnh. Hỗn hợp nghĩa là vừa khen vừa chê cùng một khía cạnh.")
+        with st.expander("Độ tin cậy mô hình", expanded=False):
+            st.caption(f"Mô hình ABSA dự đoán {format_number(pairs)} cặp khía cạnh–cảm xúc từ "
+                       f"{format_number(predicted)} đánh giá.")
+            if model_info:
+                score = model_info.get("report", {}).get("joint_pair_micro", {}).get("f1")
+                score_text = f" · Pair-F1 trên test: {format_number(score * 100, 2)}%" if score is not None else ""
+                st.caption(f"Baseline TF-IDF + Logistic Regression · Phiên bản {str(model_info.get('run_id', ''))[:12]}{score_text}.")
+            if excluded:
+                st.caption(f"{format_number(excluded)} đánh giá chưa có dự đoán ABSA do điều kiện nội dung hoặc vốn từ.")
+            st.caption("Kết quả là dự đoán. Nhóm có ít nhận xét và cảm xúc Hỗn hợp cần đọc đối chiếu với bình luận gốc.")
+    else:
+        st.caption(f"Mô hình ABSA dự đoán {format_number(pairs)} cặp khía cạnh–cảm xúc từ "
+                   f"{format_number(predicted)} đánh giá. Một đánh giá có thể góp vào nhiều khía cạnh. "
+                   "Hỗn hợp nghĩa là vừa khen vừa chê trên cùng khía cạnh.")
+        if model_info:
+            score = model_info.get("report", {}).get("joint_pair_micro", {}).get("f1")
+            score_text = f" · Pair-F1 trên test: {format_number(score * 100, 2)}%" if score is not None else ""
+            st.caption(f"Baseline TF-IDF + Logistic Regression · Phiên bản {model_info['run_id'][:12]}{score_text}. "
+                       "Kết quả là dự đoán; các lớp Hỗn hợp ít mẫu cần đọc đối chiếu.")
+        if excluded:
+            st.caption(f"{format_number(excluded)} đánh giá chưa có dự đoán ABSA do điều kiện nội dung hoặc vốn từ.")
+        figure = go.Figure()
+        for sentiment in POLARITIES:
+            name = SENTIMENT_NAMES[sentiment]
+            figure.add_trace(go.Bar(name=name, y=labels, x=counts[sentiment], orientation="h",
+                                    marker_color=SENTIMENT_COLORS[name],
+                                    hovertemplate="%{y}<br>" + name + ": %{x} đánh giá<extra></extra>"))
+        apply_saas_theme(figure, height=380)
+        figure.update_layout(barmode="stack", xaxis_title="Số cặp khía cạnh–cảm xúc", yaxis_title=None,
+                             legend_title_text="Cảm xúc của khía cạnh", margin=dict(l=135, r=20, t=25, b=50))
+        figure.update_yaxes(autorange="reversed", automargin=True)
+        st.plotly_chart(figure, width="stretch", key=f"{key}_chart")
+    if product:
+        show_table = st.checkbox("Xem dạng bảng", key=f"{key}_show_table")
+        if show_table:
+            table = counts.rename(columns=SENTIMENT_NAMES).copy()
+            table.index = labels
+            table.index.name = "Khía cạnh"
+            st.dataframe(table.style.format(format_number), width="stretch")
+    else:
+        with st.expander("Xem số lượng theo khía cạnh"):
+            table = counts.rename(columns=SENTIMENT_NAMES).copy()
+            table.index = labels
+            table.index.name = "Khía cạnh"
+            st.dataframe(table.style.format(format_number) if overview else table, width="stretch")
     if not details or not pairs:
         return
     rows = absa_prediction_rows(frame)

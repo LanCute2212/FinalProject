@@ -1,0 +1,99 @@
+diff --git a/ui/style.css b/ui/style.css
+--- a/ui/style.css
++++ b/ui/style.css
+@@ -599,6 +599,81 @@
+ .st-key-charts_overview [class*="st-key-chart_"] { height: 100%; }
+ .st-key-charts_overview .chart-header { min-height: 5rem; }
+ .st-key-overview_comparisons { padding-top: 0.25rem; }
++
++/* Product selection and its report share the existing review scope. */
++.st-key-product_picker {
++  padding: 0.85rem 1rem;
++  border: 1px solid #c7d8f5;
++  border-radius: 12px;
++  background: #f8faff;
++  box-shadow: var(--shadow-subtle);
++}
++.st-key-product_picker [data-testid="stWidgetLabel"] p { color: #284b87; font-weight: 600; }
++.product-hero {
++  display: grid;
++  grid-template-columns: minmax(0, 1.6fr) minmax(15rem, 1fr);
++  gap: 1.5rem;
++  padding: 1.4rem 1.5rem;
++  border: 1px solid #c7d8f5;
++  border-top: 4px solid #2454d6;
++  border-radius: 15px;
++  background: linear-gradient(115deg, #ffffff 0%, #ffffff 55%, #eef4ff 100%);
++  box-shadow: var(--shadow-card);
++}
++.product-identity { min-width: 0; }
++.product-platform {
++  display: inline-block;
++  padding: 0.22rem 0.65rem;
++  border: 1px solid #bdcdf6;
++  border-radius: 6px;
++  color: #2346a0;
++  background: #eaf0ff;
++  font-size: 0.75rem;
++  font-weight: 650;
++}
++[data-testid="stMarkdownContainer"] h2.product-name {
++  margin: 0.75rem 0 0.65rem;
++  padding: 0;
++  color: #142b4b;
++  font-size: 1.35rem;
++  font-weight: 700;
++  line-height: 1.4;
++  letter-spacing: -0.025em;
++  overflow-wrap: anywhere;
++}
++[data-testid="stMarkdownContainer"] p.product-category {
++  margin: 0;
++  color: #526580;
++  font-size: 0.8125rem;
++  line-height: 1.6;
++  overflow-wrap: anywhere;
++}
++[data-testid="stMarkdownContainer"] p.product-meta { margin: 0.9rem 0 0; color: #526580; font-size: 0.6875rem; line-height: 1.6; }
++.product-rating-summary { min-width: 0; padding-left: 1.5rem; border-left: 1px solid #d7e1ef; }
++.product-rating-label { color: #526580; font-size: 0.75rem; }
++.product-rating-value { margin: 0.2rem 0 0.65rem; color: #183b80; font-size: 2.4rem; line-height: 1.2; font-weight: 750; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
++.product-rating-value > span { font-size: 1rem; font-weight: 500; color: #526580; }
++.product-rating-histogram { display: grid; gap: 0.35rem; }
++.product-rating-row { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) 3rem; align-items: center; gap: 0.5rem; color: #526580; font-size: 0.6875rem; font-variant-numeric: tabular-nums; }
++.product-rating-row > span:last-child { text-align: right; }
++.product-rating-track { height: 0.4rem; border-radius: 3px; background: #dce7f8; overflow: hidden; }
++.product-rating-track > span { display: block; height: 100%; border-radius: 3px; background: #3877e4; }
++.st-key-metrics_product .kpi-card { min-height: 8.5rem; padding: 0.9rem 1.1rem; }
++.st-key-metrics_product .kpi-header { min-height: 1.75rem; }
++.st-key-metrics_product .kpi-footer { min-height: 1.6rem; }
++.st-key-charts_product [data-testid="stHorizontalBlock"] { align-items: stretch; }
++.st-key-charts_product [data-testid="stColumn"] > [data-testid="stVerticalBlock"] { height: 100%; }
++.st-key-charts_product [data-testid="stLayoutWrapper"]:has([class*="st-key-chart_"]) { height: 100%; }
++.st-key-charts_product [class*="st-key-chart_"] { height: 100%; }
++.st-key-charts_product .chart-header { min-height: 5rem; }
++.st-key-product_suggestions > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { align-items: stretch; }
++.st-key-product_suggestions [data-testid="stVerticalBlockBorderWrapper"] { background: #ffffff; border-color: #cfddf3; border-radius: 12px; box-shadow: var(--shadow-card); }
++.product-suggestion { min-height: 9rem; }
++.product-suggestion > span { color: #526580; font-size: 0.75rem; }
++[data-testid="stMarkdownContainer"] .product-suggestion h3 { margin: 0.5rem 0; padding: 0; font-size: 1.05rem; line-height: 1.5; overflow-wrap: anywhere; }
++.product-suggestion > strong { color: #2346a0; font-size: 1.1rem; }
++[data-testid="stMarkdownContainer"] .product-suggestion p { margin: 0.5rem 0 0; color: #526580; font-size: 0.75rem; }
++.st-key-product_review_controls { padding: 0.85rem 1rem; background: #f4f7fd; border: 1px solid #d3e0f4; border-radius: 12px; }
+ [data-testid="stDataFrame"] {
+   max-width: 100%;
+   min-width: 0;
+@@ -902,6 +977,13 @@
+   }
+ }
+ @media (max-width: 640px) {
++  .product-hero { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; padding: 1.1rem; }
++  .product-rating-summary { padding: 1rem 0 0; border-left: 0; border-top: 1px solid #d7e1ef; }
++  [data-testid="stMarkdownContainer"] h2.product-name { font-size: 1.2rem; }
++  .st-key-product_review_controls > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"],
++  .st-key-product_suggestions > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] { flex-direction: column; align-items: stretch; }
++  .st-key-product_review_controls > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"],
++  .st-key-product_suggestions > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { width: 100% !important; flex: 1 1 100% !important; }
+   .st-key-overview_toolbar { padding: 1rem; }
+   .executive-banner { padding: 1rem; }
+   .executive-facts { grid-template-columns: minmax(0, 1fr); gap: 0.65rem; }

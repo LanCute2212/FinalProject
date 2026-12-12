@@ -6,6 +6,7 @@ from unittest.mock import patch
 import pandas as pd
 
 from ui.charts import (
+    BRAND_PRIMARY,
     chart_absa_stacked_matrix,
     chart_aspect_frequency,
     chart_category_rating,
@@ -65,7 +66,7 @@ class ChartReadabilityTests(unittest.TestCase):
         self.assertEqual(list(counts.data[0].y), names)
         self.assertEqual(list(counts.data[0].x), list(series.values))
         self.assertGreater(counts.layout.height, 280)
-        self.assertEqual(counts.data[0].marker.color, "#2563eb")
+        self.assertEqual(counts.data[0].marker.color, BRAND_PRIMARY)
         ratings = chart_category_rating(pd.Series([4.38, 3.9], index=names[:2]))
         self.assertEqual(ratings.data[0].orientation, "h")
         self.assertEqual(list(ratings.data[0].x), [4.38, 3.9])
