@@ -1,0 +1,151 @@
+{
+  "sources": {
+    "train": "e0b70f466ad145aadcd83b9ccd11fa2b237b79a9616431ca83aeb0b1cbd291f5",
+    "test": "ef7ed7bd6a6bc980ec0f3285fdaaaffb65609f77a62e87580a491713766179d7",
+    "reference": "78a354614d13a9ccd4c1ee699a9afb90adb2fb04d53ceb275dcfee18a6357d91",
+    "absa_train": "6b11b22ad5bfdcc9b73034102e79f3b52ad643af69a5761889a463bbb562e4da",
+    "absa_test": "aa75c8f499a615152f645e43e93c4166c4b77c4f860a62d450655ada7e65c806"
+  },
+  "overlaps": {
+    "test_vs_train": {
+      "review": [],
+      "text": [],
+      "product_count": 0
+    },
+    "absa_test_vs_absa_train": {
+      "review": [],
+      "text": [],
+      "product_count": 0
+    },
+    "challenge_vs_regression": {
+      "review": [],
+      "text": [],
+      "product_count": 0
+    },
+    "regression_vs_train": {
+      "review": [],
+      "text": [],
+      "product_count": 48
+    },
+    "regression_vs_test": {
+      "review": [],
+      "text": [],
+      "product_count": 32
+    },
+    "regression_vs_reference": {
+      "review": [
+        "R8635",
+        "R8641",
+        "R8443",
+        "R8578",
+        "R8679"
+      ],
+      "text": [
+        "R8635",
+        "R8641",
+        "R8443",
+        "R8578",
+        "R8679"
+      ],
+      "product_count": 0
+    },
+    "regression_vs_absa_train": {
+      "review": [],
+      "text": [],
+      "product_count": 48
+    },
+    "regression_vs_absa_test": {
+      "review": [],
+      "text": [],
+      "product_count": 32
+    },
+    "challenge_vs_train": {
+      "review": [],
+      "text": [],
+      "product_count": 0
+    },
+    "challenge_vs_test": {
+      "review": [],
+      "text": [],
+      "product_count": 0
+    },
+    "challenge_vs_reference": {
+      "review": [],
+      "text": [],
+      "product_count": 0
+    },
+    "challenge_vs_absa_train": {
+      "review": [],
+      "text": [],
+      "product_count": 0
+    },
+    "challenge_vs_absa_test": {
+      "review": [],
+      "text": [],
+      "product_count": 0
+    }
+  },
+  "metric": "char 3-5 gram TF-IDF cosine >= 0.85 on normalized raw, paired variants omitted",
+  "similar": {
+    "all_vs_train": [],
+    "all_vs_test": [],
+    "within_diagnostics": [],
+    "test_vs_train": [
+      [
+        "16329068",
+        "12002934",
+        0.97753
+      ],
+      [
+        "16329068",
+        "13465158",
+        0.97994
+      ],
+      [
+        "16329068",
+        "19657925",
+        0.96133
+      ],
+      [
+        "16329068",
+        "3014525",
+        0.97967
+      ],
+      [
+        "16329068",
+        "8830150",
+        0.89165
+      ],
+      [
+        "18159375",
+        "16708272",
+        0.92522
+      ],
+      [
+        "3138105",
+        "12002934",
+        0.9778
+      ],
+      [
+        "3138105",
+        "13465158",
+        0.98054
+      ],
+      [
+        "3138105",
+        "19657925",
+        0.96111
+      ],
+      [
+        "3138105",
+        "3014525",
+        0.98008
+      ],
+      [
+        "3138105",
+        "8830150",
+        0.89071
+      ]
+    ]
+  }
+}

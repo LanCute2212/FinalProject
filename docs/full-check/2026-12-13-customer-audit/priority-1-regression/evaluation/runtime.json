@@ -1,0 +1,25 @@
+{
+  "bundle_id": "133684a30797b2a4fe6b9f3269bf54023e5c2e5d30f3edff60dc448c6c3ac36b",
+  "sentiment_sha256": "bdfb3d114b42ec4c4ebe9ad0dc75633d03cc474aa8fc626bb5c8c98b63167eae",
+  "direct": {
+    "correct": 222,
+    "accuracy": 0.784452296819788,
+    "macro_f1": 0.7687827334848881,
+    "differs_from_runtime": [
+      "19895137"
+    ]
+  },
+  "absa_run_id": "2bcf793869d7f3d3b2aef8f68d1b227cbcabef0508453eb1355251aa03b6c9f6",
+  "changed_from_audit": [],
+  "reserved": 300,
+  "scored": 283,
+  "correct": 221,
+  "accuracy": 0.7809187279151943,
+  "macro_f1": 0.766572867502567,
+  "f1": {
+    "negative": 0.8060836501901141,
+    "mixed": 0.6074074074074074,
+    "positive": 0.8862275449101796
+  },
+  "predictions_sha256": "fc63a555d3d24de9935e71052caa34972f4fca645a2b879e601446d8294c6677"
+}

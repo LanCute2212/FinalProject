@@ -1,0 +1,84 @@
+﻿KẾT QUẢ CHẠY TẠI BẢN LÀM VIỆC  ·  14/12/2026  ·  Giờ Việt Nam
+Thư mục gốc dự án, Python 3.11.17, Windows, HEAD d8b9d6b có thay đổi chưa lưu vào Git.
+Rút từ hai nhật ký trong máy. Đã bỏ đường dẫn riêng và dòng cảnh báo dài.
+Có cảnh báo Streamlit về ScriptRunContext khi chạy ngoài ứng dụng.
+
+2026-12-14 22:32:45
+& ./.venv/Scripts/python.exe -B -X utf8 -m unittest discover -s tests -v
+Ran 437 tests in 82.954s
+OK
+Mã thoát 0  ·  56 mô-đun
+SHA-256 của nhật ký gốc trên máy  a566d8f60094bf9ac48e5797bad8dc0543d9fa7191c6feaaed79de5bf698222e
+    8   test_absa_baseline.py
+    7   test_absa_data.py
+    6   test_absa_heuristic.py
+    8   test_absa_runtime.py
+   26   test_absa_store.py
+    4   test_absa_workflow.py
+    6   test_ai_assisted_training.py
+   17   test_annotation_store.py
+    4   test_aspect_discovery.py
+    5   test_crawler_raw_data.py
+    5   test_crawler_source_errors.py
+   10   test_dashboard_crawl.py
+    6   test_dashboard_loading_performance.py
+   11   test_dashboard_reporting.py
+    6   test_data_quality.py
+    7   test_experimental_holdout.py
+    3   test_lazada_crawler.py
+   17   test_preprocessing.py
+    2   test_preprocessing_pipeline.py
+    5   test_priority1_acceptance_test.py
+    1   test_priority1_adjudication_check.py
+    5   test_priority1_adjudication_queue.py
+    7   test_priority1_criteria.py
+   11   test_priority1_evaluation.py
+    5   test_priority1_inventory.py
+    7   test_product_links.py
+   10   test_review_evidence.py
+   10   test_review_filters.py
+   22   test_review_followup_store.py
+    7   test_review_workflow.py
+    6   test_run_crawl.py
+    4   test_sentiment_bundle_store.py
+    4   test_sentiment_evaluation.py
+   10   test_sentiment_holdout.py
+    9   test_sentiment_runtime.py
+   12   test_sentiment_schema.py
+    3   test_shared_annotation_ui.py
+   11   test_shopee_crawler.py
+    5   test_sql_server_auth.py
+   11   test_sql_server_store.py
+    8   test_tiki_crawler.py
+    8   test_training_source_ui.py
+    4   test_ui_absa.py
+    5   test_ui_admin_workflow.py
+    9   test_ui_chart_layout.py
+   10   test_ui_collection.py
+    7   test_ui_collection_design.py
+    5   test_ui_data_loading.py
+    9   test_ui_performance.py
+   15   test_ui_presentation.py
+    9   test_ui_review_workflow.py
+    6   test_ui_sentiment_workflow.py
+    5   test_ui_stage_a.py
+    4   test_ui_stage_b.py
+    4   test_ui_stage_d.py
+    6   test_ui_stage_e.py
+
+2026-12-14 22:37:21
+& ./.venv/Scripts/python.exe -B -X utf8 -m unittest discover -s tests -p 'test*absa*.py' -v
+Ran 63 tests in 4.399s
+OK
+Mã thoát 0  ·  7 mô-đun
+SHA-256 của nhật ký gốc trên máy  accf29d8c823ae9dbc25dff8be2a90d675c69c56b123dfdfdba0ce5379a59703
+    8   test_absa_baseline.py
+    7   test_absa_data.py
+    6   test_absa_heuristic.py
+    8   test_absa_runtime.py
+   26   test_absa_store.py
+    4   test_absa_workflow.py
+    4   test_ui_absa.py
+
+Kết quả 63 ca nằm trong phạm vi 437 ca. Không cộng hai lượt.
+Hai mốc 289/289 và 53/53 trong hồ sơ cũ có phạm vi riêng.

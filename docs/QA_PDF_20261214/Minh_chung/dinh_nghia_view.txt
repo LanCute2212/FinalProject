@@ -1,0 +1,174 @@
+﻿--- training_data ---
+CREATE VIEW dbo.training_data AS
+                    SELECT a.dataset_name, a.annotation_key, a.sample_order,
+                        p.platform, p.product_id, p.review_id, p.product_name,
+                        COALESCE(NULLIF(p.comment_text_raw, N''), NULLIF(p.comment_text, N''), p.[text]) AS [text],
+                        p.text_model, p.sentiment_manual, p.sentiment_source,
+                        p.annotation_status, p.label_schema,
+                        a.annotation_version, a.updated_at, a.payload_json
+                    FROM dbo.annotation_samples AS a
+                    CROSS APPLY OPENJSON(a.payload_json) WITH (
+                        platform NVARCHAR(32) '$.platform',
+                        product_id NVARCHAR(128) '$.product_id',
+                        review_id NVARCHAR(128) '$.review_id',
+                        product_name NVARCHAR(1000) '$.product_name',
+                        comment_text_raw NVARCHAR(MAX) '$.comment_text_raw',
+                        comment_text NVARCHAR(MAX) '$.comment_text',
+                        [text] NVARCHAR(MAX) '$.text',
+                        text_model NVARCHAR(MAX) '$.text_model',
+                        sentiment_manual NVARCHAR(32) '$.sentiment_manual',
+                        sentiment_source NVARCHAR(64) '$.sentiment_source',
+                        annotation_status NVARCHAR(32) '$.annotation_status',
+                        label_schema NVARCHAR(128) '$.label_schema'
+                    ) AS p
+                    WHERE a.dataset_name = N'train'
+
+--- test_data ---
+CREATE VIEW dbo.test_data AS
+                    SELECT a.dataset_name, a.annotation_key, a.sample_order,
+                        p.platform, p.product_id, p.review_id, p.product_name,
+                        COALESCE(NULLIF(p.comment_text_raw, N''), NULLIF(p.comment_text, N''), p.[text]) AS [text],
+                        p.text_model, p.sentiment_manual, p.sentiment_source,
+                        p.annotation_status, p.label_schema,
+                        a.annotation_version, a.updated_at, a.payload_json
+                    FROM dbo.annotation_samples AS a
+                    CROSS APPLY OPENJSON(a.payload_json) WITH (
+                        platform NVARCHAR(32) '$.platform',
+                        product_id NVARCHAR(128) '$.product_id',
+                        review_id NVARCHAR(128) '$.review_id',
+                        product_name NVARCHAR(1000) '$.product_name',
+                        comment_text_raw NVARCHAR(MAX) '$.comment_text_raw',
+                        comment_text NVARCHAR(MAX) '$.comment_text',
+                        [text] NVARCHAR(MAX) '$.text',
+                        text_model NVARCHAR(MAX) '$.text_model',
+                        sentiment_manual NVARCHAR(32) '$.sentiment_manual',
+                        sentiment_source NVARCHAR(64) '$.sentiment_source',
+                        annotation_status NVARCHAR(32) '$.annotation_status',
+                        label_schema NVARCHAR(128) '$.label_schema'
+                    ) AS p
+                    WHERE a.dataset_name = N'test'
+
+--- absa_training_data ---
+CREATE   VIEW dbo.absa_training_data AS
+            SELECT a.dataset_name, a.annotation_key, a.sample_order,
+                p.platform, p.product_id, p.review_id, p.product_name,
+                COALESCE(NULLIF(p.comment_text_raw, N''), NULLIF(p.comment_text, N''), p.[text]) AS [text],
+                p.text_model, p.[aspect_sentiment],
+                p.[absa_complete],
+                p.[absa_annotation_status],
+                p.[absa_guideline_version],
+                p.[absa_annotator_id],
+                p.[absa_label_source],
+                p.[absa_annotated_at],
+                p.[absa_adjudicator_id],
+                p.[absa_adjudicated_at],
+                p.[absa_notes],
+                p.[absa_quality_sentiment],
+                p.[absa_quality_evidence_positive],
+                p.[absa_quality_evidence_negative],
+                p.[absa_quality_status],
+                p.[absa_quality_notes],
+                p.[absa_price_sentiment],
+                p.[absa_price_evidence_positive],
+                p.[absa_price_evidence_negative],
+                p.[absa_price_status],
+                p.[absa_price_notes],
+                p.[absa_design_sentiment],
+                p.[absa_design_evidence_positive],
+                p.[absa_design_evidence_negative],
+                p.[absa_design_status],
+                p.[absa_design_notes],
+                p.[absa_durability_sentiment],
+                p.[absa_durability_evidence_positive],
+                p.[absa_durability_evidence_negative],
+                p.[absa_durability_status],
+                p.[absa_durability_notes],
+                p.[absa_packaging_sentiment],
+                p.[absa_packaging_evidence_positive],
+                p.[absa_packaging_evidence_negative],
+                p.[absa_packaging_status],
+                p.[absa_packaging_notes],
+                p.[absa_delivery_sentiment],
+                p.[absa_delivery_evidence_positive],
+                p.[absa_delivery_evidence_negative],
+                p.[absa_delivery_status],
+                p.[absa_delivery_notes],
+                p.[absa_service_sentiment],
+                p.[absa_service_evidence_positive],
+                p.[absa_service_evidence_negative],
+                p.[absa_service_status],
+                p.[absa_service_notes],
+                a.annotation_version, a.updated_at, a.payload_json
+            FROM dbo.annotation_samples a
+            CROSS APPLY OPENJSON(a.payload_json) WITH (platform NVARCHAR(32) '$.platform', product_id NVARCHAR(128) '$.product_id', review_id NVARCHAR(128) '$.review_id', product_name NVARCHAR(1000) '$.product_name', comment_text_raw NVARCHAR(MAX) '$.comment_text_raw', comment_text NVARCHAR(MAX) '$.comment_text', [text] NVARCHAR(MAX) '$.text', text_model NVARCHAR(MAX) '$.text_model', [aspect_sentiment] NVARCHAR(MAX) '$.aspect_sentiment', [absa_complete] NVARCHAR(MAX) '$.absa_complete', [absa_annotation_status] NVARCHAR(MAX) '$.absa_annotation_status', [absa_guideline_version] NVARCHAR(MAX) '$.absa_guideline_version', [absa_annotator_id] NVARCHAR(MAX) '$.absa_annotator_id', [absa_label_source] NVARCHAR(MAX) '$.absa_label_source', [absa_annotated_at] NVARCHAR(MAX) '$.absa_annotated_at', [absa_adjudicator_id] NVARCHAR(MAX) '$.absa_adjudicator_id', [absa_adjudicated_at] NVARCHAR(MAX) '$.absa_adjudicated_at', [absa_notes] NVARCHAR(MAX) '$.absa_notes', [absa_quality_sentiment] NVARCHAR(MAX) '$.absa_quality_sentiment', [absa_quality_evidence_positive] NVARCHAR(MAX) '$.absa_quality_evidence_positive', [absa_quality_evidence_negative] NVARCHAR(MAX) '$.absa_quality_evidence_negative', [absa_quality_status] NVARCHAR(MAX) '$.absa_quality_status', [absa_quality_notes] NVARCHAR(MAX) '$.absa_quality_notes', [absa_price_sentiment] NVARCHAR(MAX) '$.absa_price_sentiment', [absa_price_evidence_positive] NVARCHAR(MAX) '$.absa_price_evidence_positive', [absa_price_evidence_negative] NVARCHAR(MAX) '$.absa_price_evidence_negative', [absa_price_status] NVARCHAR(MAX) '$.absa_price_status', [absa_price_notes] NVARCHAR(MAX) '$.absa_price_notes', [absa_design_sentiment] NVARCHAR(MAX) '$.absa_design_sentiment', [absa_design_evidence_positive] NVARCHAR(MAX) '$.absa_design_evidence_positive', [absa_design_evidence_negative] NVARCHAR(MAX) '$.absa_design_evidence_negative', [absa_design_status] NVARCHAR(MAX) '$.absa_design_status', [absa_design_notes] NVARCHAR(MAX) '$.absa_design_notes', [absa_durability_sentiment] NVARCHAR(MAX) '$.absa_durability_sentiment', [absa_durability_evidence_positive] NVARCHAR(MAX) '$.absa_durability_evidence_positive', [absa_durability_evidence_negative] NVARCHAR(MAX) '$.absa_durability_evidence_negative', [absa_durability_status] NVARCHAR(MAX) '$.absa_durability_status', [absa_durability_notes] NVARCHAR(MAX) '$.absa_durability_notes', [absa_packaging_sentiment] NVARCHAR(MAX) '$.absa_packaging_sentiment', [absa_packaging_evidence_positive] NVARCHAR(MAX) '$.absa_packaging_evidence_positive', [absa_packaging_evidence_negative] NVARCHAR(MAX) '$.absa_packaging_evidence_negative', [absa_packaging_status] NVARCHAR(MAX) '$.absa_packaging_status', [absa_packaging_notes] NVARCHAR(MAX) '$.absa_packaging_notes', [absa_delivery_sentiment] NVARCHAR(MAX) '$.absa_delivery_sentiment', [absa_delivery_evidence_positive] NVARCHAR(MAX) '$.absa_delivery_evidence_positive', [absa_delivery_evidence_negative] NVARCHAR(MAX) '$.absa_delivery_evidence_negative', [absa_delivery_status] NVARCHAR(MAX) '$.absa_delivery_status', [absa_delivery_notes] NVARCHAR(MAX) '$.absa_delivery_notes', [absa_service_sentiment] NVARCHAR(MAX) '$.absa_service_sentiment', [absa_service_evidence_positive] NVARCHAR(MAX) '$.absa_service_evidence_positive', [absa_service_evidence_negative] NVARCHAR(MAX) '$.absa_service_evidence_negative', [absa_service_status] NVARCHAR(MAX) '$.absa_service_status', [absa_service_notes] NVARCHAR(MAX) '$.absa_service_notes') p
+            WHERE a.dataset_name = N'train' AND p.absa_guideline_version IS NOT NULL
+
+--- absa_test_data ---
+CREATE   VIEW dbo.absa_test_data AS
+            SELECT a.dataset_name, a.annotation_key, a.sample_order,
+                p.platform, p.product_id, p.review_id, p.product_name,
+                COALESCE(NULLIF(p.comment_text_raw, N''), NULLIF(p.comment_text, N''), p.[text]) AS [text],
+                p.text_model, p.[aspect_sentiment],
+                p.[absa_complete],
+                p.[absa_annotation_status],
+                p.[absa_guideline_version],
+                p.[absa_annotator_id],
+                p.[absa_label_source],
+                p.[absa_annotated_at],
+                p.[absa_adjudicator_id],
+                p.[absa_adjudicated_at],
+                p.[absa_notes],
+                p.[absa_quality_sentiment],
+                p.[absa_quality_evidence_positive],
+                p.[absa_quality_evidence_negative],
+                p.[absa_quality_status],
+                p.[absa_quality_notes],
+                p.[absa_price_sentiment],
+                p.[absa_price_evidence_positive],
+                p.[absa_price_evidence_negative],
+                p.[absa_price_status],
+                p.[absa_price_notes],
+                p.[absa_design_sentiment],
+                p.[absa_design_evidence_positive],
+                p.[absa_design_evidence_negative],
+                p.[absa_design_status],
+                p.[absa_design_notes],
+                p.[absa_durability_sentiment],
+                p.[absa_durability_evidence_positive],
+                p.[absa_durability_evidence_negative],
+                p.[absa_durability_status],
+                p.[absa_durability_notes],
+                p.[absa_packaging_sentiment],
+                p.[absa_packaging_evidence_positive],
+                p.[absa_packaging_evidence_negative],
+                p.[absa_packaging_status],
+                p.[absa_packaging_notes],
+                p.[absa_delivery_sentiment],
+                p.[absa_delivery_evidence_positive],
+                p.[absa_delivery_evidence_negative],
+                p.[absa_delivery_status],
+                p.[absa_delivery_notes],
+                p.[absa_service_sentiment],
+                p.[absa_service_evidence_positive],
+                p.[absa_service_evidence_negative],
+                p.[absa_service_status],
+                p.[absa_service_notes],
+                a.annotation_version, a.updated_at, a.payload_json
+            FROM dbo.annotation_samples a
+            CROSS APPLY OPENJSON(a.payload_json) WITH (platform NVARCHAR(32) '$.platform', product_id NVARCHAR(128) '$.product_id', review_id NVARCHAR(128) '$.review_id', product_name NVARCHAR(1000) '$.product_name', comment_text_raw NVARCHAR(MAX) '$.comment_text_raw', comment_text NVARCHAR(MAX) '$.comment_text', [text] NVARCHAR(MAX) '$.text', text_model NVARCHAR(MAX) '$.text_model', [aspect_sentiment] NVARCHAR(MAX) '$.aspect_sentiment', [absa_complete] NVARCHAR(MAX) '$.absa_complete', [absa_annotation_status] NVARCHAR(MAX) '$.absa_annotation_status', [absa_guideline_version] NVARCHAR(MAX) '$.absa_guideline_version', [absa_annotator_id] NVARCHAR(MAX) '$.absa_annotator_id', [absa_label_source] NVARCHAR(MAX) '$.absa_label_source', [absa_annotated_at] NVARCHAR(MAX) '$.absa_annotated_at', [absa_adjudicator_id] NVARCHAR(MAX) '$.absa_adjudicator_id', [absa_adjudicated_at] NVARCHAR(MAX) '$.absa_adjudicated_at', [absa_notes] NVARCHAR(MAX) '$.absa_notes', [absa_quality_sentiment] NVARCHAR(MAX) '$.absa_quality_sentiment', [absa_quality_evidence_positive] NVARCHAR(MAX) '$.absa_quality_evidence_positive', [absa_quality_evidence_negative] NVARCHAR(MAX) '$.absa_quality_evidence_negative', [absa_quality_status] NVARCHAR(MAX) '$.absa_quality_status', [absa_quality_notes] NVARCHAR(MAX) '$.absa_quality_notes', [absa_price_sentiment] NVARCHAR(MAX) '$.absa_price_sentiment', [absa_price_evidence_positive] NVARCHAR(MAX) '$.absa_price_evidence_positive', [absa_price_evidence_negative] NVARCHAR(MAX) '$.absa_price_evidence_negative', [absa_price_status] NVARCHAR(MAX) '$.absa_price_status', [absa_price_notes] NVARCHAR(MAX) '$.absa_price_notes', [absa_design_sentiment] NVARCHAR(MAX) '$.absa_design_sentiment', [absa_design_evidence_positive] NVARCHAR(MAX) '$.absa_design_evidence_positive', [absa_design_evidence_negative] NVARCHAR(MAX) '$.absa_design_evidence_negative', [absa_design_status] NVARCHAR(MAX) '$.absa_design_status', [absa_design_notes] NVARCHAR(MAX) '$.absa_design_notes', [absa_durability_sentiment] NVARCHAR(MAX) '$.absa_durability_sentiment', [absa_durability_evidence_positive] NVARCHAR(MAX) '$.absa_durability_evidence_positive', [absa_durability_evidence_negative] NVARCHAR(MAX) '$.absa_durability_evidence_negative', [absa_durability_status] NVARCHAR(MAX) '$.absa_durability_status', [absa_durability_notes] NVARCHAR(MAX) '$.absa_durability_notes', [absa_packaging_sentiment] NVARCHAR(MAX) '$.absa_packaging_sentiment', [absa_packaging_evidence_positive] NVARCHAR(MAX) '$.absa_packaging_evidence_positive', [absa_packaging_evidence_negative] NVARCHAR(MAX) '$.absa_packaging_evidence_negative', [absa_packaging_status] NVARCHAR(MAX) '$.absa_packaging_status', [absa_packaging_notes] NVARCHAR(MAX) '$.absa_packaging_notes', [absa_delivery_sentiment] NVARCHAR(MAX) '$.absa_delivery_sentiment', [absa_delivery_evidence_positive] NVARCHAR(MAX) '$.absa_delivery_evidence_positive', [absa_delivery_evidence_negative] NVARCHAR(MAX) '$.absa_delivery_evidence_negative', [absa_delivery_status] NVARCHAR(MAX) '$.absa_delivery_status', [absa_delivery_notes] NVARCHAR(MAX) '$.absa_delivery_notes', [absa_service_sentiment] NVARCHAR(MAX) '$.absa_service_sentiment', [absa_service_evidence_positive] NVARCHAR(MAX) '$.absa_service_evidence_positive', [absa_service_evidence_negative] NVARCHAR(MAX) '$.absa_service_evidence_negative', [absa_service_status] NVARCHAR(MAX) '$.absa_service_status', [absa_service_notes] NVARCHAR(MAX) '$.absa_service_notes') p
+            WHERE a.dataset_name = N'test' AND p.absa_guideline_version IS NOT NULL
+
+--- absa_aspect_labels ---
+CREATE   VIEW dbo.absa_aspect_labels AS
+        SELECT p.dataset_name, p.annotation_key, p.sample_order, p.platform, p.product_id,
+            p.review_id, p.product_name, p.[text], p.absa_complete, p.absa_annotation_status,
+            p.absa_guideline_version, p.annotation_version, p.updated_at,
+            v.aspect, v.sentiment, v.[status], v.evidence_positive, v.evidence_negative, v.notes
+        FROM (SELECT * FROM dbo.absa_training_data UNION ALL SELECT * FROM dbo.absa_test_data) p
+        CROSS APPLY (VALUES (N'quality', p.absa_quality_sentiment, p.absa_quality_status, p.absa_quality_evidence_positive, p.absa_quality_evidence_negative, p.absa_quality_notes),
+                (N'price', p.absa_price_sentiment, p.absa_price_status, p.absa_price_evidence_positive, p.absa_price_evidence_negative, p.absa_price_notes),
+                (N'design', p.absa_design_sentiment, p.absa_design_status, p.absa_design_evidence_positive, p.absa_design_evidence_negative, p.absa_design_notes),
+                (N'durability', p.absa_durability_sentiment, p.absa_durability_status, p.absa_durability_evidence_positive, p.absa_durability_evidence_negative, p.absa_durability_notes),
+                (N'packaging', p.absa_packaging_sentiment, p.absa_packaging_status, p.absa_packaging_evidence_positive, p.absa_packaging_evidence_negative, p.absa_packaging_notes),
+                (N'delivery', p.absa_delivery_sentiment, p.absa_delivery_status, p.absa_delivery_evidence_positive, p.absa_delivery_evidence_negative, p.absa_delivery_notes),
+                (N'service', p.absa_service_sentiment, p.absa_service_status, p.absa_service_evidence_positive, p.absa_service_evidence_negative, p.absa_service_notes)) v(aspect, sentiment, [status], evidence_positive, evidence_negative, notes)

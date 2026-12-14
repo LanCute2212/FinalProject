@@ -1,0 +1,83 @@
+﻿case_uid,audit_uid,focus_group,probe_vi
+60c2fa8b8bb7a788,6070,negation,“Không có gì để chê” phủ định cả hành vi chê.
+688ddbbab11380e8,3717,negation,“Không bị” đứng trước một tác dụng phụ.
+f2f2032dc5ddb475,2420,negation,Mạch nhận xét trước và sau “nhưng không hề”.
+9f3df7379d36f6e4,6154,negation,“Ko bao giờ” chi phối cụm “làm mình thất vọng”.
+7e89095d72c268d9,7190,negation,"Ba phạm vi khác nhau của “chưa tốt”, “ko thấy” và “ko có gì để chê”."
+286037153222836c,7517,negation,Tách phủ định tiếng rè khỏi so sánh hai cách kết nối.
+5e40f0126630bf68,1960,sarcasm,So sánh chữ “cẩn thận” trong ngoặc kép với phản ứng về lượng ni lông.
+6f4d1ff304835a02,2599,sarcasm,Đối chiếu “OK i’m fine” với phép tính giá và số lần phải đặt lại.
+228c2430e1148618,2992,sarcasm,“Tận 15p” đang nói về chiếc bình nào trong hai chiếc cùng giá?
+632dfa63c6b9b490,4319,sarcasm,Kiểm tra mâu thuẫn giữa quà tặng và số tiền phải trả thêm.
+7a49986a96e846bd,4359,sarcasm,Câu hỏi “dùng 1 lần” nằm sau tình trạng sạc nhiều lần.
+20c4be9da2ad1dbc,4491,sarcasm,Xem câu hỏi về nhà tài trợ trong mạch nhận xét về bản dịch.
+97eb88aed6a2e1ea,5505,sarcasm,Đối chiếu suy đoán về giá dây điện với nhận xét về chiều dài dây.
+76ef931611dac82b,5628,sarcasm,Sự bất hợp lý giữa máy chạy điện và thao tác bằng tay.
+f88278216820a5e6,1034,sarcasm,Câu hỏi tu từ sau thông tin thiếu đầu USB.
+c99fe1082e3a0f3e,1351,sarcasm,Đọc thành ngữ “đi vào lòng đất” cùng diễn biến giao hàng sau khi khiếu nại.
+6cd906698a263898,76,humor,"“Đỡ không kịp” đi cùng nhận xét về tốc độ, không nêu thiệt hại."
+acf5b4808a6b341d,6967,humor,Lời trách đùa được đặt cạnh các chi tiết cụ thể về thời gian và sản phẩm.
+1f431e33b8cfe8c2,7796,humor,Nói quá về kết quả chơi game và cấu trúc “muốn thua”.
+0cbc480acdce01e9,6158,humor,Phân biệt phép phóng đại “gõ gãy tay” với việc chữ không hiện.
+e0a673f18685373f,8635,humor,Đối chiếu hình ảnh tên lửa với mốc đặt và nhận trong ngày.
+a882eba5c6acab1b,580,humor,Số sao phóng đại và lối viết kéo dài.
+0d1fbb434d978961,6287,humor,“Trở tay ko kịp” và sự bất tiện thực sự ở đèn báo bàn phím.
+963e68aa16099d05,6252,humor,"Ví von thời gian làm quen với thiết bị, sau đó cập nhật trải nghiệm."
+7af2690eb9494391,187,context,Mốc giao hai giờ và yêu cầu xử lý trong một tuần thuộc hai sự việc khác nhau.
+43ccbd796b0a9867,1582,context,Đọc trọn phần nhận xét về cách viết và giá trị cuốn sách.
+8f0f798734698973,2002,context,Chú ý thông tin đính chính sau cụm “tưởng hư”.
+c0600bbad55781ba,2439,context,Tách những lần mua trước khỏi tình trạng sách lần này.
+2c70ceb86ccb76a0,7153,context,Khoảng cách giao hàng chi phối cách hiểu “mất có 1 ngày”.
+5c7839172d1ea129,5602,context,Phạm vi của “hối hận” gắn với thời điểm mua.
+e9224fa92e400704,1996,context,Miếng dán bị bong sau hai lần lau và nhận xét chung về phần còn lại.
+91351499cba5fa45,4902,context,Bản cập nhật nằm trước mô tả sự cố ban đầu.
+5ac3fb320b3c58a6,5317,multi_clause,Ba nhận xét mở đầu và thông tin về quà khuyến mại cuối câu.
+2a16d79b3cf6e848,6238,multi_clause,"Tách đặc điểm phím, hệ quả khi gõ và lỗi xuất hiện sau bốn tháng."
+1cc64edcc134e5c2,7363,multi_clause,"Đối chiếu cách gói, tình trạng vỏ hộp và nắp bình bên trong."
+b796f6b88789a957,6650,multi_clause,So sánh khả năng giữ nhiệt qua hai sản phẩm và quá trình đổi trả.
+2ab387cfabd8d392,1870,multi_clause,"Giữ chi tiết miếng dán, điều kiện về diện tích và cách vệ sinh riêng biệt."
+1247a641fd2cdcc7,254,mixed,Hai nhận xét trái chiều và số sao trong cùng một câu.
+1717734690ffba71,8641,mixed,Đối chiếu nội dung với cách trình bày chữ.
+785999f0825b0ceb,2074,mixed,Hai nhận xét liên quan đến tốc độ giao và người giao.
+bea98c0f86f25b2b,4182,mixed,Theo dõi trải nghiệm trước và sau khi đổi sản phẩm.
+95c2d676945d5cea,6398,mixed,Cân nhắc lời thông cảm cuối câu cùng các ý về giá và vận chuyển.
+1e994251cdfa8aa0,875,mixed,"Lịch sử sử dụng, ngày sản xuất và quà tặng thuộc các nhận xét khác nhau."
+3a27e1b1dd8a602f,1202,target,Người viết nhắc cả đơn sạc hiện tại lẫn đơn sách khác.
+9b2c241cadbc4df2,8028,target,Phân biệt trải nghiệm của người viết với nhận xét của số đông.
+0b94e02db237c98e,7182,target,Ý kiến về nắp bình của người mua khác bị phản bác.
+ede55b8707cffcb4,1555,target,Phân biệt lời giới thiệu của đồng nghiệp với trải nghiệm đọc trực tiếp.
+bce88e5cb1fd6864,6413,target,Kiểm tra đối tượng bị thiếu trong bộ hộp cơm.
+e4756908a08d47f5,8443,target,Tách sở thích đọc sách nói chung khỏi tình trạng cuốn nhận được.
+d03b55db270cdfc5,5679,extra_aspect,Động từ “vắt” xác định phạm vi của từ “nhanh”.
+231b0e22125c567b,1297,extra_aspect,Đối chiếu đánh giá giao hàng với thông tin chưa biết về bảo hành.
+048fe377b3b430b1,8248,extra_aspect,Thao tác mở nắp xuất hiện trong mô tả thử giữ nhiệt.
+b2a2d9c695137d4b,7150,extra_aspect,Phân biệt điều quan sát được với nguyên nhân do người mua phỏng đoán.
+15de69b91dae49e7,8578,extra_aspect,Câu hỏi lấy hóa đơn có thể chỉ nêu nhu cầu.
+94f9ffeed904ae80,142,extra_aspect,Kiểm tra bằng chứng cụ thể khi quyền lợi sau mua chưa được hoàn.
+89ad97bb413489e4,2851,spam_offtopic,Mẫu chuỗi vô nghĩa đã được phân xử.
+42c03cab6a68f48e,8255,spam_offtopic,Mẫu tin quảng cáo có đường dẫn đã được phân xử. Chỉ đọc văn bản.
+90d5ebe59d5b9a7c,4498,spam_offtopic,Đoạn giới thiệu nhạc bóng đá có liên quan đến sản phẩm hay không?
+824d6c311933b1e9,3870,spam_offtopic,Lời cảnh báo chung xuất hiện trong đánh giá tạ tay.
+4ef49aca46203bbf,85,spam_offtopic,Xác định ai đang nói trong lời cảm ơn gửi đến khách hàng.
+a87eef9c3e5465a2,1077,spam_offtopic,Bài rao bán lại có kèm trải nghiệm gõ phím.
+30fbccdcefe0bc46,4711,spam_offtopic,Một thông báo nhận hàng được lặp ba lần.
+61d9092adf5d34be,3898,incomplete,Đoạn văn dừng sau một chữ cái.
+f936d4207c6e9518,739,incomplete,Hai ý hoàn chỉnh trước câu bị ngắt ở cuối.
+7b4264958e9d4cf2,2083,incomplete,Có từ bị che giữa hai phần có thể đọc được.
+b46da607731e05d6,2812,incomplete,"Từ “nhanh” đứng riêng, thiếu đối tượng."
+78c1218f9dc64c47,1536,incomplete,Liên từ báo hiệu vế sau nhưng cụm tiếp theo khó khôi phục.
+d7937deaa342e804,8045,incomplete,Lặp từ ở vị trí cần có thông tin mô tả.
+0bbdbce45ec32621,1416,typo,Nhiều chữ viết tắt trong hai ý về sử dụng và giao hàng.
+3effb7cc62e9e816,7364,typo,Câu không dấu dùng hai lần từ “nhanh” với hai đối tượng.
+d77da0e3afbd55bd,8016,typo,Đối chiếu “giáo nhanh” với vế sau nói về thời gian sử dụng.
+9fb4a3d47588c964,879,typo,"Tên người giao viết tách, chữ viết tắt và từ thiếu dấu."
+79a12457dfc8433e,2131,typo,Bỏ dấu kết hợp viết tắt trong mô tả sản phẩm.
+3070af32ace78941,2469,typo,“Chx” kết hợp với cụm mô tả việc gói sách.
+068bca3c78d929e5,2396,user_review,Mẫu “to” được giữ nguyên để người dùng nhận định.
+d4a13c7e67f3aea2,6909,user_review,Vế nói về mùi dừng ở chữ “kho”. Giữ nguyên từ gốc và phần đã hiểu được.
+7f62c3d4ef6b63b4,5481,user_review,Dấu trong “Ồn” có thể làm thay đổi cách đọc. Giữ nguyên cách viết.
+6c42273049429d7d,1943,user_review,Từ “tốn” sau “hoạt động” có nhiều cách lý giải.
+af01874bd177980b,6733,user_review,Cụm “sách béo hết” cần đối chiếu ngữ cảnh trước khi sửa chữ.
+23a0c9b218213523,2098,user_review,Kiểm tra sự mơ hồ giữa nói vui và kể hậu quả trễ giờ.
+e7e87bafaadcb91b,7452,user_review,Cụm “chống điếc” không có thêm lời giải thích.
+c11d973fc35f6231,7890,user_review,Lời cảm ơn sau câu nói về đồng đội cần ngữ cảnh trò chơi.

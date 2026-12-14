@@ -1,0 +1,49 @@
+Thêm đánh giá
+
+Dán liên kết sản phẩm, xác nhận rồi xem kết quả thu thập.
+
+1
+Dán liên kết
+2
+Xác nhận sản phẩm
+3
+Thu thập
+4
+Xem kết quả
+Dán liên kết sản phẩm
+
+Liên kết sản phẩm Tiki hoặc Shopee
+
+Số đánh giá tối đa cần lấy
+
+100
+
+10
+
+500
+
+Chuẩn bị nội dung để phân tích sau khi thu thập
+
+Bổ sung tên và ngành hàng nếu cần
+
+Kiểm tra liên kết
+
+Xác nhận sản phẩm
+Shopee · Mã 67890
+Sản phẩm số 67890
+
+Tối đa 100 đánh giá · Chuẩn bị nội dung để phân tích
+
+Đã nhận diện địa chỉ sản phẩm từ liên kết; chưa xác nhận sản phẩm tồn tại hoặc số đánh giá trên sàn. Tên Tiki được lấy khi thu thập nếu bạn để trống.
+
+Mở liên kết để đối chiếu
+
+Xác nhận và bắt đầu thu thập
+
+Lịch sử thu thập
+
+Lịch sử lưu trong cơ sở dữ liệu chung. Làm mới để xem lượt chạy từ phiên khác.
+
+Tải lại lịch sử gần đây
+
+Nhấn Tải lại lịch sử gần đây để xem các lượt đã lưu.

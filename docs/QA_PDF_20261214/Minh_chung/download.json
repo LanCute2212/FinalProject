@@ -1,0 +1,29 @@
+{
+  "name": "cam_xuc_theo_khia_canh.csv",
+  "sha256": "c7d6072957be2a6b0ac4b27e175bc316d1fa43dbbe1de3c2bf284f8bb74f808c",
+  "columns": [
+    "Mã đánh giá",
+    "Sản phẩm",
+    "Khía cạnh",
+    "Cảm xúc dự đoán",
+    "Nguyên văn bình luận"
+  ],
+  "n": 13859,
+  "ids": 7728,
+  "pairs": 13859,
+  "byaspect": {
+    "Đóng gói": 1663,
+    "Giao hàng": 2572,
+    "Chăm sóc khách hàng": 1302,
+    "Chất lượng": 4702,
+    "Giá cả": 1094,
+    "Thiết kế": 2152,
+    "Độ bền": 374
+  },
+  "polarity": {
+    "Tích cực": 9487,
+    "Tiêu cực": 3695,
+    "Hỗn hợp": 677
+  },
+  "empty": 0
+}

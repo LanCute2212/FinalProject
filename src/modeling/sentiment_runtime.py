@@ -43,6 +43,10 @@ def _load_model(model_path, metadata_path, approval_path, signatures):
 
 def model_inputs(frame):
     """Use segmented model text; process raw-only text with the training preprocessor."""
+    original_index = frame.index
+    # Resolve and preprocess by row position. Source indexes may be duplicated
+    # after concatenation; label-based assignment must not cross review rows.
+    frame = frame.reset_index(drop=True)
     texts = pd.Series("", index=frame.index, dtype="string")
     for column in ("text_model", "comment_text_segmented"):
         if column in frame:
@@ -61,6 +65,7 @@ def model_inputs(frame):
         for text in raw.loc[missing & raw.str.strip().ne("")].unique():
             prepared = pipeline.process_single_text(str(text))
             texts.loc[missing & raw.eq(text)] = prepared.get("comment_text_segmented") or prepared.get("comment_text_clean") or ""
+    texts.index = original_index
     return texts
 
 
@@ -78,13 +83,15 @@ def _predict(model_path, metadata_path, approval_path, signatures, texts):
 
 
 def apply_sentiment_model(frame: pd.DataFrame, paths: dict):
-    result = frame.copy(deep=True)
+    original_index = frame.index
+    result = frame.copy(deep=True).reset_index(drop=True)
     result["sentiment_predicted"] = ""
     result["sentiment_source"] = "unavailable"
     result["sentiment_status"] = "not_eligible"
     result["sentiment_model_sha256"] = ""
     if result.empty:
         result["sentiment_display"] = pd.Series(dtype=str)
+        result.index = original_index
         return result
     eligible = pd.Series(True, index=result.index)
     for col in ("is_valid_for_text_analysis", "is_valid_for_analysis"):
@@ -94,7 +101,7 @@ def apply_sentiment_model(frame: pd.DataFrame, paths: dict):
     if "is_spam" in result:
         eligible &= ~_truth(result["is_spam"])
     if "platform" in result:
-        eligible &= ~result["platform"].astype("string").fillna("").str.startswith("mock_")
+        eligible &= ~result["platform"].astype("string").fillna("").str.strip().str.casefold().str.startswith("mock_")
     # Original text is required even if stale segmented fields are nonempty.
     if any(c in result for c in ("comment_text_raw", "comment_text", "text")):
         raw = pd.Series("", index=result.index, dtype="string")
@@ -114,4 +121,5 @@ def apply_sentiment_model(frame: pd.DataFrame, paths: dict):
         result.loc[texts.index, "sentiment_source"] = "trained_model"
         result.loc[texts.index, "sentiment_status"] = ["predicted" if p else "no_vocabulary" for p in predictions]
     result["sentiment_display"] = result["sentiment_predicted"].map(LABEL_NAMES).fillna("Chưa có dự đoán")
+    result.index = original_index
     return result

@@ -1,0 +1,658 @@
+[
+  {
+    "check": "01-overview",
+    "status": "passed",
+    "detail": {
+      "viewport": [
+        1440,
+        1100
+      ],
+      "documentOverflow": false,
+      "mainOverflow": false,
+      "dialogOverflow": false,
+      "cards": 0,
+      "firstCard": null,
+      "chartCount": 7,
+      "chips": [
+        "Tất cả sản phẩm",
+        "Tất cả sàn",
+        "Tất cả thời gian",
+        "Đủ nội dung phân tích"
+      ]
+    },
+    "seconds": 26.24
+  },
+  {
+    "check": "02-overview-responsive",
+    "status": "passed",
+    "detail": [
+      {
+        "viewport": [
+          1440,
+          1100
+        ],
+        "documentOverflow": false,
+        "mainOverflow": false,
+        "dialogOverflow": false,
+        "cards": 0,
+        "firstCard": null,
+        "chartCount": 7,
+        "chips": [
+          "Tất cả sản phẩm",
+          "Tất cả sàn",
+          "Tất cả thời gian",
+          "Đủ nội dung phân tích"
+        ]
+      },
+      {
+        "viewport": [
+          768,
+          1024
+        ],
+        "documentOverflow": false,
+        "mainOverflow": false,
+        "dialogOverflow": false,
+        "cards": 0,
+        "firstCard": null,
+        "chartCount": 7,
+        "chips": [
+          "Tất cả sản phẩm",
+          "Tất cả sàn",
+          "Tất cả thời gian",
+          "Đủ nội dung phân tích"
+        ]
+      },
+      {
+        "viewport": [
+          375,
+          900
+        ],
+        "documentOverflow": false,
+        "mainOverflow": false,
+        "dialogOverflow": false,
+        "cards": 0,
+        "firstCard": null,
+        "chartCount": 7,
+        "chips": [
+          "Tất cả sản phẩm",
+          "Tất cả sàn",
+          "Tất cả thời gian",
+          "Đủ nội dung phân tích"
+        ]
+      }
+    ],
+    "seconds": 5.5
+  },
+  {
+    "check": "03-overview-charts",
+    "status": "passed",
+    "detail": {
+      "viewport": [
+        1440,
+        1100
+      ],
+      "documentOverflow": false,
+      "mainOverflow": false,
+      "dialogOverflow": false,
+      "cards": 0,
+      "firstCard": null,
+      "chartCount": 7,
+      "chips": [
+        "Tất cả sản phẩm",
+        "Tất cả sàn",
+        "Tất cả thời gian",
+        "Đủ nội dung phân tích"
+      ]
+    },
+    "seconds": 3.11
+  },
+  {
+    "check": "04-product-selection",
+    "status": "passed",
+    "detail": {
+      "viewport": [
+        1440,
+        1100
+      ],
+      "documentOverflow": false,
+      "mainOverflow": false,
+      "dialogOverflow": false,
+      "cards": 0,
+      "firstCard": null,
+      "chartCount": 3,
+      "chips": [
+        "Sách Boxset Harry Potter - Tiếng Việt (Trọn Bộ 7 Tập) · Tiki",
+        "Tất cả thời gian",
+        "Đủ nội dung phân tích"
+      ],
+      "product": "Sách Boxset Harry Potter - Tiếng Việt (Trọn Bộ 7 Tập)",
+      "category": "Truyện Giả tưởng - Huyền Bí - Phiêu Lưu",
+      "ratings": [
+        "5 sao274",
+        "4 sao52",
+        "3 sao22",
+        "2 sao14",
+        "1 sao20"
+      ]
+    },
+    "seconds": 10.27
+  },
+  {
+    "check": "05-product-responsive",
+    "status": "passed",
+    "detail": [
+      {
+        "viewport": [
+          1440,
+          1100
+        ],
+        "documentOverflow": false,
+        "mainOverflow": false,
+        "dialogOverflow": false,
+        "cards": 0,
+        "firstCard": null,
+        "chartCount": 3,
+        "chips": [
+          "Sách Boxset Harry Potter - Tiếng Việt (Trọn Bộ 7 Tập) · Tiki",
+          "Tất cả thời gian",
+          "Đủ nội dung phân tích"
+        ]
+      },
+      {
+        "viewport": [
+          768,
+          1024
+        ],
+        "documentOverflow": false,
+        "mainOverflow": false,
+        "dialogOverflow": false,
+        "cards": 0,
+        "firstCard": null,
+        "chartCount": 3,
+        "chips": [
+          "Sách Boxset Harry Potter - Tiếng Việt (Trọn Bộ 7 Tập) · Tiki",
+          "Tất cả thời gian",
+          "Đủ nội dung phân tích"
+        ]
+      },
+      {
+        "viewport": [
+          375,
+          900
+        ],
+        "documentOverflow": false,
+        "mainOverflow": false,
+        "dialogOverflow": false,
+        "cards": 0,
+        "firstCard": null,
+        "chartCount": 3,
+        "chips": [
+          "Sách Boxset Harry Potter - Tiếng Việt (Trọn Bộ 7 Tập) · Tiki",
+          "Tất cả thời gian",
+          "Đủ nội dung phân tích"
+        ]
+      }
+    ],
+    "seconds": 5.63
+  },
+  {
+    "check": "06-all-reviews-reset-filter",
+    "status": "passed",
+    "detail": {
+      "viewport": [
+        1440,
+        1100
+      ],
+      "documentOverflow": false,
+      "mainOverflow": false,
+      "dialogOverflow": false,
+      "cards": 25,
+      "firstCard": "Tích cực\nChưa xem\n\nchưa đọc nữa nma cho 5 sao vì đóng gói hàng nhanh\n\nĐóng gói: Tích cực\nGiao hàng: Tích cực\nSách Sapiens Lược Sử Loài Người (Tái Bản 2022)\nLịch Sử Thế Giới / Sách Sapiens Lược Sử Loài Người (Tái Bản 2022)\nTiki · Hằng T. T. · 27/11/2026 · 5 / 5 sao · 0 lượt thích",
+      "chartCount": 0,
+      "chips": [
+        "Tất cả sản phẩm",
+        "Tất cả sàn",
+        "Tất cả thời gian",
+        "Đủ nội dung phân tích"
+      ]
+    },
+    "seconds": 10.96
+  },
+  {
+    "check": "07-pagination",
+    "status": "passed",
+    "detail": {
+      "first_page_text": "chưa đọc nữa nma cho 5 sao vì đóng gói hàng nhanh",
+      "second_page_text": "Chân ái mùa nắng nhen , có điều tẩy trang body hơi cực nhưng xứng đáng da ko bị đen bị cháy nắng 👌👌👌"
+    },
+    "seconds": 12.9
+  },
+  {
+    "check": "08-csv-all-pages",
+    "status": "passed",
+    "detail": {
+      "downloaded_rows": 9037,
+      "visible_cards": 25,
+      "columns": [
+        "Cảm xúc mô hình dự đoán",
+        "Cảm xúc theo từng khía cạnh",
+        "Ngày đánh giá",
+        "Sàn",
+        "Ngành hàng",
+        "Sản phẩm",
+        "Khách hàng",
+        "Số sao",
+        "Lượt thích",
+        "Trạng thái dữ liệu",
+        "Nội dung nhận xét"
+      ]
+    },
+    "seconds": 0.64
+  },
+  {
+    "check": "09-search-empty-and-filtered-download",
+    "status": "passed",
+    "detail": {
+      "visible": 25,
+      "downloaded": 1684,
+      "columns": [
+        "Cảm xúc mô hình dự đoán",
+        "Cảm xúc theo từng khía cạnh",
+        "Ngày đánh giá",
+        "Sàn",
+        "Ngành hàng",
+        "Sản phẩm",
+        "Khách hàng",
+        "Số sao",
+        "Lượt thích",
+        "Trạng thái dữ liệu",
+        "Nội dung nhận xét"
+      ]
+    },
+    "seconds": 17.29
+  },
+  {
+    "check": "10-sorting",
+    "status": "passed",
+    "detail": true,
+    "seconds": 29.67
+  },
+  {
+    "check": "11-drawer-full-content-product-return",
+    "status": "passed",
+    "detail": {
+      "viewport": [
+        1440,
+        1100
+      ],
+      "documentOverflow": false,
+      "mainOverflow": false,
+      "dialogOverflow": false,
+      "cards": 25,
+      "firstCard": "Tích cực\nChưa xem\n\nchưa đọc nữa nma cho 5 sao vì đóng gói hàng nhanh\n\nĐóng gói: Tích cực\nGiao hàng: Tích cực\nSách Sapiens Lược Sử Loài Người (Tái Bản 2022)\nLịch Sử Thế Giới / Sách Sapiens Lược Sử Loài Người (Tái Bản 2022)\nTiki · Hằng T. T. · 27/11/2026 · 5 / 5 sao · 0 lượt thích",
+      "chartCount": 0,
+      "chips": [
+        "Tất cả sản phẩm",
+        "Tất cả sàn",
+        "Tất cả thời gian",
+        "Đủ nội dung phân tích"
+      ],
+      "drawerText": "Nội dung đầy đủ của đánh giá\n\nĐóng chi tiết\n\nSách Sapiens Lược Sử Loài Người (Tái Bản 2022)\n\nTiki · 5 / 5 sao · 27/11/2026 · Trần Thị Hằng\n\nCảm xúc mô hình: Tích cực\n\nCảm xúc theo khía cạnh: Đóng gói: Tích cực · Giao hàng: Tích cực\n\nchưa đọc nữa nma cho 5 sao vì đóng gói hàng nhanh\n\nMở sản phẩm trên sàn\n\nXem báo cáo sản phẩm\n\nTheo dõi đánh giá\n\nTrạng thái đã lưu: Chưa xem. Kiểm tra cập nhật mỗi 5 giây.\n\nNạp trạng thái đã lưu\n\nTình trạng xử lý\n\nGhi chú nội bộ\n\nLưu vào cơ sở dữ liệu dùng chung. Những phiên kết nối cùng cơ sở dữ liệu có thể xem cập nhật; ghi chú không được gửi lên sàn.\n\nLưu theo dõi",
+      "cardText": "chưa đọc nữa nma cho 5 sao vì đóng gói hàng nhanh",
+      "productLink": "https://tiki.vn/product-p184419723.html"
+    },
+    "seconds": 29.42
+  },
+  {
+    "check": "12-table-mode",
+    "status": "passed",
+    "detail": {
+      "viewport": [
+        1440,
+        1100
+      ],
+      "documentOverflow": false,
+      "mainOverflow": false,
+      "dialogOverflow": false,
+      "cards": 0,
+      "firstCard": null,
+      "chartCount": 0,
+      "chips": [
+        "Tất cả sản phẩm",
+        "Tất cả sàn",
+        "Tất cả thời gian",
+        "Đủ nội dung phân tích"
+      ]
+    },
+    "seconds": 12.88
+  },
+  {
+    "check": "13-all-reviews-responsive",
+    "status": "passed",
+    "detail": [
+      {
+        "viewport": [
+          1440,
+          1100
+        ],
+        "documentOverflow": false,
+        "mainOverflow": false,
+        "dialogOverflow": false,
+        "cards": 25,
+        "firstCard": "Tích cực\nChưa xem\n\nchưa đọc nữa nma cho 5 sao vì đóng gói hàng nhanh\n\nĐóng gói: Tích cực\nGiao hàng: Tích cực\nSách Sapiens Lược Sử Loài Người (Tái Bản 2022)\nLịch Sử Thế Giới / Sách Sapiens Lược Sử Loài Người (Tái Bản 2022)\nTiki · Hằng T. T. · 27/11/2026 · 5 / 5 sao · 0 lượt thích",
+        "chartCount": 0,
+        "chips": [
+          "Tất cả sản phẩm",
+          "Tất cả sàn",
+          "Tất cả thời gian",
+          "Đủ nội dung phân tích"
+        ]
+      },
+      {
+        "viewport": [
+          768,
+          1024
+        ],
+        "documentOverflow": false,
+        "mainOverflow": false,
+        "dialogOverflow": false,
+        "cards": 25,
+        "firstCard": "Tích cực\nChưa xem\n\nchưa đọc nữa nma cho 5 sao vì đóng gói hàng nhanh\n\nĐóng gói: Tích cực\nGiao hàng: Tích cực\nSách Sapiens Lược Sử Loài Người (Tái Bản 2022)\nLịch Sử Thế Giới / Sách Sapiens Lược Sử Loài Người (Tái Bản 2022)\nTiki · Hằng T. T. · 27/11/2026 · 5 / 5 sao · 0 lượt thích",
+        "chartCount": 0,
+        "chips": [
+          "Tất cả sản phẩm",
+          "Tất cả sàn",
+          "Tất cả thời gian",
+          "Đủ nội dung phân tích"
+        ]
+      },
+      {
+        "viewport": [
+          375,
+          900
+        ],
+        "documentOverflow": false,
+        "mainOverflow": false,
+        "dialogOverflow": false,
+        "cards": 25,
+        "firstCard": "Tích cực\nChưa xem\n\nchưa đọc nữa nma cho 5 sao vì đóng gói hàng nhanh\n\nĐóng gói: Tích cực\nGiao hàng: Tích cực\nSách Sapiens Lược Sử Loài Người (Tái Bản 2022)\nLịch Sử Thế Giới / Sách Sapiens Lược Sử Loài Người (Tái Bản 2022)\nTiki · Hằng T. T. · 27/11/2026 · 5 / 5 sao · 0 lượt thích",
+        "chartCount": 0,
+        "chips": [
+          "Tất cả sản phẩm",
+          "Tất cả sàn",
+          "Tất cả thời gian",
+          "Đủ nội dung phân tích"
+        ]
+      }
+    ],
+    "seconds": 5.37
+  },
+  {
+    "check": "14-attention-tabs-and-drawer",
+    "status": "passed",
+    "detail": {
+      "viewport": [
+        1440,
+        1100
+      ],
+      "documentOverflow": false,
+      "mainOverflow": false,
+      "dialogOverflow": false,
+      "cards": 25,
+      "firstCard": "Hỗn hợp\nChưa xem\n\nCanh cả năm nay mới thấy Tiki sale 50% liền hốt lẹ. Sách in rõ ràng, nhẹ nhưng so với bản tiếng Anh thì thua xa. Ko chủ đích mà Giáng sinh năm ngoái mình mua bộ tiếng Anh sale 62% còn 799k còn giáng sinh năm nay mua được bộ tiếng Việt sale 50% còn 775k. Quá hời. Cám ơn Tiki rất nhiều. Harry Potter, chúc cậu Giáng sinh vui vẻ nhé.\n\nCó ý tiêu cực\nSố sao khác nội dung\nTừ 5 lượt thích\nChất lượng: Tích cực\nGiá cả: Tích cực\nSách Boxset Harry Potter - Tiếng Việt (Trọn Bộ 7 Tập)\nTruyện Giả tưởng - Huyền Bí - Phiêu Lưu / Sách Boxset Harry Potter - Tiếng Việt (Trọn Bộ 7 Tập)\nTiki · Anh L. N. · 24/12/2019 · 5 / 5 sao · 219 lượt thích",
+      "chartCount": 0,
+      "chips": [
+        "Tất cả sản phẩm",
+        "Tất cả sàn",
+        "Tất cả thời gian",
+        "Đủ nội dung phân tích"
+      ]
+    },
+    "seconds": 75.22
+  },
+  {
+    "check": "15-attention-responsive",
+    "status": "passed",
+    "detail": [
+      {
+        "viewport": [
+          1440,
+          1100
+        ],
+        "documentOverflow": false,
+        "mainOverflow": false,
+        "dialogOverflow": false,
+        "cards": 25,
+        "firstCard": "Hỗn hợp\nChưa xem\n\nCanh cả năm nay mới thấy Tiki sale 50% liền hốt lẹ. Sách in rõ ràng, nhẹ nhưng so với bản tiếng Anh thì thua xa. Ko chủ đích mà Giáng sinh năm ngoái mình mua bộ tiếng Anh sale 62% còn 799k còn giáng sinh năm nay mua được bộ tiếng Việt sale 50% còn 775k. Quá hời. Cám ơn Tiki rất nhiều. Harry Potter, chúc cậu Giáng sinh vui vẻ nhé.\n\nCó ý tiêu cực\nSố sao khác nội dung\nTừ 5 lượt thích\nChất lượng: Tích cực\nGiá cả: Tích cực\nSách Boxset Harry Potter - Tiếng Việt (Trọn Bộ 7 Tập)\nTruyện Giả tưởng - Huyền Bí - Phiêu Lưu / Sách Boxset Harry Potter - Tiếng Việt (Trọn Bộ 7 Tập)\nTiki · Anh L. N. · 24/12/2019 · 5 / 5 sao · 219 lượt thích",
+        "chartCount": 0,
+        "chips": [
+          "Tất cả sản phẩm",
+          "Tất cả sàn",
+          "Tất cả thời gian",
+          "Đủ nội dung phân tích"
+        ]
+      },
+      {
+        "viewport": [
+          768,
+          1024
+        ],
+        "documentOverflow": false,
+        "mainOverflow": false,
+        "dialogOverflow": false,
+        "cards": 25,
+        "firstCard": "Hỗn hợp\nChưa xem\n\nCanh cả năm nay mới thấy Tiki sale 50% liền hốt lẹ. Sách in rõ ràng, nhẹ nhưng so với bản tiếng Anh thì thua xa. Ko chủ đích mà Giáng sinh năm ngoái mình mua bộ tiếng Anh sale 62% còn 799k còn giáng sinh năm nay mua được bộ tiếng Việt sale 50% còn 775k. Quá hời. Cám ơn Tiki rất nhiều. Harry Potter, chúc cậu Giáng sinh vui vẻ nhé.\n\nCó ý tiêu cực\nSố sao khác nội dung\nTừ 5 lượt thích\nChất lượng: Tích cực\nGiá cả: Tích cực\nSách Boxset Harry Potter - Tiếng Việt (Trọn Bộ 7 Tập)\nTruyện Giả tưởng - Huyền Bí - Phiêu Lưu / Sách Boxset Harry Potter - Tiếng Việt (Trọn Bộ 7 Tập)\nTiki · Anh L. N. · 24/12/2019 · 5 / 5 sao · 219 lượt thích",
+        "chartCount": 0,
+        "chips": [
+          "Tất cả sản phẩm",
+          "Tất cả sàn",
+          "Tất cả thời gian",
+          "Đủ nội dung phân tích"
+        ]
+      },
+      {
+        "viewport": [
+          375,
+          900
+        ],
+        "documentOverflow": false,
+        "mainOverflow": false,
+        "dialogOverflow": false,
+        "cards": 25,
+        "firstCard": "Hỗn hợp\nChưa xem\n\nCanh cả năm nay mới thấy Tiki sale 50% liền hốt lẹ. Sách in rõ ràng, nhẹ nhưng so với bản tiếng Anh thì thua xa. Ko chủ đích mà Giáng sinh năm ngoái mình mua bộ tiếng Anh sale 62% còn 799k còn giáng sinh năm nay mua được bộ tiếng Việt sale 50% còn 775k. Quá hời. Cám ơn Tiki rất nhiều. Harry Potter, chúc cậu Giáng sinh vui vẻ nhé.\n\nCó ý tiêu cực\nSố sao khác nội dung\nTừ 5 lượt thích\nChất lượng: Tích cực\nGiá cả: Tích cực\nSách Boxset Harry Potter - Tiếng Việt (Trọn Bộ 7 Tập)\nTruyện Giả tưởng - Huyền Bí - Phiêu Lưu / Sách Boxset Harry Potter - Tiếng Việt (Trọn Bộ 7 Tập)\nTiki · Anh L. N. · 24/12/2019 · 5 / 5 sao · 219 lượt thích",
+        "chartCount": 0,
+        "chips": [
+          "Tất cả sản phẩm",
+          "Tất cả sàn",
+          "Tất cả thời gian",
+          "Đủ nội dung phân tích"
+        ]
+      }
+    ],
+    "seconds": 5.52
+  },
+  {
+    "check": "16-collection-validation-without-starting",
+    "status": "passed",
+    "detail": [
+      {
+        "url": "https://example.com/product",
+        "alerts": [
+          "Hiện chỉ hỗ trợ liên kết sản phẩm trên tiki.vn và shopee.vn."
+        ],
+        "preview": []
+      },
+      {
+        "url": "https://tiki.vn/a-p123.html",
+        "alerts": [],
+        "preview": [
+          "Tiki · Mã 123Sản phẩm số 123Tối đa 100 đánh giá · Chuẩn bị nội dung để phân tíchĐã nhận diện địa chỉ sản phẩm từ liên kết; chưa xác nhận sản phẩm tồn tại hoặc số đánh giá trên sàn. Tên Tiki được lấy khi thu thập nếu bạn để trống."
+        ]
+      },
+      {
+        "url": "https://shopee.vn/product/12345/67890",
+        "alerts": [],
+        "preview": [
+          "Shopee · Mã 67890Sản phẩm số 67890Tối đa 100 đánh giá · Chuẩn bị nội dung để phân tíchĐã nhận diện địa chỉ sản phẩm từ liên kết; chưa xác nhận sản phẩm tồn tại hoặc số đánh giá trên sàn. Tên Tiki được lấy khi thu thập nếu bạn để trống."
+        ]
+      }
+    ],
+    "seconds": 17.8
+  },
+  {
+    "check": "17-collection-responsive",
+    "status": "passed",
+    "detail": [
+      {
+        "viewport": [
+          1440,
+          1100
+        ],
+        "documentOverflow": false,
+        "mainOverflow": false,
+        "dialogOverflow": false,
+        "cards": 0,
+        "firstCard": null,
+        "chartCount": 0,
+        "chips": []
+      },
+      {
+        "viewport": [
+          768,
+          1024
+        ],
+        "documentOverflow": false,
+        "mainOverflow": false,
+        "dialogOverflow": false,
+        "cards": 0,
+        "firstCard": null,
+        "chartCount": 0,
+        "chips": []
+      },
+      {
+        "viewport": [
+          375,
+          900
+        ],
+        "documentOverflow": false,
+        "mainOverflow": false,
+        "dialogOverflow": false,
+        "cards": 0,
+        "firstCard": null,
+        "chartCount": 0,
+        "chips": []
+      }
+    ],
+    "seconds": 5.21
+  },
+  {
+    "check": "18-admin-read-only-pages",
+    "status": "passed",
+    "detail": [
+      {
+        "page": "Gán nhãn",
+        "viewport": [
+          1440,
+          1100
+        ],
+        "documentOverflow": false,
+        "mainOverflow": false,
+        "dialogOverflow": false,
+        "cards": 0,
+        "firstCard": null,
+        "chartCount": 0,
+        "chips": []
+      },
+      {
+        "page": "Huấn luyện / kiểm thử",
+        "viewport": [
+          1440,
+          1100
+        ],
+        "documentOverflow": false,
+        "mainOverflow": false,
+        "dialogOverflow": false,
+        "cards": 0,
+        "firstCard": null,
+        "chartCount": 0,
+        "chips": []
+      },
+      {
+        "page": "Huấn luyện ABSA",
+        "viewport": [
+          1440,
+          1100
+        ],
+        "documentOverflow": false,
+        "mainOverflow": false,
+        "dialogOverflow": false,
+        "cards": 0,
+        "firstCard": null,
+        "chartCount": 0,
+        "chips": []
+      },
+      {
+        "page": "Từ khóa khía cạnh",
+        "viewport": [
+          1440,
+          1100
+        ],
+        "documentOverflow": false,
+        "mainOverflow": false,
+        "dialogOverflow": false,
+        "cards": 0,
+        "firstCard": null,
+        "chartCount": 0,
+        "chips": []
+      },
+      {
+        "page": "Thử phân tích",
+        "viewport": [
+          1440,
+          1100
+        ],
+        "documentOverflow": false,
+        "mainOverflow": false,
+        "dialogOverflow": false,
+        "cards": 0,
+        "firstCard": null,
+        "chartCount": 0,
+        "chips": []
+      },
+      {
+        "page": "Báo cáo đề tài",
+        "viewport": [
+          1440,
+          1100
+        ],
+        "documentOverflow": false,
+        "mainOverflow": false,
+        "dialogOverflow": false,
+        "cards": 0,
+        "firstCard": null,
+        "chartCount": 0,
+        "chips": []
+      },
+      {
+        "page": "Tệp thu thập",
+        "viewport": [
+          1440,
+          1100
+        ],
+        "documentOverflow": false,
+        "mainOverflow": false,
+        "dialogOverflow": false,
+        "cards": 0,
+        "firstCard": null,
+        "chartCount": 0,
+        "chips": []
+      }
+    ],
+    "seconds": 47.9
+  },
+  {
+    "check": "19-browser-javascript-errors",
+    "status": "passed",
+    "detail": []
+  }
+]

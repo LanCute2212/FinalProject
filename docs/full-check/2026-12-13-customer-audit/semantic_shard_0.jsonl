@@ -1,0 +1,1000 @@
+{"uid": 1, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 4, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 7, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 10, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 13, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 16, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 19, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "positive", "packaging": "negative", "delivery": "negative"}, "errors": ["overall", "aspect_missing"], "reason": "Bỏ sót chê giao lâu và ý may mắn hàng không bục hiện tại; trải nghiệm TH cũ không tính.", "evidence": "giao quá lâu.shop đóng hàng ko cẩn thận xộc xệch rách 1 tí. may ko bục thủng chảy sữa"}
+{"uid": 22, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 25, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"price": "negative", "packaging": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Bỏ sót chê ưu đãi kém nơi khác và khen đóng gói.", "evidence": "uu dai so voi *** thi ko bang nhung giao hang nhanh nv giao hang va dong goi rat tuyet."}
+{"uid": 28, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 31, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 34, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 37, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 40, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 43, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 46, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 49, "verdict": "uncertain", "expected_overall": "positive", "reason": "Câu đứt đoạn mẫu mã...nhìn mới chưa rõ có khen thẩm mỹ; không chốt thêm design."}
+{"uid": 52, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 55, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 58, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 61, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 64, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Chuỗi vô nghĩa đang mang trạng thái VALID; cần loại chất lượng dữ liệu.", "evidence": "Gjfkdmsnsbskskdmdncbxnd"}
+{"uid": 67, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 70, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 73, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 76, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"delivery": "positive"}, "errors": ["overall"], "reason": "Đỡ không kịp là lối khen vui tốc độ, không phải lời chê.", "evidence": "Giao hàng quá nhanh đỡ không kịp"}
+{"uid": 79, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"packaging": "positive", "delivery": "positive"}, "errors": ["aspect_spurious"], "reason": "Nhiệt tình hướng vào shipper thuộc delivery; không có dịch vụ độc lập.", "evidence": "Shiper thân thiện nhiệt tình"}
+{"uid": 82, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"packaging": "positive", "delivery": "positive"}, "errors": ["aspect_spurious"], "reason": "Chỉ khen giao và gói; không có ý dịch vụ độc lập.", "evidence": "tiki giao hàng nhanh, đóng gói hàng cẩn thận chắc chắn"}
+{"uid": 85, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter", "aspect_spurious"], "reason": "Đây là lời người bán cảm ơn khách, không phải trải nghiệm mua sữa; không dùng thống kê khách hàng.", "evidence": "Cảm ơn bạn khách đáng yêu đã ủng hộ shop ạ."}
+{"uid": 88, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 91, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 94, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 97, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Không móp nói tình trạng hàng nguyên vẹn, bỏ sót quality.", "evidence": "sữa giao nhanh tốt không móp."}
+{"uid": 100, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 103, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 106, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 109, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "packaging": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Ngon trong ngữ cảnh sữa là đánh giá hương vị cụ thể, quality bị thiếu.", "evidence": "sản phẩm rất ngon"}
+{"uid": 112, "verdict": "uncertain", "expected_overall": "positive", "reason": "Hàng y như hình có thể đánh giá mô tả hoặc hình thức; cần xác định đích trước khi chốt service."}
+{"uid": 115, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "delivery": "positive"}, "errors": ["aspect_missing", "aspect_spurious"], "reason": "Nguyên vẹn là tình trạng hàng; không có mô tả gói.", "evidence": "hàng nguyên vẹn. giao rất nhanh"}
+{"uid": 118, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 121, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng là nhận xét nguồn gốc sản phẩm, thiếu quality.", "evidence": "sản phẩm chính hãng"}
+{"uid": 124, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 127, "verdict": "uncertain", "expected_overall": "positive", "reason": "Hàng chính hãng và tiếc hết hàng: ranh giới nguồn gốc/niêm yết và chê tồn kho còn mơ hồ."}
+{"uid": 130, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 133, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 136, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 139, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 142, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"service": "negative"}, "errors": ["aspect_spurious"], "reason": "Không hoàn ưu đãi như thông báo là thực hiện cam kết, không phải công năng sản phẩm.", "evidence": "không hoàn astra như thông báo"}
+{"uid": 145, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "delivery": "positive"}, "errors": ["aspect_spurious"], "reason": "Không móp méo là tình trạng hàng, không có bằng chứng đóng gói.", "evidence": "Date mới kh bị móp méo."}
+{"uid": 148, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 151, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Nội dung gh không đủ hiểu, đang VALID.", "evidence": "gh"}
+{"uid": 154, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 157, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 160, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 163, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 166, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 169, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"service": "negative"}, "errors": ["aspect_polarity"], "reason": "Phủ định giống mô tả và thiếu tem quảng cáo là chê cam kết, hệ thống đảo thành khen service.", "evidence": "sản phẩm không giống mô tả,không phải là sản phẩm có tem đổi áo như quảng cáo"}
+{"uid": 172, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Gj không phải đánh giá có nghĩa, cần loại khỏi VALID.", "evidence": "Gj"}
+{"uid": 175, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 178, "verdict": "not_analyzed", "expected_overall": ""}
+{"uid": 181, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 184, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 187, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative", "service": "negative"}, "errors": ["overall", "aspect_missing", "aspect_spurious"], "reason": "Hàng lủng là chất lượng lúc nhận; giao2h là thông tin so sánh, không khen; lời chê xử lý một tuần thuộc service.", "evidence": "hàng bị lũng mà vẩn đóng gói"}
+{"uid": 190, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 193, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"delivery": "negative"}, "errors": ["aspect_spurious"], "reason": "Toàn bộ lời chê là shipper chậm/không linh hoạt; không nhân sang service.", "evidence": "cứ kiểu đi giao không giao được thì bỏ là không ổn."}
+{"uid": 196, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"packaging": "negative", "delivery": "positive"}, "errors": ["aspect_polarity"], "reason": "Màng bọc mỏng là chê; ghi chú hàng dễ vỡ cũng đỡ là chấp nhận yếu, không phải khen thực chất để mixed khía cạnh.", "evidence": "thấy đóng gói chỉ có màng bọc mỏng là rồi, có cái ghi chú hàng dễ vỡ cũng đỡ."}
+{"uid": 199, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive", "packaging": "positive"}, "errors": ["aspect_missing"], "reason": "Bọc kĩ là lời khen đóng gói bị bỏ sót.", "evidence": "date mới bọc kĩ"}
+{"uid": 202, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 205, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_polarity"], "reason": "Khô nếu không cho đủ nước là hướng dẫn sử dụng có điều kiện, không khẳng định nồi nấu kém trong trải nghiệm này.", "evidence": "Nồi nấu cơm ngon, mn cho nhiều nước chút nếu ko sẽ bị khô"}
+{"uid": 208, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 211, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 214, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Một ký tự I không có cảm xúc; website gán tích cực từ nội dung vô nghĩa.", "evidence": "I"}
+{"uid": 217, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 220, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "packaging": "positive"}, "errors": ["aspect_missing"], "reason": "Mới nguyên và sử dụng tốt chỉ tình trạng/công năng, thiếu quality.", "evidence": "mới nguyên. Sử dụng tốt."}
+{"uid": 223, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 226, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "packaging": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng là ý yên tâm về nguồn gốc bị bỏ sót.", "evidence": "hàng chính hãng nên cũng yên tâm"}
+{"uid": 229, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Tróc sau8năm có thể là lời ghi nhận tuổi thọ chấp nhận được hoặc chê; hơn nữa nồi cũ khác chiếc mới, để phân xử."}
+{"uid": 232, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 235, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 238, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"price": "positive"}, "errors": ["aspect_spurious"], "reason": "Kể nồi cũ dùng5-6năm không có lời chê hỏng; không gán độ bền tiêu cực cho nồi mới.", "evidence": "Xài đã 5-6 năm nay mua thêm 1 cái để dành lại còn rẻ"}
+{"uid": 241, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 244, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 247, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 250, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 253, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 256, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 259, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 262, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 265, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 268, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Lòng nồi dày nặng tay có thể nhận xét chất liệu thuận lợi hoặc chỉ mô tả, quality-positive còn chưa chắc."}
+{"uid": 271, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"design": "positive"}, "errors": ["aspect_spurious"], "reason": "Nồi1l8 dùng10năm là sản phẩm khác; lời chất lượng chung không đủ quality của nồi1l.", "evidence": "Nhà mình xài loại nồi này 1l8 10 năm vẫn chạy tốt."}
+{"uid": 274, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 277, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 280, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 283, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 286, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive", "packaging": "positive", "delivery": "positive"}, "errors": ["aspect_missing", "aspect_spurious"], "reason": "Dùng tốt như mô tả nói công năng, không nhân sang thông tin bán hàng service.", "evidence": "hàng dùng tốt như mô tả"}
+{"uid": 289, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 292, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 295, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Đề nghị cải tiến hẹn giờ đun có thể chê thiếu công năng hoặc kỳ vọng; price/design-positive đều thiếu bằng chứng rõ, cần phân xử."}
+{"uid": 298, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 301, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 304, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 307, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 310, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 313, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 316, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 319, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 322, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 325, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 328, "verdict": "not_analyzed", "expected_overall": ""}
+{"uid": 331, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive"}, "errors": ["aspect_missing"], "reason": "Dùng thích trong ngữ cảnh sữa rửa mặt nói trải nghiệm dùng; bỏ sót quality.", "evidence": "Dùng thích lắm"}
+{"uid": 334, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 337, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 340, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 343, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 346, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 349, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Ổn đứng riêng là trung dung, không thuộc ba lớp.", "evidence": "Ổn"}
+{"uid": 352, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 355, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 358, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 361, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 364, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 367, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 370, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter", "aspect_spurious"], "reason": "Hỏi kiểm mã là hàng giả hay không chưa xác nhận giả, không có lời khen và không chắc tiêu cực.", "evidence": "hiện lên như này là hàng giả hay như nào v"}
+{"uid": 373, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter", "aspect_spurious"], "reason": "Tác giả nói rõ chưa trải nghiệm đơn Tiki này, ý khen thuộc lần mua siêu thị, chê thuộc loại khác; không tạo mixed/quality-negative cho giao dịch này.", "evidence": "Mình không mua sản phẩm này ở tiki mà mua ở siêu thị"}
+{"uid": 376, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 379, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Cũng được đứng riêng là chấp nhận yếu ngoài ba lớp.", "evidence": "cũng được."}
+{"uid": 382, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "dc đứng riêng không đủ ngữ cảnh khen/chê, không phải tiêu cực chắc chắn.", "evidence": "dc"}
+{"uid": 385, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 388, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Tạm ổn là trung dung, không tích cực.", "evidence": "Tạm ổn"}
+{"uid": 391, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 394, "verdict": "uncertain", "expected_overall": "negative", "reason": "Hộp box thương phẩm bị bóp méo có thể quality, khác hộp giao hàng packaging; thiếu ảnh/ngữ cảnh để phân định."}
+{"uid": 397, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "price": "positive", "design": "positive"}, "errors": ["aspect_polarity"], "reason": "Ý khen nằm ở giá và vẻ đẹp; giấy/bìa mỏng bị chê, chấp nhận được không tạo quality-positive.", "evidence": "bìa và giấy hơi mỏng"}
+{"uid": 400, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 403, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"packaging": "positive", "delivery": "positive"}, "errors": ["aspect_spurious"], "reason": "Đã đọc từ lâu chỉ nêu lịch sử, không có lời khen nội dung hiện tại.", "evidence": "Đã đọc bộ này từ lâu"}
+{"uid": 406, "verdict": "uncertain", "expected_overall": "negative", "reason": "Hộp trong boxset hay hộp ship chưa rõ, quality-negative chắc từ dịch sai."}
+{"uid": 409, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative", "price": "negative", "service": "negative"}, "errors": ["aspect_polarity"], "reason": "Giá đơn mới chênh400k là lời phàn nàn mất ưu đãi, không khen giá.", "evidence": "đặt đơn mới chênh gần 400k"}
+{"uid": 412, "verdict": "uncertain", "expected_overall": "negative", "reason": "Tem còn ổn là tương phản may mắn về xác thực, mức khen thực chất và hộp thương phẩm cần phân xử."}
+{"uid": 415, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"packaging": "positive", "delivery": "positive"}, "errors": ["aspect_spurious"], "reason": "Chu đáo giải thích việc gói, không có dịch vụ độc lập.", "evidence": "gói hàng một cách chu đáo"}
+{"uid": 418, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 421, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 424, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"design": "positive", "packaging": "negative"}, "errors": ["aspect_spurious"], "reason": "Sách đẹp là thẩm mỹ, rủi ro dễ cấn móp không khẳng định tình trạng tốt để tạo quality-positive.", "evidence": "Sách đẹp, NXB Trẻ."}
+{"uid": 427, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Hộp gãy là hộp box thương phẩm hay hộp ship chưa rõ; khen giao, chê tình trạng đã chắc."}
+{"uid": 430, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 433, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Không có bookmark nhưng không rõ có cam kết kèm hay chỉ mong muốn; chưa tự service-negative."}
+{"uid": 436, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Câu vừa khen đẹp vừa nói giấy mỏng/nhẹ và tập5dày; trọng tâm chất liệu hay quy cách và tổng kết dịch vụ cần phân xử."}
+{"uid": 439, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive", "packaging": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Sách đẹp độc lập là design bị thiếu.", "evidence": "sách đẹp lắm."}
+{"uid": 442, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 445, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "delivery": "positive"}, "errors": ["overall", "aspect_polarity"], "reason": "Bộ bị lỗi là chê chất lượng, hệ thống đảo tích cực và bỏ mixed toàn câu.", "evidence": "gặp phải đúng bộ bị lỗi"}
+{"uid": 448, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"design": "positive", "delivery": "positive"}, "errors": ["aspect_missing", "aspect_spurious"], "reason": "Boxset chỉnh chu khen hình thức hoàn thiện; quà chỉ kể nhận, không có đánh giá nghiệp vụ độc lập.", "evidence": "Boxset chỉnh chu"}
+{"uid": 451, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 454, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"design": "positive", "packaging": "negative", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Bỏ sót sách rất đẹp là design.", "evidence": "sách rất đẹp"}
+{"uid": 457, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 460, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 463, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 466, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "delivery": "positive"}, "errors": ["aspect_spurious"], "reason": "Đóng gói ổn là trung dung, không phải chê; chất liệu/gia công thuộc quality.", "evidence": "Đóng gói ổn"}
+{"uid": 469, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "design": "positive", "packaging": "positive", "price": "positive"}, "errors": ["aspect_missing", "aspect_polarity"], "reason": "Bọc kỹ là khen gói, box móp là tình trạng sản phẩm; đáng mua và nhìn đã là đánh giá thuận lợi giá trị/hình thức.", "evidence": "bọc kỹ, tuy nhiên bị móp ở 4 mép box"}
+{"uid": 472, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed", "design": "positive"}, "errors": ["aspect_polarity"], "reason": "Sách đẹp là khen hình thức, chính gốc khen nguồn gốc; mực mờ chê quality, không chê design.", "evidence": "sách đẹp chính gốc nhưng có 1 vài chổ mực in bị mờ"}
+{"uid": 475, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Box thương phẩm hay hộp ship chưa rõ; không chốt quality/packaging từ cùng hộp."}
+{"uid": 478, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative", "packaging": "negative"}, "errors": ["overall", "aspect_spurious"], "reason": "Còn lại ổn trung dung không tạo mixed; không có phàn nàn quá trình giao để tự delivery.", "evidence": "Còn lại thì đều ổn"}
+{"uid": 481, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {}, "errors": ["aspect_spurious"], "reason": "Sách ổn lắm là khen chung chưa có thuộc tính quality.", "evidence": "sách ổn lắm"}
+{"uid": 484, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {}, "errors": ["overall"], "reason": "Đã quá là hào hứng tích cực.", "evidence": "Đã quá tiki ơi"}
+{"uid": 487, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 490, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 493, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 496, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 499, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive"}, "errors": ["aspect_missing"], "reason": "Hàng real là nguồn gốc chất lượng bị thiếu.", "evidence": "hàng real"}
+{"uid": 502, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["overall", "aspect_polarity"], "reason": "Hên không bị df và perfect là khen tình trạng, không chê.", "evidence": "Hên là box không bị df gì ạ"}
+{"uid": 505, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive"}, "errors": ["overall", "aspect_missing"], "reason": "Chê phim thuộc đối tượng khác; sách được khen và đáng tiền, không mixed.", "evidence": "Đáng tiền để mua nhé."}
+{"uid": 508, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "price": "positive", "packaging": "positive", "delivery": "positive"}, "errors": ["aspect_polarity"], "reason": "Bọc chắc/kỹ bị đảo sang chê gói.", "evidence": "Sách bọc khá chắc chắn và kỹ."}
+{"uid": 511, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 514, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"design": "positive", "packaging": "positive", "delivery": "positive"}, "errors": ["overall", "aspect_missing"], "reason": "Chưa đọc không tạo ý chê; bookmark dễ thương là design.", "evidence": "bộ bookmark dễ thương"}
+{"uid": 517, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter", "aspect_spurious"], "reason": "Thì nó là họ mà không có ý khen/chê hiểu được trong giao dịch.", "evidence": "thì nó là họ mà"}
+{"uid": 520, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"packaging": "positive"}, "errors": ["overall", "aspect_spurious", "aspect_polarity"], "reason": "Không bị móp và gói đẹp là khen gói, không có lời chê quality hay thẩm mỹ sản phẩm.", "evidence": "đóng gói đẹp, không bị móp méo hộp"}
+{"uid": 523, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 526, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["overall", "aspect_spurious", "aspect_polarity"], "reason": "Lo ngại trước mua bị thực tế bác bỏ, sách nguyên vẹn; không chê gói/chất lượng. Giá sale nêu trơn chưa đủ khen.", "evidence": "nhưng sách về rất đẹp k sứt mẻ gì"}
+{"uid": 529, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive", "packaging": "positive", "delivery": "positive"}, "errors": ["overall"], "reason": "Không có lời chê; chưa đọc giới hạn nội dung, nguyên box vẫn quality.", "evidence": "nội dung thì mình chưa đọc"}
+{"uid": 532, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 535, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 538, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 541, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive"}, "errors": ["overall"], "reason": "Không mỏi mắt là khen, không có ý chê hợp lệ.", "evidence": "đọc lâu cũng không mỏi mắt"}
+{"uid": 544, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed", "packaging": "positive", "delivery": "positive"}, "errors": ["aspect_polarity"], "reason": "Khen sách real nhưng chê lỗi từ ngữ/in nội dung, quality cần mixed.", "evidence": "lỗi từ ngữ rất nhiều"}
+{"uid": 547, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive", "packaging": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Bỏ sót đẹp là design độc lập với mùi giấy.", "evidence": "Sách thơm, đẹp"}
+{"uid": 550, "verdict": "uncertain", "expected_overall": "positive", "reason": "Box trong seal thương phẩm hay hộp ngoài, không đủ xác định quality hay packaging."}
+{"uid": 553, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"design": "positive"}, "errors": ["overall", "aspect_missing"], "reason": "Chỉnh chu, vui muốn xỉu là khen, không tiêu cực.", "evidence": "Chỉnh chu, nhận được vui mún xĩu"}
+{"uid": 556, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 559, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 562, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["overall", "aspect_polarity"], "reason": "Đọc say mê thể hiện nội dung hấp dẫn, không có lời chê.", "evidence": "Con gái đọc say mê"}
+{"uid": 565, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 568, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "design": "positive"}, "errors": ["aspect_missing"], "reason": "Bỏ sót bìa đẹp/font dễ đọc thuộc design.", "evidence": "Bìa bộ này rất đẹp, fone chữ dễ đọc"}
+{"uid": 571, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 574, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 577, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Ký tự A không đủ đánh giá.", "evidence": "A"}
+{"uid": 580, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {}, "errors": ["overall"], "reason": "Một triệu sao là cường điệu khen, không mixed.", "evidence": "Một triệu sao luôn"}
+{"uid": 583, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 586, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"price": "negative", "packaging": "negative"}, "errors": ["overall", "aspect_missing", "aspect_spurious"], "reason": "Dễ bị hỏng là nguy cơ không phải khen quality; khá đắt và bức xúc là chê giá.", "evidence": "Boxset Harry Potter này khá đắt"}
+{"uid": 589, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"packaging": "negative"}, "errors": ["aspect_spurious"], "reason": "Giá trị cao chỉ làm nền yêu cầu gói tốt, chưa chê giá bán đắt.", "evidence": "đơn hàng này giá trị cũng cao chứ đâu phải rẻ"}
+{"uid": 592, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 595, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"packaging": "negative"}, "errors": ["overall", "aspect_missing", "aspect_spurious"], "reason": "Mong chính hãng chưa phải chê thật giả; tiếc gói quá nhiều nhựa là chê packaging, không có lời khen.", "evidence": "tiếc là ko ghi chú gói hàng vừa đủ kỹ để hạn chế rác nhựa"}
+{"uid": 598, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "service": "positive"}, "errors": ["overall", "aspect_missing", "aspect_polarity"], "reason": "Hàng lỗi vẫn giữ, nhưng CSKH đổi nhanh được khen rõ; hệ thống đảo service và bỏ mixed.", "evidence": "Mình tặng 1 lời khen cho cskh của tiki, xử lý đổi hàng lỗi cho mình nhanh gọn lẹ."}
+{"uid": 601, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "design": "positive"}, "errors": ["overall", "aspect_missing"], "reason": "Bìa đẹp là ý khen còn hiệu lực, cùng chê giấy tạo overall mixed.", "evidence": "bìa sách siêu đẹp"}
+{"uid": 604, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 607, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 610, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "positive", "design": "positive", "durability": "negative"}, "errors": ["aspect_missing", "aspect_polarity"], "reason": "Nội dung hay khen quality; gáy hằn khi lật qua đọc là durability; thẩm mỹ đẹp bị bỏ.", "evidence": "Boxset rất đẹp , đọc thì rất hay"}
+{"uid": 613, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive", "packaging": "positive", "delivery": "positive"}, "errors": ["overall", "aspect_spurious"], "reason": "Loại chê giá trước lúc mua, giá đợt này quá hời; không có lời chê hiện tại hay design.", "evidence": "quá hời cho một tình yêu"}
+{"uid": 616, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "price": "positive"}, "errors": ["aspect_polarity"], "reason": "Sale quá đã là khen giá, không tiêu cực.", "evidence": "Mua đúng lúc Tiki sale 50%, quá đã."}
+{"uid": 619, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "price": "positive", "design": "positive", "packaging": "negative", "delivery": "mixed"}, "errors": ["aspect_polarity"], "reason": "Chê trễ nhưng khen shipper nhiệt tình, delivery phải mixed.", "evidence": "chú shipper cũng nhiệt tình"}
+{"uid": 622, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "design": "positive"}, "errors": ["overall", "aspect_missing", "aspect_spurious", "aspect_polarity"], "reason": "Gói/giao ok trung dung; hộp bìa quá đẹp là design, giấy/mực kém là quality-negative.", "evidence": "Chất lượng giấy in và mực in thì ko hài lòng lắm"}
+{"uid": 625, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed", "price": "positive", "design": "positive"}, "errors": ["aspect_polarity"], "reason": "Mua rẻ chất lượng tốt là khen giá, không chê giá.", "evidence": "mặc dù mua rẻ như vậy chất lượng vẫn rất tốt"}
+{"uid": 628, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Khá ổn tổng thể trước ngoại trừ lỗi chưa rõ có đủ khen quality; giữ uncertain."}
+{"uid": 631, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed", "design": "positive", "packaging": "positive", "delivery": "positive"}, "errors": ["aspect_polarity"], "reason": "Gáy đóng kỹ/chất liệu nhẹ được khen cùng lỗi thủng nên quality mixed.", "evidence": "Sách nhẹ, đóng gáy kĩ càng"}
+{"uid": 634, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "positive", "price": "positive", "design": "mixed", "packaging": "negative"}, "errors": ["aspect_polarity"], "reason": "Không gấp bìa là tốt; hộp khít khó mở là design-negative cùng sách đẹp; giá sale được hài lòng không negative.", "evidence": "Hộp cực khít, khó mở vô cùng"}
+{"uid": 637, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Hộp thương phẩm hay hộp ship móp chưa rõ; không đổ trách nhiệm gói từ có thể."}
+{"uid": 640, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"price": "positive"}, "errors": ["overall", "aspect_spurious"], "reason": "Chưa quen cách đổi tên không chắc chê; không phàn nàn giấy là phủ định, không có service xấu.", "evidence": "mình ko có phàn nàn vì về việc giấy xốp"}
+{"uid": 643, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive", "design": "positive", "packaging": "positive"}, "errors": ["aspect_missing"], "reason": "Sách mới đẹp có cả quality/design, design bị thiếu.", "evidence": "sách mới đẹp"}
+{"uid": 646, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 649, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "price": "positive", "delivery": "positive"}, "errors": ["aspect_spurious"], "reason": "Thùng bự chỉ mô tả; mong kiểm kho chưa tương tác service tệ.", "evidence": "Mong tiki kiểm tra lại"}
+{"uid": 652, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed", "price": "positive", "packaging": "negative"}, "errors": ["aspect_polarity"], "reason": "Giá khá hời là positive.", "evidence": "sale giá khá hời"}
+{"uid": 655, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative"}, "errors": ["overall"], "reason": "Ngoại quan ổn trung dung không tạo lời khen để mixed.", "evidence": "Về ngoại quan bên ngoài thì ổn"}
+{"uid": 658, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "price": "positive", "packaging": "negative", "delivery": "positive"}, "errors": ["aspect_missing", "aspect_polarity"], "reason": "Dẹp/móp là chê tình trạng, thiếu xốp là chê gói bị bỏ.", "evidence": "hơi tiếc chỗ k có xốp ở trong nên sách và box có dẹp chút xíu"}
+{"uid": 661, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "delivery": "positive"}, "errors": ["overall", "aspect_missing", "aspect_polarity"], "reason": "Mùi sách yêu chết là khen; giao sớm là khen, không có chê.", "evidence": "mùi sách toả ra yêu chết được"}
+{"uid": 664, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_spurious"], "reason": "Đẹp trong mạch không cấn/không lem nói tình trạng nguyên vẹn, không tự nhân design.", "evidence": "Ko cấn móp cũng như ko bị len xanh"}
+{"uid": 667, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 670, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "positive", "price": "positive", "packaging": "mixed", "delivery": "positive"}, "errors": ["aspect_polarity"], "reason": "Thùng móp là negative gói, màng bọc nguyên positive, cần mixed.", "evidence": "thùng đựng bị móp một ít ở góc"}
+{"uid": 673, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed", "price": "positive"}, "errors": ["aspect_spurious"], "reason": "Không có chê giao nhận; ship về không móp là tình trạng tốt.", "evidence": "ship về không bị móp"}
+{"uid": 676, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed", "design": "positive", "delivery": "positive"}, "errors": ["aspect_polarity"], "reason": "Bìa không lỗi là khen tình trạng cùng chê giấy, quality phải mixed.", "evidence": "bìa đẹp không bị lỗi"}
+{"uid": 679, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 682, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Hộp móp và seal rách cần phân định thương phẩm/gói; giữ câu mơ hồ."}
+{"uid": 685, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed", "price": "positive", "design": "negative", "packaging": "positive"}, "errors": ["aspect_missing", "aspect_polarity"], "reason": "Khen seal nguyên/sách mới và giá quá hời; box khít khó lấy thuộc design; lỗi giấy không phải gói.", "evidence": "Box hơi khó lấy sách"}
+{"uid": 688, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "positive", "packaging": "negative", "delivery": "positive"}, "errors": ["aspect_spurious", "aspect_polarity"], "reason": "Không móp bị đảo chê; mong gói tốt không phải service độc lập.", "evidence": "nhận hàng không bị móp méo"}
+{"uid": 691, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed"}, "errors": ["aspect_polarity"], "reason": "Không móp là tình trạng tốt cùng rách trang/mực mờ, quality mixed.", "evidence": "Khi hàng giao đến không bị móp méo"}
+{"uid": 694, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative"}, "errors": ["overall"], "reason": "Bộ sách rất tuyệt là khen chung còn hiệu lực toàn câu, chê chất lượng tạo mixed.", "evidence": "Bộ sách này rất tuyệt"}
+{"uid": 697, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "positive", "design": "mixed", "delivery": "positive"}, "errors": ["aspect_spurious", "aspect_polarity"], "reason": "Cầm nhẹ đẹp là design-positive, tập5dày quá là design-negative; hộp nguyên không chứng minh gói tốt.", "evidence": "Tuy nhiên tập 5 dày quá"}
+{"uid": 700, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "price": "positive", "design": "positive", "packaging": "mixed", "delivery": "positive"}, "errors": ["aspect_polarity"], "reason": "Gói đẹp nhưng hộp méo; sách góc méo là chê quality, không khen quality.", "evidence": "tập 1 và tập 7 bị méo"}
+{"uid": 703, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "price": "positive", "packaging": "positive"}, "errors": ["aspect_missing", "aspect_spurious", "aspect_polarity"], "reason": "Hộp ship không móp khen gói; box thương phẩm móp quality; code giá rẻ khen price, không service tệ.", "evidence": "Hộp shipper giao ko cấn móp"}
+{"uid": 706, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed", "price": "positive", "design": "positive", "packaging": "negative", "delivery": "positive"}, "errors": ["aspect_spurious", "aspect_polarity"], "reason": "Giá500k quá tuyệt là positive, không service độc lập.", "evidence": "Với cái giá hơn 500k để rước bộ này về là quá tuyệt"}
+{"uid": 709, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"packaging": "positive", "delivery": "positive"}, "errors": ["overall"], "reason": "Bình luận người khác và lo ngại trước mua không là chê của tác giả sau nhận.", "evidence": "tiki ko làm mk thất vọng"}
+{"uid": 712, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative"}, "errors": ["aspect_spurious"], "reason": "Không biết khiếu nại ai là câu hỏi chưa trải nghiệm support, không service-negative.", "evidence": "Giờ không biết khiếu nại ai"}
+{"uid": 715, "verdict": "uncertain", "expected_overall": "positive", "reason": "Đẹp mô tả hàng hay cách gói chưa rõ."}
+{"uid": 718, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "delivery": "positive"}, "errors": ["overall", "aspect_missing", "aspect_spurious"], "reason": "Lo trước mua đã được thực tế nhận an toàn bác bỏ, không chê gói.", "evidence": "nhận được box an toàn"}
+{"uid": 721, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive"}, "errors": ["overall", "aspect_spurious", "aspect_polarity"], "reason": "Lo ngại trước mua đã được nhận không móp bác bỏ; không negative về gói/giao.", "evidence": "Harry Potter ( ko móp méo"}
+{"uid": 724, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "price": "positive", "design": "positive"}, "errors": ["aspect_missing"], "reason": "Đáng tiền là khen price bị thiếu.", "evidence": "rất đáng tiền đấy"}
+{"uid": 727, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 730, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "delivery": "positive"}, "errors": ["overall", "aspect_missing", "aspect_spurious", "aspect_polarity"], "reason": "Thực tế nhiệt tình và sách không tì vết, lo trước mua không tạo mixed.", "evidence": "shipper nhiệt tình đồng kiểm, sách đẹp không tì vết"}
+{"uid": 733, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "packaging": "positive", "delivery": "positive"}, "errors": ["aspect_polarity"], "reason": "Bọc chu đáo khen, giao2ngày có luôn khen; bụi sách là chê tình trạng không phải mixed quality.", "evidence": "tiki bọc sản phẩm chu đáo"}
+{"uid": 736, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Gói cẩn thận hơn nhưng vẫn chưa ưng có thể mixed hay negative do lời khen chỉ tương đối."}
+{"uid": 739, "verdict": "uncertain", "expected_overall": "negative", "reason": "Câu cắt cụt cuối; gói kỹ được khen nhưng hộp móp đích chưa chắc."}
+{"uid": 742, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Móp hàng và niêm yết sai năm rõ chê, không thấy khen; packaging/delivery ranh giới trách nhiệm cần phân xử."}
+{"uid": 745, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"packaging": "positive", "delivery": "positive"}, "errors": ["overall"], "reason": "Chưa đọc không phải chê; hơi bị chim ưng là khen.", "evidence": "hơi bị chim ưng nha"}
+{"uid": 748, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"price": "positive", "delivery": "negative"}, "errors": ["aspect_missing"], "reason": "Giao nhầm địa chỉ phải tự lấy là chê giao nhận bị thiếu.", "evidence": "gởi hàng nhầm địa chỉ khách phải tự đi lấy"}
+{"uid": 751, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 754, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 757, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 760, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 763, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed", "price": "positive", "delivery": "positive"}, "errors": ["aspect_missing", "aspect_polarity"], "reason": "Móp góc chê tình trạng cùng cứng cáp là khen; giá quá hời bị thiếu.", "evidence": "giá 781.920VND quá hờiiiiiii"}
+{"uid": 766, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative"}, "errors": ["aspect_spurious"], "reason": "Sách lỗi/móp là tình trạng, không có bằng chứng đóng gói.", "evidence": "truyện bị lỗi"}
+{"uid": 769, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"design": "positive", "packaging": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Nhìn thích mắt có hộp là design thiếu.", "evidence": "có hộp nên nhìn rất thích mắt"}
+{"uid": 772, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter", "aspect_spurious"], "reason": "K đứng riêng không có ý kiến.", "evidence": "K"}
+{"uid": 775, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 778, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["overall"], "reason": "Chỉ khen kem mịn không bết và vui quà, không tiêu cực.", "evidence": "Rất mịn, ko bết"}
+{"uid": 781, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 784, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "service": "positive", "delivery": "positive"}, "errors": ["aspect_missing", "aspect_spurious"], "reason": "Hợp da dầu khen quality; vui vì quà là service thực hiện ưu đãi, giảm giá trơn không tự price.", "evidence": "rất hợp với da dầu"}
+{"uid": 787, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"price": "positive", "packaging": "positive", "delivery": "positive", "service": "positive"}, "errors": ["aspect_polarity"], "reason": "Rất ưng vì nhận quà là khen cam kết, không chê.", "evidence": "được nhận quà rất là ưng ý"}
+{"uid": 790, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 793, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"packaging": "negative", "service": "positive"}, "errors": ["aspect_polarity"], "reason": "Trừ sao cho gói là chê; thích quà là khen service, cả hai bị đảo.", "evidence": "trừ 1 sao cho khâu đóng gói"}
+{"uid": 796, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_spurious"], "reason": "Thấm nhanh là công năng mỹ phẩm, không vận chuyển.", "evidence": "thấm nhanh"}
+{"uid": 799, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 802, "verdict": "uncertain", "expected_overall": "positive", "reason": "Lỗi gõ hsif lòng có thể hài lòng nhưng chưa đủ chắc."}
+{"uid": 805, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"packaging": "positive"}, "errors": ["aspect_spurious"], "reason": "Đánh giá không nói giá bán; khen shop tổng kết gói không service độc lập.", "evidence": "đánh giá tốt về shop"}
+{"uid": 808, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 811, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 814, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 817, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 820, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"price": "positive"}, "errors": ["aspect_missing"], "reason": "Deal xịn khen ưu đãi, thiếu price.", "evidence": "Deal xịn"}
+{"uid": 823, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"service": "negative"}, "errors": ["aspect_spurious"], "reason": "Thiếu món là thực hiện đơn, không công năng.", "evidence": "giao thiếu sản phẩm"}
+{"uid": 826, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 829, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 832, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 835, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 838, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 841, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"service": "negative"}, "errors": ["aspect_spurious"], "reason": "Không nhận quà cam kết, không hề khen giá.", "evidence": "shop trả lời là số lượng có hạn"}
+{"uid": 844, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"delivery": "positive"}, "errors": ["aspect_spurious"], "reason": "Có quà như quảng cáo chỉ xác nhận không phải chê, không có khen service rõ độc lập.", "evidence": "Có kem qua tặng nhu Quang cao."}
+{"uid": 847, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter", "aspect_spurious"], "reason": "Chỉ đếm số lần dùng chưa khen/chê, không quality-negative.", "evidence": "đây là tuýp Kcn thứ 3 mình dùng"}
+{"uid": 850, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 853, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "positive", "price": "negative", "delivery": "positive"}, "errors": ["overall", "aspect_missing", "aspect_spurious"], "reason": "Phí ship2lần là price-negative; giao nhanh/chính hãng là khen nên overall mixed.", "evidence": "phải chịu phí ship 2 lần"}
+{"uid": 856, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive", "service": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng nói nguồn gốc thiếu quality.", "evidence": "Sản phẩm chính hãng"}
+{"uid": 859, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_missing"], "reason": "Hợp trong ngữ cảnh kem chống nắng là phù hợp da, thiếu quality.", "evidence": "rất hợp"}
+{"uid": 862, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"price": "negative"}, "errors": ["overall", "aspect_spurious", "aspect_polarity"], "reason": "Giá cao hơn là chê price, thích chung không quality cụ thể.", "evidence": "giá đợt này có cao hơn"}
+{"uid": 865, "verdict": "uncertain", "expected_overall": "negative", "reason": "Có hàng khuyến mãi hay thiếu chữ không, không tự phục hồi phủ định."}
+{"uid": 868, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"price": "positive"}, "errors": ["overall", "aspect_spurious"], "reason": "Giảm giá được hài lòng, không có phủ định quà.", "evidence": "mua 1 tặng 1 còn được giảm giá"}
+{"uid": 871, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_missing"], "reason": "Dùng thích khen trải nghiệm công năng mỹ phẩm.", "evidence": "Kcn dùng thích"}
+{"uid": 874, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "positive", "delivery": "positive", "service": "negative"}, "errors": ["overall", "aspect_missing", "aspect_spurious"], "reason": "Khen mềm mịn thơm và giao nhanh, chê thiếu quà; gói ok trung dung.", "evidence": "kem bôi mềm mịn, thơm nhẹ"}
+{"uid": 877, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"service": "negative"}, "errors": ["overall"], "reason": "Toẹt vời và amazing là lời khen chung còn hiệu lực cùng thiếu quà.", "evidence": "Toẹt vời mà không có quà"}
+{"uid": 880, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive"}, "errors": ["aspect_missing"], "reason": "Hàng chính hãng, chống nắng/thấm khen rõ quality bị thiếu.", "evidence": "Chống nắng tốt"}
+{"uid": 883, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Chỉ lịch sử mua không tự khen.", "evidence": "Đã mua nhiều rồi"}
+{"uid": 886, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"delivery": "positive"}, "errors": ["aspect_spurious"], "reason": "Giao cẩn thận là delivery, không bằng chứng gói riêng.", "evidence": "Tiki giao hàng nhanh và cẩn thận"}
+{"uid": 889, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 892, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 895, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive"}, "errors": ["aspect_missing"], "reason": "Mới tinh là khen tình trạng hàng.", "evidence": "hàng mới tinh"}
+{"uid": 898, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 901, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter", "aspect_spurious"], "reason": "Một thông số HSD không rõ ngày đúng và không thái độ không positive.", "evidence": "Hsd 06/0222"}
+{"uid": 904, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 907, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter", "aspect_spurious"], "reason": "Copy quảng cáo TH khác Fristi và không trải nghiệm cá nhân.", "evidence": "Sữa tươi tiệt trùng nguyên chất TH True Milk"}
+{"uid": 910, "verdict": "uncertain", "expected_overall": "positive", "reason": "Đúng hình đích mô tả hay màu sắc chưa rõ service."}
+{"uid": 913, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "delivery": "positive"}, "errors": ["aspect_missing", "aspect_spurious"], "reason": "Date mới là thuận lợi; quà chỉ xác nhận không chê service.", "evidence": "Date mới, giao hàng nhanh, có kèm quà tặng"}
+{"uid": 916, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 919, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 922, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Dùng tốt/tầm giá là ý khen; đợi xem bền không là chê.", "evidence": "sp dùng tốt trong tầm giá"}
+{"uid": 925, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 928, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 931, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "design": "mixed", "delivery": "negative", "service": "negative"}, "errors": ["aspect_polarity"], "reason": "Nhỏ gọn tiện mang là design-positive còn cùng chê hành trình/kích thước, design mixed.", "evidence": "Kích thước khá nhỏ gọn, tiện mang đi"}
+{"uid": 934, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 937, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative"}, "errors": ["aspect_spurious"], "reason": "Hỏi chính sách chưa trải nghiệm đổi trả, bỏ service.", "evidence": "Không biết có chính sách đổi trả"}
+{"uid": 940, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 943, "verdict": "uncertain", "expected_overall": "positive", "reason": "Tương ứng giá có thể hài lòng hoặc chỉ so sánh trung dung."}
+{"uid": 946, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 949, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative", "delivery": "negative"}, "errors": ["aspect_missing", "aspect_spurious"], "reason": "Chê chờ2tuần bị bỏ; làm ăn tổng kết lỗi/giao không service riêng.", "evidence": "Đợi mãi 2 tuần"}
+{"uid": 952, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 955, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 958, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Không có ý khen/chê xác định.", "evidence": "Ừ là vậy đó"}
+{"uid": 961, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 964, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter", "aspect_spurious"], "reason": "Đúng hàng là xác nhận khách quan theoR12.", "evidence": "đúng hàng"}
+{"uid": 967, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative"}, "errors": ["overall", "aspect_polarity"], "reason": "Chỉ chê sync lỗi và tiếng gõ to, không khen nên negative.", "evidence": "tiếng cách khá to"}
+{"uid": 970, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 973, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"durability": "negative"}, "errors": ["aspect_spurious"], "reason": "Hỏi bảo hành chưa trải nghiệm tệ; hỏng sau4tháng durability.", "evidence": "Không biết chính sách bảo hành"}
+{"uid": 976, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 979, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "positive", "delivery": "negative"}, "errors": ["overall", "aspect_missing"], "reason": "Khen chính hãng còn hiệu lực cùng chê giao lâu.", "evidence": "hàng chính hãng"}
+{"uid": 982, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 985, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 988, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Xài khá ok có đích công năng.", "evidence": "hiện xài thấy khá ok"}
+{"uid": 991, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 994, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 997, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "packaging": "positive", "service": "positive"}, "errors": ["aspect_missing"], "reason": "Dùng tốt khen công năng, cảm ơn quà độc lập service.", "evidence": "sản phẩm dùng tốt"}
+{"uid": 1000, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 1003, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Dùng ok trung dung theo hướng dẫn.", "evidence": "Dùng ok"}
+{"uid": 1006, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["overall"], "reason": "Êm khen độ ồn phím; overall cần dự đoán thay vì không từ vựng.", "evidence": "Êm nha"}
+{"uid": 1009, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1012, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 1015, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1018, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "positive", "design": "mixed", "packaging": "negative", "delivery": "positive"}, "errors": ["aspect_polarity"], "reason": "Nhạy/gõ sướng là khen quality; đẹp/nhỏ chê kích thước mixed design.", "evidence": "nhạy, gõ sướng dù hơi nhỏ"}
+{"uid": 1021, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Dùng tốt là công năng thiếu.", "evidence": "dùng tốt"}
+{"uid": 1024, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1027, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1030, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1033, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Lâu hơn do xa có thể nhận xét hay chê; màu hợp máy là design thiếu nhưng chưa chốt overall."}
+{"uid": 1036, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive"}, "errors": ["aspect_missing"], "reason": "Độ nảy và quy cách phím to vuông đều khen rõ.", "evidence": "vì phím to và vuông nên gõ thích"}
+{"uid": 1039, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1042, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1045, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive"}, "errors": ["aspect_missing"], "reason": "Dùng ngon là đánh giá công năng thiếu.", "evidence": "dùng ngon"}
+{"uid": 1048, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1051, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"design": "negative"}, "errors": ["overall", "aspect_missing", "aspect_spurious"], "reason": "Không hợp tay là chê công thái học; đúng giá tiền trung dung không price-positive.", "evidence": "phím bấm ko hợp tay"}
+{"uid": 1054, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Tạm ổn chưa đánh giá không positive.", "evidence": "tạm thời là ổn"}
+{"uid": 1057, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Chữ số1 không bình luận có cảm xúc.", "evidence": "1"}
+{"uid": 1060, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_missing"], "reason": "Xài tốt là công năng chứ không lời tốt chung.", "evidence": "Xài tốt"}
+{"uid": 1063, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "positive", "design": "positive", "packaging": "negative"}, "errors": ["aspect_missing", "aspect_spurious"], "reason": "Trong rất đẹp là thẩm mỹ thiếu; chỉ hộp móp không tự chê delivery.", "evidence": "trong rất đẹp"}
+{"uid": 1066, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "design": "mixed", "delivery": "positive"}, "errors": ["aspect_polarity"], "reason": "Chuột/phím không nhạy chê quality; nhỏ gọn đẹp nhưng khó gõ là mixed design.", "evidence": "Chuột đôi khi không nhậy"}
+{"uid": 1069, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "design": "positive", "price": "positive"}, "errors": ["overall", "aspect_missing", "aspect_spurious"], "reason": "Không êm chê, nhỏ gọn khen, phù hợp túi tiền khen giá; không nghiệp vụ service.", "evidence": "phù hợp túi tiền"}
+{"uid": 1072, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1075, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative"}, "errors": ["overall"], "reason": "Chỉ chê chập chờn, không ý khen để mixed.", "evidence": "lúc nhấn có chữ lúc ko"}
+{"uid": 1078, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "design": "positive"}, "errors": ["aspect_polarity"], "reason": "Nhỏ gọn khen design, không negative.", "evidence": "nhỏ gọn!"}
+{"uid": 1081, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed", "design": "positive", "packaging": "positive", "delivery": "positive", "service": "negative"}, "errors": ["aspect_missing", "aspect_polarity"], "reason": "Nhạy/êm khen và lag chê cùng quality; giao đúng thời gian bị thiếu.", "evidence": "Giao hàng đúng thời gian"}
+{"uid": 1084, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed"}, "errors": ["aspect_spurious", "aspect_polarity"], "reason": "Chắc chắn là gia công quality-positive, không tiếng ồn là quality-negative; không design.", "evidence": "Bàn phím chắc chắn"}
+{"uid": 1087, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_missing"], "reason": "Nảy tốt trơn tru khen công năng.", "evidence": "Phím nẩy tốt"}
+{"uid": 1090, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1093, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"packaging": "negative"}, "errors": ["overall", "aspect_missing"], "reason": "OK trung dung; receiver khó tìm trong hộp là đóng gói bất tiện.", "evidence": "receiver gắn trên hộp nên hơi khó tìm"}
+{"uid": 1096, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 1099, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1102, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1105, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed", "design": "positive"}, "errors": ["aspect_polarity"], "reason": "Phím êm khen và chuột ồn chê quality; nhỏ gọn khen design.", "evidence": "Phím bấm khá êm, chuột hơi ồn"}
+{"uid": 1108, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed", "delivery": "positive"}, "errors": ["aspect_missing", "aspect_spurious"], "reason": "Êm khen và chuột không silent chê quality; layout làm quen chỉ thông tin.", "evidence": "phím bấm êm"}
+{"uid": 1111, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1114, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 1117, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Dùng ok đứng riêng mức trung dung.", "evidence": "dùng ok"}
+{"uid": 1120, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"service": "negative"}, "errors": ["aspect_missing"], "reason": "Thiếu phụ kiện là thực hiện đơn bị bỏ.", "evidence": "Thiếu chip receiver"}
+{"uid": 1123, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 1126, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive", "packaging": "positive", "delivery": "positive", "service": "positive"}, "errors": ["aspect_missing"], "reason": "Khen bao bọc/đội bán/phím êm là các ý thiếu; độ bền thương hiệu không trải nghiệm tuổi thọ máy hiện tại.", "evidence": "bao bọc kỹ"}
+{"uid": 1129, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 1132, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"durability": "negative"}, "errors": ["aspect_spurious"], "reason": "Hỏi bảo hành chưa trải nghiệm service.", "evidence": "Có đc bảo hành"}
+{"uid": 1135, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"durability": "negative"}, "errors": ["aspect_missing", "aspect_spurious"], "reason": "Hỏng sau một ngày sử dụng thuộc durability; đang yêu cầu đổi chưa service xấu.", "evidence": "mới cài có 1 ngày"}
+{"uid": 1138, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed"}, "errors": ["aspect_polarity"], "reason": "Phím dùng ngon khen và chuột lỗi chê cùng quality.", "evidence": "bàn phím dùng khá ngon"}
+{"uid": 1141, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter", "aspect_spurious"], "reason": "Tác giả tự thất lạc phụ kiện và hỏi mua thêm, không phải chê hàng/shop.", "evidence": "bị thất lạc mất cái đầu usb"}
+{"uid": 1144, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"durability": "negative"}, "errors": ["aspect_spurious"], "reason": "Chỉ một sự cố sau dùng thuộc durability, không nhân quality.", "evidence": "sáng lôi ra xài thì bị liệt nút enter"}
+{"uid": 1147, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1150, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "positive", "design": "positive", "packaging": "negative"}, "errors": ["aspect_polarity"], "reason": "Ổn định/gọn nhẹ khen, khó tìm đầu thu là gói, không chê quality/design.", "evidence": "Gọn nhẹ, tín hiệu ổn định"}
+{"uid": 1153, "verdict": "uncertain", "expected_overall": "positive", "reason": "Hàng như ảnh chưa rõ đích thông tin hay hình thức."}
+{"uid": 1156, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"durability": "negative"}, "errors": ["aspect_spurious"], "reason": "Hỏi cách bảo hành chưa service xấu.", "evidence": "phải làm sao để gửi bảo hành"}
+{"uid": 1159, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed", "price": "positive"}, "errors": ["overall", "aspect_polarity"], "reason": "Chính xác chưa cao chê chuột cùng phím êm khen.", "evidence": "độ chính xác chưa cao"}
+{"uid": 1162, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 1165, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Yên tâm chất lượng/pin có thể chỉ thương hiệu hay trải nghiệm hiện tại, quality-negative chắc nhưng mixed cần phân xử."}
+{"uid": 1168, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"service": "negative"}, "errors": ["aspect_missing"], "reason": "Thiếu một bộ là thực hiện đơn bị bỏ.", "evidence": "nhận được chỉ có 1 bộ"}
+{"uid": 1171, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"design": "negative"}, "errors": ["overall"], "reason": "Dùng được là trung dung, chỉ chê nhỏ.", "evidence": "Bàn phím hơi nhỏ"}
+{"uid": 1174, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Tiếc thiếu đèn nền có thể chê chất năng hay tự tiếc do lựa chọn; quality-positive chung không đủ."}
+{"uid": 1177, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative", "design": "negative"}, "errors": ["aspect_missing"], "reason": "Phím bé/vướng gõ sai là thiết kế bị bỏ.", "evidence": "các nút bấm vướng"}
+{"uid": 1180, "verdict": "uncertain", "expected_overall": "negative", "reason": "Hộp củ sạc là thương phẩm hay gói ship chưa rõ; quality của củ chưa mở không xác nhận."}
+{"uid": 1183, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"delivery": "positive", "service": "positive"}, "errors": ["overall"], "reason": "Chờ3-4ngày là app khác, hỏi bảo hành không tạo chê.", "evidence": "không phải đợi 3-4 ngày như các ứng dụng khác"}
+{"uid": 1186, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng đã kiểm là nhận xét nguồn gốc thiếu.", "evidence": "Hàng chính hãng"}
+{"uid": 1189, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 1192, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1195, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_missing"], "reason": "Chê nóng thuộc Anker khác, hiện tại chính hãng tin tưởng.", "evidence": "cục chính hãng này cho an tâm"}
+{"uid": 1198, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Sạc nhanh được khen nhưng thông số đứng trơn, báo trễ nên thông báo có service-negative trải nghiệm hay khuyến nghị chưa rõ."}
+{"uid": 1201, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1204, "verdict": "uncertain", "expected_overall": "positive", "reason": "Cũng nóng máy lắm đâu có thể thiếu chữ không; không tự phục hồi phủ định."}
+{"uid": 1207, "verdict": "uncertain", "expected_overall": "negative", "reason": "Không kiểm được mã và hỏi chính hãng tạo lo ngại nhưng chưa xác nhận hàng giả, không service tương tác."}
+{"uid": 1210, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "positive", "packaging": "positive", "delivery": "negative"}, "errors": ["aspect_missing"], "reason": "Chính hãng khen nguồn gốc thiếu.", "evidence": "Hàng chính hãng"}
+{"uid": 1213, "verdict": "uncertain", "expected_overall": "positive", "reason": "Không quét được QR lo ngại và dùng rất ok: quality tương tác xác thực hay máy cần phân xử."}
+{"uid": 1216, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1219, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1222, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1225, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "packaging": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Nhận trước hẹn khen giao bị thiếu.", "evidence": "thứ 5 mới là hạn mà thứ 2 đã nhận"}
+{"uid": 1228, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1231, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {}, "errors": ["aspect_spurious"], "reason": "Tin Tiki chung không dịch vụ; chất lượng hiện tại mới kỳ vọng.", "evidence": "hi vọng chất lượng sử dụng"}
+{"uid": 1234, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"packaging": "positive", "delivery": "negative"}, "errors": ["aspect_spurious"], "reason": "Chỉ gói chắc và giao lâu, không công năng quality.", "evidence": "đóng gói sản phẩm chắc chắn"}
+{"uid": 1237, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {}, "errors": ["aspect_spurious"], "reason": "Đúng hàng chỉ xác nhận, chưa kiểm chính hãng không chê service.", "evidence": "chính hãng hay không thì chưa check được"}
+{"uid": 1240, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1243, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1246, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng nguồn gốc thiếu.", "evidence": "hàng chính hãng"}
+{"uid": 1249, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1252, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"price": "positive", "packaging": "positive"}, "errors": ["aspect_missing"], "reason": "Khen seal xé yomost là packaging thiếu.", "evidence": "Hộp có seal Apple  xé rất yomost"}
+{"uid": 1255, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"packaging": "positive", "service": "positive"}, "errors": ["aspect_spurious"], "reason": "Chuẩn bị đơn nhanh là shop thực hiện đơn, không vận chuyển chưa đánh giá.", "evidence": "Chuẩn bị đơn hàng nhanh"}
+{"uid": 1258, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1261, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Giấy dán đè vỏ hộp chưa rõ phàn nàn seal và đích, hệ thống chắc chắn sai quality-negative nhưng giữ uncertain."}
+{"uid": 1264, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1267, "verdict": "uncertain", "expected_overall": "negative", "reason": "Thiếu tem và nghi vấn chính hãng, không chốt nhãn từ hi vọng."}
+{"uid": 1270, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "packaging": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng thiếu quality.", "evidence": "nguyên seal chính hãng"}
+{"uid": 1273, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive", "delivery": "positive"}, "errors": ["aspect_missing", "aspect_spurious"], "reason": "Nguồn gốc rõ đánh giá xác thực, không hỗ trợ shop.", "evidence": "check nguồn gốc thấy rõ ràng"}
+{"uid": 1276, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "packaging": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng khen nguồn gốc thiếu.", "evidence": "Hàng chính hãng"}
+{"uid": 1279, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["overall"], "reason": "Không có lỗi là phủ định lỗi, không tiêu cực.", "evidence": "không có lỗi gì"}
+{"uid": 1282, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1285, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1288, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Thiếu tem FPT chưa rõ có cam kết tem và đích nguồn gốc hay dịch vụ, giữ cần phân xử."}
+{"uid": 1291, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng thiếu quality.", "evidence": "Hàng chính hãng"}
+{"uid": 1294, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "positive", "delivery": "negative"}, "errors": ["aspect_missing"], "reason": "Yên tâm chất lượng hiện tại và shipper ném là hai ý, thiếu cặp.", "evidence": "shipper vứt vào sân"}
+{"uid": 1297, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"delivery": "positive"}, "errors": ["aspect_spurious"], "reason": "Chưa biết bảo hành không phải khen.", "evidence": "Chưa biết chế độ bảo hành"}
+{"uid": 1300, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1303, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 1306, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1309, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1312, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1315, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_missing"], "reason": "Hàng chính hãng thiếu quality.", "evidence": "hàng chính hãng"}
+{"uid": 1318, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive", "packaging": "positive"}, "errors": ["aspect_missing"], "reason": "Hàng real nguồn gốc thiếu.", "evidence": "đúng hàng real"}
+{"uid": 1321, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Đúng chính hãng nguồn gốc thiếu.", "evidence": "đúng hàng chính hãng"}
+{"uid": 1324, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "service": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng nguồn gốc thiếu.", "evidence": "Hàng chính hãng"}
+{"uid": 1327, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng nguồn gốc thiếu.", "evidence": "hàng chính hãng"}
+{"uid": 1330, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Đã check chính hãng thiếu.", "evidence": "Đã check hàng chính hãng"}
+{"uid": 1333, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1336, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1339, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1342, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng thiếu quality.", "evidence": "chính hãng"}
+{"uid": 1345, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1348, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1351, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"delivery": "mixed", "service": "negative"}, "errors": ["overall", "aspect_polarity"], "reason": "Chê cập nhật sai và khen giao lại kịp, không bỏ vế khen.", "evidence": "vì giao lại kịp"}
+{"uid": 1354, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {}, "errors": ["aspect_spurious"], "reason": "Tin tưởng chung không trải nghiệm dịch vụ, càng không chê.", "evidence": "tin tưởng 100%"}
+{"uid": 1357, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_spurious"], "reason": "Dùng sạc nhanh đúng hãng là một ý công năng cụ thể, không tự service.", "evidence": "hàng đúng hãng Apple nên vào rất nhanh"}
+{"uid": 1360, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1363, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1366, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 1369, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1372, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"delivery": "positive", "service": "positive"}, "errors": ["aspect_spurious"], "reason": "Ấm ấm chỉ mô tả chưa nói tốt/xấu, không tự quality-positive.", "evidence": "khi sạc máy ấm ấm"}
+{"uid": 1375, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive", "delivery": "positive", "service": "positive"}, "errors": ["aspect_missing"], "reason": "Nguồn gốc chính ngạch rõ là quality thiếu.", "evidence": "hàng chính ngạch đàng hoàng"}
+{"uid": 1378, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1381, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng thiếu quality.", "evidence": "Sạc đúng chính hãng"}
+{"uid": 1384, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1387, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng thiếu quality.", "evidence": "Sạc chính hãng"}
+{"uid": 1390, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1393, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng thiếu quality.", "evidence": "Đồ chính hãng"}
+{"uid": 1396, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "price": "positive"}, "errors": ["overall", "aspect_spurious"], "reason": "Giá giảm rẻ là ý khen hiện tại cùng hàng đểu; chưa nói support tệ.", "evidence": "vì có mã giảm giá rẻ"}
+{"uid": 1399, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1402, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "delivery": "positive"}, "errors": ["aspect_missing", "aspect_spurious"], "reason": "Không nói giá; khen sạc nhanh/mát và tem nguồn gốc rõ.", "evidence": "Sạc vào nhanh"}
+{"uid": 1405, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1408, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng/dùng tốt thiếu công năng.", "evidence": "Hàng chính hãng dùng tốt"}
+{"uid": 1411, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Hiện ok chưa trải nghiệm chất lượng là trung dung.", "evidence": "chất lượng chờ thời gian sử dụng"}
+{"uid": 1414, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng thiếu quality.", "evidence": "Sản phẩm chính hãng"}
+{"uid": 1417, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng thiếu quality.", "evidence": "Chính hãng"}
+{"uid": 1420, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 1423, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng thiếu quality.", "evidence": "hàng chính hãng"}
+{"uid": 1426, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng thiếu quality.", "evidence": "Sạc chính hãng"}
+{"uid": 1429, "verdict": "uncertain", "expected_overall": "negative", "reason": "Khen chính hãng và tiếc không up mã mới; thiếu quy ước mã sản phẩm để phân định quality/service."}
+{"uid": 1432, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng thiếu quality.", "evidence": "Sản phẩm chính hãng"}
+{"uid": 1435, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng thiếu quality.", "evidence": "chính hãng apple"}
+{"uid": 1438, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1441, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "positive", "price": "mixed", "packaging": "positive", "delivery": "positive"}, "errors": ["aspect_missing", "aspect_polarity"], "reason": "Phí cao là price-negative cùng giá rẻ là positive; bao bì chắc và sạc khá nhanh thiếu.", "evidence": "phí hơi cao"}
+{"uid": 1444, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Đã check chuẩn chính hãng thiếu quality.", "evidence": "đã check thử có vẻ hàng chuẩn chính hãng"}
+{"uid": 1447, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Sạc chậm sau85% là quan sát kỹ thuật hay chê chưa rõ; không chốt mixed."}
+{"uid": 1450, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive", "packaging": "positive", "delivery": "positive"}, "errors": ["overall", "aspect_missing", "aspect_polarity"], "reason": "Lo trước mua không phải chê hiện tại; hộp gói kỹ bị đảo; hình thức nét và check nguồn gốc tốt.", "evidence": "hộp đóng gói kỹ"}
+{"uid": 1453, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1456, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1459, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng thiếu quality.", "evidence": "Sản phẩm chính hãng Apple"}
+{"uid": 1462, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Hh vô nghĩa nhưng VALID.", "evidence": "Hh"}
+{"uid": 1465, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "123 không ý kiến.", "evidence": "123"}
+{"uid": 1468, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "packaging": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng thiếu quality.", "evidence": "sp chính hãng"}
+{"uid": 1471, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 1474, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1477, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1480, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter", "aspect_spurious"], "reason": "Gói ok trung dung, không positive theoR02.", "evidence": "Đóng gói sản phẩm ok."}
+{"uid": 1483, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 1486, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1489, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed"}, "errors": ["aspect_polarity"], "reason": "Chống nắng tốt và bí mặt hai chiều cùng quality.", "evidence": "da mặt dầu thì hơi bí"}
+{"uid": 1492, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1495, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"service": "positive", "delivery": "negative"}, "errors": ["overall", "aspect_missing", "aspect_spurious"], "reason": "Được tặng cả bình là hào hứng quà, giao lâu chê delivery, không quality.", "evidence": "nhưng mà giáo lâu lắm"}
+{"uid": 1498, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive"}, "errors": ["aspect_missing"], "reason": "Dùng ok lắm có mức độ khen cụ thể.", "evidence": "dùng ok lắm lắm"}
+{"uid": 1501, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive", "packaging": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Dùng đi biển hợp lý là khen công năng.", "evidence": "Dùng đi biển là hợp lý"}
+{"uid": 1504, "verdict": "uncertain", "expected_overall": "", "reason": "Đã bị lọc xu nhưng có các ý khen sản phẩm cụ thể; ngữ cảnh mùi lưu lâu với kem nắng lạ, cần xem spam sao chép."}
+{"uid": 1507, "verdict": "uncertain", "expected_overall": "positive", "reason": "Chỉ kỳ vọng/lịch sử Sunplay, không rõ đang khen đơn này hay thương hiệu."}
+{"uid": 1510, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1513, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter", "aspect_spurious"], "reason": "Văn bản chắp vá vô nghĩa, không cảm xúc giao dịch.", "evidence": "TG tuần về làm vợ ấy"}
+{"uid": 1516, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Dùng ổn là trung dung.", "evidence": "mình dùng thấy ổn"}
+{"uid": 1519, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "durability": "positive"}, "errors": ["aspect_missing"], "reason": "Dùng tốt khen công năng thiếu, bền nói rõ giữ durability.", "evidence": "dùng tốt và bền"}
+{"uid": 1522, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 1525, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1528, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1531, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed"}, "errors": ["aspect_polarity"], "reason": "Chống cháy nắng khen cùng khó tẩy chê quality.", "evidence": "da ko bị đen bị cháy nắng"}
+{"uid": 1534, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1537, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1540, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Tạm đứng riêng không tích cực.", "evidence": "tạm"}
+{"uid": 1543, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative"}, "errors": ["overall", "aspect_polarity"], "reason": "Chỉ bôi khô chê không khen.", "evidence": "bôi vào da hơi khô"}
+{"uid": 1546, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_missing"], "reason": "Khen chống nắng công năng bị bỏ.", "evidence": "chống nắng tốt"}
+{"uid": 1549, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"price": "positive", "packaging": "positive"}, "errors": ["aspect_missing"], "reason": "Rẻ khen price thiếu.", "evidence": "Rẻ"}
+{"uid": 1552, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative", "delivery": "negative", "service": "negative"}, "errors": ["overall", "aspect_spurious"], "reason": "Không ý khen, thông cảm không positive; thanh toán trước không chê giá.", "evidence": "thanh toán tiền trước"}
+{"uid": 1555, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"design": "positive", "delivery": "positive"}, "errors": ["aspect_spurious"], "reason": "Nội dung nghe đồng nghiệp chưa đọc không quality.", "evidence": "M vẫn chưa có time đọc"}
+{"uid": 1558, "verdict": "uncertain", "expected_overall": "positive", "reason": "Khen cuốn hiện tại nhưng so sánh khác tinh tế hơn có phải chê tương đối chưa rõ."}
+{"uid": 1561, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1564, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter", "aspect_spurious"], "reason": "Toàn văn bình luận triết lý nội dung, không khen/chê trải nghiệm và không lấy từ than phiền gán overall-negative.", "evidence": "Thay vì làm nô lệ đồng tiền"}
+{"uid": 1567, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "packaging": "positive"}, "errors": ["overall", "aspect_polarity"], "reason": "Gói cẩn thận/không móp/vui là khen, hai cặp bị đảo và overall sai.", "evidence": "shop đóng gói sản phẩm cẩn thận, không móp méo"}
+{"uid": 1570, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1573, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1576, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Sốc đoạn đầu có thể cảm xúc nội dung chiến tranh, không chắc là chê tác phẩm."}
+{"uid": 1579, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 1582, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed", "packaging": "positive", "delivery": "positive"}, "errors": ["aspect_missing", "aspect_polarity"], "reason": "Đóng gói/ship10đ là khen, không chê gói.", "evidence": "đóng gói và ship thì 10 điểm"}
+{"uid": 1585, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {}, "errors": ["overall"], "reason": "Chỉ tin mua Tiki là khen thiện cảm, không chê.", "evidence": "chỉ tin mua Tiki"}
+{"uid": 1588, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1591, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1594, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1597, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative"}, "errors": ["aspect_missing", "aspect_spurious"], "reason": "Mã nguồn gốc sai là vấn đề xác thực sản phẩm, chưa trải nghiệm hỗ trợ.", "evidence": "truy xuất nguồn gốc lại báo sai mã"}
+{"uid": 1600, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 1603, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1606, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1609, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1612, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive", "packaging": "positive"}, "errors": ["aspect_missing"], "reason": "Nguyên seal là tình trạng niêm phong bị thiếu.", "evidence": "nguyên seal"}
+{"uid": 1615, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1618, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Cần nhiều người mới lợi là thông tin cách dùng hay chê giới hạn giá trị, chưa chắc mixed."}
+{"uid": 1621, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1624, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Nhập code dùng được là khen chức năng phần mềm.", "evidence": "Đã nhập code dùng ổn"}
+{"uid": 1627, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive"}, "errors": ["aspect_spurious"], "reason": "Dịch vụ tốt hơn là nhận định chung lợi ích bản quyền, không tương tác dịch vụ giao dịch cụ thể.", "evidence": "dịch vụ đi theo cũng tốt hơn"}
+{"uid": 1630, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1633, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng thiếu quality.", "evidence": "Hàng đúng chính hãng"}
+{"uid": 1636, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1639, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "positive", "price": "negative"}, "errors": ["aspect_missing", "aspect_polarity"], "reason": "Sale không sâu chê giá, bản quyền vẫn hơn khen quality; không quality-negative.", "evidence": "dù sales ko sâu lắm"}
+{"uid": 1642, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1645, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1648, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1651, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 1654, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1657, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1660, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng thiếu quality.", "evidence": "Sản phẩm chính hãng"}
+{"uid": 1663, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_spurious"], "reason": "200k/năm chỉ tính chi phí không nói rẻ, không tự price.", "evidence": "tính ra mỗi người có 200k/năm"}
+{"uid": 1666, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1669, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1672, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1675, "verdict": "uncertain", "expected_overall": "negative", "reason": "Hạn phần mềm1tháng thay1năm có thể lỗi kích hoạt quality hoặc cam kết service, không chắc durability."}
+{"uid": 1678, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1681, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1684, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1687, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1690, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "packaging": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng thiếu quality.", "evidence": "Hàng chính hãng"}
+{"uid": 1693, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative"}, "errors": ["aspect_spurious"], "reason": "CSKH hỗ trợ khắc phục không bị chê; lỗi key/ứng dụng là quality.", "evidence": "phải gọi cho trung tâm hỗ trợ"}
+{"uid": 1696, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1699, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Năm trôi nhanh cần gia hạn chỉ mô tả, không chê sản phẩm.", "evidence": "1 năm lại mau qua"}
+{"uid": 1702, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1705, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1708, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1711, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1714, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "poggu không hiểu được đánh giá cụ thể, VALID sai.", "evidence": "poggu"}
+{"uid": 1717, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1720, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Không có gì để bình luận không là chê.", "evidence": "ko co j de binh luan"}
+{"uid": 1723, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1726, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng/kích hoạt dễ là quality thiếu.", "evidence": "activate trong 1 nốt nhạc"}
+{"uid": 1729, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1732, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1735, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1738, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_missing"], "reason": "Dùng tốt khen công năng.", "evidence": "dung tôt"}
+{"uid": 1741, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1744, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"delivery": "negative"}, "errors": ["aspect_spurious"], "reason": "Báo không liên lạc khi chưa gọi là nghiệp vụ shipper trong giao nhận, không dịch vụ riêng.", "evidence": "chưa nhận được cuộc gọi nào"}
+{"uid": 1747, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1750, "verdict": "uncertain", "expected_overall": "negative", "reason": "Tiếng ma sát không hợp phần mềm, có thể bình luận sai sản phẩm; cần ngữ cảnh nguồn."}
+{"uid": 1753, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_missing"], "reason": "Sử dụng tốt khen công năng.", "evidence": "Sử dụng tốt"}
+{"uid": 1756, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1759, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1762, "verdict": "uncertain", "expected_overall": "negative", "reason": "Không nhận code/chờ24h gắn hỗ trợ hay bước tự động phần mềm chưa rõ service."}
+{"uid": 1765, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1768, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1771, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"service": "positive"}, "errors": ["aspect_spurious"], "reason": "Canh sale lần tới là tương lai, không tự khen giá hiện tại.", "evidence": "canh sale đợt tới"}
+{"uid": 1774, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"price": "positive"}, "errors": ["aspect_spurious"], "reason": "Hộp thẻ Singapore chỉ thông tin, không chê service.", "evidence": "có hộp đựng thẻ"}
+{"uid": 1777, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Code xịn là xác thực/công năng thiếu quality.", "evidence": "code xịn"}
+{"uid": 1780, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 1783, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1786, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Văn bản vô nghĩa VALID cần loại.", "evidence": "Hdhd dndjd"}
+{"uid": 1789, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1792, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1795, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1798, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1801, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_spurious"], "reason": "Tiện dụng phần mềm là chức năng, không cấu trúc hình dáng.", "evidence": "Tiện dụng"}
+{"uid": 1804, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1807, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 1810, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"design": "positive"}, "errors": ["aspect_missing", "aspect_spurious"], "reason": "Tiện dụng cây lau ergonomic, không nói công năng sạch.", "evidence": "Sản phẩm tiện dụng"}
+{"uid": 1813, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1816, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1819, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 1822, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive"}, "errors": ["aspect_missing"], "reason": "Lau sạch là quality, dễ thao tác là design riêng.", "evidence": "dễ sử dụng"}
+{"uid": 1825, "verdict": "not_analyzed", "expected_overall": ""}
+{"uid": 1828, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1831, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative", "packaging": "negative", "service": "negative"}, "errors": ["aspect_missing"], "reason": "Bọc sơ sài và hư chỗ tiếp bình là hai ý thiếu.", "evidence": "Bao bọc sản phẩm sơ sài"}
+{"uid": 1834, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1837, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 1840, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"design": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Dễ lắp ráp là cấu trúc thao tác bị thiếu.", "evidence": "dễ lắp ráp"}
+{"uid": 1843, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 1846, "verdict": "uncertain", "expected_overall": "positive", "reason": "Giao đúng cam kết chưa rõ cam kết món hay ngày giao."}
+{"uid": 1849, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1852, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1855, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1858, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1861, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1864, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Cũng ok là chấp nhận yếu.", "evidence": "thấy cũng ok"}
+{"uid": 1867, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"design": "positive"}, "errors": ["aspect_spurious"], "reason": "Xinh/tiện là design, không nêu hiệu quả lau.", "evidence": "xinh, khá tiện"}
+{"uid": 1870, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative"}, "errors": ["aspect_spurious", "aspect_polarity"], "reason": "Cũng dùng được trung dung; miếng dán bong và khó sạch là chê, không có khen công năng/design.", "evidence": "Miếng dán ở cây lau k chắc chắn"}
+{"uid": 1873, "verdict": "uncertain", "expected_overall": "positive", "reason": "Sản phẩm như hình đích thông tin hay hình thức chưa rõ để nhận service."}
+{"uid": 1876, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1879, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1882, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "positive", "delivery": "negative"}, "errors": ["aspect_missing"], "reason": "Dùng rất thích khen công năng thiếu.", "evidence": "Xài rất thích"}
+{"uid": 1885, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1888, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 1891, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 1894, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1897, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1900, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1903, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_spurious"], "reason": "Chắc chắn gia công và lau sạch công năng, không riêng design.", "evidence": "cây lau nhà chắc chắn"}
+{"uid": 1906, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"design": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Dễ sử dụng thiếu design.", "evidence": "dễ sử dụng"}
+{"uid": 1909, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["overall", "aspect_missing", "aspect_spurious"], "reason": "Hỏng của shop khác, hiện chưa có vấn đề là khen tương phản; không durability-negative đơn này.", "evidence": "Trước mình mua 1 cây ở shop khác"}
+{"uid": 1912, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive"}, "errors": ["aspect_missing"], "reason": "Không dùng sức là ergonomic riêng thiếu design.", "evidence": "k phải dùng sức quá nhiều"}
+{"uid": 1915, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1918, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1921, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1924, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1927, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1930, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"design": "positive"}, "errors": ["aspect_spurious"], "reason": "Đẹp tiện là design, không công năng sạch.", "evidence": "Đẹp tiện dụng"}
+{"uid": 1933, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1936, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative"}, "errors": ["overall", "aspect_spurious"], "reason": "Chỉ thất vọng công năng hơi nóng, cấu tạo bình thường là trung dung; không khen để mixed.", "evidence": "Nếu có chức năng phun hơi nóng"}
+{"uid": 1939, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"design": "positive"}, "errors": ["aspect_spurious"], "reason": "Chỉ đánh giá thao tác thuận tiện.", "evidence": "Dễ sử dụng, thuận tiện"}
+{"uid": 1942, "verdict": "not_analyzed", "expected_overall": ""}
+{"uid": 1945, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1948, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive"}, "errors": ["aspect_missing"], "reason": "Lau rất thích là hiệu quả dùng thiếu.", "evidence": "lau rất thích"}
+{"uid": 1951, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"design": "positive", "delivery": "positive"}, "errors": ["aspect_spurious"], "reason": "Dễ lắp/dùng chỉ ergonomic không quality tự nhân.", "evidence": "Dễ lắp đặt"}
+{"uid": 1954, "verdict": "uncertain", "expected_overall": "positive", "reason": "Cầm chắc tay quality gia công hay ergonomic, chưa đủ chắc đích."}
+{"uid": 1957, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 1960, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"packaging": "negative"}, "errors": ["aspect_spurious"], "reason": "Chê rác ni lông trong gói, không công năng sản phẩm.", "evidence": "đừng quấn nhiều bọc ni lông"}
+{"uid": 1963, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive"}, "errors": ["overall"], "reason": "Lời bà ngoại trước dùng đã bị thử sạch bác bỏ; không có chê hiện tại.", "evidence": "ko ngờ sạch cả rãnh trang trí"}
+{"uid": 1966, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1969, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"durability": "negative", "service": "negative"}, "errors": ["overall", "aspect_missing", "aspect_spurious"], "reason": "Hỏng sau10ngày một sự cố không nhân quality; sale không khen giá; gọi không ai bắt thiếu service.", "evidence": "Gọi thì chả ai bắt máy"}
+{"uid": 1972, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed", "design": "mixed", "durability": "negative"}, "errors": ["aspect_missing", "aspect_polarity"], "reason": "Gia công chắc khen, lau kém chê quality; tiện nhẹ nhưng vắt bất tiện design; miếng dính bung qua dùng durability thiếu.", "evidence": "Lột ra dán vô vài lần là bung"}
+{"uid": 1975, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 1978, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative"}, "errors": ["overall"], "reason": "Ok chung trung dung, chê lỏng không khen độc lập.", "evidence": "Trục xoay hơi nhẹ và lỏng lẻo"}
+{"uid": 1981, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive", "design": "positive"}, "errors": ["aspect_missing"], "reason": "Không kéo thùng và tiện là ergonomic thiếu.", "evidence": "ko cần kéo thêm thùng"}
+{"uid": 1984, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed", "price": "negative", "design": "mixed"}, "errors": ["aspect_polarity"], "reason": "Giá hơi đắt chê không khen, tiện pha nước và khó lau có hai chiều ergonomic; thiết kế không quyết định chức năng.", "evidence": "Giá sản phẩm hơi đắt"}
+{"uid": 1987, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative"}, "errors": ["aspect_spurious"], "reason": "Yêu cầu đổi chưa trải nghiệm support, không service chê.", "evidence": "Tiki xem đổi lại"}
+{"uid": 1990, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive", "durability": "positive"}, "errors": ["aspect_missing"], "reason": "Dễ giặt sạch nói thao tác vệ sinh thiếu design.", "evidence": "dễ giặt sạch"}
+{"uid": 1993, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 1996, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"durability": "negative"}, "errors": ["aspect_spurious"], "reason": "Bong sau2lần là một sự cố tuổi thọ, không nhân quality.", "evidence": "lau được 2 lần"}
+{"uid": 1999, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "design": "mixed"}, "errors": ["aspect_polarity"], "reason": "Gọn nhẹ/không xả tiện khen design, không dùng nước lau bất tiện chê, không khen sạch quality.", "evidence": "gọn nhẹ, bé nhỏ"}
+{"uid": 2002, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"price": "positive", "design": "positive"}, "errors": ["overall", "aspect_missing", "aspect_spurious"], "reason": "Tưởng hư đã tự bác bỏ không quality-negative; đáng tiền khen price.", "evidence": "tưởng hư nhưng k phải"}
+{"uid": 2005, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive"}, "errors": ["overall", "aspect_polarity"], "reason": "Nhỏ tiện là khen, phủ định lời người khác ọp ẹp không tạo chê.", "evidence": "nói chung bé này tiện, nhỏ nhắn"}
+{"uid": 2008, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 2011, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"design": "positive"}, "errors": ["overall", "aspect_missing", "aspect_spurious"], "reason": "Dùng tiện khen ergonomic; hỏi phụ kiện chưa chê support.", "evidence": "dùng rất tiện"}
+{"uid": 2014, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive", "packaging": "positive", "delivery": "positive"}, "errors": ["aspect_spurious"], "reason": "Đẹp như mô tả nói thẩm mỹ, không tự service; lỗi tự lắp đã bác bỏ.", "evidence": "Sản phẩm đẹp đúng như miêu tả"}
+{"uid": 2017, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 2020, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2023, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative"}, "errors": ["aspect_spurious"], "reason": "Không quá trình sử dụng xuống cấp, chỉ lỗi nhận thấy quality.", "evidence": "Miếng lau bị rách"}
+{"uid": 2026, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed", "design": "positive", "packaging": "positive", "delivery": "positive"}, "errors": ["overall", "aspect_missing", "aspect_polarity"], "reason": "Có khen sạch và nói sàn lớn/bẩn không phù hợp phải giặt nhiều, thiếu gói và ergonomic.", "evidence": "Đóng gói tốt"}
+{"uid": 2029, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "positive", "design": "mixed"}, "errors": ["aspect_polarity"], "reason": "Sử dụng tốt khen quality không negative; tháo lắp khó chê design.", "evidence": "sử dụng tốt"}
+{"uid": 2032, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive", "delivery": "positive"}, "errors": ["aspect_missing", "aspect_spurious"], "reason": "Gãy là cây trước, không tuổi thọ chiếc này; tiện/không mệt thiếu ergonomic.", "evidence": "mình đã xài qua một cây hơn hai năm"}
+{"uid": 2035, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Bình luận hướng dẫn sửa van có trải nghiệm lỗi thực nhưng phần nào rút lại, cần phân xử tiến trình."}
+{"uid": 2038, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "positive", "durability": "negative"}, "errors": ["aspect_polarity"], "reason": "Khen lúc đầu công năng mạnh và suy giảm cùng biểu hiện tuổi thọ, không tự quality-negative.", "evidence": "không mạnh và tỏa rộng như ban đầu nữa"}
+{"uid": 2041, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2044, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative"}, "errors": ["aspect_spurious"], "reason": "Chất liệu mỏng khác mô tả là quality cụ thể, không khen service.", "evidence": "chất liệu mỏng ko như"}
+{"uid": 2047, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2050, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive"}, "errors": ["aspect_missing"], "reason": "Hợp công năng lau phòng là quality thiếu.", "evidence": "hợp với nhu cầu sử dụng"}
+{"uid": 2053, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2056, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive", "design": "positive"}, "errors": ["aspect_missing"], "reason": "Rất đáng mua khen giá trị thiếu.", "evidence": "rat đáng mua"}
+{"uid": 2059, "verdict": "uncertain", "expected_overall": "positive", "reason": "Tiết kiệm thời gian quality, phù hợp diện tích design có thể chỉ mô tả điều kiện."}
+{"uid": 2062, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_missing"], "reason": "Ngủ ngon hơn là hiệu quả cụ thể thiếu.", "evidence": "ngủ ngon hơn hẳn"}
+{"uid": 2065, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2068, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive", "design": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Đáng đồng bát gạo thiếu price.", "evidence": "rất đáng đồng bát gạo"}
+{"uid": 2071, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["overall", "aspect_polarity"], "reason": "Không quá lún là khen, không chê.", "evidence": "Gối mềm nhưng ko quá lún. Nằm thích"}
+{"uid": 2074, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"delivery": "mixed"}, "errors": ["aspect_polarity"], "reason": "Chậm chê nhưng thân thiện khen cùng delivery.", "evidence": "shipper thân thiện"}
+{"uid": 2077, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "positive", "delivery": "negative"}, "errors": ["aspect_missing"], "reason": "Chính hãng khen nguồn gốc thiếu.", "evidence": "Gối chuẩn chính hãng"}
+{"uid": 2080, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Mềm giảm đau khen quality thiếu.", "evidence": "Gối mềm mại"}
+{"uid": 2083, "verdict": "uncertain", "expected_overall": "positive", "reason": "Nhái là chê giả hay tiếng lóng khen sau phần bị che chưa rõ."}
+{"uid": 2086, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2089, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive"}, "errors": ["aspect_missing"], "reason": "Gối thấp hợp nhu cầu là ergonomic design riêng.", "evidence": "thích nằm gối thấp"}
+{"uid": 2092, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Mềm khen công năng, thấp đúng ý ergonomic thiếu.", "evidence": "Gối mềm và thấp theo đúng ý"}
+{"uid": 2095, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2098, "verdict": "uncertain", "expected_overall": "positive", "reason": "Trễ làm là lời khen vui giấc ngủ hay hậu quả tiêu cực thật, chưa chốt."}
+{"uid": 2101, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"design": "negative", "delivery": "positive"}, "errors": ["aspect_missing", "aspect_spurious"], "reason": "Gối thấp chê design; giá ok trung dung không price.", "evidence": "gối hơi thấp"}
+{"uid": 2104, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2107, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2110, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2113, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Nằm ok trung dung.", "evidence": "nằm ok"}
+{"uid": 2116, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_spurious"], "reason": "Đúng mô tả cùng ý nằm êm không tự nhân service.", "evidence": "gối nằm êm, đúng mô tả"}
+{"uid": 2119, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "positive", "design": "negative", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Cao quá nhu cầu chê design thiếu.", "evidence": "nằm hơi cao với mình"}
+{"uid": 2122, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "delivery": "positive"}, "errors": ["overall", "aspect_missing"], "reason": "Ố vàng chê quality và giao nhanh khen, overall mixed.", "evidence": "Gối bị ố"}
+{"uid": 2125, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2128, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2131, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive"}, "errors": ["aspect_missing"], "reason": "Mềm và đẹp là hai ý thiếu.", "evidence": "San pham mem vs dep"}
+{"uid": 2134, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 2137, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["overall", "aspect_polarity"], "reason": "Không lún quá là khen, phủ định bị bỏ.", "evidence": "Nằm thích ko bị lún quá nhiều"}
+{"uid": 2140, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Chưa dùng chưa biết không positive.", "evidence": "Chưa dùng nên chưa biết chất lượng"}
+{"uid": 2143, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2146, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Êm khen công năng, nhẹ khen ergonomic thiếu.", "evidence": "Gối êm nhẹ"}
+{"uid": 2149, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"price": "positive"}, "errors": ["aspect_missing"], "reason": "Giá hợp lý thiếu price.", "evidence": "giá hợp lý"}
+{"uid": 2152, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"design": "negative"}, "errors": ["aspect_spurious"], "reason": "Nhỏ/cao là kích thước không quality tự nhân.", "evidence": "Hơi nhỏ, k cao lắm"}
+{"uid": 2155, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"design": "positive"}, "errors": ["aspect_missing"], "reason": "Đẹp thiếu design.", "evidence": "Gối đep"}
+{"uid": 2158, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive"}, "errors": ["overall", "aspect_missing", "aspect_polarity"], "reason": "Êm và không nhũn/quá cao là khen mong muốn, không có chê.", "evidence": "Gối êm nhưng không nhũng, không quá cao."}
+{"uid": 2161, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2164, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive"}, "errors": ["aspect_missing"], "reason": "Thấp đúng nhu cầu là ergonomic thiếu.", "evidence": "nhu cầu gối thấp"}
+{"uid": 2167, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Văn bản vô nghĩa không tiêu cực.", "evidence": "Bxsksos"}
+{"uid": 2170, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Ý muốn mua thêm khen ngầm và chê bé: design-negative chắc, overall mixed hay negative cần phân xử."}
+{"uid": 2173, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative", "design": "negative"}, "errors": ["overall", "aspect_missing", "aspect_polarity"], "reason": "Chỉ chê mềm xẹp/thấp/bé, không khen để mixed.", "evidence": "khá là xẹp và thấp"}
+{"uid": 2176, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive", "packaging": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Kích thước phù hợp ergonomics thiếu.", "evidence": "chiều cao và chiều rộng gối rất phù hợp"}
+{"uid": 2179, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed", "design": "negative", "packaging": "negative", "service": "negative"}, "errors": ["aspect_missing", "aspect_spurious", "aspect_polarity"], "reason": "Êm là quality-positive cùng bẩn quality-negative; không chê giao nhận độc lập; nhỏ là kích thước.", "evidence": "gối rất êm"}
+{"uid": 2182, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "delivery": "positive"}, "errors": ["overall", "aspect_missing", "aspect_spurious"], "reason": "Đơn Hunter khác không tính service, nhận nhanh là khen hiện tại, hỏi đổi chưa support xấu.", "evidence": "vừa đặt sáng chiều nhận luôn"}
+{"uid": 2185, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed", "design": "negative", "service": "negative"}, "errors": ["overall", "aspect_missing", "aspect_polarity"], "reason": "Đàn hồi là khen thực chất cùng lún/đau chê, thấp là design; size không đúng thông tin service.", "evidence": "chỉ được đàn hồi lại"}
+{"uid": 2188, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2191, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2194, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"design": "negative"}, "errors": ["overall", "aspect_missing"], "reason": "Chỉ chê kích thước, không khen để mixed.", "evidence": "gối hơi bé"}
+{"uid": 2197, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "positive", "design": "negative"}, "errors": ["aspect_polarity"], "reason": "Êm khen quality chứ không chê.", "evidence": "Gồi êm"}
+{"uid": 2200, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive"}, "errors": ["overall", "aspect_missing"], "reason": "Nhỏ nhưng phù hợp nhu cầu không chê; hiệu quả giảm đau và hợp thấp đều khen.", "evidence": "thích hợp cho bé và người lớn ko nằm đc gối cao"}
+{"uid": 2203, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"design": "negative"}, "errors": ["overall", "aspect_missing"], "reason": "Cũng được trung dung, chỉ chê cao.", "evidence": "đối với mình thì hơi cao"}
+{"uid": 2206, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"delivery": "negative"}, "errors": ["aspect_spurious"], "reason": "Nhân viên giao tệ toàn delivery, không nhân service.", "evidence": "nhân viên rất tệ"}
+{"uid": 2209, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "positive", "design": "negative"}, "errors": ["aspect_missing", "aspect_polarity"], "reason": "Êm khen công năng, cao chê kích thước.", "evidence": "Gối êm nhưng hơi cao"}
+{"uid": 2212, "verdict": "uncertain", "expected_overall": "positive", "reason": "Như hình chưa rõ service/design nhưng price-positive chắc thiếu; giữ phân xử."}
+{"uid": 2215, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2218, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2221, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["overall", "aspect_missing"], "reason": "Êm có nghĩa trong ngữ cảnh gối, không nên chặn vì ngắn.", "evidence": "êm"}
+{"uid": 2224, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "delivery": "positive"}, "errors": ["aspect_polarity"], "reason": "Giấy chỉ chê mỏng, không quality-positive.", "evidence": "tuy nhiên giấy thấm hơi mỏng"}
+{"uid": 2227, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2230, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2233, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative"}, "errors": ["overall", "aspect_polarity"], "reason": "Chỉ chê thấm/rách; nhưng không tạo mixed.", "evidence": "giấy k thực sự thấm lắm"}
+{"uid": 2236, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_polarity"], "reason": "Hiệu quả là khen công năng bị đảo.", "evidence": "hiệu quả"}
+{"uid": 2239, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 2242, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Tạm ổn trung dung.", "evidence": "Tạm ổn"}
+{"uid": 2245, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Cũng được trung dung.", "evidence": "Cũng đc"}
+{"uid": 2248, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive"}, "errors": ["aspect_missing"], "reason": "Dễ sử dụng có ý ergonomic riêng thiếu.", "evidence": "DỄ DÀNG SỬ DỤNG"}
+{"uid": 2251, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative", "price": "negative"}, "errors": ["overall", "aspect_polarity"], "reason": "Thấm được trung dung, rách chê; cùng giá nơi khác tốt hơn là chê giá trị.", "evidence": "Cùng một giá tiên thì mua của Mayan sẽ tốt hơn"}
+{"uid": 2254, "verdict": "uncertain", "expected_overall": "", "reason": "toots có thể tốt kiểuTelex hoặc vô nghĩa, không khẳng định."}
+{"uid": 2257, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter", "aspect_spurious"], "reason": "Không mùi có thể thuộc tính mong muốn hoặc thông tin, không tự chê.", "evidence": "Ko mùi"}
+{"uid": 2260, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive"}, "errors": ["aspect_missing"], "reason": "Dùng rất tốt thiếu công năng.", "evidence": "dùng rất tốt"}
+{"uid": 2263, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2266, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 2269, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2272, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative"}, "errors": ["overall"], "reason": "Chỉ mỏng/thấm không sạch, không khen.", "evidence": "không được sạch"}
+{"uid": 2275, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2278, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2281, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed"}, "errors": ["overall", "aspect_polarity"], "reason": "Thấm tốt là khen còn có hạn dung lượng thấm chê.", "evidence": "thấm dầu tốt n k thấm được nhiều"}
+{"uid": 2284, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2287, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"packaging": "positive", "delivery": "positive"}, "errors": ["aspect_missing", "aspect_spurious"], "reason": "Gói đẹp thuộc packaging, không design sản phẩm.", "evidence": "tiki gói hàng đẹp"}
+{"uid": 2290, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_missing"], "reason": "Thấm khá tốt khen công năng thiếu.", "evidence": "thấm cx khá tốt"}
+{"uid": 2293, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter", "aspect_spurious"], "reason": "Chỉ tên sản phẩm không ý kiến.", "evidence": "giấy thấm dầu acness"}
+{"uid": 2296, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"price": "negative"}, "errors": ["overall", "aspect_spurious"], "reason": "Chỉ tiếc giá giảm sau mua, không công năng/service độc lập hay lời khen.", "evidence": "tiếc săn sale không đúng thời điểm"}
+{"uid": 2299, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2302, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2305, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2308, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Chất lượng ổn trung dung.", "evidence": "chất lượng ổn"}
+{"uid": 2311, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2314, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive", "durability": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Bao bì cute là hình thức thương phẩm thiếu design.", "evidence": "bao bì cute"}
+{"uid": 2317, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "packaging": "positive"}, "errors": ["aspect_missing"], "reason": "Gói kỹ khen bị thiếu.", "evidence": "Dog goi kỹ"}
+{"uid": 2320, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2323, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2326, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed"}, "errors": ["aspect_spurious"], "reason": "Lên màu môi thuộc công năng, không design vỏ.", "evidence": "Son lên màu đẹp"}
+{"uid": 2329, "verdict": "uncertain", "expected_overall": "positive", "reason": "Như hình đích hình thức hay mô tả chưa rõ."}
+{"uid": 2332, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"service": "negative"}, "errors": ["aspect_spurious"], "reason": "Chia đơn thiếu quà là service, không có gói được khen.", "evidence": "chia đơn ra giao"}
+{"uid": 2335, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed"}, "errors": ["aspect_spurious"], "reason": "Chậm lên màu không là giữ màu lâu, không durability-positive.", "evidence": "một lúc thì son mới lên màu"}
+{"uid": 2338, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_spurious"], "reason": "Màu sau thoa là quality, không vỏ design.", "evidence": "Son lên màu tự nhiên"}
+{"uid": 2341, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2344, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2347, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_spurious"], "reason": "Thỏ bảy màu tên phiên bản không khen vỏ, chỉ khen màu sau thoa.", "evidence": "Lên màu đẹp, tự nhiên"}
+{"uid": 2350, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2353, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2356, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Màu tự nhiên trên môi có thể chỉ mô tả hay khen/chê so tay, không service chắc."}
+{"uid": 2359, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2362, "verdict": "uncertain", "expected_overall": "negative", "reason": "Date2018 không biết ngày giao hiện tại của review; bao bì nát là gói hay hộp son chưa rõ."}
+{"uid": 2365, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2368, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_missing"], "reason": "Xài rất ok là khen công năng đủ mức độ.", "evidence": "xài rất ok"}
+{"uid": 2371, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {}, "errors": ["aspect_spurious"], "reason": "Chê ốp ở shop khác không tạo delivery-positive giao dịch son.", "evidence": "mk mới mua ốp lưng"}
+{"uid": 2374, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_spurious"], "reason": "Lên màu là công năng, không hình thức vỏ.", "evidence": "lên màu rất đẹp"}
+{"uid": 2377, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2380, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 2383, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_missing"], "reason": "Xài thích là trải nghiệm công năng mỹ phẩm.", "evidence": "xài rất thích"}
+{"uid": 2386, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2389, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"design": "positive"}, "errors": ["aspect_missing"], "reason": "Đáng yêu khen thẩm mỹ thiếu.", "evidence": "đáng yêu"}
+{"uid": 2392, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "delivery": "positive"}, "errors": ["aspect_spurious"], "reason": "Đánh giá tốt không phải giá bán, bỏ price.", "evidence": "mình đánh giá tốt"}
+{"uid": 2395, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative"}, "errors": ["overall", "aspect_spurious", "aspect_polarity"], "reason": "Hết date và terrible là chê; không khen giao hàng hay chất lượng.", "evidence": "Terrible. Giao het date.."}
+{"uid": 2398, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2401, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2404, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed", "price": "negative"}, "errors": ["aspect_missing", "aspect_polarity"], "reason": "Sách hay khen và đoạn mới dở chê quality; bản cũ giá tốt hơn chê giá hiện tại.", "evidence": "Sách đọc hay"}
+{"uid": 2407, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative", "service": "negative"}, "errors": ["aspect_spurious"], "reason": "Bọc ni lông chỉ mô tả, lỗi chất lượng không tự packaging-negative.", "evidence": "còn bọc ni lông"}
+{"uid": 2410, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "packaging": "positive"}, "errors": ["overall", "aspect_missing"], "reason": "Không khô khan là khen, không mixed; bọc sạch đẹp thiếu gói.", "evidence": "khá thú vị không hề khô khan"}
+{"uid": 2413, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2416, "verdict": "uncertain", "expected_overall": "positive", "reason": "Bìa in đẹp là đánh giá kỹ thuật in hay thẩm mỹ, chưa chắc giữ cả quality/design."}
+{"uid": 2419, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2422, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2425, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2428, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "delivery": "positive"}, "errors": ["aspect_polarity"], "reason": "Không xước/hỏng là khen nguyên vẹn bị đảo.", "evidence": "không bị xước hay hỏng hóc"}
+{"uid": 2431, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2434, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 2437, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2440, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2443, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"packaging": "positive", "delivery": "positive"}, "errors": ["overall", "aspect_missing", "aspect_spurious"], "reason": "Không ý chê; dẫn người khác giới thiệu chưa trải nghiệm nội dung, bọc sạch thiếu gói.", "evidence": "Sách được bọc sạch sẽ"}
+{"uid": 2446, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2449, "verdict": "uncertain", "expected_overall": "positive", "reason": "Lời ba đọc và khen có thể là trải nghiệm hộ gia đình được tác giả thuật lại; chưa đủ chắc để loại theoR1."}
+{"uid": 2452, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2455, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2458, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2461, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2464, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Muốn mua chỉ thông tin, không đánh giá.", "evidence": "Muón mua lâu rồi"}
+{"uid": 2467, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Chuỗi vô nghĩa VALID sai.", "evidence": "Ccxx"}
+{"uid": 2470, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2473, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Giao hàng tốt là delivery thiếu.", "evidence": "Giáo hàng tốt"}
+{"uid": 2476, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "design": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Chữ tróc là lỗi in bị bỏ.", "evidence": "chữ hơi tróc"}
+{"uid": 2479, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive"}, "errors": ["aspect_missing"], "reason": "Chính hãng nguồn gốc thiếu.", "evidence": "yên tâm chính hãng"}
+{"uid": 2482, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2485, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2488, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_missing"], "reason": "Rất chi tiết khen nội dung bằng tiếngAnh bị bỏ.", "evidence": "very detailed"}
+{"uid": 2491, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2494, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2497, "verdict": "uncertain", "expected_overall": "positive", "reason": "Không phải bản cải lỗi gõ mơ hồ, không tự suy không phải bản cũ/lậu."}
+{"uid": 2500, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"delivery": "positive"}, "errors": ["aspect_spurious"], "reason": "Gói ok trung dung không positive.", "evidence": "đóng gói ok"}
+{"uid": 2503, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Một số quan điểm gây tranh cãi có thể giới hạn hay chê thực chất, không chốt mixed sai chắc."}
+{"uid": 2506, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "packaging": "positive"}, "errors": ["aspect_missing", "aspect_spurious"], "reason": "Đẹp chỉ cách gói không design; nội dung khỏi bàn là khen quality.", "evidence": "nội dung thì chất lượng khỏi bàn"}
+{"uid": 2509, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2512, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2515, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 2518, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2521, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2524, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"packaging": "positive", "delivery": "positive"}, "errors": ["aspect_spurious"], "reason": "Đẹp chỉ cách gói không design.", "evidence": "Đóng gói đẹp"}
+{"uid": 2527, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2530, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"packaging": "negative"}, "errors": ["overall", "aspect_spurious"], "reason": "Sách mới đứng trơn và giao đầy đủ là xác nhận không khen; từTPHCM không chê giao.", "evidence": "giao từ TP.HCM"}
+{"uid": 2533, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 2536, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"design": "positive", "delivery": "positive"}, "errors": ["overall"], "reason": "Mùa dịch là hoàn cảnh, không chê; đẹp và nhanh đều khen.", "evidence": "giao hàng rất nhanh"}
+{"uid": 2539, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Đủ bộ chỉ khách quan theoR12.", "evidence": "đủ bộ"}
+{"uid": 2542, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 2545, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 2548, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2551, "verdict": "not_analyzed", "expected_overall": ""}
+{"uid": 2554, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2557, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2560, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2563, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2566, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2569, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {}, "errors": ["aspect_spurious"], "reason": "Con thích chung không thuộc tính nội dung cụ thể không tự quality.", "evidence": "Con gái thích"}
+{"uid": 2572, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "positive", "packaging": "negative"}, "errors": ["aspect_polarity"], "reason": "May sách không ảnh hưởng là khen tình trạng, quality bị đảo.", "evidence": "Rất may sách bên trong không ảnh hưởng"}
+{"uid": 2575, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2578, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "packaging": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Sử dụng thích khen công năng thiếu.", "evidence": "sử dụng rất thích"}
+{"uid": 2581, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2584, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"price": "negative"}, "errors": ["overall", "aspect_spurious", "aspect_polarity"], "reason": "Giao bình thường/sáchok trung dung, so giá bán cao hơn giá bìa là chê giá.", "evidence": "Tiki bán là 846k"}
+{"uid": 2587, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2590, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2593, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {}, "errors": ["aspect_spurious"], "reason": "Giá trị tinh thần không giá tiền; chưa nêu nội dung cụ thể.", "evidence": "giá trị tinh thần"}
+{"uid": 2596, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"packaging": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Hai lớp lót bảo vệ thiếu gói.", "evidence": "2 lớp lót tránh va đập"}
+{"uid": 2599, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"price": "negative", "service": "negative"}, "errors": ["aspect_missing"], "reason": "Giá cao bìa và đặt3lần gần tháng mới có là chê thiếu aspect.", "evidence": "đặt đến lần thứ 3 mới có"}
+{"uid": 2602, "verdict": "uncertain", "expected_overall": "positive", "reason": "Sạch đẹp mới có thể cả tình trạng/thẩm mỹ, chưa rõ tách design."}
+{"uid": 2605, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 2608, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 2611, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2614, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "packaging": "positive"}, "errors": ["aspect_spurious"], "reason": "Đẹp thuộc gói không design truyện.", "evidence": "Đóng gói đẹp"}
+{"uid": 2617, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2620, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 2623, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2626, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2629, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_polarity"], "reason": "Không lỗi là khen nguyên vẹn, bị đảo.", "evidence": "không lỗi lầm"}
+{"uid": 2632, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "delivery": "positive"}, "errors": ["aspect_spurious"], "reason": "Rách cuốn không chứng minh gói tệ.", "evidence": "1 cuốn bị rách góc"}
+{"uid": 2635, "verdict": "uncertain", "expected_overall": "positive", "reason": "Bé thích là ý người khác, tác giả có xác nhận cùng trải nghiệm chưa rõ."}
+{"uid": 2638, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2641, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2644, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative"}, "errors": ["overall", "aspect_polarity"], "reason": "Màu in nhạt là chê kỹ thuật in, không khen.", "evidence": "màu nhạt"}
+{"uid": 2647, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2650, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"price": "positive", "packaging": "positive", "delivery": "positive"}, "errors": ["aspect_missing", "aspect_spurious"], "reason": "Tặng500k là tiền ưu đãi, không chất lượng/service độc lập.", "evidence": "Tiki tặng 500k"}
+{"uid": 2653, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "design": "positive"}, "errors": ["aspect_spurious"], "reason": "Gói ok trung dung, mới đẹp có quality/design.", "evidence": "Đóng gói ok"}
+{"uid": 2656, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"packaging": "positive"}, "errors": ["aspect_spurious"], "reason": "Đẹp thuộc gói không design sản phẩm.", "evidence": "đóng gói đẹp"}
+{"uid": 2659, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2662, "verdict": "uncertain", "expected_overall": "negative", "reason": "Xấu có thể thẩm mỹ hoặc tình trạng, chưa rõ quality/design."}
+{"uid": 2665, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2668, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed", "price": "positive", "delivery": "positive"}, "errors": ["aspect_missing", "aspect_polarity"], "reason": "Hay khen cùng giấy mỏng/lỏng gáy lỗi sẵn quality; không phí tiền khenprice.", "evidence": "không phí tiền"}
+{"uid": 2671, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "positive", "packaging": "positive", "delivery": "negative"}, "errors": ["aspect_spurious"], "reason": "Bọc đẹp không design.", "evidence": "Sách bọc đẹp"}
+{"uid": 2674, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["overall", "aspect_spurious", "aspect_polarity"], "reason": "Chết/buồn là tóm tắt cốt truyện; tác giả khen sách, không service/design.", "evidence": "quyển sách hay nhất tháng 2"}
+{"uid": 2677, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2680, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 2683, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["overall", "aspect_polarity"], "reason": "Không tin soulmate là quan điểm cá nhân không chê sách; thích đọc sách hơn là khen.", "evidence": "Mình thích đọc sách hơn"}
+{"uid": 2686, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2689, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2692, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2695, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2698, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"design": "positive", "packaging": "positive"}, "errors": ["aspect_spurious"], "reason": "Nội dung mới nghe người khác, chưa đọc không gán quality.", "evidence": "chưa đọc nhưng mọi người review"}
+{"uid": 2701, "verdict": "uncertain", "expected_overall": "positive", "reason": "Okla tiếnglóng có thể khen cao hơn ok nhưng thiếu mức độ, giữ."}
+{"uid": 2704, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Khúc đầu chán và về sau hiểu rồi cảm động: khen/chê còn hiệu lực hay đính chính, chưa chốt."}
+{"uid": 2707, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2710, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2713, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "4.5 là số đứng riêng không cảm xúc văn bản.", "evidence": "4.5"}
+{"uid": 2716, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2719, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 2722, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2725, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2728, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["overall", "aspect_polarity"], "reason": "Mô tả nhân vật chết/khó tính không chê sách, lời nhẹ nhàng cảm thông là đánh giá thuận lợi.", "evidence": "Có 1 chút nhẹ nhàng cho ta cảm thông"}
+{"uid": 2731, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2734, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2737, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "packaging": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Không móp tình trạng hàng thiếu quality.", "evidence": "ko móp méo gì"}
+{"uid": 2740, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {}, "errors": ["aspect_spurious"], "reason": "Thích chung sưu tầm chưa thuộc tính cụ thể quality.", "evidence": "mua sách để sưu tầm mà thấy thích"}
+{"uid": 2743, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {}, "errors": ["aspect_spurious"], "reason": "Ổn98% là đánh giá chung, hay mới kỳ vọng không quality.", "evidence": "Hy vọng sách sẽ hay"}
+{"uid": 2746, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2749, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2752, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2755, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"packaging": "positive", "delivery": "positive"}, "errors": ["aspect_spurious"], "reason": "Bookcare đẹp là gói bảo vệ không design sản phẩm.", "evidence": "Bọc sách bookcare rất đẹp"}
+{"uid": 2758, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 2761, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 2764, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2767, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_spurious"], "reason": "Đẹp trong mạch không móp là tình trạng, không packaging-negative.", "evidence": "không bị móp méo"}
+{"uid": 2770, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2773, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2776, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"packaging": "positive"}, "errors": ["aspect_spurious"], "reason": "Có tặng bookmark xác nhận không phải chê service.", "evidence": "có tặng kèm bookmark"}
+{"uid": 2779, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2782, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "design": "positive"}, "errors": ["overall"], "reason": "Đẹp khen rõ cùng nhăn chê nên mixed.", "evidence": "sách đẹp mà phần bìa bị nhăn"}
+{"uid": 2785, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative"}, "errors": ["aspect_spurious"], "reason": "Lỗi chính tả thuộc kỹ thuật in/nội dung, không hỗ trợ service.", "evidence": "in sai chính tả"}
+{"uid": 2788, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 2791, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"design": "positive"}, "errors": ["aspect_spurious"], "reason": "Chỉ đẹp thẩm mỹ, không cụ thể quality.", "evidence": "Sách đẹp lắm"}
+{"uid": 2794, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"quality": "negative"}, "errors": ["aspect_spurious", "aspect_polarity"], "reason": "Đậm nhạt chê in, gói tạm được trung dung.", "evidence": "Sách in ko đều"}
+{"uid": 2797, "verdict": "uncertain", "expected_overall": "positive", "reason": "Nhỏ hơn tưởng tượng có thể chê kích thước hay quan sát; đúng mô tả/service cần phân định."}
+{"uid": 2800, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2803, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2806, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2809, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2812, "verdict": "uncertain", "expected_overall": "positive", "reason": "Nhanh đơn độc chưa rõ giao hay giảm gàu không tạo cả hai."}
+{"uid": 2815, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Dùng lâu vì đặc là hiệu suất tiết kiệm hay độ bền mỹ phẩm ngoại lệ chỉ bền màu, chưa thêm."}
+{"uid": 2818, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Tái gàu khi ngừng có thể chê hay chỉ hướng dẫn, mixed chưa chắc."}
+{"uid": 2821, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 2824, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2827, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2830, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Một ký tự t không khen/chê.", "evidence": "t"}
+{"uid": 2833, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "packaging": "positive", "delivery": "positive"}, "errors": ["aspect_missing"], "reason": "Dùng rất ok công năng thiếu.", "evidence": "dùng rất ok"}
+{"uid": 2836, "verdict": "uncertain", "expected_overall": "positive", "reason": "Chất lượng trơn chưa rõ lời khen hay danh từ, không khẳng định positive."}
+{"uid": 2839, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2842, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2845, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2848, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2851, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Văn bản vô nghĩa VALID cần loại.", "evidence": "Xxhhhg gjhfg"}
+{"uid": 2854, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2857, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 2860, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive"}, "errors": ["aspect_missing"], "reason": "Xài rất ok khen công năng.", "evidence": "xài lại rất là ok"}
+{"uid": 2863, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 2866, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 2869, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 2872, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2875, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "mixed"}, "errors": ["aspect_missing"], "reason": "Dùng tốt nhưng xơ tóc là hai chiều quality bị bỏ.", "evidence": "để đỡ xơ tóc"}
+{"uid": 2878, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2881, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 2884, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2887, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2890, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2893, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2896, "verdict": "uncertain", "expected_overall": "", "reason": "Bị noteligible vì lặp dài nhưng câu khen có ý nghĩa, cần phân xử spam/lowinfo."}
+{"uid": 2899, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 2902, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2905, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2908, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2911, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2914, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2917, "verdict": "pass", "expected_overall": "mixed"}
+{"uid": 2920, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 2923, "verdict": "uncertain", "expected_overall": "positive", "reason": "Nhanh tiện chưa rõ đích giao hay công năng không gán cụ thể chắc."}
+{"uid": 2926, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2929, "verdict": "uncertain", "expected_overall": "mixed", "reason": "Đề xuất bọc bảo vệ có phải chê đónggói hiện tại không rõ; quality-positive sai nhưng chưa chốt."}
+{"uid": 2932, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2935, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2938, "verdict": "pass", "expected_overall": "negative"}
+{"uid": 2941, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"design": "positive"}, "errors": ["aspect_spurious"], "reason": "Chưa đọc không khen nội dung/quality, bìa đẹp là design.", "evidence": "Nội dung chưa đọc"}
+{"uid": 2944, "verdict": "issue", "expected_overall": "negative", "expected_aspects": {"delivery": "negative"}, "errors": ["overall"], "reason": "Nhân viên giao rất kém là chê rõ, overall bị đảo.", "evidence": "Nhân viên giao hàng rất kém"}
+{"uid": 2947, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2950, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"packaging": "positive", "delivery": "positive"}, "errors": ["aspect_polarity"], "reason": "Shipper nhiệt tình chờ là khen, chê người khác không lấy negative đơn này.", "evidence": "anh shipper nhiệt tình lắm"}
+{"uid": 2953, "verdict": "issue", "expected_overall": "excluded", "expected_aspects": {}, "errors": ["overall", "filter"], "reason": "Một ký tự n không ý kiến.", "evidence": "n"}
+{"uid": 2956, "verdict": "uncertain", "expected_overall": "positive", "reason": "In đẹp có thể kỹ thuật hoặc thẩm mỹ, không gán kép chắc."}
+{"uid": 2959, "verdict": "uncertain", "expected_overall": "positive", "reason": "Hay có cả mỹ phẩm trong context khác, không được dùng cùng quality ở mọi sản phẩm."}
+{"uid": 2962, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2965, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2968, "verdict": "uncertain", "expected_overall": "negative", "reason": "Mới mua có gỉ chưa rõ đã dùng/nhận sẵn, quality hay durability chưa chốt."}
+{"uid": 2971, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2974, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2977, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"design": "positive", "delivery": "negative", "service": "negative"}, "errors": ["aspect_missing"], "reason": "Dây xách thiếu so ảnh là cam kết bán hàng service bị bỏ.", "evidence": "trên ảnh có dây xách nhưng thực tế ko có"}
+{"uid": 2980, "verdict": "issue", "expected_overall": "mixed", "expected_aspects": {"quality": "negative", "delivery": "positive"}, "errors": ["aspect_spurious"], "reason": "Dự tính đổi trả mệt chưa trải nghiệm support xấu, không tự service.", "evidence": "giờ đổi trả thì rất mệt"}
+{"uid": 2983, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2986, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"design": "positive"}, "errors": ["aspect_spurious"], "reason": "Gọn nhẹ chỉ ergonomic, tên bình giữ nhiệt không phải đánh giá hiệu năng.", "evidence": "khá gọn nhẹ"}
+{"uid": 2989, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2992, "verdict": "issue", "expected_overall": "positive", "expected_aspects": {"quality": "positive", "price": "positive"}, "errors": ["overall", "aspect_missing", "aspect_polarity"], "reason": "Giữ nóng qua ngày khen; chê bình250k nơi khác không áp đơn này.", "evidence": "với 250k không thể chê vào đâu dc"}
+{"uid": 2995, "verdict": "pass", "expected_overall": "positive"}
+{"uid": 2998, "verdict": "pass", "expected_overall": "positive"}

@@ -1,0 +1,27 @@
+[
+  {
+    "command": ".venv/Scripts/python.exe scripts/build_priority1_inventory.py --check",
+    "start": "2026-12-14 23:27:51.685041+07:00",
+    "exit": 0
+  },
+  {
+    "command": ".venv/Scripts/python.exe scripts/check_priority1_leakage.py --check",
+    "start": "2026-12-14 23:27:53.322367+07:00",
+    "exit": 0
+  },
+  {
+    "command": ".venv/Scripts/python.exe scripts/evaluate_priority1.py --check",
+    "start": "2026-12-14 23:27:59.881750+07:00",
+    "exit": 0
+  },
+  {
+    "command": ".venv/Scripts/python.exe scripts/build_priority1_review.py --check",
+    "start": "2026-12-14 23:28:01.661059+07:00",
+    "exit": 0
+  },
+  {
+    "command": ".venv/Scripts/python.exe scripts/capture_priority1_baseline.py --check",
+    "start": "2026-12-14 23:28:03.354590+07:00",
+    "exit": 0
+  }
+]

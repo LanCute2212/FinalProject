@@ -1,0 +1,197 @@
+{
+  "created_at": "2026-12-14T23:16:09.659238+07:00",
+  "operation": "read_only_audit_no_fit_no_label_or_selection_writes",
+  "status": "passed",
+  "passed_checks": 42,
+  "total_checks": 42,
+  "source_hashes": {
+    "train": "6b11b22ad5bfdcc9b73034102e79f3b52ad643af69a5761889a463bbb562e4da",
+    "test": "aa75c8f499a615152f645e43e93c4166c4b77c4f860a62d450655ada7e65c806"
+  },
+  "active_run_id": "2bcf793869d7f3d3b2aef8f68d1b227cbcabef0508453eb1355251aa03b6c9f6",
+  "runtime_test_300_seconds": 0.12158500000077765,
+  "limitations": [
+    "Evidence exact-substring validation checks structure, not independent human semantic agreement.",
+    "ABSA annotator/source fields remain unspecified in all submitted rows; do not claim two independent human annotations.",
+    "Disjoint text check covers normalized exact duplicates, not every semantic near-duplicate.",
+    "Known pending targets remain masked; class support and test coverage limit generalization claims.",
+    "PhoBERT must retain frozen train/test identity and masks, fit preprocessing on train only and tune on train development folds, never this held-out test."
+  ],
+  "checks": [
+    {
+      "name": "train_submitted_csv_sha256",
+      "passed": true
+    },
+    {
+      "name": "test_submitted_csv_sha256",
+      "passed": true
+    },
+    {
+      "name": "csv_sources_and_raw_evidence_valid",
+      "passed": true
+    },
+    {
+      "name": "train_test_disjoint",
+      "passed": true
+    },
+    {
+      "name": "train_all_45_sql_absa_cells_equal_csv",
+      "passed": true
+    },
+    {
+      "name": "train_sql_raw_text_and_identity_equal_csv",
+      "passed": true
+    },
+    {
+      "name": "train_sql_versions_increment_once",
+      "passed": true
+    },
+    {
+      "name": "train_non_absa_payload_order_and_versions_unchanged_since_import",
+      "passed": true
+    },
+    {
+      "name": "test_all_45_sql_absa_cells_equal_csv",
+      "passed": true
+    },
+    {
+      "name": "test_sql_raw_text_and_identity_equal_csv",
+      "passed": true
+    },
+    {
+      "name": "test_sql_versions_increment_once",
+      "passed": true
+    },
+    {
+      "name": "test_non_absa_payload_order_and_versions_unchanged_since_import",
+      "passed": true
+    },
+    {
+      "name": "sql_unpivot_views_keep_all_seven_targets",
+      "passed": true
+    },
+    {
+      "name": "at_most_one_runtime_model",
+      "passed": true
+    },
+    {
+      "name": "frozen_audit_mask_has_five_targets",
+      "passed": true
+    },
+    {
+      "name": "frozen_test_scoring_population",
+      "passed": true
+    },
+    {
+      "name": "test_mask_does_not_change_source_gold",
+      "passed": true
+    },
+    {
+      "name": "sql_model_hash_755f534adb24",
+      "passed": true
+    },
+    {
+      "name": "recomputed_report_equals_sql_755f534adb24",
+      "passed": true
+    },
+    {
+      "name": "sql_metadata_has_correct_task_and_model_755f534adb24",
+      "passed": true
+    },
+    {
+      "name": "local_model_and_report_equal_sql_dashboard_20261211_204317_dca99ae3",
+      "passed": true
+    },
+    {
+      "name": "saved_test_predictions_match_recomputed_dashboard_20261211_204317_dca99ae3",
+      "passed": true
+    },
+    {
+      "name": "cv_product_folds_disjoint_and_complete_dashboard_20261211_204317_dca99ae3",
+      "passed": true
+    },
+    {
+      "name": "manifest_hashes_dashboard_20261211_204317_dca99ae3",
+      "passed": true
+    },
+    {
+      "name": "local_model_and_report_equal_sql_dashboard_20261211_205458_43a9da8f",
+      "passed": true
+    },
+    {
+      "name": "saved_test_predictions_match_recomputed_dashboard_20261211_205458_43a9da8f",
+      "passed": true
+    },
+    {
+      "name": "cv_product_folds_disjoint_and_complete_dashboard_20261211_205458_43a9da8f",
+      "passed": true
+    },
+    {
+      "name": "manifest_hashes_dashboard_20261211_205458_43a9da8f",
+      "passed": true
+    },
+    {
+      "name": "sql_model_hash_2bcf793869d7",
+      "passed": true
+    },
+    {
+      "name": "recomputed_report_equals_sql_2bcf793869d7",
+      "passed": true
+    },
+    {
+      "name": "sql_metadata_has_correct_task_and_model_2bcf793869d7",
+      "passed": true
+    },
+    {
+      "name": "local_model_and_report_equal_sql_baseline_20261211_061436_5f1c089d",
+      "passed": true
+    },
+    {
+      "name": "saved_test_predictions_match_recomputed_baseline_20261211_061436_5f1c089d",
+      "passed": true
+    },
+    {
+      "name": "cv_product_folds_disjoint_and_complete_baseline_20261211_061436_5f1c089d",
+      "passed": true
+    },
+    {
+      "name": "manifest_hashes_baseline_20261211_061436_5f1c089d",
+      "passed": true
+    },
+    {
+      "name": "local_model_and_report_equal_sql_dashboard_20261211_065217_92f3c0bf",
+      "passed": true
+    },
+    {
+      "name": "saved_test_predictions_match_recomputed_dashboard_20261211_065217_92f3c0bf",
+      "passed": true
+    },
+    {
+      "name": "cv_product_folds_disjoint_and_complete_dashboard_20261211_065217_92f3c0bf",
+      "passed": true
+    },
+    {
+      "name": "manifest_hashes_dashboard_20261211_065217_92f3c0bf",
+      "passed": true
+    },
+    {
+      "name": "runtime_uses_current_sql_selection",
+      "passed": true
+    },
+    {
+      "name": "runtime_raw_only_predictions_equal_direct_model",
+      "passed": true
+    },
+    {
+      "name": "runtime_ignores_stars_gold_and_cleaned_text",
+      "passed": true
+    }
+  ],
+  "train_test_disjoint": {
+    "identity_overlap": 0,
+    "review_overlap": 0,
+    "product_overlap": 0,
+    "normalized_exact_text_overlap": 0,
+    "scope": "NFC + casefold + collapsed whitespace; no claim about every semantic near-duplicate"
+  }
+}

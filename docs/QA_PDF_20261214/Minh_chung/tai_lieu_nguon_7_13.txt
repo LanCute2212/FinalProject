@@ -1,0 +1,15 @@
+﻿Trích từ docs/bao_cao_moi_parts/05_ket_luan_phu_luc.md. Bản này giữ nguyên phiên bản lịch sử.
+
+[7] Nhóm thực hiện, *Customer Voice Analytics: mã nguồn, cấu hình SQL Server và kiểm thử*, repository nội bộ, commit `3eb8e16`, 2026. Các tệp được đối chiếu gồm `src/crawler/`, `src/preprocessing/`, `src/storage/`, `src/modeling/`, `ui/`, `tests/` và `README.md`. Truy cập ngày 11/12/2026.
+
+[8] Nhóm thực hiện, *Báo cáo đồ án Customer Voice Analytics — snapshot dữ liệu vận hành và kết quả ban đầu*, tài liệu nội bộ của đồ án, 2026. Bản lưu được tham chiếu tại `docs/BAO_CAO_DO_AN_CUSTOMER_VOICE_ANALYTICS.md` và hồ sơ nguồn báo cáo cũ. Truy cập ngày 11/12/2026.
+
+[9] Nhóm thực hiện, *Hồ sơ thực nghiệm sentiment: so sánh cấu hình và nested cross-validation*, các tệp `data/processed/evaluation/model_comparison.csv`, `nested_cv_summary.json`, `nested_cv_outer_folds.csv`, 2026. Truy cập ngày 11/12/2026.
+
+[10] Nhóm thực hiện, *Holdout sentiment đã chấm ngày 09/12/2026*, `data/processed/evaluation/ai_assisted_20261209_final/holdout_manual_20261209/test_report.json` và `FINAL_TEST_REPORT.md`, tài liệu thực nghiệm nội bộ. Truy cập ngày 11/12/2026.
+
+[11] Nhóm thực hiện, *Nhập dữ liệu và huấn luyện baseline ABSA v3*, `docs/HUAN_LUYEN_ABSA_V3.md`, lần chạy `baseline_20261211_061436_5f1c089d`, 2026. Truy cập ngày 11/12/2026.
+
+[12] Nhóm thực hiện, *Trạng thái dự án và audit website ngày 10/12/2026*, `docs/SESSION_STATUS.md` và `docs/ui-audit/2026-12-10-full/FULL_AUDIT.md`, tài liệu nội bộ. Truy cập ngày 11/12/2026.
+
+[13] Nhóm thực hiện, *Quy tắc gán nhãn ABSA v3*, `docs/QUY_TAC_GAN_NHAN_ABSA_V3.md`, hướng dẫn annotation nội bộ, 2026. Truy cập ngày 11/12/2026.

@@ -71,6 +71,35 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(result.tolist(), ["giao_hàng tốt", "giao_hàng tốt"])
         pipeline.return_value.process_single_text.assert_called_once_with("Giao hàng tốt")
 
+    def test_duplicate_indexes_keep_predictions_on_their_own_rows(self):
+        frame = self.frame()
+        frame.index = pd.Index([7, 7, 9, 9, 9, 7, 7], name='source_row')
+        original = frame.copy(deep=True)
+        result = apply_sentiment_model(frame, self.paths)
+        self.assertEqual(result.sentiment_predicted.tolist(), ['negative', 'positive', 'mixed', '', '', '', ''])
+        self.assertEqual(result.sentiment_status.tolist(), ['predicted'] * 3 + ['no_vocabulary'] + ['not_eligible'] * 3)
+        pd.testing.assert_index_equal(result.index, frame.index)
+        pd.testing.assert_frame_equal(result[frame.columns], original)
+        pd.testing.assert_frame_equal(frame, original)
+
+    def test_raw_preprocessing_with_duplicate_indexes_preserves_other_rows(self):
+        frame = pd.DataFrame({'text_model': ['great excellent', '', ''],
+                              'comment_text_raw': ['ignored raw', 'Broken', 'Great']}, index=[4, 4, 4])
+        with patch('src.preprocessing.pipeline.PreprocessingPipeline') as factory:
+            factory.return_value.process_single_text.side_effect = lambda text: {'comment_text_segmented': text.lower()}
+            result = model_inputs(frame)
+        self.assertEqual(result.tolist(), ['great excellent', 'broken', 'great'])
+        self.assertEqual(result.index.tolist(), [4, 4, 4])
+        self.assertEqual(factory.return_value.process_single_text.call_count, 2)
+
+    def test_mock_platform_whitespace_and_case_do_not_enable_prediction(self):
+        frame = pd.DataFrame({'comment_text_raw': ['great excellent'] * 3,
+                              'text_model': ['great excellent'] * 3,
+                              'platform': ['MOCK_TIKI', ' mock_tiki ', 'TiKi']})
+        result = apply_sentiment_model(frame, self.paths)
+        self.assertEqual(result.sentiment_predicted.tolist(), ['', '', 'positive'])
+        self.assertEqual(result.sentiment_status.tolist(), ['not_eligible', 'not_eligible', 'predicted'])
+
     def test_report_cache_invalidates_when_only_model_prediction_changes(self):
         clear_report_cache()
         frame = pd.DataFrame({"rating": [5], "comment_text_clean": ["sản phẩm tốt"], "is_valid_for_analysis": [True], "sentiment_predicted": ["negative"]})

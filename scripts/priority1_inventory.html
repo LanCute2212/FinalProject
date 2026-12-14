@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priority 1 · Tra cứu nhóm lỗi</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1060px;padding:clamp(12px,3vw,36px);background:#f4f6f8;color:#152e43;font:16px/1.55 system-ui,sans-serif}h1{line-height:1.2;margin:5px 0 12px;font-size:clamp(25px,4vw,36px)}small,b{color:#01685f}small{font-weight:700;letter-spacing:.05em}p{margin:8px 0 15px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(218px,1fr));gap:10px}button,input,select,article{background:white;color:inherit;font:inherit;border:1px solid #ccd6df;border-radius:10px;padding:10px;min-width:0}button,select{cursor:pointer}button:hover,button[aria-pressed=true]{background:#dcf3ed;border-color:#007465}.grid button{text-align:left;font-size:15px;padding:10px 14px}.grid span{display:block;font-size:14px;color:#455a69}.grid b{font-size:19px}nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}input{flex:1 1 250px}select{max-width:100%}article{margin:10px 0;padding:16px;overflow-wrap:anywhere}article p{white-space:pre-wrap}aside,#note{font-size:14px;color:#46596a}#more{width:100%}#count{font-weight:700}summary{cursor:pointer}details{margin-top:8px}h2{font-size:17px;margin:0}button:focus-visible{outline:3px solid #316ba7}
+</style>
+<small>PRIORITY 1 &nbsp; / &nbsp; 14.12.2026</small>
+<h1>Tra cứu 12 nhóm kiểm tra</h1>
+<p><a href="evaluation/review.html">Xem 201 câu đã duyệt và kết quả hiện tại</a></p>
+<p>Chọn một nhóm để xem các ca tương ứng. Một ca thực có thể thuộc nhiều nhóm. Số ca phản ánh dấu hiệu cần kiểm tra, chưa xác nhận nguyên nhân sai của mô hình.</p>
+<div class="grid" id="groups"></div>
+<nav><select id="mode" aria-label="Phạm vi"></select><select id="filter" aria-label="Trạng thái hoặc sản phẩm"><option value="">Mọi trường hợp</option><option>Đề xuất có lỗi</option><option>Cần phân xử</option><option value="none">Sản phẩm ngoài train/test</option><option value="pilot">Có trong pilot</option><option value="empty">Chưa có nhóm</option></select><input type="search" id="search" aria-label="Tìm" placeholder="Tìm bình luận, mã, sản phẩm…"><button id="clear">Đặt lại</button></nav>
+<div id="count" aria-live="polite"></div><div id="note"></div><main></main><button id="more">Xem thêm</button>
+<script type="application/json" id="data"><!--DATA--></script>
+<script>
+const el=id=>document.getElementById(id), [groups,pool,pairs]=JSON.parse(el('data').textContent);
+const mode=el('mode'),filter=el('filter'),search=el('search'),main=document.querySelector('main');
+const names=Object.fromEntries(groups.map(g=>[g.group,g.name]));
+const relations={contrast:'Đổi kết luận',scope:'Đổi phạm vi',invariance:'Giữ kết luận',clarify:'Làm rõ'};
+const chosen=pool.filter(r=>r.focus_group);
+for(const [id,label,n] of [['all','Ca thực',pool.length],['reg','Hồi quy đã chọn',chosen.length],['pair','Cặp đối chứng',pairs.length]])mode.add(new Option(label+' ('+n+')',id));
+function add(parent,tag,text){const item=document.createElement(tag);item.textContent=text;parent.append(item);return item}
+let group='',limit=12;
+for(const g of groups){
+ const btn=add(el('groups'),'button',g.name);btn.dataset.key=g.group;
+ const stat=add(btn,'span','');add(stat,'b',g.cases.toLocaleString('vi-VN'));stat.append(' ca · '+g.regression_focus+' chọn · '+g.challenge_pairs+' cặp');
+ btn.onclick=()=>{group=group===g.group?'':g.group;render()};
+}
+function render(more=false){
+ if(!more)limit=12;
+ for(const btn of el('groups').children)btn.setAttribute('aria-pressed',btn.dataset.key===group);
+ const pairing=mode.value==='pair',all=mode.value==='all',q=search.value.trim().toLocaleLowerCase('vi');
+ filter.hidden=pairing;const f=pairing?'':filter.value;
+ const rows=(pairing?pairs:all?pool:chosen).filter(r=>{
+  if(group && !(all?r.groups.split('|').includes(group):r.focus_group===group))return false;
+  if(f && !(f==='none'?r.product_overlap==='none':f==='pilot'?r.pilot_status:f==='empty'?!r.groups:r.verdict===f))return false;
+  return !q || Object.values(r).some(v=>String(v).toLocaleLowerCase('vi').includes(q));
+ });
+ el('count').textContent=(names[group]||'Tất cả nhóm')+' · '+rows.length+(pairing?' cặp':' ca');
+ el('note').textContent=pairing?'Câu tự soạn đã duyệt cho P1. Kiểm tra cả hai vế của từng cặp.':(all?'Lọc theo mọi dấu hiệu. ':'Lọc theo nhóm chính. ')+rows.filter(r=>r.verdict==='Đề xuất có lỗi').length+' ca audit đề xuất có lỗi, '+rows.filter(r=>r.verdict==='Cần phân xử').length+' ca audit cần phân xử. Kết luận audit có thể khác quyết định cuối.';
+ main.replaceChildren();
+ for(const r of rows.slice(0,limit)){
+  const card=add(main,'article','');
+  if(pairing){add(card,'h2',r.pair_id+' · '+r.source_context+' · '+relations[r.relation]);add(card,'p','A  '+r.text_a);add(card,'p','B  '+r.text_b);add(card,'aside',r.change_vi+' · '+r.probe_vi);continue}
+  add(card,'h2','UID '+r.audit_uid+' · '+r.product);add(card,'aside','Review '+r.review_ids+' · '+r.verdict+(r.pilot_status?' · Pilot '+r.pilot_status:''));
+  add(card,'p',r.text);add(card,'b',r.groups?r.groups.split('|').map(g=>names[g]).join(' · '):'Chưa có nhóm');
+  if(r.probe)add(card,'div','Hồi quy đề xuất · '+names[r.focus_group]+' — '+r.probe);
+  const d=add(card,'details','');add(d,'summary','Truy nguyên');add(d,'aside','Case '+r.case_uid+' · Sản phẩm '+r.product_id+' · '+(r.product_overlap==='none'?'Ngoài train/test':'Có trong '+r.product_overlap));add(d,'aside','Cờ audit · '+(r.audit_errors||'Trống'));
+ }
+ if(!rows.length)add(main,'p','Không có kết quả. Hãy bỏ bớt điều kiện lọc.');
+ el('more').hidden=rows.length<=limit;
+}
+mode.onchange=()=>{filter.value='';render()};filter.onchange=search.oninput=()=>render();
+el('clear').onclick=()=>{mode.value='all';filter.value=search.value=group='';render()};el('more').onclick=()=>{limit+=12;render(true)};render();
+</script></html>

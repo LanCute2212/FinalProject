@@ -1,0 +1,160 @@
+{
+  "version": "p1-2026-12-14-v1",
+  "regression": {
+    "spam_block": {
+      "count": 0,
+      "total": 5,
+      "fraction": 0.0,
+      "percent": 90,
+      "comparison": ">=",
+      "limit": 5,
+      "passed": false
+    },
+    "all_excluded": {
+      "count": 0,
+      "total": 7,
+      "fraction": 0.0
+    },
+    "review_referral": {
+      "count": 0,
+      "total": 14,
+      "fraction": 0.0,
+      "percent": 90,
+      "comparison": ">=",
+      "limit": 13,
+      "passed": false
+    },
+    "review_forced_overall": 14,
+    "review_aspects_kept": {
+      "count": 5,
+      "total": 7,
+      "fraction": 0.7142857142857143
+    },
+    "review_extra_aspects": 8,
+    "valid_false_reject": {
+      "count": 0,
+      "total": 62,
+      "fraction": 0.0,
+      "percent": 5,
+      "comparison": "<=",
+      "limit": 3,
+      "passed": true
+    },
+    "valid_without_prediction": {
+      "count": 0,
+      "total": 62,
+      "fraction": 0.0
+    },
+    "valid_sent_to_review": 0
+  },
+  "challenge": {
+    "spam_block": {
+      "count": 0,
+      "total": 4,
+      "fraction": 0.0,
+      "percent": 90,
+      "comparison": ">=",
+      "limit": 4,
+      "passed": false
+    },
+    "all_excluded": {
+      "count": 0,
+      "total": 4,
+      "fraction": 0.0
+    },
+    "review_referral": {
+      "count": 0,
+      "total": 11,
+      "fraction": 0.0,
+      "percent": 90,
+      "comparison": ">=",
+      "limit": 10,
+      "passed": false
+    },
+    "review_forced_overall": 11,
+    "review_aspects_kept": {
+      "count": 1,
+      "total": 1,
+      "fraction": 1.0
+    },
+    "review_extra_aspects": 14,
+    "valid_false_reject": {
+      "count": 0,
+      "total": 103,
+      "fraction": 0.0,
+      "percent": 5,
+      "comparison": "<=",
+      "limit": 5,
+      "passed": true
+    },
+    "valid_without_prediction": {
+      "count": 0,
+      "total": 103,
+      "fraction": 0.0
+    },
+    "valid_sent_to_review": 0
+  },
+  "combined": {
+    "spam_block": {
+      "count": 0,
+      "total": 9,
+      "fraction": 0.0,
+      "percent": 90,
+      "comparison": ">=",
+      "limit": 9,
+      "passed": false
+    },
+    "all_excluded": {
+      "count": 0,
+      "total": 11,
+      "fraction": 0.0
+    },
+    "review_referral": {
+      "count": 0,
+      "total": 25,
+      "fraction": 0.0,
+      "percent": 90,
+      "comparison": ">=",
+      "limit": 23,
+      "passed": false
+    },
+    "review_forced_overall": 25,
+    "review_aspects_kept": {
+      "count": 6,
+      "total": 8,
+      "fraction": 0.75
+    },
+    "review_extra_aspects": 22,
+    "valid_false_reject": {
+      "count": 0,
+      "total": 165,
+      "fraction": 0.0,
+      "percent": 5,
+      "comparison": "<=",
+      "limit": 8,
+      "passed": true
+    },
+    "valid_without_prediction": {
+      "count": 0,
+      "total": 165,
+      "fraction": 0.0
+    },
+    "valid_sent_to_review": 0
+  },
+  "holdout": {
+    "scored": 283,
+    "evaluated": true,
+    "accuracy": {
+      "runtime": 0.7809187279151943,
+      "minimum": 0.7709187279151943,
+      "value": 0.7809187279151943,
+      "passed": true
+    },
+    "macro_f1": {
+      "runtime": 0.766572867502567,
+      "minimum": 0.756572867502567,
+      "value": 0.766572867502567,
+      "passed": true
+    }
+  }
+}

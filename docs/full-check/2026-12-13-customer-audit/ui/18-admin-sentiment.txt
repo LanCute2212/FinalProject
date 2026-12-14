@@ -1,0 +1,51 @@
+CÔNG CỤ QUẢN TRỊ
+
+Mô hình và kiểm thử
+
+Về không gian người bán
+
+Mô hình cảm xúc
+
+Huấn luyện và kiểm thử bằng dữ liệu dùng chung trên DB.
+
+Mục này huấn luyện cảm xúc toàn bình luận. Để huấn luyện và chọn mô hình cảm xúc theo từng khía cạnh, mở Công cụ quản trị, mục Huấn luyện ABSA.
+
+Nguồn dữ liệu huấn luyện
+
+Chọn công việc
+
+Huấn luyện mô hình
+
+Tập kiểm thử
+
+Huấn luyện từ training_data
+
+training_data.csv · SQL Server dùng chung
+
+Nguồn huấn luyện: 4.237 mẫu nhãn đã xác nhận thủ công · 0 dòng cần lưu ý sau rà soát
+
+Tải bộ train đang dùng (.csv)
+
+Xem dữ liệu huấn luyện
+
+Train lệch về Tích cực; theo dõi Macro-F1 và kết quả từng lớp.
+
+Train và test lưu riêng. Test chỉ dùng chấm điểm.
+
+Cấu hình huấn luyện
+
+Đánh giá và huấn luyện mô hình tốt nhất
+
+Đã huấn luyện mô hình từ 4.237 mẫu trong bộ train đang chọn.
+
+Kết quả kiểm định chéo
+Accuracy
+88.8%
+Trung bình kiểm định chéo
+Macro-F1
+81.8%
+Trung bình kiểm định chéo
+
+Ước lượng trên train; kết quả test độc lập nằm ở Tập kiểm thử.
+
+So sánh mô hình, ma trận nhầm lẫn và chi tiết kiểm định

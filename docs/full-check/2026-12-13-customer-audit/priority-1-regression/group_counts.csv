@@ -1,0 +1,13 @@
+﻿group,name,cases,audit_uids,review_rows,proposed_issue,pending,distinct_product_cases,regression_focus,challenge_pairs
+negation,Phủ định,1217,1216,1217,1127,90,25,6,4
+sarcasm,"Mỉa mai, châm biếm",13,13,13,12,1,0,11,9
+humor,"Nói đùa, nói quá",69,69,69,64,5,0,8,7
+context,Phụ thuộc ngữ cảnh,1771,1753,1772,1622,149,38,8,4
+multi_clause,Nhiều vế,2140,2138,2141,1975,165,48,5,3
+mixed,Trái chiều,803,802,804,727,76,16,6,3
+target,Đối tượng đánh giá,1915,1912,1916,1768,147,41,6,4
+extra_aspect,Thừa hoặc nhầm khía cạnh,1068,1058,1070,1015,53,24,6,5
+spam_offtopic,"Spam, lạc đề",69,60,71,66,3,1,7,5
+incomplete,Thiếu nghĩa,84,79,84,64,20,1,6,5
+typo,"Lỗi gõ, teencode",1157,1152,1157,1062,95,17,6,4
+user_review,Cần người xem xét,83,81,83,36,47,1,8,6

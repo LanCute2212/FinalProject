@@ -1,0 +1,41 @@
+{
+  "checked_at_local": "2026-12-14T05:24:34.491646+07:00",
+  "master_file": "docs\\full-check\\2026-12-13-customer-audit\\priority-1-adjudication\\batch_001_adjudicated.csv",
+  "master_sha256": "bd449cdee746d76aa05a62423afb16712e68ae49d85051f379c40235f8997814",
+  "blinded_source_sha256": "5df0e720beac2f06ff47e1a32196d1e64e91f417f93c45bb97395a2f05fb427c",
+  "row_count": 12,
+  "column_count": 109,
+  "identity_match_with_blind": true,
+  "status_counts": {
+    "needs_review": 2,
+    "completed": 8,
+    "excluded": 2
+  },
+  "overall_counts": {
+    "": 4,
+    "positive": 4,
+    "negative": 4
+  },
+  "user_review_required": [
+    {
+      "case_uid": "068bca3c78d929e5",
+      "status": "needs_review",
+      "final_sentiments_and_evidence_blank": true
+    },
+    {
+      "case_uid": "d4a13c7e67f3aea2",
+      "status": "needs_review",
+      "final_sentiments_and_evidence_blank": true
+    }
+  ],
+  "overlap_counts": {
+    "train_review_id": 6,
+    "train_product": 12,
+    "train_text": 6,
+    "test_any": 0
+  },
+  "evidence_and_status_check": "passed",
+  "errors": [],
+  "sql_written": false,
+  "train_test_files_changed": false
+}

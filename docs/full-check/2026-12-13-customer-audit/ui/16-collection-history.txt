@@ -1,0 +1,57 @@
+Thêm đánh giá
+
+Dán liên kết sản phẩm, xác nhận rồi xem kết quả thu thập.
+
+1
+Dán liên kết
+2
+Xác nhận sản phẩm
+3
+Thu thập
+4
+Xem kết quả
+Dán liên kết sản phẩm
+
+Liên kết sản phẩm Tiki hoặc Shopee
+
+Số đánh giá tối đa cần lấy
+
+100
+
+10
+
+500
+
+Chuẩn bị nội dung để phân tích sau khi thu thập
+
+Bổ sung tên và ngành hàng nếu cần
+
+Kiểm tra liên kết
+
+Xác nhận sản phẩm
+Shopee · Mã 67890
+Sản phẩm số 67890
+
+Tối đa 100 đánh giá · Chuẩn bị nội dung để phân tích
+
+Đã nhận diện địa chỉ sản phẩm từ liên kết; chưa xác nhận sản phẩm tồn tại hoặc số đánh giá trên sàn. Tên Tiki được lấy khi thu thập nếu bạn để trống.
+
+Mở liên kết để đối chiếu
+
+Xác nhận và bắt đầu thu thập
+
+Lịch sử thu thập
+
+Lịch sử lưu trong cơ sở dữ liệu chung. Làm mới để xem lượt chạy từ phiên khác.
+
+Tải lại lịch sử gần đây
+
+Các lượt thu thập gần đây
+Sàn	Mã sản phẩm	Sản phẩm	Yêu cầu tối đa	Nhận được	Đã lưu hoặc cập nhật	Kết quả	Bắt đầu	Kết thúc
+Tiki	184419723	Sách Sapiens Lược Sử Loài Người (Tái Bản 2022)	500	472	0	Chưa hoàn tất	11/12/2026 16:41	11/12/2026 16:43
+Tiki	184419723	Sản phẩm 184419723	500	0	0	Chưa hoàn tất	11/12/2026 16:41	11/12/2026 16:41
+Tiki	184419723	Sách Sapiens Lược Sử Loài Người (Tái Bản 2022)	500	472	472	Đã lưu	11/12/2026 16:31	11/12/2026 16:43
+Tiki	278496130	Sản phẩm 278496130	100	0	0	Chưa hoàn tất	11/12/2026 16:12	11/12/2026 16:12
+Tiki	277397107	Sản phẩm 277397107	100	0	0	Chưa hoàn tất	11/12/2026 16:06	11/12/2026 16:06
+Tiki	277397107	Sản phẩm 277397107	100	0	0	Chưa hoàn tất	11/12/2026 16:05	11/12/2026 16:05
+Tiki	10240037	Sản phẩm 10240037	10	0	0	Chưa hoàn tất	10/12/2026 16:13	10/12/2026 16:13

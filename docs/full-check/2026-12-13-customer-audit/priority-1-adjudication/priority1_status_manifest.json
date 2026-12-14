@@ -1,0 +1,92 @@
+﻿{
+    "schema_version":  1,
+    "status_as_of":  "2026-12-14",
+    "priority1_status":  "awaiting_user_review_and_post_audit_data",
+    "annotators":  {
+                       "names":  [
+                                     "Long",
+                                     "Mạnh"
+                                 ],
+                       "independent":  true,
+                       "independence_confirmation":  "user_confirmed",
+                       "confirmation_date":  "2026-12-14"
+                   },
+    "adjudication":  {
+                         "master_file":  "docs/full-check/2026-12-13-customer-audit/priority-1-adjudication/batch_001_adjudicated.csv",
+                         "master_sha256":  "bd449cdee746d76aa05a62423afb16712e68ae49d85051f379c40235f8997814",
+                         "rows":  12,
+                         "final_status_counts":  {
+                                                     "completed":  8,
+                                                     "excluded":  2,
+                                                     "needs_review":  2
+                                                 },
+                         "evidence_and_status_check":  "passed"
+                     },
+    "user_review_required":  [
+                                 {
+                                     "status":  "needs_review",
+                                     "case_uid":  "068bca3c78d929e5",
+                                     "text":  "to",
+                                     "final_sentiments_and_evidence_blank":  true
+                                 },
+                                 {
+                                     "status":  "needs_review",
+                                     "case_uid":  "d4a13c7e67f3aea2",
+                                     "text":  "sữa rửa mặt ổn, mùi hơi kho",
+                                     "final_sentiments_and_evidence_blank":  true
+                                 }
+                             ],
+    "ambiguity_policy":  "Keep intelligible or potentially interpretable incomplete/difficult text in needs_review for user review. Exclude only unintelligible spam or content with no usable opinion under the annotation rules.",
+    "acceptance_test":  {
+                            "status":  "blocked_no_post_audit_reviews",
+                            "created":  false,
+                            "cutoff_inclusive":  "2026-12-14",
+                            "candidate_count":  0,
+                            "processed_source_latest":  "2026-11-25T11:03:36",
+                            "processed_source_sha256":  "f0177f2ab8d41fc813cf2edb5cca31c8cad0d0f1cd63ffaf2fb5255b0561ef5d",
+                            "raw_tiki_source_latest":  "2026-11-28T08:10:19",
+                            "raw_tiki_source_sha256":  "5cc3111878ade30e42b72abf45511b245f46d6ca38ef73a74ef25a6901ee254c",
+                            "preflight_report":  "docs/full-check/2026-12-13-customer-audit/priority-1-adjudication/acceptance_test_preflight_20261214.json",
+                            "builder_script":  "scripts/build_priority1_acceptance_test.py"
+                        },
+    "overlap":  {
+                    "batch_train_review_id":  6,
+                    "batch_train_product":  12,
+                    "batch_train_text":  6,
+                    "batch_test_any":  0,
+                    "use_for_training":  false
+                },
+    "integrity":  {
+                      "sql_written":  false,
+                      "train_test_files_changed":  false,
+                      "model_changed":  false,
+                      "original_blinded_manifest":  "manifest.json",
+                      "original_blinded_manifest_preserved":  true
+                  },
+    "checks":  {
+                   "master_check":  "batch_001_adjudicated_check.json",
+                   "master_check_sha256":  "804c990de2227f79f8f75a490a7d0af0e93192d7dab3e41e53221283ba8ac574",
+                   "acceptance_preflight":  "acceptance_test_preflight_20261214.json",
+                   "full_suite":  {
+                                      "status":  "passed",
+                                      "tests":  414,
+                                      "command":  "python -m unittest discover -s tests -v"
+                                  },
+                   "queue_check":  {
+                                       "status":  "checked",
+                                       "queue_rows":  3690,
+                                       "batch_rows":  12,
+                                       "crosswalk_rows":  3690,
+                                       "full_output_hashes_match":  true,
+                                       "annotation_values_present":  false,
+                                       "sql_written":  false
+                                   },
+                   "acceptance_builder":  {
+                                              "status":  "safe_refusal_expected",
+                                              "exit_code":  2,
+                                              "reason":  "no_post_cutoff_reviews",
+                                              "acceptance_csv_created":  false
+                                          },
+                   "acceptance_preflight_sha256":  "599d2bc2d68ac1be52a9176d064951a10bc5d1f9d35cfbfd98faefc20861dd13"
+               }
+}

@@ -1,0 +1,23 @@
+{
+  "reviewer": "assistant_customer_audit",
+  "not_independent_gold": true,
+  "source_unique_comments": 2894,
+  "full_text_read": 2894,
+  "covered_uids": 2894,
+  "missing_uids": 0,
+  "verdicts": {
+    "pass": 1732,
+    "issue": 1128,
+    "uncertain": 34
+  },
+  "error_flags": {
+    "aspect_spurious": 524,
+    "aspect_polarity": 319,
+    "aspect_missing": 438,
+    "overall": 359,
+    "needs_adjudication": 11
+  },
+  "evidence_substring_check": "passed",
+  "first200_encoding_repaired": true,
+  "notes": "Each source text was read in sequence and compared to live runtime results. Assistant proposals do not overwrite source data, annotations, or selected models."
+}

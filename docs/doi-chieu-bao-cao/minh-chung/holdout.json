@@ -1,0 +1,48 @@
+{
+  "env": {
+    "scikit-learn": "1.9.1",
+    "underthesea": "9.5.0",
+    "pyvi": "0.1.1",
+    "streamlit": "1.66.1",
+    "pandas": "3.0.6",
+    "numpy": "2.4.6",
+    "pyodbc": "5.5.0",
+    "joblib": "1.6.0",
+    "Python": "3.11.17",
+    "USE_PYVI": false,
+    "USE_UNDERTHESEA": true
+  },
+  "differs": [
+    [
+      "19895137",
+      "positive",
+      "positive",
+      "",
+      "no_vocabulary"
+    ]
+  ],
+  "model_sha256": "bdfb3d114b42ec4c4ebe9ad0dc75633d03cc474aa8fc626bb5c8c98b63167eae",
+  "holdout_sha256": "ef7ed7bd6a6bc980ec0f3285fdaaaffb65609f77a62e87580a491713766179d7",
+  "direct": {
+    "correct": 222,
+    "scored": 283,
+    "accuracy": 0.784452296819788,
+    "macro_f1": 0.7687827334848881,
+    "f1": {
+      "negative": 0.8060836501901141,
+      "mixed": 0.6074074074074074,
+      "positive": 0.8928571428571429
+    }
+  },
+  "runtime": {
+    "correct": 221,
+    "scored": 283,
+    "accuracy": 0.7809187279151943,
+    "macro_f1": 0.766572867502567,
+    "f1": {
+      "negative": 0.8060836501901141,
+      "mixed": 0.6074074074074074,
+      "positive": 0.8862275449101796
+    }
+  }
+}

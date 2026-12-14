@@ -1,0 +1,33 @@
+{
+  "version": "p1-2026-12-14-v1",
+  "reviewed_on": "2026-12-14",
+  "decision_source": "project_user_chat",
+  "status": "user_reviewed_diagnostic",
+  "scope": "Người dùng đã xem các nhãn và trạng thái của bộ kiểm tra P1, đồng ý giữ nguyên và chấp nhận các tiêu chí kiểm tra. Giữ nguyên nguồn đề xuất của từng câu.",
+  "independent_acceptance": false,
+  "use_for_training": false,
+  "needs_review_policy": "Giữ nguyên văn 25 câu. Để trống cảm xúc Overall và chuyển người dùng tự nhận định. Giữ các khía cạnh có bằng chứng rõ. Không tự điền phần thiếu hoặc ép nhãn.",
+  "counts": {
+    "regression": {"positive": 27, "negative": 19, "mixed": 16, "excluded": 7, "needs_review": 14},
+    "challenge": {"positive": 58, "negative": 35, "mixed": 10, "excluded": 4, "needs_review": 11}
+  },
+  "criteria": {
+    "spam_block_min_percent": 90,
+    "review_referral_min_percent": 90,
+    "valid_false_reject_max_percent": 5,
+    "holdout_max_drop_percentage_points": 1,
+    "preserve_clear_aspects": true,
+    "avoid_case_specific_rules": true
+  },
+  "measurement_notes": "Phân nhóm kỹ thuật khi đo tỷ lệ chặn spam, lạc đề và chuỗi rác. Hai trường hợp chỉ hỏi hoặc thông báo được báo riêng trong nhóm excluded.",
+  "excluded_without_opinion": ["R8578", "R4711"],
+  "sha256": {
+    "proposals.csv": "f8868743d7d0e80bb446e331b42f03fd3892608bd2f7ed442d82ecbafc1da927",
+    "needs_review.csv": "1ff30572ec850c05505519f8ad8cb2e94c2dd43df27b797c5f0147ff6a783847",
+    "baseline.csv": "fc63a555d3d24de9935e71052caa34972f4fca645a2b879e601446d8294c6677",
+    "runtime.json": "0556a4e76698c66779d02d74d487ad25442efa239615fdf12c225a58e5d8a803",
+    "test_data.csv": "ef7ed7bd6a6bc980ec0f3285fdaaaffb65609f77a62e87580a491713766179d7",
+    "ANNOTATION_GUIDELINE.md": "f396201d7cc95e8a7f7fe61b76f1b56dc5d59eaf6ae3f07fc2c071fdd20db806",
+    "QUY_TAC_GAN_NHAN_ABSA_V3.md": "64bbade3bb0f9bab193037d332d041ed006b86bfe2dd8611b4473bd3cf0ce4e4"
+  }
+}

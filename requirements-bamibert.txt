@@ -1,0 +1,7 @@
+# Optional BamiBERT encoder for Python 3.11 on Windows (CPU).
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+transformers==5.5.0
+huggingface-hub==1.33.0
+tokenizers==0.22.2
+safetensors==0.8.0

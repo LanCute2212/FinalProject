@@ -1,0 +1,63 @@
+{
+  "rows": 21116,
+  "real": 20616,
+  "valid_real": 9037,
+  "sentiment": {
+    "predicted": 8976,
+    "no_vocabulary": 61
+  },
+  "absa": {
+    "predicted": 9022,
+    "no_vocabulary": 15
+  },
+  "pair_count": 13859,
+  "with_pairs": 7728,
+  "pairs_by_aspect": {
+    "packaging": 1663,
+    "delivery": 2572,
+    "service": 1302,
+    "quality": 4702,
+    "price": 1094,
+    "design": 2152,
+    "durability": 374
+  },
+  "aspect_polarity": {
+    "delivery": {
+      "positive": 2223,
+      "negative": 343,
+      "mixed": 6
+    },
+    "design": {
+      "positive": 1754,
+      "negative": 276,
+      "mixed": 122
+    },
+    "durability": {
+      "negative": 300,
+      "positive": 74
+    },
+    "packaging": {
+      "positive": 1201,
+      "negative": 456,
+      "mixed": 6
+    },
+    "price": {
+      "positive": 991,
+      "negative": 102,
+      "mixed": 1
+    },
+    "quality": {
+      "positive": 2736,
+      "negative": 1427,
+      "mixed": 539
+    },
+    "service": {
+      "positive": 508,
+      "negative": 791,
+      "mixed": 3
+    }
+  },
+  "sentiment_sha256": "bdfb3d114b42ec4c4ebe9ad0dc75633d03cc474aa8fc626bb5c8c98b63167eae",
+  "absa_run_id": "2bcf793869d7f3d3b2aef8f68d1b227cbcabef0508453eb1355251aa03b6c9f6",
+  "predicted_empty": 1294
+}

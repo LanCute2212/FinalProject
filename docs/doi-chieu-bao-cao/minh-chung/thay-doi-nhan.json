@@ -1,0 +1,89 @@
+{
+  "files": {
+    "data/processed/evaluation/ai_assisted_20261209_final/holdout_manual_20261209/test_snapshot.csv": "b21697971fec7b3ecba9b994ecbd2c74e5aab1fc1a5962e9c5f71b1f0d246609",
+    "models/shared/133684a30797b2a4fe6b9f3269bf54023e5c2e5d30f3edff60dc448c6c3ac36b/test_data.csv": "ef7ed7bd6a6bc980ec0f3285fdaaaffb65609f77a62e87580a491713766179d7",
+    "data/processed/absa/e2bcfe7a5ed80655cabde78fce0ecfe571fa316944479eb8448e69303cf3dcd8/test_data.csv": "aa75c8f499a615152f645e43e93c4166c4b77c4f860a62d450655ada7e65c806",
+    "data/processed/evaluation/absa/baseline_20261211_061436_5f1c089d/test_review_mask.json": "0e80ffbc8e3be32890aed5cd24be8c21572ea0e555af69c5d0b1f2697b8534bd"
+  },
+  "fields": [
+    "sentiment_manual",
+    "annotation_status",
+    "sentiment_source"
+  ],
+  "same_keys": 300,
+  "labels_changed": [
+    [
+      "9038594",
+      "Tiêu cực",
+      "labelled",
+      "assistant_adjudicated",
+      "Hỗn hợp",
+      "labelled",
+      "manual"
+    ],
+    [
+      "12249844",
+      "Tiêu cực",
+      "labelled",
+      "assistant_adjudicated",
+      "Hỗn hợp",
+      "labelled",
+      "manual"
+    ],
+    [
+      "3481924",
+      "Tiêu cực",
+      "labelled",
+      "assistant_adjudicated",
+      "Hỗn hợp",
+      "labelled",
+      "manual"
+    ],
+    [
+      "18823218",
+      "Tiêu cực",
+      "labelled",
+      "assistant_adjudicated",
+      "",
+      "excluded",
+      ""
+    ]
+  ],
+  "absa_mask": [
+    [
+      "1104186",
+      "quality",
+      "not_present",
+      "—",
+      "Không có cặp chuẩn để trừ"
+    ],
+    [
+      "1104186",
+      "packaging",
+      "confirmed",
+      "negative",
+      "Loại 1 cặp chuẩn"
+    ],
+    [
+      "10542150",
+      "quality",
+      "confirmed",
+      "positive",
+      "Loại 1 cặp chuẩn"
+    ],
+    [
+      "8312285",
+      "delivery",
+      "confirmed",
+      "negative",
+      "Loại 1 cặp chuẩn"
+    ],
+    [
+      "11226505",
+      "design",
+      "confirmed",
+      "positive",
+      "Loại 1 cặp chuẩn"
+    ]
+  ]
+}

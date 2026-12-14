@@ -1,0 +1,691 @@
+{
+  "date": "2026-12-14 23:43:59.365990+07:00",
+  "Python": "3.11.17",
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.6",
+    "numpy": "2.4.6",
+    "joblib": "1.6.0",
+    "streamlit": "1.66.1",
+    "pyodbc": "5.5.0",
+    "underthesea": "9.5.0",
+    "pyvi": "0.1.1"
+  },
+  "underthesea": true,
+  "pyvi": false,
+  "local_server_version": "17.0.1000.7",
+  "counts": {
+    "training_data": 4237,
+    "test_data": 300,
+    "absa_training_data": 4237,
+    "absa_test_data": 300,
+    "absa_aspect_labels": 31759,
+    "products": 65,
+    "reviews": 21116,
+    "review_followups": 1,
+    "annotation_dataset_revisions": 3,
+    "absa_model_runs": 2,
+    "absa_model_selections": 1,
+    "review_sentiment_predictions": 0
+  },
+  "run_rows": [
+    [
+      "bbdcf5f8-bbf2-4ccb-83c8-befc9fa8d27d",
+      "tiki",
+      "2026-12-10 09:13:31.243000",
+      "2026-12-10 09:13:31.472000",
+      "failed",
+      10,
+      0,
+      0
+    ],
+    [
+      "21c3df07-1ba6-4bc8-adc2-ad6bb45150e0",
+      "tiki",
+      "2026-12-11 09:05:59.032000",
+      "2026-12-11 09:05:59.221000",
+      "failed",
+      100,
+      0,
+      0
+    ],
+    [
+      "f432c059-aefa-4f54-95b1-2a73dd9e756a",
+      "tiki",
+      "2026-12-11 09:06:36.621000",
+      "2026-12-11 09:06:36.808000",
+      "failed",
+      100,
+      0,
+      0
+    ],
+    [
+      "2cd2a2c5-3c4d-4670-8c3a-05700102a75c",
+      "tiki",
+      "2026-12-11 09:12:23.589000",
+      "2026-12-11 09:12:23.998000",
+      "failed",
+      100,
+      0,
+      0
+    ],
+    [
+      "ad64f77c-04c4-4235-9470-20774ea48503",
+      "tiki",
+      "2026-12-11 09:31:50.768000",
+      "2026-12-11 09:43:38.758000",
+      "completed",
+      500,
+      472,
+      472
+    ],
+    [
+      "f85e58eb-a69d-4208-bf2b-d18c8e9ad236",
+      "tiki",
+      "2026-12-11 09:41:00.263000",
+      "2026-12-11 09:41:01.368000",
+      "failed",
+      500,
+      0,
+      0
+    ],
+    [
+      "f55539cd-f185-44c0-8b0a-c9947fd47a99",
+      "tiki",
+      "2026-12-11 09:41:16.779000",
+      "2026-12-11 09:43:38.665000",
+      "failed",
+      500,
+      472,
+      0
+    ]
+  ],
+  "absa": [
+    [
+      "2bcf793869d7f3d3b2aef8f68d1b227cbcabef0508453eb1355251aa03b6c9f6",
+      true,
+      "2026-12-10 23:15:12.172000",
+      "2BCF793869D7F3D3B2AEF8F68D1B227CBCABEF0508453EB1355251AA03B6C9F6",
+      "e2bcfe7a5ed80655cabde78fce0ecfe571fa316944479eb8448e69303cf3dcd8"
+    ],
+    [
+      "755f534adb24bfe2fa49526f2393c8a699a02f9dd3fa2a8ea58ceb12cd530d8c",
+      false,
+      "2026-12-11 13:44:18.527000",
+      "755F534ADB24BFE2FA49526F2393C8A699A02F9DD3FA2A8EA58CEB12CD530D8C",
+      "54813e9e548e7fb4a4c538456abb43df675b812d6dd34cb4333edec03e1c7d56"
+    ]
+  ],
+  "bundle": [
+    [
+      "133684a30797b2a4fe6b9f3269bf54023e5c2e5d30f3edff60dc448c6c3ac36b",
+      true,
+      "2026-12-10 08:29:40.312000",
+      "133684A30797B2A4FE6B9F3269BF54023E5C2E5D30F3EDFF60DC448C6C3AC36B"
+    ]
+  ],
+  "selection": [
+    [
+      "2026-12-10 23:57:40.471000",
+      null,
+      "2bcf793869d7f3d3b2aef8f68d1b227cbcabef0508453eb1355251aa03b6c9f6"
+    ]
+  ],
+  "model_sha256": "bdfb3d114b42ec4c4ebe9ad0dc75633d03cc474aa8fc626bb5c8c98b63167eae",
+  "archive_valid": true,
+  "manifests": {
+    "baseline_20261211_061436_5f1c089d": {
+      "files": 11,
+      "mismatch": [],
+      "model": "2bcf793869d7f3d3b2aef8f68d1b227cbcabef0508453eb1355251aa03b6c9f6",
+      "score": {
+        "true_positive": 265,
+        "false_positive": 178,
+        "false_negative": 138,
+        "precision": 0.5981941309255079,
+        "recall": 0.6575682382133995,
+        "f1": 0.6264775413711584,
+        "support": 403,
+        "predicted": 443
+      },
+      "cv": {
+        "unweighted": 0.5783210105650908,
+        "balanced": 0.7041280949340377
+      }
+    },
+    "dashboard_20261211_065217_92f3c0bf": {
+      "files": 9,
+      "mismatch": [],
+      "model": "2bcf793869d7f3d3b2aef8f68d1b227cbcabef0508453eb1355251aa03b6c9f6",
+      "score": {
+        "true_positive": 265,
+        "false_positive": 178,
+        "false_negative": 138,
+        "precision": 0.5981941309255079,
+        "recall": 0.6575682382133995,
+        "f1": 0.6264775413711584,
+        "support": 403,
+        "predicted": 443
+      },
+      "cv": {
+        "unweighted": 0.5783210105650908,
+        "balanced": 0.7041280949340377
+      }
+    },
+    "dashboard_20261211_204317_dca99ae3": {
+      "files": 10,
+      "mismatch": [],
+      "model": "755f534adb24bfe2fa49526f2393c8a699a02f9dd3fa2a8ea58ceb12cd530d8c",
+      "score": {
+        "true_positive": 265,
+        "false_positive": 178,
+        "false_negative": 138,
+        "precision": 0.5981941309255079,
+        "recall": 0.6575682382133995,
+        "f1": 0.6264775413711584,
+        "support": 403,
+        "predicted": 443
+      },
+      "cv": {
+        "unweighted": 0.5783210105650908,
+        "balanced": 0.7041280949340377
+      }
+    },
+    "dashboard_20261211_205458_43a9da8f": {
+      "files": 10,
+      "mismatch": [],
+      "model": "755f534adb24bfe2fa49526f2393c8a699a02f9dd3fa2a8ea58ceb12cd530d8c",
+      "score": {
+        "true_positive": 265,
+        "false_positive": 178,
+        "false_negative": 138,
+        "precision": 0.5981941309255079,
+        "recall": 0.6575682382133995,
+        "f1": 0.6264775413711584,
+        "support": 403,
+        "predicted": 443
+      },
+      "cv": {
+        "unweighted": 0.5783210105650908,
+        "balanced": 0.7041280949340377
+      }
+    }
+  },
+  "sql_csv": {
+    "training_data": {
+      "n": 4237,
+      "same_order": true,
+      "csv_shared_matches_processed": true,
+      "diff": {
+        "sentiment_manual": 0,
+        "sentiment_source": 0,
+        "annotation_status": 0,
+        "text_model": 0,
+        "text": 4148
+      },
+      "diff_coalesce": 0
+    },
+    "absa_training_data": {
+      "n": 4237,
+      "cols": 45,
+      "same_keys_order": true,
+      "diff_cells_baseline": 0,
+      "diff_keys_latest": 0,
+      "diff_versions_latest": 0,
+      "diff_cells_latest": 0,
+      "versions": {
+        "3": 2,
+        "2": 4235
+      }
+    },
+    "test_data": {
+      "n": 300,
+      "same_order": true,
+      "csv_shared_matches_processed": true,
+      "diff": {
+        "sentiment_manual": 0,
+        "sentiment_source": 0,
+        "annotation_status": 0,
+        "text_model": 0,
+        "text": 0
+      },
+      "diff_coalesce": 0
+    },
+    "absa_test_data": {
+      "n": 300,
+      "cols": 45,
+      "same_keys_order": true,
+      "diff_cells_baseline": 0,
+      "diff_keys_latest": 0,
+      "diff_versions_latest": 0,
+      "diff_cells_latest": 0,
+      "versions": {
+        "3": 294,
+        "6": 4,
+        "5": 2
+      }
+    }
+  },
+  "view_columns": {
+    "training_data": [
+      "dataset_name",
+      "annotation_key",
+      "sample_order",
+      "platform",
+      "product_id",
+      "review_id",
+      "product_name",
+      "text",
+      "text_model",
+      "sentiment_manual",
+      "sentiment_source",
+      "annotation_status",
+      "label_schema",
+      "annotation_version",
+      "updated_at",
+      "payload_json"
+    ],
+    "test_data": [
+      "dataset_name",
+      "annotation_key",
+      "sample_order",
+      "platform",
+      "product_id",
+      "review_id",
+      "product_name",
+      "text",
+      "text_model",
+      "sentiment_manual",
+      "sentiment_source",
+      "annotation_status",
+      "label_schema",
+      "annotation_version",
+      "updated_at",
+      "payload_json"
+    ],
+    "absa_training_data": [
+      "dataset_name",
+      "annotation_key",
+      "sample_order",
+      "platform",
+      "product_id",
+      "review_id",
+      "product_name",
+      "text",
+      "text_model",
+      "aspect_sentiment",
+      "absa_complete",
+      "absa_annotation_status",
+      "absa_guideline_version",
+      "absa_annotator_id",
+      "absa_label_source",
+      "absa_annotated_at",
+      "absa_adjudicator_id",
+      "absa_adjudicated_at",
+      "absa_notes",
+      "absa_quality_sentiment",
+      "absa_quality_evidence_positive",
+      "absa_quality_evidence_negative",
+      "absa_quality_status",
+      "absa_quality_notes",
+      "absa_price_sentiment",
+      "absa_price_evidence_positive",
+      "absa_price_evidence_negative",
+      "absa_price_status",
+      "absa_price_notes",
+      "absa_design_sentiment",
+      "absa_design_evidence_positive",
+      "absa_design_evidence_negative",
+      "absa_design_status",
+      "absa_design_notes",
+      "absa_durability_sentiment",
+      "absa_durability_evidence_positive",
+      "absa_durability_evidence_negative",
+      "absa_durability_status",
+      "absa_durability_notes",
+      "absa_packaging_sentiment",
+      "absa_packaging_evidence_positive",
+      "absa_packaging_evidence_negative",
+      "absa_packaging_status",
+      "absa_packaging_notes",
+      "absa_delivery_sentiment",
+      "absa_delivery_evidence_positive",
+      "absa_delivery_evidence_negative",
+      "absa_delivery_status",
+      "absa_delivery_notes",
+      "absa_service_sentiment",
+      "absa_service_evidence_positive",
+      "absa_service_evidence_negative",
+      "absa_service_status",
+      "absa_service_notes",
+      "annotation_version",
+      "updated_at",
+      "payload_json"
+    ],
+    "absa_test_data": [
+      "dataset_name",
+      "annotation_key",
+      "sample_order",
+      "platform",
+      "product_id",
+      "review_id",
+      "product_name",
+      "text",
+      "text_model",
+      "aspect_sentiment",
+      "absa_complete",
+      "absa_annotation_status",
+      "absa_guideline_version",
+      "absa_annotator_id",
+      "absa_label_source",
+      "absa_annotated_at",
+      "absa_adjudicator_id",
+      "absa_adjudicated_at",
+      "absa_notes",
+      "absa_quality_sentiment",
+      "absa_quality_evidence_positive",
+      "absa_quality_evidence_negative",
+      "absa_quality_status",
+      "absa_quality_notes",
+      "absa_price_sentiment",
+      "absa_price_evidence_positive",
+      "absa_price_evidence_negative",
+      "absa_price_status",
+      "absa_price_notes",
+      "absa_design_sentiment",
+      "absa_design_evidence_positive",
+      "absa_design_evidence_negative",
+      "absa_design_status",
+      "absa_design_notes",
+      "absa_durability_sentiment",
+      "absa_durability_evidence_positive",
+      "absa_durability_evidence_negative",
+      "absa_durability_status",
+      "absa_durability_notes",
+      "absa_packaging_sentiment",
+      "absa_packaging_evidence_positive",
+      "absa_packaging_evidence_negative",
+      "absa_packaging_status",
+      "absa_packaging_notes",
+      "absa_delivery_sentiment",
+      "absa_delivery_evidence_positive",
+      "absa_delivery_evidence_negative",
+      "absa_delivery_status",
+      "absa_delivery_notes",
+      "absa_service_sentiment",
+      "absa_service_evidence_positive",
+      "absa_service_evidence_negative",
+      "absa_service_status",
+      "absa_service_notes",
+      "annotation_version",
+      "updated_at",
+      "payload_json"
+    ],
+    "absa_aspect_labels": [
+      "dataset_name",
+      "annotation_key",
+      "sample_order",
+      "platform",
+      "product_id",
+      "review_id",
+      "product_name",
+      "text",
+      "absa_complete",
+      "absa_annotation_status",
+      "absa_guideline_version",
+      "annotation_version",
+      "updated_at",
+      "aspect",
+      "sentiment",
+      "status",
+      "evidence_positive",
+      "evidence_negative",
+      "notes"
+    ]
+  },
+  "view_same_as_code": {
+    "absa_training_data": true,
+    "absa_test_data": true,
+    "absa_aspect_labels": true,
+    "test_data": true,
+    "training_data": true
+  },
+  "review_compare": {
+    "csv": 20644,
+    "distinct": 20644,
+    "sql": 21116,
+    "in_both": 20644,
+    "csv_only": 0,
+    "sql_only": 472,
+    "only_run": {
+      "ad64f77c-04c4-4235-9470-20774ea48503": 472
+    },
+    "diff": {
+      "comment_text_raw": 0,
+      "comment_text_clean": 0,
+      "comment_text_segmented": 0,
+      "filter_status": 0,
+      "raw_payload": 0,
+      "is_spam": 0,
+      "is_duplicate": 0,
+      "is_valid_for_analysis": 0
+    },
+    "raw_empty_null": 10606,
+    "raw_without_eol_normalization": 0,
+    "sql_flags": {
+      "is_spam": 10997,
+      "is_duplicate": 732,
+      "is_valid_for_analysis": 9394
+    }
+  },
+  "holdout": {
+    "data/processed/evaluation/ai_assisted_20261209_final/holdout_manual_20261209": {
+      "n": 284,
+      "correct": 225,
+      "accuracy": 0.7922535211267606,
+      "macro_f1": 0.7752926323298883,
+      "by_class": [
+        0.8164794007490637,
+        0.6165413533834586,
+        0.8928571428571429
+      ],
+      "snapshot": "b21697971fec7b3ecba9b994ecbd2c74e5aab1fc1a5962e9c5f71b1f0d246609",
+      "snapshot_hash_ok": true,
+      "source": {
+        "manual": 280,
+        "assistant_adjudicated": 4
+      },
+      "independent": true,
+      "ready": false
+    },
+    "models/shared/133684a30797b2a4fe6b9f3269bf54023e5c2e5d30f3edff60dc448c6c3ac36b": {
+      "n": 283,
+      "correct": 222,
+      "accuracy": 0.784452296819788,
+      "macro_f1": 0.7687827334848881,
+      "by_class": [
+        0.8060836501901141,
+        0.6074074074074074,
+        0.8928571428571429
+      ],
+      "snapshot": "ef7ed7bd6a6bc980ec0f3285fdaaaffb65609f77a62e87580a491713766179d7",
+      "snapshot_hash_ok": true,
+      "source": {
+        "manual": 283
+      },
+      "independent": true,
+      "ready": false
+    },
+    "data/processed/evaluation/shared/133684a30797b2a4fe6b9f3269bf54023e5c2e5d30f3edff60dc448c6c3ac36b": {
+      "n": 283,
+      "correct": 222,
+      "accuracy": 0.784452296819788,
+      "macro_f1": 0.7687827334848881,
+      "by_class": [
+        0.8060836501901141,
+        0.6074074074074074,
+        0.8928571428571429
+      ],
+      "snapshot": "ef7ed7bd6a6bc980ec0f3285fdaaaffb65609f77a62e87580a491713766179d7",
+      "snapshot_hash_ok": true,
+      "source": {
+        "manual": 283
+      },
+      "independent": true,
+      "ready": false
+    }
+  },
+  "runtime": {
+    "without_abstention": {
+      "n": 282,
+      "correct": 221,
+      "accuracy": 0.7836879432624113,
+      "macro_f1": 0.7683524408859208,
+      "by_class": [
+        0.8060836501901141,
+        0.6074074074074074,
+        0.891566265060241
+      ]
+    },
+    "all": {
+      "n": 283,
+      "correct": 221,
+      "accuracy": 0.7809187279151943,
+      "macro_f1": 0.766572867502567,
+      "by_class": [
+        0.8060836501901141,
+        0.6074074074074074,
+        0.8862275449101796
+      ]
+    },
+    "differences": [
+      [
+        "19895137",
+        "positive",
+        "positive",
+        "",
+        "no_vocabulary"
+      ]
+    ]
+  },
+  "snapshot_delta": {
+    "common_keys": 300,
+    "changes": [
+      [
+        "9038594",
+        [
+          "Tiêu cực",
+          "labelled",
+          "assistant_adjudicated"
+        ],
+        [
+          "Hỗn hợp",
+          "labelled",
+          "manual"
+        ]
+      ],
+      [
+        "18823218",
+        [
+          "Tiêu cực",
+          "labelled",
+          "assistant_adjudicated"
+        ],
+        [
+          "",
+          "excluded",
+          ""
+        ]
+      ],
+      [
+        "12249844",
+        [
+          "Tiêu cực",
+          "labelled",
+          "assistant_adjudicated"
+        ],
+        [
+          "Hỗn hợp",
+          "labelled",
+          "manual"
+        ]
+      ],
+      [
+        "3481924",
+        [
+          "Tiêu cực",
+          "labelled",
+          "assistant_adjudicated"
+        ],
+        [
+          "Hỗn hợp",
+          "labelled",
+          "manual"
+        ]
+      ]
+    ]
+  },
+  "disjoint": {
+    "identity_overlap": 0,
+    "review_overlap": 0,
+    "product_overlap": 0,
+    "normalized_exact_text_overlap": 0,
+    "scope": "NFC + casefold + collapsed whitespace; no claim about every semantic near-duplicate"
+  },
+  "mask": [
+    [
+      "1104186",
+      "quality",
+      "not_present"
+    ],
+    [
+      "1104186",
+      "packaging",
+      "confirmed"
+    ],
+    [
+      "10542150",
+      "quality",
+      "confirmed"
+    ],
+    [
+      "8312285",
+      "delivery",
+      "confirmed"
+    ],
+    [
+      "11226505",
+      "design",
+      "confirmed"
+    ]
+  ],
+  "pairs_train_test_after": [
+    6350,
+    407,
+    403
+  ],
+  "review_complete": [
+    4206,
+    272,
+    268
+  ],
+  "absa_replay": {
+    "joint_pair_micro": {
+      "true_positive": 265,
+      "false_positive": 178,
+      "false_negative": 138,
+      "precision": 0.5981941309255079,
+      "recall": 0.6575682382133995,
+      "f1": 0.6264775413711584,
+      "support": 403,
+      "predicted": 443
+    },
+    "joint_pair_macro_aspect_f1": 0.5820287235727376,
+    "exact_match_correct_rows": 112,
+    "complete_rows_for_exact_match": 268,
+    "exact_match_accuracy_complete_rows": 0.417910447761194,
+    "diff_saved_cells": 0,
+    "diff_saved_masks": 0,
+    "diff_exact_eligible": 0
+  }
+}

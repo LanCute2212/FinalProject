@@ -1,0 +1,1386 @@
+[
+  {
+    "file": "semantic_shard_0_mid2.jsonl",
+    "uid": 5104,
+    "before": {
+      "uid": 5104,
+      "verdict": "issue",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity"
+      ],
+      "reason": "Nguyên vẹn/thú vị positive nhưng chất giấy nhẹ nghi dễ vàng và tên đọc lú có ý chê; nếu độ chuyên sâu trung dung thì cần phân xử quality.",
+      "evidence": [
+        "Mình đọc quyển Những nhà khám phá có một đoạn nhắc đến Con đường tơ lụa nên mình quyết định mua thêm quyển này. Về hình thức: Mình nhận hàng sách vẫn còn nguyên vẹn, sách mới đẹp, sách to lắm, dày nữa, nhưng mà chất giấy nhẹ tênh. Mình nghĩ về lâu dài sẽ dễ ố vàng. Về nội dung: nói thật để đọc quyển sách này mình nghĩ cần phải nắm khái quát về địa lý và lịch sử. Có những khúc đọc mình không biết chỗ đó nằm nơi nào, ở đâu. Nhiều cái tên xuất hiện đọc lần nhiều quá bị lú luôn. Nhưng tóm lại quyển sách rất thú vị, để dành sau này đọc lại cũng được."
+      ],
+      "expected_aspects": {
+        "quality": "mixed",
+        "design": "positive"
+      }
+    },
+    "after": {
+      "uid": 5104,
+      "verdict": "uncertain",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Nguyên vẹn/thú vị positive nhưng chất giấy nhẹ nghi dễ vàng và tên đọc lú có ý chê; nếu độ chuyên sâu trung dung thì cần phân xử quality.",
+      "evidence": [
+        "Mình đọc quyển Những nhà khám phá có một đoạn nhắc đến Con đường tơ lụa nên mình quyết định mua thêm quyển này. Về hình thức: Mình nhận hàng sách vẫn còn nguyên vẹn, sách mới đẹp, sách to lắm, dày nữa, nhưng mà chất giấy nhẹ tênh. Mình nghĩ về lâu dài sẽ dễ ố vàng. Về nội dung: nói thật để đọc quyển sách này mình nghĩ cần phải nắm khái quát về địa lý và lịch sử. Có những khúc đọc mình không biết chỗ đó nằm nơi nào, ở đâu. Nhiều cái tên xuất hiện đọc lần nhiều quá bị lú luôn. Nhưng tóm lại quyển sách rất thú vị, để dành sau này đọc lại cũng được."
+      ],
+      "expected_aspects": {
+        "quality": "mixed",
+        "design": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_mid2.jsonl",
+    "uid": 5113,
+    "before": {
+      "uid": 5113,
+      "verdict": "issue",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_missing",
+        "aspect_polarity"
+      ],
+      "reason": "Xứng từng đồng là giá; quá dày cầm khó là design negative, không positive.",
+      "evidence": [
+        "sách còn nguyên seal đóng gói kĩ càng, giao hàng nhanh, còn nội dung mình mới đọc được mười mấy trang nên chưa nói rõ được, cảm nhận ban đầu là dịch ổn, văn phong mượt, tác giả có cách nhìn rộng mở  về lịch sử nhân loại, có một điều khiến t khá mệt mỏi khi đọc quyển sách này là mấy cái địa danh giữ nguyên tên gốc của nó và mấy quyển sách, tên gọi.... được chú thích trong sách lm não thắt bính luôn ấy, ko biết chính xác là nó nằm ở đâu, có nhiều địa danh mình biết nó qua phiên âm tiếng Việt mà giờ toàn tên gốc đọc nhức hết cả đầu, ai có kiến thức khá vững thì mới đọc hiểu dc nha mn. Chốt lại quyển sách này xứng từng đồng tiền bát gạo luôn ấy, sách 800 trang mà khá nhẹ, có thêm một áo bìa ở ngoài bao bọc bìa sách nữa nha, điểm trừ duy nhất có lẽ là cuốn sách quá dày, lúc cầm đọc khá khó khăn và rất dễ gãy gáy sách"
+      ],
+      "expected_aspects": {
+        "quality": "mixed",
+        "price": "positive",
+        "design": "negative",
+        "packaging": "positive",
+        "delivery": "positive"
+      }
+    },
+    "after": {
+      "uid": 5113,
+      "verdict": "issue",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_missing",
+        "aspect_polarity"
+      ],
+      "reason": "Second review: quite light is positive ergonomics as well as thick/hard to hold negative; design mixed, price positive, quality mixed.",
+      "evidence": [
+        "sách còn nguyên seal đóng gói kĩ càng, giao hàng nhanh, còn nội dung mình mới đọc được mười mấy trang nên chưa nói rõ được, cảm nhận ban đầu là dịch ổn, văn phong mượt, tác giả có cách nhìn rộng mở  về lịch sử nhân loại, có một điều khiến t khá mệt mỏi khi đọc quyển sách này là mấy cái địa danh giữ nguyên tên gốc của nó và mấy quyển sách, tên gọi.... được chú thích trong sách lm não thắt bính luôn ấy, ko biết chính xác là nó nằm ở đâu, có nhiều địa danh mình biết nó qua phiên âm tiếng Việt mà giờ toàn tên gốc đọc nhức hết cả đầu, ai có kiến thức khá vững thì mới đọc hiểu dc nha mn. Chốt lại quyển sách này xứng từng đồng tiền bát gạo luôn ấy, sách 800 trang mà khá nhẹ, có thêm một áo bìa ở ngoài bao bọc bìa sách nữa nha, điểm trừ duy nhất có lẽ là cuốn sách quá dày, lúc cầm đọc khá khó khăn và rất dễ gãy gáy sách"
+      ],
+      "expected_aspects": {
+        "quality": "mixed",
+        "price": "positive",
+        "design": "mixed",
+        "packaging": "positive",
+        "delivery": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_mid2.jsonl",
+    "uid": 5128,
+    "before": {
+      "uid": 5128,
+      "verdict": "issue",
+      "expected_overall": "mixed",
+      "errors": [
+        "overall"
+      ],
+      "reason": "Tình trạng bên trong không hỏng là tích cực bên cạnh vật liệu không chắc; nếu xem may không hỏng chỉ trung dung cần uncertain.",
+      "evidence": [
+        "Bình thường, có vẻ không chắc chắn lắm. Mới xài nên k biết bền không. Dung tích bình hơi nhỏ, nấu max nước mà chế k đầy bình thủy, trong khi lúc trước xài mấy cái Asanzo 99k ở *** thì vẫn còn dư.  Đóng gói sơ sài, khi giao thì hộp móp méo, may mà bên trong k bị gì."
+      ],
+      "expected_aspects": {
+        "quality": "mixed",
+        "design": "negative",
+        "packaging": "negative"
+      }
+    },
+    "after": {
+      "uid": 5128,
+      "verdict": "uncertain",
+      "expected_overall": "mixed",
+      "errors": [
+        "overall"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Tình trạng bên trong không hỏng là tích cực bên cạnh vật liệu không chắc; nếu xem may không hỏng chỉ trung dung cần uncertain.",
+      "evidence": [
+        "Bình thường, có vẻ không chắc chắn lắm. Mới xài nên k biết bền không. Dung tích bình hơi nhỏ, nấu max nước mà chế k đầy bình thủy, trong khi lúc trước xài mấy cái Asanzo 99k ở *** thì vẫn còn dư.  Đóng gói sơ sài, khi giao thì hộp móp méo, may mà bên trong k bị gì."
+      ],
+      "expected_aspects": {
+        "quality": "mixed",
+        "design": "negative",
+        "packaging": "negative"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_mid2.jsonl",
+    "uid": 5161,
+    "before": {
+      "uid": 5161,
+      "verdict": "issue",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity"
+      ],
+      "reason": "Đẹp và nắp không chắc thuộc design; nhanh sôi quality không chê công năng riêng.",
+      "evidence": [
+        "Tikinow ship nhanh như 1 cơn gió, áp các loại mã giảm giá còn 340, ấm đẹp, nhanh sôi, nắp ấm mình thấy k chắc chắn mấy. Hy vọng ấm dùng đc lâu"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "price": "positive",
+        "design": "mixed",
+        "delivery": "positive"
+      }
+    },
+    "after": {
+      "uid": 5161,
+      "verdict": "pass",
+      "expected_overall": "mixed",
+      "errors": [],
+      "reason": "Second review: lid not sturdy is construction quality, fast boiling positive quality; original quality mixed/design positive is supported.",
+      "evidence": []
+    }
+  },
+  {
+    "file": "semantic_shard_0_mid2.jsonl",
+    "uid": 5227,
+    "before": {
+      "uid": 5227,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Xài thử rất ok là công năng thực.",
+      "evidence": [
+        "Giao hàng siêu nhanh, có phiếu bảo hawnh đầy đủ. Bình đẹp, xài thử rồi thấy rất ok."
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "positive",
+        "delivery": "positive"
+      }
+    },
+    "after": {
+      "uid": 5227,
+      "verdict": "uncertain",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Xài thử rất ok là công năng thực.",
+      "evidence": [
+        "Giao hàng siêu nhanh, có phiếu bảo hawnh đầy đủ. Bình đẹp, xài thử rồi thấy rất ok."
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "positive",
+        "delivery": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_mid2.jsonl",
+    "uid": 5251,
+    "before": {
+      "uid": 5251,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Đã dùng thấy tốt trải nghiệm.",
+      "evidence": [
+        "Đã dùng và thấy chất lượng tốt. Mẫu mã như hình"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "service": "positive"
+      }
+    },
+    "after": {
+      "uid": 5251,
+      "verdict": "uncertain",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Đã dùng thấy tốt trải nghiệm.",
+      "evidence": [
+        "Đã dùng và thấy chất lượng tốt. Mẫu mã như hình"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "service": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_mid2.jsonl",
+    "uid": 5338,
+    "before": {
+      "uid": 5338,
+      "verdict": "issue",
+      "expected_overall": "negative",
+      "errors": [
+        "overall",
+        "aspect_polarity"
+      ],
+      "reason": "Okay với giá là trung dung không positive price; chê gói.",
+      "evidence": [
+        "Sản phẩm nhìn chung okay với giá tiền.\r\nNhưng gói hàng thiếu chiên nghiệp trong khi hàng dỡ vỡ."
+      ],
+      "expected_aspects": {
+        "packaging": "negative"
+      }
+    },
+    "after": {
+      "uid": 5338,
+      "verdict": "uncertain",
+      "expected_overall": "negative",
+      "errors": [
+        "overall",
+        "aspect_polarity"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Okay với giá là trung dung không positive price; chê gói.",
+      "evidence": [
+        "Sản phẩm nhìn chung okay với giá tiền.\r\nNhưng gói hàng thiếu chiên nghiệp trong khi hàng dỡ vỡ."
+      ],
+      "expected_aspects": {
+        "packaging": "negative"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_mid2.jsonl",
+    "uid": 5626,
+    "before": {
+      "uid": 5626,
+      "verdict": "issue",
+      "expected_overall": "negative",
+      "errors": [
+        "aspect_spurious"
+      ],
+      "reason": "Lời chê của người khác không quality của tác giả; thiếu nắp không có trong quảng cáo là thiết kế không service thiếu cam kết.",
+      "evidence": [
+        "Mình có đọc một vài bình luận của khách hàng viết cho Tiki về máy vắt cam này. Có rất nhiều không tốt về sp này của Tiki, nhưng may cho mình vì khi nhận hàng, mọi thứ đều ok. Nếu mình nhớ không lầm thì loại này của philip sẽ có thêm phần nắp rời cover phía trên, nhưng mình không thấy có trong sp và cả trong quảng cáo."
+      ],
+      "expected_aspects": {
+        "design": "negative"
+      }
+    },
+    "after": {
+      "uid": 5626,
+      "verdict": "uncertain",
+      "expected_overall": "negative",
+      "errors": [
+        "aspect_spurious"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Lời chê của người khác không quality của tác giả; thiếu nắp không có trong quảng cáo là thiết kế không service thiếu cam kết.",
+      "evidence": [
+        "Mình có đọc một vài bình luận của khách hàng viết cho Tiki về máy vắt cam này. Có rất nhiều không tốt về sp này của Tiki, nhưng may cho mình vì khi nhận hàng, mọi thứ đều ok. Nếu mình nhớ không lầm thì loại này của philip sẽ có thêm phần nắp rời cover phía trên, nhưng mình không thấy có trong sp và cả trong quảng cáo."
+      ],
+      "expected_aspects": {
+        "design": "negative"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_mid2.jsonl",
+    "uid": 5641,
+    "before": {
+      "uid": 5641,
+      "verdict": "issue",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_spurious",
+        "aspect_polarity",
+        "aspect_missing"
+      ],
+      "reason": "Chê người khác không thuộc giao dịch; hàng hoạt động oke trung dung, tin tưởng mua đắt để an tâm là độ tin cậy service positive, không service negative.",
+      "evidence": [
+        "thực sự trước khi mua mình có lăn tăn do đọc 1 số nhận xét không hay! nhưng mình tin tưởng Tiki và hàng nhận được rất hài lòng. Hàng mới, máy hoạt động oke ?mặc dù cao hơn *** 100k nhưng với mình 100k đó coi như để mua lại sự an tâm !!"
+      ],
+      "expected_aspects": {
+        "price": "negative",
+        "service": "positive"
+      }
+    },
+    "after": {
+      "uid": 5641,
+      "verdict": "uncertain",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_spurious",
+        "aspect_polarity",
+        "aspect_missing"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Chê người khác không thuộc giao dịch; hàng hoạt động oke trung dung, tin tưởng mua đắt để an tâm là độ tin cậy service positive, không service negative.",
+      "evidence": [
+        "thực sự trước khi mua mình có lăn tăn do đọc 1 số nhận xét không hay! nhưng mình tin tưởng Tiki và hàng nhận được rất hài lòng. Hàng mới, máy hoạt động oke ?mặc dù cao hơn *** 100k nhưng với mình 100k đó coi như để mua lại sự an tâm !!"
+      ],
+      "expected_aspects": {
+        "price": "negative",
+        "service": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_mid2.jsonl",
+    "uid": 6001,
+    "before": {
+      "uid": 6001,
+      "verdict": "issue",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity"
+      ],
+      "reason": "Nấu nhanh rất ổn là positive quality; cảnh báo nóng chạm thuộc an toàn bố trí thiết kế, cần phân xử hướng dẫn so với chê.",
+      "evidence": [
+        "Dùng rất ổn, có nhiều màu cho các chế độ nhiệt khác nhau, tốc độ nấu nước nhanh, nắp có phần nút là cách nhiệt nên không sợ nóng. \r\nChú ý đừng để trẻ em đụng vào bình khi có nước sôi vì thuỷ tinh + phần nắp ngoại trừ đồ đẩy (nút bấm)"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "negative"
+      }
+    },
+    "after": {
+      "uid": 6001,
+      "verdict": "uncertain",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Nấu nhanh rất ổn là positive quality; cảnh báo nóng chạm thuộc an toàn bố trí thiết kế, cần phân xử hướng dẫn so với chê.",
+      "evidence": [
+        "Dùng rất ổn, có nhiều màu cho các chế độ nhiệt khác nhau, tốc độ nấu nước nhanh, nắp có phần nút là cách nhiệt nên không sợ nóng. \r\nChú ý đừng để trẻ em đụng vào bình khi có nước sôi vì thuỷ tinh + phần nắp ngoại trừ đồ đẩy (nút bấm)"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "negative"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_mid2.jsonl",
+    "uid": 6064,
+    "before": {
+      "uid": 6064,
+      "verdict": "issue",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Phím êm nhẹ là khen thiết kế; không nhạy trên giấy chê quality, bình thường trên kính không khen độc lập.",
+      "evidence": [
+        "Nhẹ nhàng. Phím êm.\r\nChuột không nhạy khi lót bằng giấy, nhưng để trên mặt kính hoặc tấm lót thì lại OK."
+      ],
+      "expected_aspects": {
+        "quality": "negative",
+        "design": "positive"
+      }
+    },
+    "after": {
+      "uid": 6064,
+      "verdict": "uncertain",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Phím êm nhẹ là khen thiết kế; không nhạy trên giấy chê quality, bình thường trên kính không khen độc lập.",
+      "evidence": [
+        "Nhẹ nhàng. Phím êm.\r\nChuột không nhạy khi lót bằng giấy, nhưng để trên mặt kính hoặc tấm lót thì lại OK."
+      ],
+      "expected_aspects": {
+        "quality": "negative",
+        "design": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_mid2.jsonl",
+    "uid": 6067,
+    "before": {
+      "uid": 6067,
+      "verdict": "issue",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity"
+      ],
+      "reason": "Hoàn thiện/kết nối tốt quality positive; bấm êm nhưng phím cứng design mixed.",
+      "evidence": [
+        "Sản phẩm hoàn thiện tốt. Chuột màu nâu/đen, bấm khá êm tay và kết nối ổn định, kích thước nhỏ vừa tay với người có bàn tay nhỏ, cảm giác cầm thaoir mái, không dùng led đỏ (không biết là dùng gì) như chuột khác nên không thấy hở sáng khi dùng. Bàn phím bấm hơi cứng. Đóng gói và giao hàng nhanh chóng. Cảm ơn nhà cung cấp và Tiki!"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "mixed",
+        "delivery": "positive"
+      }
+    },
+    "after": {
+      "uid": 6067,
+      "verdict": "uncertain",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Hoàn thiện/kết nối tốt quality positive; bấm êm nhưng phím cứng design mixed.",
+      "evidence": [
+        "Sản phẩm hoàn thiện tốt. Chuột màu nâu/đen, bấm khá êm tay và kết nối ổn định, kích thước nhỏ vừa tay với người có bàn tay nhỏ, cảm giác cầm thaoir mái, không dùng led đỏ (không biết là dùng gì) như chuột khác nên không thấy hở sáng khi dùng. Bàn phím bấm hơi cứng. Đóng gói và giao hàng nhanh chóng. Cảm ơn nhà cung cấp và Tiki!"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "mixed",
+        "delivery": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_mid2.jsonl",
+    "uid": 6229,
+    "before": {
+      "uid": 6229,
+      "verdict": "issue",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity"
+      ],
+      "reason": "Phím mềm/đẹp/vừa là design; chê khoảngkết nối quality, không khen quality độc lập.",
+      "evidence": [
+        "Sản phẩm đẹp, vừa tay, dễ sử dụng, đóng gói kĩ. Bàn phím mềm dễ gõ, tuy nhiên khi đặt chuột khoảng cách xa ti vi khoảng 5m thì chuột không nhạy nữa, dù thông tin sản phẩm là cách xa 10m"
+      ],
+      "expected_aspects": {
+        "quality": "negative",
+        "design": "positive",
+        "packaging": "positive"
+      }
+    },
+    "after": {
+      "uid": 6229,
+      "verdict": "uncertain",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Phím mềm/đẹp/vừa là design; chê khoảngkết nối quality, không khen quality độc lập.",
+      "evidence": [
+        "Sản phẩm đẹp, vừa tay, dễ sử dụng, đóng gói kĩ. Bàn phím mềm dễ gõ, tuy nhiên khi đặt chuột khoảng cách xa ti vi khoảng 5m thì chuột không nhạy nữa, dù thông tin sản phẩm là cách xa 10m"
+      ],
+      "expected_aspects": {
+        "quality": "negative",
+        "design": "positive",
+        "packaging": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_mid2.jsonl",
+    "uid": 6268,
+    "before": {
+      "uid": 6268,
+      "verdict": "issue",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity",
+        "aspect_missing"
+      ],
+      "reason": "Nhạy qualitypositive, độnảy hạnchế là designnegative.",
+      "evidence": [
+        "Các phím bấm nhạy. Tuy nhiên độ nãy vẫn còn hạn chế."
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "negative"
+      }
+    },
+    "after": {
+      "uid": 6268,
+      "verdict": "uncertain",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity",
+        "aspect_missing"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Nhạy qualitypositive, độnảy hạnchế là designnegative.",
+      "evidence": [
+        "Các phím bấm nhạy. Tuy nhiên độ nãy vẫn còn hạn chế."
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "negative"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_mid2.jsonl",
+    "uid": 6292,
+    "before": {
+      "uid": 6292,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Nhựamịnđẹp design; gamechạytốt quality; giaocẩnthận delivery.",
+      "evidence": [
+        "Sau một thời gian sử dụng có đánh giá như sau.\r\n1. Đóng gói và giao hàng cẩn thận\r\n2. Chất liệu nhựa mịn đẹp cảm giác hàng tốt\r\n3. Dùng chơi game tốt (ko so với sản phẩm chuyên game nhé)\r\nNói chung tầm tiền này thì không có gì để chê. Đáng để mua nhé ACE"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "price": "positive",
+        "design": "positive",
+        "packaging": "positive",
+        "delivery": "positive"
+      }
+    },
+    "after": {
+      "uid": 6292,
+      "verdict": "uncertain",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Nhựamịnđẹp design; gamechạytốt quality; giaocẩnthận delivery.",
+      "evidence": [
+        "Sau một thời gian sử dụng có đánh giá như sau.\r\n1. Đóng gói và giao hàng cẩn thận\r\n2. Chất liệu nhựa mịn đẹp cảm giác hàng tốt\r\n3. Dùng chơi game tốt (ko so với sản phẩm chuyên game nhé)\r\nNói chung tầm tiền này thì không có gì để chê. Đáng để mua nhé ACE"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "price": "positive",
+        "design": "positive",
+        "packaging": "positive",
+        "delivery": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_mid2.jsonl",
+    "uid": 6487,
+    "before": {
+      "uid": 6487,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "filter"
+      ],
+      "reason": "Cóýkhenđầyđủ bịloạidomẫucâuhìnhminhhọa? Cầnxácminh duplicate trước kếtluậnlọcsai.",
+      "evidence": [
+        "Sản phẩm đúng mẫu, đẹp. Về chất lượng thì dùng 1 thời gian mới biết. Đơn hàng đóng gói cẩn thận, giao hàng nhanh thân thiện. Đánh giá cho shop 5*\r\nHình ảnh chỉ mang tính chất minh họa"
+      ],
+      "expected_aspects": {
+        "design": "positive",
+        "packaging": "positive",
+        "delivery": "positive"
+      }
+    },
+    "after": {
+      "uid": 6487,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "filter"
+      ],
+      "reason": "Verified runtime_snapshot: audit_row15660 review16789406 is not duplicate, is_spam=True COIN_FARMING_SPAM despite substantive product, packing and delivery praise. Photo disclaimer causes false exclusion.",
+      "evidence": [
+        "Sản phẩm đúng mẫu, đẹp. Về chất lượng thì dùng 1 thời gian mới biết. Đơn hàng đóng gói cẩn thận, giao hàng nhanh thân thiện. Đánh giá cho shop 5*\r\nHình ảnh chỉ mang tính chất minh họa"
+      ],
+      "expected_aspects": {
+        "design": "positive",
+        "packaging": "positive",
+        "delivery": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_mid2.jsonl",
+    "uid": 6541,
+    "before": {
+      "uid": 6541,
+      "verdict": "issue",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity",
+        "aspect_missing"
+      ],
+      "reason": "Giữnhiệttốtkhenquality; thiếuhướngdẫnservice nếuđủbằngchứng, khôngqualitynegative.",
+      "evidence": [
+        "Sản phẩm giữ nhiệt tốt, để đến trưa mở ra vẫn nóng bỏng tay.\r\nTuy nhiên có cái nắp hỗ trợ giữ nhiệt ban đầu mình không biết dùng để làm gì, shop nên đưa hướng dẫn chi tiết để mn biết công dụng của nó"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "service": "negative"
+      }
+    },
+    "after": {
+      "uid": 6541,
+      "verdict": "uncertain",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity",
+        "aspect_missing"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Giữnhiệttốtkhenquality; thiếuhướngdẫnservice nếuđủbằngchứng, khôngqualitynegative.",
+      "evidence": [
+        "Sản phẩm giữ nhiệt tốt, để đến trưa mở ra vẫn nóng bỏng tay.\r\nTuy nhiên có cái nắp hỗ trợ giữ nhiệt ban đầu mình không biết dùng để làm gì, shop nên đưa hướng dẫn chi tiết để mn biết công dụng của nó"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "service": "negative"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_tail.jsonl",
+    "uid": 6724,
+    "before": {
+      "uid": 6724,
+      "verdict": "issue",
+      "expected_overall": "mixed",
+      "errors": [
+        "overall",
+        "aspect_missing"
+      ],
+      "reason": "Khen in nét và tiếc thiếu đĩa; cần kiểm tra cam kết CD, nếu không được hứa thì chê thiếu tài nguyên thuộc quality; không thể overall negative thuần.",
+      "evidence": [
+        "Sách rất nét . Mà k có đĩa nghe kèm theo như sách bài tập ."
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "service": "negative"
+      }
+    },
+    "after": {
+      "uid": 6724,
+      "verdict": "uncertain",
+      "expected_overall": "mixed",
+      "errors": [
+        "overall",
+        "aspect_missing"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Khen in nét và tiếc thiếu đĩa; cần kiểm tra cam kết CD, nếu không được hứa thì chê thiếu tài nguyên thuộc quality; không thể overall negative thuần.",
+      "evidence": [
+        "Sách rất nét . Mà k có đĩa nghe kèm theo như sách bài tập ."
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "service": "negative"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_tail.jsonl",
+    "uid": 6784,
+    "before": {
+      "uid": 6784,
+      "verdict": "issue",
+      "expected_overall": "negative",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Có chê sách đắt và thiếu CD ngoài góc sách quăn; cần xác minh CD được cam kết để chốt service.",
+      "evidence": [
+        "Góc sách bị quăn, không có đĩa cd luôn, sách đắt mà làm ăn chán vậy :)))"
+      ],
+      "expected_aspects": {
+        "quality": "negative",
+        "price": "negative",
+        "service": "negative"
+      }
+    },
+    "after": {
+      "uid": 6784,
+      "verdict": "uncertain",
+      "expected_overall": "negative",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Có chê sách đắt và thiếu CD ngoài góc sách quăn; cần xác minh CD được cam kết để chốt service.",
+      "evidence": [
+        "Góc sách bị quăn, không có đĩa cd luôn, sách đắt mà làm ăn chán vậy :)))"
+      ],
+      "expected_aspects": {
+        "quality": "negative",
+        "price": "negative",
+        "service": "negative"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_tail.jsonl",
+    "uid": 6949,
+    "before": {
+      "uid": 6949,
+      "verdict": "issue",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity"
+      ],
+      "reason": "Mùi khó chịu nhưng hiệu quả sử dụng tốt đều thuộc quality mỹ phẩm.",
+      "evidence": [
+        "mùi thì không được dễ chịu cho lắm, nhưng khi sử dụng thì sản phẩm vẫn tốt"
+      ],
+      "expected_aspects": {
+        "quality": "mixed"
+      }
+    },
+    "after": {
+      "uid": 6949,
+      "verdict": "uncertain",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Mùi khó chịu nhưng hiệu quả sử dụng tốt đều thuộc quality mỹ phẩm.",
+      "evidence": [
+        "mùi thì không được dễ chịu cho lắm, nhưng khi sử dụng thì sản phẩm vẫn tốt"
+      ],
+      "expected_aspects": {
+        "quality": "mixed"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_tail.jsonl",
+    "uid": 7120,
+    "before": {
+      "uid": 7120,
+      "verdict": "issue",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_missing",
+        "aspect_polarity"
+      ],
+      "reason": "Dùng 3 tuần rất ổn là quality positive; giao hơi lâu nhưng trước cam kết có hai cách đọc, delivery mixed cần phân xử.",
+      "evidence": [
+        "Giao hàng trong lúc SG giãn cách nên hơi lâu, nhưng vẫn trước cam kết giao trong 20 ngày. Đóng gói cẩn thận. Chất lượng sản phẩm đã sử dụng trong 3 tuần rất ổn."
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "packaging": "positive",
+        "delivery": "mixed"
+      }
+    },
+    "after": {
+      "uid": 7120,
+      "verdict": "uncertain",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_missing",
+        "aspect_polarity"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Dùng 3 tuần rất ổn là quality positive; giao hơi lâu nhưng trước cam kết có hai cách đọc, delivery mixed cần phân xử.",
+      "evidence": [
+        "Giao hàng trong lúc SG giãn cách nên hơi lâu, nhưng vẫn trước cam kết giao trong 20 ngày. Đóng gói cẩn thận. Chất lượng sản phẩm đã sử dụng trong 3 tuần rất ổn."
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "packaging": "positive",
+        "delivery": "mixed"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_tail.jsonl",
+    "uid": 7342,
+    "before": {
+      "uid": 7342,
+      "verdict": "issue",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity"
+      ],
+      "reason": "Sử dụng tốt nhưng hơi ồn cùng quality.",
+      "evidence": [
+        "Sử dụng tốt, bình đẹp, hơi ồn chút"
+      ],
+      "expected_aspects": {
+        "quality": "mixed",
+        "design": "positive"
+      }
+    },
+    "after": {
+      "uid": 7342,
+      "verdict": "uncertain",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Sử dụng tốt nhưng hơi ồn cùng quality.",
+      "evidence": [
+        "Sử dụng tốt, bình đẹp, hơi ồn chút"
+      ],
+      "expected_aspects": {
+        "quality": "mixed",
+        "design": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_tail.jsonl",
+    "uid": 7411,
+    "before": {
+      "uid": 7411,
+      "verdict": "issue",
+      "expected_overall": "mixed",
+      "errors": [
+        "overall",
+        "aspect_missing"
+      ],
+      "reason": "Có giá rẻ nhưng chê Bluetooth/âm thanh và gửi phản hồi không được đáp. Nếu giá rẻ chỉ giải thích nguyên nhân cần phân xử overall, chắc chắn thiếu quality và service negative.",
+      "evidence": [
+        "không bắt được Bluetooth.\r\ngửi phản hồi mà không thấy tiki ý kiến gì.\r\ngiá rẻ nên chất lượng âm thanh rất chán, nên mua loại khác."
+      ],
+      "expected_aspects": {
+        "quality": "negative",
+        "price": "positive",
+        "service": "negative"
+      }
+    },
+    "after": {
+      "uid": 7411,
+      "verdict": "uncertain",
+      "expected_overall": "mixed",
+      "errors": [
+        "overall",
+        "aspect_missing"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Có giá rẻ nhưng chê Bluetooth/âm thanh và gửi phản hồi không được đáp. Nếu giá rẻ chỉ giải thích nguyên nhân cần phân xử overall, chắc chắn thiếu quality và service negative.",
+      "evidence": [
+        "không bắt được Bluetooth.\r\ngửi phản hồi mà không thấy tiki ý kiến gì.\r\ngiá rẻ nên chất lượng âm thanh rất chán, nên mua loại khác."
+      ],
+      "expected_aspects": {
+        "quality": "negative",
+        "price": "positive",
+        "service": "negative"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_tail.jsonl",
+    "uid": 7660,
+    "before": {
+      "uid": 7660,
+      "verdict": "issue",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity",
+        "aspect_missing"
+      ],
+      "reason": "Kết nối tốt tùy chỉnh được là positive quality; nghi seri không khớp hướng độ tin cậy bán hàng.",
+      "evidence": [
+        "Chuột nhập khẩu Digiworld. Hình thức hộp và chuột đẹp. Kết nối sử dụng tốt và tuỳ chỉnh được với G Hub. Trừ 1* do SN trên chuột ko trùng với SN trên hộp mà lại in trên một miếng decal được dán đè (có khi nhập khẩu về NPP thay SN?)."
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "positive",
+        "service": "negative"
+      }
+    },
+    "after": {
+      "uid": 7660,
+      "verdict": "uncertain",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity",
+        "aspect_missing"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Kết nối tốt tùy chỉnh được là positive quality; nghi seri không khớp hướng độ tin cậy bán hàng.",
+      "evidence": [
+        "Chuột nhập khẩu Digiworld. Hình thức hộp và chuột đẹp. Kết nối sử dụng tốt và tuỳ chỉnh được với G Hub. Trừ 1* do SN trên chuột ko trùng với SN trên hộp mà lại in trên một miếng decal được dán đè (có khi nhập khẩu về NPP thay SN?)."
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "positive",
+        "service": "negative"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_tail.jsonl",
+    "uid": 7870,
+    "before": {
+      "uid": 7870,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing",
+        "aspect_spurious"
+      ],
+      "reason": "Click êm là lực/tiếng thao tác; nhãn quality có thể theo độ ồn nhưng cần phân xử, có ý positive rõ.",
+      "evidence": [
+        "Giao hàng nhanh chóng, sản phẩm đúng như hình. Click khá êm."
+      ],
+      "expected_aspects": {
+        "design": "positive",
+        "delivery": "positive",
+        "service": "positive"
+      }
+    },
+    "after": {
+      "uid": 7870,
+      "verdict": "uncertain",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing",
+        "aspect_spurious"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Click êm là lực/tiếng thao tác; nhãn quality có thể theo độ ồn nhưng cần phân xử, có ý positive rõ.",
+      "evidence": [
+        "Giao hàng nhanh chóng, sản phẩm đúng như hình. Click khá êm."
+      ],
+      "expected_aspects": {
+        "design": "positive",
+        "delivery": "positive",
+        "service": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_tail.jsonl",
+    "uid": 7957,
+    "before": {
+      "uid": 7957,
+      "verdict": "issue",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity",
+        "aspect_missing"
+      ],
+      "reason": "GHub nhận tốt là positive quality; S/N khác nghi nguồn gốc không lỗi công năng.",
+      "evidence": [
+        "Chuột tốt, nhận ghub. Không hiểu vì sao chuột lại khác S/N so với vỏ giống nhiều người lên cho 4 star"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "service": "negative"
+      }
+    },
+    "after": {
+      "uid": 7957,
+      "verdict": "uncertain",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity",
+        "aspect_missing"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. GHub nhận tốt là positive quality; S/N khác nghi nguồn gốc không lỗi công năng.",
+      "evidence": [
+        "Chuột tốt, nhận ghub. Không hiểu vì sao chuột lại khác S/N so với vỏ giống nhiều người lên cho 4 star"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "service": "negative"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_tail.jsonl",
+    "uid": 8164,
+    "before": {
+      "uid": 8164,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_spurious"
+      ],
+      "reason": "Chưa thử giữ nhiệt; cầm chắc tay thuộc design, không công năng quality.",
+      "evidence": [
+        "Bình đẹp lắm nha mn,chưa dùng nên ko đánh giá đc độ giữ nhiệt nhưng bình cầm rất ổn, chắc tay. Mình có gói TikiNow nên đặt buổi tối là 8h30 sáng hôm sau nhận hàng luôn, chưa bao giờ mua hàng online mà trải nghiệm tuyệt vời vậy luôn!"
+      ],
+      "expected_aspects": {
+        "design": "positive",
+        "delivery": "positive"
+      }
+    },
+    "after": {
+      "uid": 8164,
+      "verdict": "uncertain",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_spurious"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Chưa thử giữ nhiệt; cầm chắc tay thuộc design, không công năng quality.",
+      "evidence": [
+        "Bình đẹp lắm nha mn,chưa dùng nên ko đánh giá đc độ giữ nhiệt nhưng bình cầm rất ổn, chắc tay. Mình có gói TikiNow nên đặt buổi tối là 8h30 sáng hôm sau nhận hàng luôn, chưa bao giờ mua hàng online mà trải nghiệm tuyệt vời vậy luôn!"
+      ],
+      "expected_aspects": {
+        "design": "positive",
+        "delivery": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_tail.jsonl",
+    "uid": 8191,
+    "before": {
+      "uid": 8191,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_spurious"
+      ],
+      "reason": "Chất lượng khỏi bàn là niềm tin brand chưa thuộc tính, không quality cụ thể.",
+      "evidence": [
+        "Bình đẹp, cầm rất chắc tay luôn, còn chất lượng của L&L thì khỏi bàn rồi. Ngoài ra TIKI giao hàng rất nhanh, mình ord hôm trước là hôm sau đã có."
+      ],
+      "expected_aspects": {
+        "design": "positive",
+        "delivery": "positive"
+      }
+    },
+    "after": {
+      "uid": 8191,
+      "verdict": "uncertain",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_spurious"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Chất lượng khỏi bàn là niềm tin brand chưa thuộc tính, không quality cụ thể.",
+      "evidence": [
+        "Bình đẹp, cầm rất chắc tay luôn, còn chất lượng của L&L thì khỏi bàn rồi. Ngoài ra TIKI giao hàng rất nhanh, mình ord hôm trước là hôm sau đã có."
+      ],
+      "expected_aspects": {
+        "design": "positive",
+        "delivery": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_tail.jsonl",
+    "uid": 8242,
+    "before": {
+      "uid": 8242,
+      "verdict": "issue",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_spurious",
+        "aspect_polarity"
+      ],
+      "reason": "Chưa thử giữ nhiệt không quality positive; màu đẹp nhưng trắng dễ bẩn là hạn chế design (cần phân xử kỳ vọng).",
+      "evidence": [
+        "Bình ở ngoài siêu đẹp nha mn, màu này nhìn sang. Mình chưa thử xem giữ nhiệt đc lâu không nhưng của LocknLock thì mình rất yên tâm. Có cái nếu bạn nào muốn mua màu trắng thì nên cân nhắc vì sẽ dễ bẩn. Mình thấy có mày hồng và xanh bên ngoài cũng rất đẹp á."
+      ],
+      "expected_aspects": {
+        "design": "mixed"
+      }
+    },
+    "after": {
+      "uid": 8242,
+      "verdict": "uncertain",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_spurious",
+        "aspect_polarity"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Chưa thử giữ nhiệt không quality positive; màu đẹp nhưng trắng dễ bẩn là hạn chế design (cần phân xử kỳ vọng).",
+      "evidence": [
+        "Bình ở ngoài siêu đẹp nha mn, màu này nhìn sang. Mình chưa thử xem giữ nhiệt đc lâu không nhưng của LocknLock thì mình rất yên tâm. Có cái nếu bạn nào muốn mua màu trắng thì nên cân nhắc vì sẽ dễ bẩn. Mình thấy có mày hồng và xanh bên ngoài cũng rất đẹp á."
+      ],
+      "expected_aspects": {
+        "design": "mixed"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_tail.jsonl",
+    "uid": 8257,
+    "before": {
+      "uid": 8257,
+      "verdict": "issue",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity"
+      ],
+      "reason": "Giữ nhiệt lâu là khen quality; nắp cùi bắp nghi độ bền thuộc thiết kế/tình trạng, chưa chê công năng giữ nhiệt.",
+      "evidence": [
+        "Giữ nhiệt khá lâu. Nước nóng thì qua ngày vẫn còn ấm. Nước đá qua ngày còn 1/2 đá. Chỉ là cái nắp có vẻ hơi cùi bắp ko biết có dài lâu ko."
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "negative"
+      }
+    },
+    "after": {
+      "uid": 8257,
+      "verdict": "uncertain",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Giữ nhiệt lâu là khen quality; nắp cùi bắp nghi độ bền thuộc thiết kế/tình trạng, chưa chê công năng giữ nhiệt.",
+      "evidence": [
+        "Giữ nhiệt khá lâu. Nước nóng thì qua ngày vẫn còn ấm. Nước đá qua ngày còn 1/2 đá. Chỉ là cái nắp có vẻ hơi cùi bắp ko biết có dài lâu ko."
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "negative"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_1_tail.jsonl",
+    "uid": 7592,
+    "before": {
+      "uid": 7592,
+      "verdict": "issue",
+      "expected_overall": "negative",
+      "errors": [
+        "overall",
+        "aspect_missing"
+      ],
+      "reason": "Ồn là chê chất âm thực nếu không phải lỗi gõ ổn. Nên đánh uncertain khi không chắc.",
+      "evidence": [
+        "Trước mắt thì ồn, còn theo thời gian thì phải chờ đợi!"
+      ],
+      "expected_aspects": {
+        "quality": "negative"
+      }
+    },
+    "after": {
+      "uid": 7592,
+      "verdict": "uncertain",
+      "expected_overall": "negative",
+      "errors": [
+        "overall",
+        "aspect_missing"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Ồn là chê chất âm thực nếu không phải lỗi gõ ổn. Nên đánh uncertain khi không chắc.",
+      "evidence": [
+        "Trước mắt thì ồn, còn theo thời gian thì phải chờ đợi!"
+      ],
+      "expected_aspects": {
+        "quality": "negative"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_1_tail.jsonl",
+    "uid": 8150,
+    "before": {
+      "uid": 8150,
+      "verdict": "issue",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity"
+      ],
+      "reason": "Loay hoay không mở được là hạn chế thao tác bên cạnh chắc tay, nhưng nếu chỉ chưa biết dùng cần uncertain.",
+      "evidence": [
+        "cứ loay hoay ko mở được lối cắm ống hút và may mắn Là đã mò ra mà ko bị bung luôn cái nắp,  Hàng chắc tay và cực xịn,  sus 316 luôn,  nên mua"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "mixed"
+      }
+    },
+    "after": {
+      "uid": 8150,
+      "verdict": "uncertain",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Loay hoay không mở được là hạn chế thao tác bên cạnh chắc tay, nhưng nếu chỉ chưa biết dùng cần uncertain.",
+      "evidence": [
+        "cứ loay hoay ko mở được lối cắm ống hút và may mắn Là đã mò ra mà ko bị bung luôn cái nắp,  Hàng chắc tay và cực xịn,  sus 316 luôn,  nên mua"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "mixed"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_1_tail.jsonl",
+    "uid": 8180,
+    "before": {
+      "uid": 8180,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "overall",
+        "aspect_polarity"
+      ],
+      "reason": "Không thoát hơi như ly lỗi khác là khen chất lượng; không tươi nhưng sang là sắc thái thiết kế cần phân xử không biến quality negative.",
+      "evidence": [
+        "màu hồng pha 1 tý nâu ko tươi nhưng cầm sang đẹp, ly dày, nặng tay, giữ nhiệt tốt, miệng ly ko bị thoát hơi lạnh như 1 số ly bị lỗi khác."
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "positive"
+      }
+    },
+    "after": {
+      "uid": 8180,
+      "verdict": "uncertain",
+      "expected_overall": "positive",
+      "errors": [
+        "overall",
+        "aspect_polarity"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Không thoát hơi như ly lỗi khác là khen chất lượng; không tươi nhưng sang là sắc thái thiết kế cần phân xử không biến quality negative.",
+      "evidence": [
+        "màu hồng pha 1 tý nâu ko tươi nhưng cầm sang đẹp, ly dày, nặng tay, giữ nhiệt tốt, miệng ly ko bị thoát hơi lạnh như 1 số ly bị lỗi khác."
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_1_tail.jsonl",
+    "uid": 8267,
+    "before": {
+      "uid": 8267,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_spurious"
+      ],
+      "reason": "Chưa biết giữ nhiệt, cầm chắc tay là design không quality.",
+      "evidence": [
+        "Bình cầm cực kì chắc tay màu đẹp còn giữ nhiệt còn phải dùng thêm giao hàng nhanh chóng"
+      ],
+      "expected_aspects": {
+        "design": "positive",
+        "delivery": "positive"
+      }
+    },
+    "after": {
+      "uid": 8267,
+      "verdict": "uncertain",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_spurious"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Chưa biết giữ nhiệt, cầm chắc tay là design không quality.",
+      "evidence": [
+        "Bình cầm cực kì chắc tay màu đẹp còn giữ nhiệt còn phải dùng thêm giao hàng nhanh chóng"
+      ],
+      "expected_aspects": {
+        "design": "positive",
+        "delivery": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_1_tail.jsonl",
+    "uid": 8513,
+    "before": {
+      "uid": 8513,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_spurious"
+      ],
+      "reason": "Cập nhật nội dung chỉ sự kiện chưa khen cụ thể, bìa đẹp design.",
+      "evidence": [
+        "Bìa cứng, đẹp, nội dung được update mới nhất"
+      ],
+      "expected_aspects": {
+        "design": "positive"
+      }
+    },
+    "after": {
+      "uid": 8513,
+      "verdict": "uncertain",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_spurious"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Cập nhật nội dung chỉ sự kiện chưa khen cụ thể, bìa đẹp design.",
+      "evidence": [
+        "Bìa cứng, đẹp, nội dung được update mới nhất"
+      ],
+      "expected_aspects": {
+        "design": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_1_tail.jsonl",
+    "uid": 8537,
+    "before": {
+      "uid": 8537,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Đóng cuốn chắc chắn là gia công sách quality, ngoài gói hàng.",
+      "evidence": [
+        "Sản phẩm oke. Đóng gói đóng cuốn chắc chắn. Giao hàng nhanh"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "packaging": "positive",
+        "delivery": "positive"
+      }
+    },
+    "after": {
+      "uid": 8537,
+      "verdict": "uncertain",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Đóng cuốn chắc chắn là gia công sách quality, ngoài gói hàng.",
+      "evidence": [
+        "Sản phẩm oke. Đóng gói đóng cuốn chắc chắn. Giao hàng nhanh"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "packaging": "positive",
+        "delivery": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_1_tail.jsonl",
+    "uid": 8681,
+    "before": {
+      "uid": 8681,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "overall",
+        "aspect_polarity"
+      ],
+      "reason": "Gói đẹp gọn là positive; hy vọng nội dung chưa trải nghiệm không tạo mixed.",
+      "evidence": [
+        "Sách bao gói đẹp, gọn gàng.\r\nChưa đọc nhưng nhìn bìa cứng cáp \r\nHi vọng là bản tái bản này hay\r\nGiá thấp hơn giá bìa"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "price": "positive",
+        "design": "positive",
+        "packaging": "positive"
+      }
+    },
+    "after": {
+      "uid": 8681,
+      "verdict": "uncertain",
+      "expected_overall": "positive",
+      "errors": [
+        "overall",
+        "aspect_polarity"
+      ],
+      "reason": "Second semantic review: boundary/context needs adjudication; not counted as a confirmed product error. Gói đẹp gọn là positive; hy vọng nội dung chưa trải nghiệm không tạo mixed.",
+      "evidence": [
+        "Sách bao gói đẹp, gọn gàng.\r\nChưa đọc nhưng nhìn bìa cứng cáp \r\nHi vọng là bản tái bản này hay\r\nGiá thấp hơn giá bìa"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "price": "positive",
+        "design": "positive",
+        "packaging": "positive"
+      }
+    }
+  }
+]

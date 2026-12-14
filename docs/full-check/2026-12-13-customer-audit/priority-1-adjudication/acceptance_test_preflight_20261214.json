@@ -1,0 +1,21 @@
+{
+  "checked_at_local_date": "2026-12-14",
+  "status": "blocked_no_post_audit_reviews",
+  "acceptance_test_created": false,
+  "required_created_at_inclusive": "2026-12-14",
+  "processed_reviews": {
+    "path": "data/processed/reviews_processed.csv",
+    "rows": 20644,
+    "latest_created_at": "2026-11-25T11:03:36",
+    "rows_on_or_after_cutoff": 0
+  },
+  "raw_tiki_reviews": {
+    "path": "data/raw/tiki_raw.csv",
+    "rows": 21088,
+    "latest_created_at": "2026-11-28T08:10:19",
+    "rows_on_or_after_cutoff": 0
+  },
+  "candidate_count": 0,
+  "shared_sql_train_test_model_changed": false,
+  "resolution": "Wait for post-audit source reviews. The date-guarded builder is ready at scripts/build_priority1_acceptance_test.py."
+}

@@ -286,6 +286,7 @@ Khi “hơi bị nhăn” đã là lời chê nhưng chưa biết nhăn sách ha
 1. Chỉ diễn giải khi ngữ cảnh và cách phục hồi đủ chắc, không có cách hiểu hợp lý khác làm đổi đích/cảm xúc; hoặc có quyết định phân xử cụ thể của nhóm.
 2. Không chắc/đa nghĩa/cắt cụt → needs_review/ambiguous. Không dùng mixed thay cho chưa chắc.
 3. Chuỗi vô nghĩa/spam → đánh dấu loại với lý do, không tạo cặp cảm xúc và không dùng làm gold cho cả bảy nhãn âm.
+4. Câu chưa hoàn chỉnh hoặc có từ khó hiểu nhưng vẫn có cách đọc hợp lý không được tự động xem là spam. Giữ nguyên văn bản, ghi cách hiểu khả dĩ trong notes, đặt phần chưa chốt ở `needs_review`/`ambiguous` và để người dùng xem xét. Chỉ xác nhận những khía cạnh có bằng chứng rõ; không ép chốt cực tính cho phần còn mơ hồ.
 
 Nhóm đã xác nhận hai cách hiểu: `2536879`, “sẽ lỗ chân lông” được đọc là “se lỗ chân lông”; `20021157`, “Min van cu phat ra oʻ lung” được đọc là “Mụn vẫn cứ phát ra ở lưng”. Đây là diễn giải đã được người dùng xác nhận, **không phải chứng minh có thể biết chính xác cơ chế lỗi phím/autocorrect**.
 

@@ -1,0 +1,45 @@
+CÔNG CỤ QUẢN TRỊ
+
+Dữ liệu và gán nhãn
+
+Về không gian người bán
+
+Gán nhãn đánh giá
+
+Đọc nhận xét, chọn nhãn và lưu vào DB chung.
+
+Đã tách các sản phẩm thuộc bộ test khỏi danh sách gán train.
+
+Làm mới nhãn
+
+Cần gán hoặc xem lại: 2.107 · 0 nhãn cũ đang chờ rà soát
+
+Hiện cả bình luận đã gán nhãn (để xem/sửa)
+
+Hướng dẫn gán nhãn
+
+Trước
+
+Nhận xét 1–50 / 2.107 · mỗi trang 50
+
+Tiếp
+
+Chọn mã đánh giá cần gán nhãn:
+
+Tải nhãn mới nhất cho bình luận này
+
+Sản phẩm: Thùng 48 Hộp Sữa Nestlé MILO Nước (180ml / Hộp)
+Ngành hàng: Sữa hương vị > Thùng 48 Hộp Sữa Nestlé MILO Nước (180ml / Hộp)
+Khách hàng: Maianhthu river (0 lượt thích)
+
+Nội dung nhận xét: "ống hút bằng giấy , hạn sử dụng dài"
+
+Cảm xúc trong nội dung:
+
+Các khía cạnh đề cập trong câu:
+
+Lưu nhãn đánh giá này
+
+Đã gán: Tiêu cực: 617 · Hỗn hợp: 580 · Tích cực: 3.040
+
+Bảng nhãn đã lưu · tải hoặc rà soát

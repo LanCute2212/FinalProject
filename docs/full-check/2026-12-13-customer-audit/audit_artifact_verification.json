@@ -1,0 +1,12 @@
+{
+  "coverage": "8684/8684 unique nonempty texts",
+  "source_rows_preserved": 20616,
+  "raw_text_and_ids": "exact match",
+  "evidence_substrings": "all valid",
+  "ui": [
+    "Full text, exact review ID and wrong/right aspect labels visible",
+    "Search empty/reset, pagination, filters and complete filtered CSV pass",
+    "375px no horizontal overflow"
+  ],
+  "javascript_errors": []
+}

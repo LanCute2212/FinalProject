@@ -1,0 +1,23 @@
+{
+  "scope": "read_shard_0.jsonl index0..999 inclusive; independent assistant customer audit",
+  "rows_read": 1000,
+  "characters_read": 103455,
+  "verdicts": {
+    "pass": 475,
+    "issue": 440,
+    "uncertain": 80,
+    "not_analyzed": 5
+  },
+  "errors": {
+    "overall": 147,
+    "aspect_missing": 195,
+    "filter": 53,
+    "aspect_spurious": 162,
+    "aspect_polarity": 97
+  },
+  "unique_uids": 1000,
+  "coverage_exact": true,
+  "evidence_substring_verified": true,
+  "label_type": "assistant audit proposal, not human gold or test accuracy",
+  "note": "Same unique text is read once with all supplied product contexts. Uncertain rows are not counted as confirmed errors; they may contain a known issue whose full correction requires context."
+}

@@ -1,0 +1,36 @@
+{
+  "rows": 9037,
+  "distinct_review_ids": 9037,
+  "pairs": 13859,
+  "absa_status": {
+    "predicted": 9022,
+    "no_vocabulary": 15
+  },
+  "reviews_with_pairs": 7728,
+  "unique_ids_emitted": 7728,
+  "predicted_with_no_pair": 1294,
+  "number_of_pairs_per_review": {
+    "0": 1294,
+    "3": 1187,
+    "1": 3440,
+    "2": 2793,
+    "4": 272,
+    "5": 32,
+    "6": 4
+  },
+  "aspect": {
+    "Đóng gói": 1663,
+    "Giao hàng": 2572,
+    "Chăm sóc khách hàng": 1302,
+    "Chất lượng": 4702,
+    "Giá cả": 1094,
+    "Thiết kế": 2152,
+    "Độ bền": 374
+  },
+  "model_sha256": "2bcf793869d7f3d3b2aef8f68d1b227cbcabef0508453eb1355251aa03b6c9f6",
+  "polarity": {
+    "Tích cực": 9487,
+    "Tiêu cực": 3695,
+    "Hỗn hợp": 677
+  }
+}

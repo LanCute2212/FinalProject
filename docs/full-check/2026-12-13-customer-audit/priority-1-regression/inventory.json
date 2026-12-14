@@ -1,0 +1,51 @@
+{
+  "source_sha256": {
+    "docs/full-check/2026-12-13-customer-audit/semantic_issues_and_adjudication.csv": "17f98a18c2cb9371da39b848f2d996a23a774c5408e55649de6def6e7f0cebeb",
+    "docs/full-check/2026-12-13-customer-audit/priority-1-adjudication/case_crosswalk.csv": "11afc62f9cbb9c3a195fa05b3d1408bfbefc412d33165b2c01b9f1709a23b844",
+    "docs/full-check/2026-12-13-customer-audit/priority-1-adjudication/batch_001_adjudicated.csv": "bd449cdee746d76aa05a62423afb16712e68ae49d85051f379c40235f8997814",
+    "models/shared/133684a30797b2a4fe6b9f3269bf54023e5c2e5d30f3edff60dc448c6c3ac36b/training_data.csv": "e0b70f466ad145aadcd83b9ccd11fa2b237b79a9616431ca83aeb0b1cbd291f5",
+    "data/processed/training_data.csv": "e0b70f466ad145aadcd83b9ccd11fa2b237b79a9616431ca83aeb0b1cbd291f5",
+    "models/shared/133684a30797b2a4fe6b9f3269bf54023e5c2e5d30f3edff60dc448c6c3ac36b/test_data.csv": "ef7ed7bd6a6bc980ec0f3285fdaaaffb65609f77a62e87580a491713766179d7",
+    "data/processed/test_data.csv": "ef7ed7bd6a6bc980ec0f3285fdaaaffb65609f77a62e87580a491713766179d7",
+    "docs/full-check/2026-12-13-customer-audit/semantic_review_all_8684.csv": "ec029403214bac77be0b6f98fcd9f59e5381051714874fc75c8ca96aa1face10",
+    "docs/full-check/2026-12-13-customer-audit/priority-1-regression/source/challenge_pairs.csv": "124853353d3855552e93e06256cd693fef1e7e426ca08c589152fca694c83bde",
+    "docs/full-check/2026-12-13-customer-audit/priority-1-regression/source/phenomena.csv": "32b250b57fe53a0288dc7f882bf63e7383c8cff44a430c7b6b61bd6a4e73d109",
+    "docs/full-check/2026-12-13-customer-audit/priority-1-regression/source/regression_additions.csv": "fc493a0a35301ad2549623a59e2ef5e90a5a5f85d92ff093af63d5cccfb18cbb",
+    "docs/full-check/2026-12-13-customer-audit/priority-1-regression/source/regression_selection.csv": "d5918a15e426667175c66f6cf53a39f21d3667477c31fd41049056d9ec302ae6"
+  },
+  "queue_cases": 3690,
+  "excluded": {
+    "id": 1153,
+    "text_only": 33
+  },
+  "eligible_cases": 2504,
+  "review_rows": 2507,
+  "unique_raw": 2470,
+  "normalized": 2464,
+  "products": 55,
+  "product_overlap": {
+    "test": 1292,
+    "train": 1155,
+    "none": 57
+  },
+  "audit_verdicts": {
+    "Đề xuất có lỗi": 2303,
+    "Cần phân xử": 201
+  },
+  "no_group": 5,
+  "regression_cases": 83,
+  "challenge_pairs": 59,
+  "relations": {
+    "contrast": 23,
+    "invariance": 11,
+    "scope": 11,
+    "clarify": 14
+  },
+  "outputs": {
+    "group_counts.csv": "79187845561027513b2e1039e94aa3543dedba94d62bcf626409c94deb01bde4",
+    "case_inventory.csv": "d9a90632b532480817417ec2a65a0d4bb953c19b123af08a26b02b51859d3d68",
+    "group_error_counts.csv": "701ad835d904ebd4b50989f861a3b3b02b52f1dfe1c8d5388331e64f60c168d1",
+    "audit_errors.csv": "0e86d99e979157fcd946d10ac292071daed0f7b9ae8afc98a6ec033f8ca643a0",
+    "index.html": "a77338afdb653c9a26528e0d7dee900fdef415812669883d8114d5ab0b3345f2"
+  }
+}

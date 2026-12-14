@@ -1,0 +1,756 @@
+[
+  {
+    "file": "semantic_shard_1.jsonl",
+    "uid": 587,
+    "before": {
+      "uid": 587,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Read complete text; proposed correction records explicit opinion, scope, negation and aspect boundaries. See expected labels and original evidence.",
+      "evidence": [
+        "Tiki đóng gói rất đẹp, kỹ lưỡng, cẩn thận, cập nhật tình hình booking liên tục. Boxset quá đẹp, có bookmark rất cứng cáp đẹp lung linh kèm theo. hài lòng về mọi mặt, giá sale nên mua rất thích. Lần nào mua của Tiki cũng rất hài lòng"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "price": "positive",
+        "design": "positive",
+        "packaging": "positive",
+        "service": "positive"
+      }
+    },
+    "after": {
+      "uid": 587,
+      "verdict": "uncertain",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Second review: independent service versus summary/fulfillment or unsupported function praise requires adjudication. Read complete text; proposed correction records explicit opinion, scope, negation and aspect boundaries. See expected labels and original evidence.",
+      "evidence": [
+        "Tiki đóng gói rất đẹp, kỹ lưỡng, cẩn thận, cập nhật tình hình booking liên tục. Boxset quá đẹp, có bookmark rất cứng cáp đẹp lung linh kèm theo. hài lòng về mọi mặt, giá sale nên mua rất thích. Lần nào mua của Tiki cũng rất hài lòng"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "price": "positive",
+        "design": "positive",
+        "packaging": "positive",
+        "service": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_1.jsonl",
+    "uid": 3551,
+    "before": {
+      "uid": 3551,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "overall",
+        "aspect_polarity",
+        "aspect_spurious"
+      ],
+      "reason": "Long past bad experience explicitly contrasted with current improved careful kind delivery; no current product design/quality concrete.",
+      "evidence": [
+        "Đối vs cá nhân mình mà nói, ngày trước mình đã từng là “fan cứng” của Tiki. Nhưng có một thời gian dài mình thất vọng về Tiki rất nhiều, cả về cách phục vụ cũng như đội ngũ giao hàng của Tiki. Mình đã thất vọng tột độ khi thái độ phục vụ thiếu chuyên nghiệp của shipper, cũng như chất lươngk của các sản phẩm mình từng mua trước đó nên có một thời gian dài, mình k muốn đặt hàng ở trên Tiki nữa. Nhưng hôm nay, mình quyết định đặt mặt hàng này, phần vì rất rẻ, mà bản thân cũng còn một chút hy vọng mong manh về chất lượng các sản phẩm có mặt trên Tiki nên mình quyết định đặt mua. Uh, trc khi mua, mình có xem feedback của các bạn về sản phẩm cũng như cách giao hàng thiếu chuyên nghiệp nên mình cũng lo lo. Sau khi đặt xong và đến lúc nhận hàng thì mình thực sự ghi nhận sự tiếp thu và cầu tiến của Tiki khi đã nhận phản hồi không mấy tích cực về thái độ phục vụ. Lần giao hàng lần này, như các bạn thấy trên hình, hộp rất đẹp và chắc chắn, bên ngoài còn dán tem màu vàng đề chữ: “ Chú ý hàng dễ vỡ” . Bên trong hộp, sản phẩm cũng đã được bọc bên ngoài một lớp nilon và còn dán tem của nhà nhập khẩu. Thái độ shipper nhẹ nhàng, không “đầu mấu” như những lần giao hàng trc mà mình đã từng nhận ( Cũng có thể bởi vì là phụ nữ). Nói chung, đánh giá tổng quan một lần nữa, mình thực sự, thực dự ghi nhận sự cô gắng, tiếp thu cũng như sự khắc phục những nhược điểm mà còn tồn tại. Cảm ơn các bạn đội ngũ Tiki. Hãy cứ tiếp tục cố gắng như này nhé.\r\nThân gửi!"
+      ],
+      "expected_aspects": {
+        "price": "positive",
+        "packaging": "positive",
+        "delivery": "positive",
+        "service": "positive"
+      }
+    },
+    "after": {
+      "uid": 3551,
+      "verdict": "uncertain",
+      "expected_overall": "positive",
+      "errors": [
+        "overall",
+        "aspect_polarity",
+        "aspect_spurious"
+      ],
+      "reason": "Second review: independent service versus summary/fulfillment or unsupported function praise requires adjudication. Long past bad experience explicitly contrasted with current improved careful kind delivery; no current product design/quality concrete.",
+      "evidence": [
+        "Đối vs cá nhân mình mà nói, ngày trước mình đã từng là “fan cứng” của Tiki. Nhưng có một thời gian dài mình thất vọng về Tiki rất nhiều, cả về cách phục vụ cũng như đội ngũ giao hàng của Tiki. Mình đã thất vọng tột độ khi thái độ phục vụ thiếu chuyên nghiệp của shipper, cũng như chất lươngk của các sản phẩm mình từng mua trước đó nên có một thời gian dài, mình k muốn đặt hàng ở trên Tiki nữa. Nhưng hôm nay, mình quyết định đặt mặt hàng này, phần vì rất rẻ, mà bản thân cũng còn một chút hy vọng mong manh về chất lượng các sản phẩm có mặt trên Tiki nên mình quyết định đặt mua. Uh, trc khi mua, mình có xem feedback của các bạn về sản phẩm cũng như cách giao hàng thiếu chuyên nghiệp nên mình cũng lo lo. Sau khi đặt xong và đến lúc nhận hàng thì mình thực sự ghi nhận sự tiếp thu và cầu tiến của Tiki khi đã nhận phản hồi không mấy tích cực về thái độ phục vụ. Lần giao hàng lần này, như các bạn thấy trên hình, hộp rất đẹp và chắc chắn, bên ngoài còn dán tem màu vàng đề chữ: “ Chú ý hàng dễ vỡ” . Bên trong hộp, sản phẩm cũng đã được bọc bên ngoài một lớp nilon và còn dán tem của nhà nhập khẩu. Thái độ shipper nhẹ nhàng, không “đầu mấu” như những lần giao hàng trc mà mình đã từng nhận ( Cũng có thể bởi vì là phụ nữ). Nói chung, đánh giá tổng quan một lần nữa, mình thực sự, thực dự ghi nhận sự cô gắng, tiếp thu cũng như sự khắc phục những nhược điểm mà còn tồn tại. Cảm ơn các bạn đội ngũ Tiki. Hãy cứ tiếp tục cố gắng như này nhé.\r\nThân gửi!"
+      ],
+      "expected_aspects": {
+        "price": "positive",
+        "packaging": "positive",
+        "delivery": "positive",
+        "service": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_1.jsonl",
+    "uid": 4025,
+    "before": {
+      "uid": 4025,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Service good standalone independent evaluation.",
+      "evidence": [
+        "Giao hàng nhanh, dvu tốt"
+      ],
+      "expected_aspects": {
+        "delivery": "positive",
+        "service": "positive"
+      }
+    },
+    "after": {
+      "uid": 4025,
+      "verdict": "uncertain",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Second review: independent service versus summary/fulfillment or unsupported function praise requires adjudication. Service good standalone independent evaluation.",
+      "evidence": [
+        "Giao hàng nhanh, dvu tốt"
+      ],
+      "expected_aspects": {
+        "delivery": "positive",
+        "service": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_1.jsonl",
+    "uid": 4325,
+    "before": {
+      "uid": 4325,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing",
+        "aspect_spurious"
+      ],
+      "reason": "Replacement after six months praised; no actual failure stated to infer durability negative.",
+      "evidence": [
+        "Sản phẩm dùng rất ok....và được đổi cái mới tinh sau 6 tháng dùng"
+      ],
+      "expected_aspects": {
+        "service": "positive"
+      }
+    },
+    "after": {
+      "uid": 4325,
+      "verdict": "uncertain",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing",
+        "aspect_spurious"
+      ],
+      "reason": "Second review: independent service versus summary/fulfillment or unsupported function praise requires adjudication. Replacement after six months praised; no actual failure stated to infer durability negative.",
+      "evidence": [
+        "Sản phẩm dùng rất ok....và được đổi cái mới tinh sau 6 tháng dùng"
+      ],
+      "expected_aspects": {
+        "service": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_1.jsonl",
+    "uid": 4631,
+    "before": {
+      "uid": 4631,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Thoughtful generic seller service.",
+      "evidence": [
+        "Rất chu đáo"
+      ],
+      "expected_aspects": {
+        "service": "positive"
+      }
+    },
+    "after": {
+      "uid": 4631,
+      "verdict": "uncertain",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Second review: independent service versus summary/fulfillment or unsupported function praise requires adjudication. Thoughtful generic seller service.",
+      "evidence": [
+        "Rất chu đáo"
+      ],
+      "expected_aspects": {
+        "service": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_1.jsonl",
+    "uid": 5192,
+    "before": {
+      "uid": 5192,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Matches description explicit.",
+      "evidence": [
+        "Bình đẹp, đúng như mô tả. Tiki giao hàng nhanh.\r\nMình thử đun 1 bình để *** thì thấy thân bình cách nhiệt khá tốt, nước đã đun sôi mà chạm thử bên ngoài bình chỉ thấy hơi ấm nên khá an toàn."
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "positive",
+        "delivery": "positive",
+        "service": "positive"
+      }
+    },
+    "after": {
+      "uid": 5192,
+      "verdict": "pass",
+      "expected_overall": "positive",
+      "errors": [],
+      "reason": "Second review R12: appearance/function matches image/description is one attributed opinion, not an additional service opinion.",
+      "evidence": []
+    }
+  },
+  {
+    "file": "semantic_shard_1.jsonl",
+    "uid": 5258,
+    "before": {
+      "uid": 5258,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_spurious",
+        "aspect_missing"
+      ],
+      "reason": "Correct version fulfillment not delivery speed.",
+      "evidence": [
+        "Hàng giao đúng mẫu bao bì, đóng gói cẩn thận. Chưa sd nên chưa ý kiến được về máy hoạt động ra sao"
+      ],
+      "expected_aspects": {
+        "packaging": "positive",
+        "service": "positive"
+      }
+    },
+    "after": {
+      "uid": 5258,
+      "verdict": "uncertain",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_spurious",
+        "aspect_missing"
+      ],
+      "reason": "Second review: independent service versus summary/fulfillment or unsupported function praise requires adjudication. Correct version fulfillment not delivery speed.",
+      "evidence": [
+        "Hàng giao đúng mẫu bao bì, đóng gói cẩn thận. Chưa sd nên chưa ý kiến được về máy hoạt động ra sao"
+      ],
+      "expected_aspects": {
+        "packaging": "positive",
+        "service": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_1.jsonl",
+    "uid": 5321,
+    "before": {
+      "uid": 5321,
+      "verdict": "issue",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity",
+        "aspect_missing"
+      ],
+      "reason": "First damaged unit and replacement works both quality plus successful exchange.",
+      "evidence": [
+        "Mình mua đợt đầu bị móp, nên đã đổi trả lấy cái khác. Cái sau xài tốt, nhìn đẹp."
+      ],
+      "expected_aspects": {
+        "quality": "mixed",
+        "design": "positive",
+        "service": "positive"
+      }
+    },
+    "after": {
+      "uid": 5321,
+      "verdict": "uncertain",
+      "expected_overall": "mixed",
+      "errors": [
+        "aspect_polarity",
+        "aspect_missing"
+      ],
+      "reason": "Second review: independent service versus summary/fulfillment or unsupported function praise requires adjudication. First damaged unit and replacement works both quality plus successful exchange.",
+      "evidence": [
+        "Mình mua đợt đầu bị móp, nên đã đổi trả lấy cái khác. Cái sau xài tốt, nhìn đẹp."
+      ],
+      "expected_aspects": {
+        "quality": "mixed",
+        "design": "positive",
+        "service": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_1.jsonl",
+    "uid": 6248,
+    "before": {
+      "uid": 6248,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Beautiful as photo matches claim.",
+      "evidence": [
+        "Nhận hàng bóc ra dùng thử ngay, phím nhạy, nảy, gõ êm, sản phẩm đẹp như hình, chỉ cần 1 receiver cho cả 2 thiết bị, rất tiện!"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "positive",
+        "service": "positive"
+      }
+    },
+    "after": {
+      "uid": 6248,
+      "verdict": "pass",
+      "expected_overall": "positive",
+      "errors": [],
+      "reason": "Second review R12: appearance/function matches image/description is one attributed opinion, not an additional service opinion.",
+      "evidence": []
+    }
+  },
+  {
+    "file": "semantic_shard_1.jsonl",
+    "uid": 6440,
+    "before": {
+      "uid": 6440,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Correct selected color model explicit.",
+      "evidence": [
+        "Gói hàng kỹ, giao nhanh trong ngày, hàng giao đúng mẫu màu đã đặt, đã kiểm tra hàng. Hàng chất lượng."
+      ],
+      "expected_aspects": {
+        "packaging": "positive",
+        "delivery": "positive",
+        "service": "positive"
+      }
+    },
+    "after": {
+      "uid": 6440,
+      "verdict": "uncertain",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Second review: independent service versus summary/fulfillment or unsupported function praise requires adjudication. Correct selected color model explicit.",
+      "evidence": [
+        "Gói hàng kỹ, giao nhanh trong ngày, hàng giao đúng mẫu màu đã đặt, đã kiểm tra hàng. Hàng chất lượng."
+      ],
+      "expected_aspects": {
+        "packaging": "positive",
+        "delivery": "positive",
+        "service": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_1.jsonl",
+    "uid": 6449,
+    "before": {
+      "uid": 6449,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Matches image explicitly.",
+      "evidence": [
+        "Hàng đẹp và chắc chắn như hình, nhìn rất ok còn giữ nhiệt thế nào để mai thử sẽ comen sau nhé"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "positive",
+        "service": "positive"
+      }
+    },
+    "after": {
+      "uid": 6449,
+      "verdict": "pass",
+      "expected_overall": "positive",
+      "errors": [],
+      "reason": "Second review R12: appearance/function matches image/description is one attributed opinion, not an additional service opinion.",
+      "evidence": []
+    }
+  },
+  {
+    "file": "semantic_shard_1.jsonl",
+    "uid": 6701,
+    "before": {
+      "uid": 6701,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_polarity",
+        "aspect_missing"
+      ],
+      "reason": "Next day fast, no dents good condition, as ordered service positive; future unknown not negative.",
+      "evidence": [
+        "Nhận được hàng ngay ngày hôm sau khi đặt. Ko móp méo. Hàng đẹp như đặt. Nói chung là rất ứng ý. Chưa sử dụng nên chưa biết có như quảng cáo ko ?"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "positive",
+        "delivery": "positive",
+        "service": "positive"
+      }
+    },
+    "after": {
+      "uid": 6701,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_polarity",
+        "aspect_missing"
+      ],
+      "reason": "Second review R12: appearance/function matches image/description is one attributed opinion, not an additional service opinion.",
+      "evidence": [
+        "Nhận được hàng ngay ngày hôm sau khi đặt. Ko móp méo. Hàng đẹp như đặt. Nói chung là rất ứng ý. Chưa sử dụng nên chưa biết có như quảng cáo ko ?"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "positive",
+        "delivery": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_1.jsonl",
+    "uid": 7361,
+    "before": {
+      "uid": 7361,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "As introduced explicit matches promise.",
+      "evidence": [
+        "Đun sôi nhanh, giống như giới thiệu, oke"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "service": "positive"
+      }
+    },
+    "after": {
+      "uid": 7361,
+      "verdict": "pass",
+      "expected_overall": "positive",
+      "errors": [],
+      "reason": "Second review R12: appearance/function matches image/description is one attributed opinion, not an additional service opinion.",
+      "evidence": []
+    }
+  },
+  {
+    "file": "semantic_shard_0_mid1.jsonl",
+    "uid": 3007,
+    "before": {
+      "uid": 3007,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "As image explicitly.",
+      "evidence": [
+        "Thích lắm luôn! Gọn nhẹ và rất đẹp! Y hình"
+      ],
+      "expected_aspects": {
+        "design": "positive",
+        "service": "positive"
+      }
+    },
+    "after": {
+      "uid": 3007,
+      "verdict": "pass",
+      "expected_overall": "positive",
+      "errors": [],
+      "reason": "Second review R12: appearance/function matches image/description is one attributed opinion, not an additional service opinion.",
+      "evidence": []
+    }
+  },
+  {
+    "file": "semantic_shard_0_mid1.jsonl",
+    "uid": 3100,
+    "before": {
+      "uid": 3100,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Correct order fulfillment explicit.",
+      "evidence": [
+        "Thời gian giữ nhiệt lâu, màu sắc đẹp, giao đúng đơn đã đặt.\r\nHiệu suất giữ nhiệt tốt nên cẩn thận kẻo bỏng."
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "positive",
+        "service": "positive"
+      }
+    },
+    "after": {
+      "uid": 3100,
+      "verdict": "uncertain",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Second review: independent service versus summary/fulfillment or unsupported function praise requires adjudication. Correct order fulfillment explicit.",
+      "evidence": [
+        "Thời gian giữ nhiệt lâu, màu sắc đẹp, giao đúng đơn đã đặt.\r\nHiệu suất giữ nhiệt tốt nên cẩn thận kẻo bỏng."
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "positive",
+        "service": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_mid1.jsonl",
+    "uid": 3172,
+    "before": {
+      "uid": 3172,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Matches model explicitly.",
+      "evidence": [
+        "Mình mua hàng của Tiki rất nhiều, nói chung đa số đều ưng ý. Bình đẹp, giống i như mẫu. Sẽ luôn ủng hộ Tiki!!"
+      ],
+      "expected_aspects": {
+        "design": "positive",
+        "service": "positive"
+      }
+    },
+    "after": {
+      "uid": 3172,
+      "verdict": "pass",
+      "expected_overall": "positive",
+      "errors": [],
+      "reason": "Second review R12: appearance/function matches image/description is one attributed opinion, not an additional service opinion.",
+      "evidence": []
+    }
+  },
+  {
+    "file": "semantic_shard_0_mid1.jsonl",
+    "uid": 3184,
+    "before": {
+      "uid": 3184,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "overall",
+        "aspect_polarity",
+        "aspect_missing"
+      ],
+      "reason": "Initial mistrust resolved by better-than-expected test; matches image.",
+      "evidence": [
+        "Bình đẹp, giống hình, màu trắng có ánh nhũ chứ ko phải trắng thường. Lúc mới nhận thấy khá nhẹ nên ko tin tưởng lắm. Tối đổ thử nước sôi vào từ 11h đêm đến 10h sáng vẫn còn ấm, hơn cả mong đợi"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "positive",
+        "service": "positive"
+      }
+    },
+    "after": {
+      "uid": 3184,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "overall",
+        "aspect_polarity",
+        "aspect_missing"
+      ],
+      "reason": "Second review R12: appearance/function matches image/description is one attributed opinion, not an additional service opinion.",
+      "evidence": [
+        "Bình đẹp, giống hình, màu trắng có ánh nhũ chứ ko phải trắng thường. Lúc mới nhận thấy khá nhẹ nên ko tin tưởng lắm. Tối đổ thử nước sôi vào từ 11h đêm đến 10h sáng vẫn còn ấm, hơn cả mong đợi"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_mid1.jsonl",
+    "uid": 3331,
+    "before": {
+      "uid": 3331,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Full long text current discount, correct request, quick, sturdy carton explicit omitted.",
+      "evidence": [
+        "Hàng rao đúng như yêu cầu nhanh, được KM, bao bì chắc chắn. Chất lượng uống vẫn thơm ngon. Yêu lắm thằng Famil vì sữa có hàm lượng canxi và kẽm cao tốt cho người cần bổ sung 2 chất này bên cạnh các vitamin khác. Đối với nam, không sợ nữa vì sản phẩm làm từ hạt đậu nành (chứ không phải mầm đậu nành) chứa estrogen cực ít không đáng kể để lo ngại sinh lý. THỬ THÔI!"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "price": "positive",
+        "packaging": "positive",
+        "delivery": "positive",
+        "service": "positive"
+      }
+    },
+    "after": {
+      "uid": 3331,
+      "verdict": "uncertain",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Second review: independent service versus summary/fulfillment or unsupported function praise requires adjudication. Full long text current discount, correct request, quick, sturdy carton explicit omitted.",
+      "evidence": [
+        "Hàng rao đúng như yêu cầu nhanh, được KM, bao bì chắc chắn. Chất lượng uống vẫn thơm ngon. Yêu lắm thằng Famil vì sữa có hàm lượng canxi và kẽm cao tốt cho người cần bổ sung 2 chất này bên cạnh các vitamin khác. Đối với nam, không sợ nữa vì sản phẩm làm từ hạt đậu nành (chứ không phải mầm đậu nành) chứa estrogen cực ít không đáng kể để lo ngại sinh lý. THỬ THÔI!"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "price": "positive",
+        "packaging": "positive",
+        "delivery": "positive",
+        "service": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_mid1.jsonl",
+    "uid": 3895,
+    "before": {
+      "uid": 3895,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Correct model explicit.",
+      "evidence": [
+        "Mới đặt hôm qua mà nay đã có rồi. giao hàng cực nhanh.. hàng đúng mẫu"
+      ],
+      "expected_aspects": {
+        "delivery": "positive",
+        "service": "positive"
+      }
+    },
+    "after": {
+      "uid": 3895,
+      "verdict": "uncertain",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Second review: independent service versus summary/fulfillment or unsupported function praise requires adjudication. Correct model explicit.",
+      "evidence": [
+        "Mới đặt hôm qua mà nay đã có rồi. giao hàng cực nhanh.. hàng đúng mẫu"
+      ],
+      "expected_aspects": {
+        "delivery": "positive",
+        "service": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_mid1.jsonl",
+    "uid": 4819,
+    "before": {
+      "uid": 4819,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_spurious"
+      ],
+      "reason": "Attentive delivery no separate shop support.",
+      "evidence": [
+        "Giao hàng nhanh, nhân viên tận tình.\r\nSản phẩm tốt, chất lượng, giá cả phải chăng, có khuyến mãi nên rẻ hơn mua trực tiếp ở ngoài.\r\nnên mua."
+      ],
+      "expected_aspects": {
+        "price": "positive",
+        "delivery": "positive"
+      }
+    },
+    "after": {
+      "uid": 4819,
+      "verdict": "uncertain",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_spurious"
+      ],
+      "reason": "Second review: independent service versus summary/fulfillment or unsupported function praise requires adjudication. Attentive delivery no separate shop support.",
+      "evidence": [
+        "Giao hàng nhanh, nhân viên tận tình.\r\nSản phẩm tốt, chất lượng, giá cả phải chăng, có khuyến mãi nên rẻ hơn mua trực tiếp ở ngoài.\r\nnên mua."
+      ],
+      "expected_aspects": {
+        "price": "positive",
+        "delivery": "positive"
+      }
+    }
+  },
+  {
+    "file": "semantic_shard_0_mid1.jsonl",
+    "uid": 4846,
+    "before": {
+      "uid": 4846,
+      "verdict": "issue",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Correct color/model explicitly.",
+      "evidence": [
+        "chất liệu mỏng, thoáng mát, phânf thun  độ ôm sát nhất định nhưng mặc lâu vẫn không bị khó chịu. Giao hàng nhanh, đúng mẫu, đúng màu"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "positive",
+        "delivery": "positive",
+        "service": "positive"
+      }
+    },
+    "after": {
+      "uid": 4846,
+      "verdict": "uncertain",
+      "expected_overall": "positive",
+      "errors": [
+        "aspect_missing"
+      ],
+      "reason": "Second review: independent service versus summary/fulfillment or unsupported function praise requires adjudication. Correct color/model explicitly.",
+      "evidence": [
+        "chất liệu mỏng, thoáng mát, phânf thun  độ ôm sát nhất định nhưng mặc lâu vẫn không bị khó chịu. Giao hàng nhanh, đúng mẫu, đúng màu"
+      ],
+      "expected_aspects": {
+        "quality": "positive",
+        "design": "positive",
+        "delivery": "positive",
+        "service": "positive"
+      }
+    }
+  }
+]

@@ -1,0 +1,11 @@
+CÔNG CỤ QUẢN TRỊ
+
+Dữ liệu và gán nhãn
+
+Về không gian người bán
+
+Tệp và nhật ký thu thập
+
+Tra cứu tệp gốc trên máy chủ và chi tiết lượt thu thập của phiên hiện tại.
+
+Tệp gốc trên máy chủ (dành cho quản trị)

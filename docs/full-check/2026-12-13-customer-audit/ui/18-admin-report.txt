@@ -1,0 +1,17 @@
+CÔNG CỤ QUẢN TRỊ
+
+Khía cạnh và báo cáo
+
+Về không gian người bán
+
+Báo cáo tổng hợp đề tài
+
+Tổng hợp số liệu trong bộ lọc hiện tại để tham khảo và báo cáo đồ án.
+
+1. Thống kê mô tả tổng thể dữ liệu
+2. Số liệu theo ngành hàng
+3. Nội dung được nhận diện theo từ khóa
+
+Tỷ lệ tính trên các đánh giá hợp lệ đang xem; một lượt nhắc chưa xác định đó là lời khen hay lời chê.
+
+Tải bảng chỉ số tổng hợp (.csv)

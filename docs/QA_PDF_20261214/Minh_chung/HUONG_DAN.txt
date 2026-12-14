@@ -1,0 +1,17 @@
+﻿ĐỐI CHIẾU NGÀY 14/12/2026    •    CUSTOMER VOICE ANALYTICS
+
+Chạy từ thư mục gốc dự án trên Windows với bản dữ liệu và mô hình đã được dự án xác nhận. Hai tệp Python dùng Python của dự án và kết nối đọc SQL Server cục bộ bằng xác thực Windows, ODBC Driver 18, database customer_voice_analytics. Không ghi bảng, không fit lại, không đổi trạng thái mô hình. Các lệnh kiểm tra gắn với mã băm và đường dẫn của phiên bản này. Nếu đã đổi dữ liệu hoặc chọn mô hình khác, kiểm tra đúng phiên bản trước khi so kết quả. Các kiểm tra assert dừng khi giả định về bản chụp không còn đúng.
+
+.venv/Scripts/python.exe docs/QA_PDF_20261214/Minh_chung/kiem_lai.py
+.venv/Scripts/python.exe docs/QA_PDF_20261214/Minh_chung/kiem_tra_giao_dien.py
+
+Lệnh đầu đọc SQL, CSV và hồ sơ mô hình, phát lại suy luận sentiment và ABSA trên tập đã lưu, rồi ghi một JSON mới có thời gian trong tên. Lệnh sau dùng bộ lọc Tiki hợp lệ trên SQL để so số cặp theo khía cạnh và cảm xúc với số tổng hợp đã tải qua trình duyệt. Thử lại việc tải trên ứng dụng bằng nút “Tải cảm xúc theo khía cạnh” ở Tổng quan, toàn bộ khía cạnh và cảm xúc, dữ liệu đủ nội dung phân tích, tất cả sản phẩm và thời gian. Phần đầu của bảng thứ hai phải trùng dòng dữ liệu thứ 51 ở cùng lần xuất. Kiểm tra cả số lượng khi thứ tự dữ liệu thay đổi.
+
+Bằng chứng
+• kiem-chung.json lưu phép so nguồn, mẫu số, phiên bản, ngoại lệ và kết quả phát lại. Các thời điểm trong trường SQL là UTC. Thời gian ở đầu tệp theo giờ Việt Nam.
+• extras.json lưu cấu hình, số đếm bổ sung, trạng thái cột. Trường compare đối chiếu SHA-256 tệp, không phải so từng ô CSV. Hai tệp CSV số liệu ở gốc và thư mục 11/12 trùng khi đọc các ô dù mã băm tệp khác nhau.
+• schema.json và dinh_nghia_view.txt phản ánh cơ sở dữ liệu cục bộ. doi_chieu.sql là bộ truy vấn chỉ đọc, chạy với đúng DB đã chọn, có đủ bảng quản lý mô hình. Không dùng tệp .txt làm lệnh khởi tạo.
+• download.json và download2.json chứa số tổng hợp và SHA-256 của hai lượt xuất thật. van-hanh.json lưu lần dự đoán trên 9.037 hàng. Không đóng gói tệp tải đầy đủ chứa bình luận.
+• unittest.json, unittest.txt lưu lệnh, kết quả, danh sách tên kiểm thử trích từ nhật ký. recheck.json có 5 phép đối chiếu hồ sơ P1. Danh sách không kèm thông báo chẩn đoán nội bộ của bài kiểm thử.
+• tep_nguon_sha256.csv ghi mã băm nội dung cho tệp hiện có, gồm mã nguồn làm việc và bằng chứng quan trọng. Không thay thế việc chốt commit khi bàn giao. tai_lieu_nguon_7_13.txt là trích đoạn lịch sử, bản Word có phương án cập nhật.
+• Các ảnh trong Anh_UI là ảnh chụp giao diện cục bộ ngày 14/12, ngoại trừ 11-tiki-403-20261210.png sao từ hồ sơ 10/12. Không dùng ảnh timeout làm bằng chứng lỗi đã khắc phục. Khi chia sẻ ra ngoài nhóm, rà các mã review, nội dung của khách hàng và thông tin cá nhân theo phạm vi được phép.

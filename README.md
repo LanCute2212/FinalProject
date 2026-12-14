@@ -168,6 +168,26 @@ Nhãn train và tập test được lưu riêng trên SQL Server trong `annotati
 
 Hướng dẫn đầy đủ, vị trí kết quả và lệnh CLI: [Quy trình huấn luyện và kiểm thử](docs/QUY_TRINH_HUAN_LUYEN_KIEM_THU.md).
 
+### 2.8. Cài và kiểm tra BamiBERT trên CPU (tùy chọn)
+
+Trên máy đã cài, mở PowerShell tại thư mục dự án và chạy ngoại tuyến bằng Python 3.11 trong `.venv`.
+
+```powershell
+& ".\.venv\Scripts\python.exe" scripts/check_bamibert.py
+```
+
+Khi thành công, dòng cuối có `SHA-256 OK` và `last_hidden_state [1, 11, 768]`. Bộ tách token chuyển câu “Pin tốt, nhưng camera không đẹp.” thành 11 token, kể cả token đặc biệt. Encoder biểu diễn mỗi token bằng 768 giá trị. Bước này chưa huấn luyện bộ phân loại khía cạnh hay cảm xúc và không thay đổi mô hình trên dashboard.
+
+Trên máy Windows x64 mới có `.venv` Python 3.11, chạy các lệnh sau một lần khi có mạng. Các gói trong `requirements-bamibert.txt` chỉ cần cho thử nghiệm BamiBERT.
+
+```powershell
+& ".\.venv\Scripts\python.exe" -m pip install -r requirements-bamibert.txt
+& ".\.venv\Scripts\python.exe" -m pip check
+& ".\.venv\Scripts\python.exe" scripts/check_bamibert.py --download
+```
+
+Tùy chọn `--download` tải đúng phiên bản `Qualcomm-AI-Research/BamiBERT` được cố định trong script vào `models/bamibert/` (khoảng 413 MB, Git bỏ qua). Xem hướng dẫn sử dụng, giấy phép và cách trích dẫn tại `models/bamibert/README.md` sau khi tải.
+
 ## 3. Các quy tắc nghiệp vụ (Business Rules) được đảm bảo trong Pipeline
 * **BR10:** Kiểm soát điểm rating nằm nghiêm ngặt trong thang `[1..5]`.
 * **BR11 & NFR19:** Bảo toàn 100% nội dung gốc trong cột `comment_text_raw`. Dữ liệu sạch lưu tại `comment_text_clean` và `comment_text_segmented`.

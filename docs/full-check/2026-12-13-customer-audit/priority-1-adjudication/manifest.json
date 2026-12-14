@@ -1,0 +1,47 @@
+{
+  "created_at_local_date": "2026-12-14",
+  "purpose": "Blinded human adjudication and development labels. Not an independent final test set.",
+  "source_file": "docs\\full-check\\2026-12-13-customer-audit\\semantic_issues_and_adjudication.csv",
+  "source_sha256": "17f98a18c2cb9371da39b848f2d996a23a774c5408e55649de6def6e7f0cebeb",
+  "source_rows": 3627,
+  "source_verdict_counts": {
+    "Đề xuất có lỗi": 3328,
+    "Cần phân xử": 299
+  },
+  "queue_rows": 3690,
+  "unique_audit_uids": 3627,
+  "review_contexts": 3690,
+  "source_review_rows": 3707,
+  "active_bundle_dir": "models\\shared\\133684a30797b2a4fe6b9f3269bf54023e5c2e5d30f3edff60dc448c6c3ac36b",
+  "active_split_rows": {
+    "train": 4237,
+    "test": 300
+  },
+  "active_split_sha256": {
+    "train": "e0b70f466ad145aadcd83b9ccd11fa2b237b79a9616431ca83aeb0b1cbd291f5",
+    "test": "ef7ed7bd6a6bc980ec0f3285fdaaaffb65609f77a62e87580a491713766179d7"
+  },
+  "crosswalk_overlap_counts": {
+    "overlaps_train_review_id": 965,
+    "overlaps_test_review_id": 188,
+    "overlaps_train_product": 2141,
+    "overlaps_test_product": 1492,
+    "overlaps_train_text": 984,
+    "overlaps_test_text": 202
+  },
+  "batch_001_rows": 12,
+  "batch_selection_seed": 20261214,
+  "batch_selection": "2 random eligible cases per audit-error group; primary-rechecked examples excluded; no output/proposal columns exported",
+  "human_labels_added_at_creation": false,
+  "sql_written": false,
+  "training_or_test_files_changed": false,
+  "identity_sha256": {
+    "adjudication_queue_blinded.csv": "956d3ed111ee697b8433e484082774665900769bee4d984ee48d5a8d87c4c6a4",
+    "batch_001_blinded.csv": "7e6712ac60007c9d1caa507328fd646160565329e5e80038d098407690f7a4a8"
+  },
+  "output_sha256": {
+    "adjudication_queue_blinded.csv": "76bd3c632dc42c6f477e07064302ee706e0f712ed5b2e5aa2dc48e3c0fe65dba",
+    "batch_001_blinded.csv": "5df0e720beac2f06ff47e1a32196d1e64e91f417f93c45bb97395a2f05fb427c",
+    "case_crosswalk.csv": "11afc62f9cbb9c3a195fa05b3d1408bfbefc412d33165b2c01b9f1709a23b844"
+  }
+}

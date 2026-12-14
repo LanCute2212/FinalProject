@@ -1,0 +1,393 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1840" height="1300" viewBox="0 0 1840 1300"><title>Mười bảng nghiệp vụ và ba khóa ngoại</title>
+<rect x="0" y="0" width="1840" height="1300" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="46" y="28" width="1748" height="5" rx="0" fill="#00685e" stroke="none" stroke-width="1.5"/>
+<text x="46" y="65" style="font-family:Arial, sans-serif;font-size:19px;font-weight:700" text-anchor="start" fill="#00685e">CUSTOMER VOICE ANALYTICS     /     SQL SERVER</text>
+<text x="1794" y="65" style="font-family:Arial, sans-serif;font-size:19px;font-weight:700" text-anchor="end" fill="#00685e">HÌNH 3.18a     •     14.12.2026</text>
+<text x="46" y="113" style="font-family:Arial, sans-serif;font-size:38px;font-weight:700" text-anchor="start" fill="#173a54">Mười bảng nghiệp vụ và ba khóa ngoại</text>
+<text x="46" y="148" style="font-family:Arial, sans-serif;font-size:21px;font-weight:400" text-anchor="start" fill="#425f71">Tên cột và kiểu dữ liệu lấy từ cơ sở dữ liệu cục bộ. Mỗi đường nối biểu diễn một ràng buộc tham chiếu, kể cả khi khóa gồm nhiều cột.</text>
+<rect x="46" y="192" width="394" height="805" rx="5" fill="white" stroke="#b5c9d3" stroke-width="1.5"/>
+<rect x="46" y="192" width="394" height="47" rx="4" fill="#245580" stroke="none" stroke-width="1.5"/>
+<text x="58" y="222" style="font-family:Consolas, monospace;font-size:21px;font-weight:700" text-anchor="start" fill="white">reviews</text>
+<text x="429" y="222" style="font-family:Arial, sans-serif;font-size:15px;font-weight:400" text-anchor="end" fill="white">27 cột</text>
+<text x="55" y="259" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580">P1F</text>
+<text x="94" y="259" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:700" text-anchor="start" fill="#173a54">platform</text>
+<text x="428" y="259" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(32)</text>
+<rect x="47" y="268" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="55" y="287" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580">P2F</text>
+<text x="94" y="287" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:700" text-anchor="start" fill="#173a54">product_id</text>
+<text x="428" y="287" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(128)</text>
+<text x="55" y="315" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580">P3</text>
+<text x="94" y="315" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:700" text-anchor="start" fill="#173a54">review_id</text>
+<text x="428" y="315" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(128)</text>
+<rect x="47" y="324" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="55" y="343" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="94" y="343" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">shop_id</text>
+<text x="428" y="343" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(128) ?</text>
+<text x="55" y="371" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="94" y="371" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">product_name</text>
+<text x="428" y="371" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(1000) ?</text>
+<rect x="47" y="380" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="55" y="399" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="94" y="399" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">category</text>
+<text x="428" y="399" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(500) ?</text>
+<text x="55" y="427" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="94" y="427" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">rating</text>
+<text x="428" y="427" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">INT ?</text>
+<rect x="47" y="436" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="55" y="455" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="94" y="455" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">comment_text</text>
+<text x="428" y="455" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(MAX) ?</text>
+<text x="55" y="483" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="94" y="483" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">created_at</text>
+<text x="428" y="483" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">DATETIME2(3) ?</text>
+<rect x="47" y="492" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="55" y="511" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="94" y="511" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">reviewer_name</text>
+<text x="428" y="511" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(500) ?</text>
+<text x="55" y="539" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="94" y="539" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">like_count</text>
+<text x="428" y="539" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">INT ?</text>
+<rect x="47" y="548" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="55" y="567" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="94" y="567" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">raw_payload</text>
+<text x="428" y="567" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(MAX) ?</text>
+<text x="55" y="595" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="94" y="595" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">comment_text_raw</text>
+<text x="428" y="595" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(MAX) ?</text>
+<rect x="47" y="604" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="55" y="623" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="94" y="623" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">comment_text_clean</text>
+<text x="428" y="623" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(MAX) ?</text>
+<text x="55" y="651" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="94" y="651" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">comment_text_segmented</text>
+<text x="428" y="651" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(MAX) ?</text>
+<rect x="47" y="660" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="55" y="679" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="94" y="679" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">word_count</text>
+<text x="428" y="679" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">INT ?</text>
+<text x="55" y="707" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="94" y="707" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">char_count</text>
+<text x="428" y="707" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">INT ?</text>
+<rect x="47" y="716" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="55" y="735" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="94" y="735" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">is_spam</text>
+<text x="428" y="735" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">BIT ?</text>
+<text x="55" y="763" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="94" y="763" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">spam_reason</text>
+<text x="428" y="763" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(255) ?</text>
+<rect x="47" y="772" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="55" y="791" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="94" y="791" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">is_duplicate</text>
+<text x="428" y="791" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">BIT ?</text>
+<text x="55" y="819" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="94" y="819" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">is_valid_for_analysis</text>
+<text x="428" y="819" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">BIT ?</text>
+<rect x="47" y="828" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="55" y="847" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="94" y="847" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">filter_status</text>
+<text x="428" y="847" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(100) ?</text>
+<text x="55" y="875" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="94" y="875" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">first_seen_at</text>
+<text x="428" y="875" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">DATETIME2(3)</text>
+<rect x="47" y="884" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="55" y="903" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="94" y="903" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">last_seen_at</text>
+<text x="428" y="903" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">DATETIME2(3) ?</text>
+<text x="55" y="931" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="94" y="931" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">first_seen_run_id</text>
+<text x="428" y="931" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(36) ?</text>
+<rect x="47" y="940" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="55" y="959" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="94" y="959" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">last_seen_run_id</text>
+<text x="428" y="959" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(36) ?</text>
+<text x="55" y="987" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="94" y="987" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">extra_fields_json</text>
+<text x="428" y="987" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(MAX) ?</text>
+<rect x="504" y="192" width="394" height="273" rx="5" fill="white" stroke="#b5c9d3" stroke-width="1.5"/>
+<rect x="504" y="192" width="394" height="47" rx="4" fill="#245580" stroke="none" stroke-width="1.5"/>
+<text x="516" y="222" style="font-family:Consolas, monospace;font-size:21px;font-weight:700" text-anchor="start" fill="white">products</text>
+<text x="887" y="222" style="font-family:Arial, sans-serif;font-size:15px;font-weight:400" text-anchor="end" fill="white">8 cột</text>
+<text x="513" y="259" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580">P1</text>
+<text x="552" y="259" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:700" text-anchor="start" fill="#173a54">platform</text>
+<text x="886" y="259" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(32)</text>
+<rect x="505" y="268" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="513" y="287" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580">P2</text>
+<text x="552" y="287" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:700" text-anchor="start" fill="#173a54">product_id</text>
+<text x="886" y="287" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(128)</text>
+<text x="513" y="315" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="552" y="315" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">shop_id</text>
+<text x="886" y="315" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(128) ?</text>
+<rect x="505" y="324" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="513" y="343" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="552" y="343" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">product_name</text>
+<text x="886" y="343" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(1000) ?</text>
+<text x="513" y="371" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="552" y="371" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">category</text>
+<text x="886" y="371" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(500) ?</text>
+<rect x="505" y="380" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="513" y="399" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="552" y="399" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">metadata_json</text>
+<text x="886" y="399" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(MAX) ?</text>
+<text x="513" y="427" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="552" y="427" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">created_at</text>
+<text x="886" y="427" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">DATETIME2(3)</text>
+<rect x="505" y="436" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="513" y="455" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="552" y="455" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">updated_at</text>
+<text x="886" y="455" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">DATETIME2(3)</text>
+<rect x="504" y="483" width="394" height="245" rx="5" fill="white" stroke="#b5c9d3" stroke-width="1.5"/>
+<rect x="504" y="483" width="394" height="47" rx="4" fill="#245580" stroke="none" stroke-width="1.5"/>
+<text x="516" y="513" style="font-family:Consolas, monospace;font-size:21px;font-weight:700" text-anchor="start" fill="white">review_followups</text>
+<text x="887" y="513" style="font-family:Arial, sans-serif;font-size:15px;font-weight:400" text-anchor="end" fill="white">7 cột</text>
+<text x="513" y="550" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580">P1F</text>
+<text x="552" y="550" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:700" text-anchor="start" fill="#173a54">platform</text>
+<text x="886" y="550" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(32)</text>
+<rect x="505" y="559" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="513" y="578" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580">P2F</text>
+<text x="552" y="578" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:700" text-anchor="start" fill="#173a54">product_id</text>
+<text x="886" y="578" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(128)</text>
+<text x="513" y="606" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580">P3F</text>
+<text x="552" y="606" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:700" text-anchor="start" fill="#173a54">review_id</text>
+<text x="886" y="606" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(128)</text>
+<rect x="505" y="615" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="513" y="634" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="552" y="634" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">followup_status</text>
+<text x="886" y="634" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(20)</text>
+<text x="513" y="662" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="552" y="662" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">followup_note</text>
+<text x="886" y="662" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(2000)</text>
+<rect x="505" y="671" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="513" y="690" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="552" y="690" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">followup_version</text>
+<text x="886" y="690" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">INT</text>
+<text x="513" y="718" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="552" y="718" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">followup_updated_at</text>
+<text x="886" y="718" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">DATETIME2(3)</text>
+<rect x="504" y="746" width="394" height="413" rx="5" fill="white" stroke="#b5c9d3" stroke-width="1.5"/>
+<rect x="504" y="746" width="394" height="47" rx="4" fill="#245580" stroke="none" stroke-width="1.5"/>
+<text x="516" y="776" style="font-family:Consolas, monospace;font-size:21px;font-weight:700" text-anchor="start" fill="white">crawl_runs</text>
+<text x="887" y="776" style="font-family:Arial, sans-serif;font-size:15px;font-weight:400" text-anchor="end" fill="white">13 cột</text>
+<text x="513" y="813" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580">P1</text>
+<text x="552" y="813" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:700" text-anchor="start" fill="#173a54">run_id</text>
+<text x="886" y="813" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(36)</text>
+<rect x="505" y="822" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="513" y="841" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="552" y="841" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">platform</text>
+<text x="886" y="841" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(32)</text>
+<text x="513" y="869" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="552" y="869" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">product_id</text>
+<text x="886" y="869" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(128)</text>
+<rect x="505" y="878" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="513" y="897" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="552" y="897" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">shop_id</text>
+<text x="886" y="897" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(128) ?</text>
+<text x="513" y="925" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="552" y="925" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">product_name</text>
+<text x="886" y="925" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(1000) ?</text>
+<rect x="505" y="934" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="513" y="953" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="552" y="953" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">category</text>
+<text x="886" y="953" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(500) ?</text>
+<text x="513" y="981" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="552" y="981" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">requested_reviews</text>
+<text x="886" y="981" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">INT</text>
+<rect x="505" y="990" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="513" y="1009" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="552" y="1009" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">status</text>
+<text x="886" y="1009" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(20)</text>
+<text x="513" y="1037" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="552" y="1037" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">reviews_collected</text>
+<text x="886" y="1037" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">INT</text>
+<rect x="505" y="1046" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="513" y="1065" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="552" y="1065" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">reviews_upserted</text>
+<text x="886" y="1065" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">INT</text>
+<text x="513" y="1093" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="552" y="1093" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">started_at</text>
+<text x="886" y="1093" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">DATETIME2(3)</text>
+<rect x="505" y="1102" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="513" y="1121" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="552" y="1121" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">completed_at</text>
+<text x="886" y="1121" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">DATETIME2(3) ?</text>
+<text x="513" y="1149" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#245580"></text>
+<text x="552" y="1149" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">error</text>
+<text x="886" y="1149" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(MAX) ?</text>
+<rect x="952" y="192" width="394" height="105" rx="5" fill="white" stroke="#b5c9d3" stroke-width="1.5"/>
+<rect x="952" y="192" width="394" height="47" rx="4" fill="#00685e" stroke="none" stroke-width="1.5"/>
+<text x="964" y="222" style="font-family:Consolas, monospace;font-size:21px;font-weight:700" text-anchor="start" fill="white">annotation_datasets</text>
+<text x="1335" y="222" style="font-family:Arial, sans-serif;font-size:15px;font-weight:400" text-anchor="end" fill="white">2 cột</text>
+<text x="961" y="259" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#00685e">P1</text>
+<text x="1000" y="259" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:700" text-anchor="start" fill="#173a54">dataset_name</text>
+<text x="1334" y="259" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(32)</text>
+<rect x="953" y="268" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="961" y="287" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#00685e"></text>
+<text x="1000" y="287" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">imported_at</text>
+<text x="1334" y="287" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">DATETIME2(3)</text>
+<rect x="952" y="360" width="394" height="217" rx="5" fill="white" stroke="#b5c9d3" stroke-width="1.5"/>
+<rect x="952" y="360" width="394" height="47" rx="4" fill="#00685e" stroke="none" stroke-width="1.5"/>
+<text x="964" y="390" style="font-family:Consolas, monospace;font-size:21px;font-weight:700" text-anchor="start" fill="white">annotation_samples</text>
+<text x="1335" y="390" style="font-family:Arial, sans-serif;font-size:15px;font-weight:400" text-anchor="end" fill="white">6 cột</text>
+<text x="961" y="427" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#00685e">P1F</text>
+<text x="1000" y="427" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:700" text-anchor="start" fill="#173a54">dataset_name</text>
+<text x="1334" y="427" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(32)</text>
+<rect x="953" y="436" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="961" y="455" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#00685e">P2</text>
+<text x="1000" y="455" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:700" text-anchor="start" fill="#173a54">annotation_key</text>
+<text x="1334" y="455" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">CHAR(64)</text>
+<text x="961" y="483" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#00685e"></text>
+<text x="1000" y="483" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">sample_order</text>
+<text x="1334" y="483" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">INT</text>
+<rect x="953" y="492" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="961" y="511" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#00685e"></text>
+<text x="1000" y="511" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">payload_json</text>
+<text x="1334" y="511" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(MAX)</text>
+<text x="961" y="539" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#00685e"></text>
+<text x="1000" y="539" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">annotation_version</text>
+<text x="1334" y="539" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">INT</text>
+<rect x="953" y="548" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="961" y="567" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#00685e"></text>
+<text x="1000" y="567" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">updated_at</text>
+<text x="1334" y="567" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">DATETIME2(3)</text>
+<rect x="952" y="601" width="394" height="189" rx="5" fill="white" stroke="#b5c9d3" stroke-width="1.5"/>
+<rect x="952" y="601" width="394" height="47" rx="4" fill="#00685e" stroke="none" stroke-width="1.5"/>
+<text x="964" y="631" style="font-family:Consolas, monospace;font-size:21px;font-weight:700" text-anchor="start" fill="white">annotation_dataset_revisions</text>
+<text x="1335" y="631" style="font-family:Arial, sans-serif;font-size:15px;font-weight:400" text-anchor="end" fill="white">5 cột</text>
+<text x="961" y="668" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#00685e">P1</text>
+<text x="1000" y="668" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:700" text-anchor="start" fill="#173a54">revision_id</text>
+<text x="1334" y="668" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">BIGINT</text>
+<rect x="953" y="677" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="961" y="696" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#00685e"></text>
+<text x="1000" y="696" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">dataset_name</text>
+<text x="1334" y="696" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(32)</text>
+<text x="961" y="724" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#00685e"></text>
+<text x="1000" y="724" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">snapshot_json</text>
+<text x="1334" y="724" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(MAX)</text>
+<rect x="953" y="733" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="961" y="752" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#00685e"></text>
+<text x="1000" y="752" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">reason</text>
+<text x="1334" y="752" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(MAX)</text>
+<text x="961" y="780" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#00685e"></text>
+<text x="1000" y="780" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">created_at</text>
+<text x="1334" y="780" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">DATETIME2(3)</text>
+<rect x="952" y="814" width="394" height="217" rx="5" fill="white" stroke="#b5c9d3" stroke-width="1.5"/>
+<rect x="952" y="814" width="394" height="47" rx="4" fill="#5f4982" stroke="none" stroke-width="1.5"/>
+<text x="964" y="844" style="font-family:Consolas, monospace;font-size:21px;font-weight:700" text-anchor="start" fill="white">sentiment_model_bundles</text>
+<text x="1335" y="844" style="font-family:Arial, sans-serif;font-size:15px;font-weight:400" text-anchor="end" fill="white">6 cột</text>
+<text x="961" y="881" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#5f4982">P1</text>
+<text x="1000" y="881" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:700" text-anchor="start" fill="#173a54">bundle_id</text>
+<text x="1334" y="881" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">CHAR(64)</text>
+<rect x="953" y="890" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="961" y="909" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#5f4982"></text>
+<text x="1000" y="909" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">archive_sha256</text>
+<text x="1334" y="909" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">CHAR(64)</text>
+<text x="961" y="937" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#5f4982"></text>
+<text x="1000" y="937" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">archive_bytes</text>
+<text x="1334" y="937" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">VARBINARY(MAX)</text>
+<rect x="953" y="946" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="961" y="965" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#5f4982"></text>
+<text x="1000" y="965" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">manifest_json</text>
+<text x="1334" y="965" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(MAX)</text>
+<text x="961" y="993" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#5f4982"></text>
+<text x="1000" y="993" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">is_active</text>
+<text x="1334" y="993" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">BIT</text>
+<rect x="953" y="1002" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="961" y="1021" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#5f4982"></text>
+<text x="1000" y="1021" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">published_at</text>
+<text x="1334" y="1021" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">DATETIME2(3)</text>
+<rect x="1400" y="192" width="394" height="245" rx="5" fill="white" stroke="#b5c9d3" stroke-width="1.5"/>
+<rect x="1400" y="192" width="394" height="47" rx="4" fill="#5f4982" stroke="none" stroke-width="1.5"/>
+<text x="1412" y="222" style="font-family:Consolas, monospace;font-size:21px;font-weight:700" text-anchor="start" fill="white">absa_model_runs</text>
+<text x="1783" y="222" style="font-family:Arial, sans-serif;font-size:15px;font-weight:400" text-anchor="end" fill="white">7 cột</text>
+<text x="1409" y="259" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#5f4982">P1</text>
+<text x="1448" y="259" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:700" text-anchor="start" fill="#173a54">run_id</text>
+<text x="1782" y="259" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">CHAR(64)</text>
+<rect x="1401" y="268" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="1409" y="287" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#5f4982"></text>
+<text x="1448" y="287" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">model_sha256</text>
+<text x="1782" y="287" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">CHAR(64)</text>
+<text x="1409" y="315" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#5f4982"></text>
+<text x="1448" y="315" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">model_bytes</text>
+<text x="1782" y="315" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">VARBINARY(MAX)</text>
+<rect x="1401" y="324" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="1409" y="343" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#5f4982"></text>
+<text x="1448" y="343" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">metadata_json</text>
+<text x="1782" y="343" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(MAX)</text>
+<text x="1409" y="371" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#5f4982"></text>
+<text x="1448" y="371" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">report_json</text>
+<text x="1782" y="371" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(MAX)</text>
+<rect x="1401" y="380" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="1409" y="399" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#5f4982"></text>
+<text x="1448" y="399" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">runtime_enabled</text>
+<text x="1782" y="399" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">BIT</text>
+<text x="1409" y="427" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#5f4982"></text>
+<text x="1448" y="427" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">created_at</text>
+<text x="1782" y="427" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">DATETIME2(3)</text>
+<rect x="1400" y="461" width="394" height="189" rx="5" fill="white" stroke="#b5c9d3" stroke-width="1.5"/>
+<rect x="1400" y="461" width="394" height="47" rx="4" fill="#5f4982" stroke="none" stroke-width="1.5"/>
+<text x="1412" y="491" style="font-family:Consolas, monospace;font-size:21px;font-weight:700" text-anchor="start" fill="white">absa_model_selections</text>
+<text x="1783" y="491" style="font-family:Arial, sans-serif;font-size:15px;font-weight:400" text-anchor="end" fill="white">5 cột</text>
+<text x="1409" y="528" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#5f4982">P1</text>
+<text x="1448" y="528" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:700" text-anchor="start" fill="#173a54">selection_id</text>
+<text x="1782" y="528" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">BIGINT</text>
+<rect x="1401" y="537" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="1409" y="556" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#5f4982"></text>
+<text x="1448" y="556" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">previous_run_id</text>
+<text x="1782" y="556" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">CHAR(64) ?</text>
+<text x="1409" y="584" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#5f4982"></text>
+<text x="1448" y="584" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">selected_run_id</text>
+<text x="1782" y="584" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">CHAR(64) ?</text>
+<rect x="1401" y="593" width="392" height="28" rx="0" fill="#eff5f8" stroke="none" stroke-width="1.5"/>
+<text x="1409" y="612" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#5f4982"></text>
+<text x="1448" y="612" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">reason</text>
+<text x="1782" y="612" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">NVARCHAR(MAX)</text>
+<text x="1409" y="640" style="font-family:Consolas, monospace;font-size:15px;font-weight:700" text-anchor="start" fill="#5f4982"></text>
+<text x="1448" y="640" style="font-family:Consolas, monospace;font-size:15.4px;font-weight:400" text-anchor="start" fill="#173a54">selected_at</text>
+<text x="1782" y="640" style="font-family:Consolas, monospace;font-size:15.2px;font-weight:400" text-anchor="end" fill="#425f71">DATETIME2(3)</text>
+<polyline points="440,286 504,286" stroke="#00685e" fill="none" stroke-linejoin="round" stroke-width="2.6"/>
+<polyline points="440,276 459,286 440,296" stroke="#00685e" fill="none" stroke-linejoin="round" stroke-width="2.6"/>
+<circle cx="465" cy="286" r="6" fill="#fff" stroke="#00685e" stroke-width="2.4"/>
+<polyline points="490,275 490,297" stroke="#00685e" fill="none" stroke-linejoin="round" stroke-width="2.6"/>
+<polyline points="496,275 496,297" stroke="#00685e" fill="none" stroke-linejoin="round" stroke-width="2.6"/>
+<text x="445" y="266" style="font-family:Arial, sans-serif;font-size:17px;font-weight:700" text-anchor="start" fill="#00685e">0..*</text>
+<text x="491" y="266" style="font-family:Arial, sans-serif;font-size:17px;font-weight:700" text-anchor="start" fill="#00685e">1</text>
+<polyline points="440,585 504,585" stroke="#00685e" fill="none" stroke-linejoin="round" stroke-width="2.6"/>
+<polyline points="448,574 448,596" stroke="#00685e" fill="none" stroke-linejoin="round" stroke-width="2.6"/>
+<polyline points="454,574 454,596" stroke="#00685e" fill="none" stroke-linejoin="round" stroke-width="2.6"/>
+<circle cx="479" cy="585" r="6" fill="#fff" stroke="#00685e" stroke-width="2.4"/>
+<polyline points="494,574 494,596" stroke="#00685e" fill="none" stroke-linejoin="round" stroke-width="2.6"/>
+<text x="446" y="565" style="font-family:Arial, sans-serif;font-size:17px;font-weight:700" text-anchor="start" fill="#00685e">1</text>
+<text x="472" y="565" style="font-family:Arial, sans-serif;font-size:17px;font-weight:700" text-anchor="start" fill="#00685e">0..1</text>
+<polyline points="1100,297 1100,360" stroke="#00685e" fill="none" stroke-linejoin="round" stroke-width="2.6"/>
+<polyline points="1090,306 1110,306" stroke="#00685e" fill="none" stroke-linejoin="round" stroke-width="2.6"/>
+<polyline points="1090,312 1110,312" stroke="#00685e" fill="none" stroke-linejoin="round" stroke-width="2.6"/>
+<circle cx="1100" cy="333" r="6" fill="#fff" stroke="#00685e" stroke-width="2.4"/>
+<polyline points="1089,360 1100,343 1111,360" stroke="#00685e" fill="none" stroke-linejoin="round" stroke-width="2.6"/>
+<text x="1123" y="316" style="font-family:Arial, sans-serif;font-size:18px;font-weight:700" text-anchor="start" fill="#00685e">1</text>
+<text x="1123" y="349" style="font-family:Arial, sans-serif;font-size:18px;font-weight:700" text-anchor="start" fill="#00685e">0..*</text>
+<rect x="1400" y="677" width="394" height="288" rx="5" fill="#eef6f5" stroke="none" stroke-width="1.5"/>
+<text x="1414" y="708" style="font-family:Arial, sans-serif;font-size:20px;font-weight:700" text-anchor="start" fill="#00685e">Ba khóa ngoại</text>
+<text x="1414" y="740" style="font-family:Arial, sans-serif;font-size:17.4px;font-weight:400" text-anchor="start" fill="#173a54">reviews → products</text>
+<text x="1414" y="768" style="font-family:Arial, sans-serif;font-size:17.4px;font-weight:400" text-anchor="start" fill="#173a54">platform, product_id</text>
+<text x="1414" y="796" style="font-family:Arial, sans-serif;font-size:17.4px;font-weight:400" text-anchor="start" fill="#173a54"></text>
+<text x="1414" y="824" style="font-family:Arial, sans-serif;font-size:17.4px;font-weight:400" text-anchor="start" fill="#173a54">review_followups → reviews</text>
+<text x="1414" y="852" style="font-family:Arial, sans-serif;font-size:17.4px;font-weight:400" text-anchor="start" fill="#173a54">platform, product_id, review_id</text>
+<text x="1414" y="880" style="font-family:Arial, sans-serif;font-size:17.4px;font-weight:400" text-anchor="start" fill="#173a54"></text>
+<text x="1414" y="908" style="font-family:Arial, sans-serif;font-size:17.4px;font-weight:400" text-anchor="start" fill="#173a54">annotation_samples →</text>
+<text x="1414" y="936" style="font-family:Arial, sans-serif;font-size:17.4px;font-weight:400" text-anchor="start" fill="#173a54">annotation_datasets (dataset_name)</text>
+<rect x="1400" y="983" width="394" height="148" rx="5" fill="#eef6f5" stroke="none" stroke-width="1.5"/>
+<text x="1414" y="1014" style="font-family:Arial, sans-serif;font-size:20px;font-weight:700" text-anchor="start" fill="#00685e">Ký hiệu</text>
+<text x="1414" y="1046" style="font-family:Arial, sans-serif;font-size:17.4px;font-weight:400" text-anchor="start" fill="#173a54">P1, P2, P3 chỉ thứ tự cột trong PK.</text>
+<text x="1414" y="1074" style="font-family:Arial, sans-serif;font-size:17.4px;font-weight:400" text-anchor="start" fill="#173a54">F đánh dấu thành phần của FK.</text>
+<text x="1414" y="1102" style="font-family:Arial, sans-serif;font-size:17.4px;font-weight:400" text-anchor="start" fill="#173a54">? cho phép NULL. Cột còn lại bắt buộc.</text>
+<rect x="46" y="1019" width="394" height="120" rx="5" fill="#eef6f5" stroke="none" stroke-width="1.5"/>
+<text x="60" y="1050" style="font-family:Arial, sans-serif;font-size:20px;font-weight:700" text-anchor="start" fill="#00685e">Phạm vi</text>
+<text x="60" y="1082" style="font-family:Arial, sans-serif;font-size:17.4px;font-weight:400" text-anchor="start" fill="#173a54">86 cột của 10 bảng. Bảng dự đoán</text>
+<text x="60" y="1110" style="font-family:Arial, sans-serif;font-size:17.4px;font-weight:400" text-anchor="start" fill="#173a54">cũ trên máy kiểm tra nằm ngoài sơ đồ.</text>
+<rect x="952" y="1055" width="394" height="120" rx="5" fill="#eef6f5" stroke="none" stroke-width="1.5"/>
+<text x="966" y="1086" style="font-family:Arial, sans-serif;font-size:20px;font-weight:700" text-anchor="start" fill="#00685e">Ràng buộc khác</text>
+<text x="966" y="1118" style="font-family:Arial, sans-serif;font-size:17.4px;font-weight:400" text-anchor="start" fill="#173a54">Xem Bảng 3.17–3.26 và bảng SQL</text>
+<text x="966" y="1146" style="font-family:Arial, sans-serif;font-size:17.4px;font-weight:400" text-anchor="start" fill="#173a54">để tra CHECK, mặc định và collation.</text>
+<polyline points="46,1202 1794,1202" stroke="#aebfc9" fill="none" stroke-linejoin="round" stroke-width="1.5"/>
+<text x="46" y="1237" style="font-family:Arial, sans-serif;font-size:20px;font-weight:700" text-anchor="start" fill="#00685e">1   Đúng một     •     0..1   Không hoặc một     •     0..*   Không hoặc nhiều</text>
+<text x="46" y="1271" style="font-family:Arial, sans-serif;font-size:19px;font-weight:400" text-anchor="start" fill="#173a54">Đường liền thể hiện khóa ngoại vật lý. Quan hệ theo lượt thu thập, bản lưu và lựa chọn mô hình được tách ở Hình 3.18b.</text>
+</svg>

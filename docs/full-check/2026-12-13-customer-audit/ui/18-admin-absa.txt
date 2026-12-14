@@ -1,0 +1,36 @@
+CÔNG CỤ QUẢN TRỊ
+
+Mô hình và kiểm thử
+
+Về không gian người bán
+
+Huấn luyện ABSA
+
+Quản lý mô hình cảm xúc theo khía cạnh và chọn phiên bản dùng trên báo cáo.
+
+Tập train
+4.237
+Mẫu dùng để huấn luyện
+Tập test
+300
+Mẫu dùng để kiểm thử
+Mô hình đang dùng
+Có
+Trên các trang báo cáo
+Huấn luyện mô hình
+
+Tạo một phiên bản mới từ nhãn đã lưu, sau đó chọn mô hình để sử dụng trên báo cáo.
+
+Huấn luyện baseline ABSA từ SQL
+
+Mô hình đã lưu
+
+Chọn mô hình để xem hoặc bật
+
+Mô hình này đang được dùng để dự đoán trên các trang báo cáo.
+
+Bật mô hình đã chọn trên dashboard
+
+Tắt mô hình ABSA trên dashboard
+
+Độ tin cậy mô hình

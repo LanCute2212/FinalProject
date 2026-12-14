@@ -25,6 +25,8 @@ Nhãn chung Hỗn hợp có thể đi cùng `quality` tích cực và `delivery`
 
 **Bỏ qua** là trạng thái `excluded`, không phải lớp cảm xúc thứ tư. Chọn khi chỉ có thông tin khách quan, không có ý kiến khen/chê trong phạm vi; nội dung rỗng, không hiểu được hoặc không đủ thông tin để đánh giá. Nhãn hiện tại được để rỗng; lịch sử nhãn cũ vẫn được giữ trên SQL. Có thể mở lại các mẫu đã bỏ qua để sửa khi cần.
 
+Phân biệt nội dung vô nghĩa/spam với câu chưa hoàn chỉnh hoặc có từ/cách viết khó hiểu. Nếu văn bản còn cách hiểu hợp lý nhưng thiếu ngữ cảnh để chốt và cách hiểu có thể làm đổi nhãn, giữ nguyên mẫu trong hàng chờ `needs_review`, để trống nhãn overall cuối cùng, ghi các cách hiểu có thể có và điểm cần xác nhận. Không tự loại mẫu chỉ vì câu chưa tròn hoặc có lỗi gõ; người dùng sẽ xem xét các mẫu này. Chuỗi vô nghĩa/spam thực sự vẫn chọn `excluded`.
+
 Nếu nội dung có thể hiểu nhưng nhóm chưa thống nhất cách gán, chưa lưu nhãn cảm xúc và ghi nhận để thảo luận; không dùng Hỗn hợp để thay cho sự bất đồng của người gán.
 
 | Bình luận tự tạo | Xử lý | Lý do |

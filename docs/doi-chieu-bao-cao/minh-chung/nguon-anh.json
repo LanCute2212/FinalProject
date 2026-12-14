@@ -1,0 +1,74 @@
+[
+  [
+    "anh/Hinh-4.1-loi-403.png",
+    "10/12/2026",
+    "Chụp phản hồi nguồn Tiki trong lần thử ngày 10/12.",
+    "docs/ui-audit/2026-12-10-full/62-live-tiki-403.png",
+    "f32747b229c34ce26c9cba2b565aec6ff7b595137b4cb181a366bd7a4a09c765",
+    "f32747b229c34ce26c9cba2b565aec6ff7b595137b4cb181a366bd7a4a09c765"
+  ],
+  [
+    "anh/a-bo-loc.png",
+    "13/12/2026",
+    "Bộ lọc và số lượng. Các cột xanh ở đây là lượt nhắc từ khóa.",
+    "docs/full-check/2026-12-13-customer-audit/ui/01-overview.png",
+    "37a90c95d4347b44ebb0a555f9a89cea4da31fb4bdff712228a0f27c904fbc6e",
+    "37a90c95d4347b44ebb0a555f9a89cea4da31fb4bdff712228a0f27c904fbc6e"
+  ],
+  [
+    "anh/b-run-dang-bat.png",
+    "13/12/2026",
+    "Quản trị ghi 2bcf793869d7 đang dùng.",
+    "docs/full-check/2026-12-13-customer-audit/ui/18-admin-absa.png",
+    "7ec22a8d7ad11bc334b6fec11dfc6d8d384980689029a31a7218fa0fee80f55d",
+    "7ec22a8d7ad11bc334b6fec11dfc6d8d384980689029a31a7218fa0fee80f55d"
+  ],
+  [
+    "anh/c-bay-khia-canh.png",
+    "13/12/2026",
+    "Biểu đồ cảm xúc với mẫu số riêng cho từng khía cạnh.",
+    "docs/full-check/2026-12-13-customer-audit/ui/03-overview-aspects.png",
+    "c45e4069e8c764e66aabdf574e35678fef28cfd6d52a2b06c6a59d7c6ca4bbef",
+    "c45e4069e8c764e66aabdf574e35678fef28cfd6d52a2b06c6a59d7c6ca4bbef"
+  ],
+  [
+    "anh/d-chi-tiet-da-che-ten.png",
+    "13/12/2026",
+    "Cắt bảng bên phải, che cả hàng thông tin người đánh giá. Giữ nguyên dự đoán và câu đánh giá.",
+    "docs/full-check/2026-12-13-customer-audit/ui/example-15131686-drawer.png",
+    "17ca6bcc5909a745546ca5c138e47123d8abf640f3d96577c4f885ec1a6129a1",
+    "bf2199d25904816df452c72690ae67f4c9609ab931faf5c48f228245f606a500"
+  ],
+  [
+    "anh/e-gan-nhan.png",
+    "13/12/2026",
+    "Mẫu gán nhãn trên giao diện. Không suy ra đây là trình nhập đầy đủ 45 trường ABSA v3.",
+    "docs/full-check/2026-12-13-customer-audit/ui/18-admin-labels.png",
+    "88d915dfc8b3c22965c5189a41fb84e47cd99f9ef7ff31ad02aedbe17fd6eca9",
+    "88d915dfc8b3c22965c5189a41fb84e47cd99f9ef7ff31ad02aedbe17fd6eca9"
+  ],
+  [
+    "anh/f-bo-loc-mo.png",
+    "14/12/2026",
+    "Bộ lọc ở trạng thái mở, 9.037 đánh giá.",
+    "docs/QA_PDF_20261214/Anh_UI/04-bo-loc.png",
+    "8f96501ae3fa03d29abad57e0eda1ea72f26793daaf2d3b5b6b2a98745b06d68",
+    "8f96501ae3fa03d29abad57e0eda1ea72f26793daaf2d3b5b6b2a98745b06d68"
+  ],
+  [
+    "anh/g-absa-da-chon.png",
+    "14/12/2026",
+    "Màn hình quản trị xác nhận 2bcf793869d7 đang dùng.",
+    "docs/QA_PDF_20261214/Anh_UI/06-dang-dung.png",
+    "0c8fda0c800048a88057e9a40ae9498c0d0b25d527558253d79cc3e8f0211b36",
+    "0c8fda0c800048a88057e9a40ae9498c0d0b25d527558253d79cc3e8f0211b36"
+  ],
+  [
+    "anh/h-absa-bieu-do.png",
+    "14/12/2026",
+    "Bảy khía cạnh và bảng giải thích chất lượng mô hình.",
+    "docs/QA_PDF_20261214/Anh_UI/02-absa.png",
+    "7513f98c7b08c3856fe6b19f49015d94ebaf01c3c360ee180cd57c2c754be17a",
+    "7513f98c7b08c3856fe6b19f49015d94ebaf01c3c360ee180cd57c2c754be17a"
+  ]
+]

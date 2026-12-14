@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1840" height="1300" viewBox="0 0 1840 1300"><title>Các liên hệ nghiệp vụ và năm view dữ liệu</title>
+<rect x="0" y="0" width="1840" height="1300" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="46" y="28" width="1748" height="5" rx="0" fill="#00685e" stroke="none" stroke-width="1.5"/>
+<text x="46" y="65" style="font-family:Arial, sans-serif;font-size:19px;font-weight:700" text-anchor="start" fill="#00685e">CUSTOMER VOICE ANALYTICS     /     SQL SERVER</text>
+<text x="1794" y="65" style="font-family:Arial, sans-serif;font-size:19px;font-weight:700" text-anchor="end" fill="#00685e">HÌNH 3.18b     •     14.12.2026</text>
+<text x="46" y="113" style="font-family:Arial, sans-serif;font-size:38px;font-weight:700" text-anchor="start" fill="#173a54">Các liên hệ nghiệp vụ và năm view dữ liệu</text>
+<text x="46" y="148" style="font-family:Arial, sans-serif;font-size:21px;font-weight:400" text-anchor="start" fill="#425f71">Nét đứt cho biết vai trò tham chiếu trong ứng dụng. Cơ sở dữ liệu không khai báo khóa ngoại cho năm liên hệ này.</text>
+<rect x="46" y="188" width="504" height="92" rx="5" fill="#f0f5f9" stroke="#bfced9" stroke-width="1.5"/>
+<rect x="46" y="188" width="7" height="92" rx="0" fill="#245580" stroke="none" stroke-width="1.5"/>
+<text x="71" y="225" style="font-family:Consolas, monospace;font-size:24px;font-weight:700" text-anchor="start" fill="#173a54">reviews</text>
+<text x="71" y="257" style="font-family:Consolas, monospace;font-size:21px;font-weight:400" text-anchor="start" fill="#245580">first_seen_run_id</text>
+<rect x="1290" y="188" width="504" height="92" rx="5" fill="#f0f5f9" stroke="#bfced9" stroke-width="1.5"/>
+<rect x="1290" y="188" width="7" height="92" rx="0" fill="#00685e" stroke="none" stroke-width="1.5"/>
+<text x="1315" y="225" style="font-family:Consolas, monospace;font-size:24px;font-weight:700" text-anchor="start" fill="#173a54">crawl_runs</text>
+<text x="1315" y="257" style="font-family:Consolas, monospace;font-size:21px;font-weight:400" text-anchor="start" fill="#00685e">run_id</text>
+<polyline points="550,241 1290,241" stroke="#73518b" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="10 8"/>
+<polyline points="1274,231 1289,241 1274,251" stroke="#73518b" fill="none" stroke-linejoin="round" stroke-width="2.6"/>
+<text x="920" y="223" style="font-family:Arial, sans-serif;font-size:22px;font-weight:700" text-anchor="middle" fill="#173a54">Lần đầu lưu đánh giá</text>
+<text x="573" y="223" style="font-family:Arial, sans-serif;font-size:19px;font-weight:700" text-anchor="start" fill="#73518b">0..*</text>
+<text x="1260" y="223" style="font-family:Arial, sans-serif;font-size:19px;font-weight:700" text-anchor="end" fill="#73518b">0..1</text>
+<rect x="46" y="302" width="504" height="92" rx="5" fill="#f0f5f9" stroke="#bfced9" stroke-width="1.5"/>
+<rect x="46" y="302" width="7" height="92" rx="0" fill="#245580" stroke="none" stroke-width="1.5"/>
+<text x="71" y="339" style="font-family:Consolas, monospace;font-size:24px;font-weight:700" text-anchor="start" fill="#173a54">reviews</text>
+<text x="71" y="371" style="font-family:Consolas, monospace;font-size:21px;font-weight:400" text-anchor="start" fill="#245580">last_seen_run_id</text>
+<rect x="1290" y="302" width="504" height="92" rx="5" fill="#f0f5f9" stroke="#bfced9" stroke-width="1.5"/>
+<rect x="1290" y="302" width="7" height="92" rx="0" fill="#00685e" stroke="none" stroke-width="1.5"/>
+<text x="1315" y="339" style="font-family:Consolas, monospace;font-size:24px;font-weight:700" text-anchor="start" fill="#173a54">crawl_runs</text>
+<text x="1315" y="371" style="font-family:Consolas, monospace;font-size:21px;font-weight:400" text-anchor="start" fill="#00685e">run_id</text>
+<polyline points="550,355 1290,355" stroke="#73518b" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="10 8"/>
+<polyline points="1274,345 1289,355 1274,365" stroke="#73518b" fill="none" stroke-linejoin="round" stroke-width="2.6"/>
+<text x="920" y="337" style="font-family:Arial, sans-serif;font-size:22px;font-weight:700" text-anchor="middle" fill="#173a54">Lần gần nhất ghi nhận</text>
+<text x="573" y="337" style="font-family:Arial, sans-serif;font-size:19px;font-weight:700" text-anchor="start" fill="#73518b">0..*</text>
+<text x="1260" y="337" style="font-family:Arial, sans-serif;font-size:19px;font-weight:700" text-anchor="end" fill="#73518b">0..1</text>
+<rect x="46" y="416" width="504" height="92" rx="5" fill="#f0f5f9" stroke="#bfced9" stroke-width="1.5"/>
+<rect x="46" y="416" width="7" height="92" rx="0" fill="#245580" stroke="none" stroke-width="1.5"/>
+<text x="71" y="453" style="font-family:Consolas, monospace;font-size:24px;font-weight:700" text-anchor="start" fill="#173a54">annotation_dataset_revisions</text>
+<text x="71" y="485" style="font-family:Consolas, monospace;font-size:21px;font-weight:400" text-anchor="start" fill="#245580">dataset_name</text>
+<rect x="1290" y="416" width="504" height="92" rx="5" fill="#f0f5f9" stroke="#bfced9" stroke-width="1.5"/>
+<rect x="1290" y="416" width="7" height="92" rx="0" fill="#00685e" stroke="none" stroke-width="1.5"/>
+<text x="1315" y="453" style="font-family:Consolas, monospace;font-size:24px;font-weight:700" text-anchor="start" fill="#173a54">annotation_datasets</text>
+<text x="1315" y="485" style="font-family:Consolas, monospace;font-size:21px;font-weight:400" text-anchor="start" fill="#00685e">dataset_name</text>
+<polyline points="550,469 1290,469" stroke="#73518b" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="10 8"/>
+<polyline points="1274,459 1289,469 1274,479" stroke="#73518b" fill="none" stroke-linejoin="round" stroke-width="2.6"/>
+<text x="920" y="451" style="font-family:Arial, sans-serif;font-size:22px;font-weight:700" text-anchor="middle" fill="#173a54">Tập dữ liệu được lưu phiên bản</text>
+<text x="573" y="451" style="font-family:Arial, sans-serif;font-size:19px;font-weight:700" text-anchor="start" fill="#73518b">0..*</text>
+<text x="1260" y="451" style="font-family:Arial, sans-serif;font-size:19px;font-weight:700" text-anchor="end" fill="#73518b">1 dự kiến</text>
+<rect x="46" y="530" width="504" height="92" rx="5" fill="#f0f5f9" stroke="#bfced9" stroke-width="1.5"/>
+<rect x="46" y="530" width="7" height="92" rx="0" fill="#245580" stroke="none" stroke-width="1.5"/>
+<text x="71" y="567" style="font-family:Consolas, monospace;font-size:24px;font-weight:700" text-anchor="start" fill="#173a54">absa_model_selections</text>
+<text x="71" y="599" style="font-family:Consolas, monospace;font-size:21px;font-weight:400" text-anchor="start" fill="#245580">previous_run_id</text>
+<rect x="1290" y="530" width="504" height="92" rx="5" fill="#f0f5f9" stroke="#bfced9" stroke-width="1.5"/>
+<rect x="1290" y="530" width="7" height="92" rx="0" fill="#00685e" stroke="none" stroke-width="1.5"/>
+<text x="1315" y="567" style="font-family:Consolas, monospace;font-size:24px;font-weight:700" text-anchor="start" fill="#173a54">absa_model_runs</text>
+<text x="1315" y="599" style="font-family:Consolas, monospace;font-size:21px;font-weight:400" text-anchor="start" fill="#00685e">run_id</text>
+<polyline points="550,583 1290,583" stroke="#73518b" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="10 8"/>
+<polyline points="1274,573 1289,583 1274,593" stroke="#73518b" fill="none" stroke-linejoin="round" stroke-width="2.6"/>
+<text x="920" y="565" style="font-family:Arial, sans-serif;font-size:22px;font-weight:700" text-anchor="middle" fill="#173a54">Mô hình trước lần chọn</text>
+<text x="573" y="565" style="font-family:Arial, sans-serif;font-size:19px;font-weight:700" text-anchor="start" fill="#73518b">0..*</text>
+<text x="1260" y="565" style="font-family:Arial, sans-serif;font-size:19px;font-weight:700" text-anchor="end" fill="#73518b">0..1</text>
+<rect x="46" y="644" width="504" height="92" rx="5" fill="#f0f5f9" stroke="#bfced9" stroke-width="1.5"/>
+<rect x="46" y="644" width="7" height="92" rx="0" fill="#245580" stroke="none" stroke-width="1.5"/>
+<text x="71" y="681" style="font-family:Consolas, monospace;font-size:24px;font-weight:700" text-anchor="start" fill="#173a54">absa_model_selections</text>
+<text x="71" y="713" style="font-family:Consolas, monospace;font-size:21px;font-weight:400" text-anchor="start" fill="#245580">selected_run_id</text>
+<rect x="1290" y="644" width="504" height="92" rx="5" fill="#f0f5f9" stroke="#bfced9" stroke-width="1.5"/>
+<rect x="1290" y="644" width="7" height="92" rx="0" fill="#00685e" stroke="none" stroke-width="1.5"/>
+<text x="1315" y="681" style="font-family:Consolas, monospace;font-size:24px;font-weight:700" text-anchor="start" fill="#173a54">absa_model_runs</text>
+<text x="1315" y="713" style="font-family:Consolas, monospace;font-size:21px;font-weight:400" text-anchor="start" fill="#00685e">run_id</text>
+<polyline points="550,697 1290,697" stroke="#73518b" fill="none" stroke-linejoin="round" stroke-width="2.6" stroke-dasharray="10 8"/>
+<polyline points="1274,687 1289,697 1274,707" stroke="#73518b" fill="none" stroke-linejoin="round" stroke-width="2.6"/>
+<text x="920" y="679" style="font-family:Arial, sans-serif;font-size:22px;font-weight:700" text-anchor="middle" fill="#173a54">Mô hình được chọn</text>
+<text x="573" y="679" style="font-family:Arial, sans-serif;font-size:19px;font-weight:700" text-anchor="start" fill="#73518b">0..*</text>
+<text x="1260" y="679" style="font-family:Arial, sans-serif;font-size:19px;font-weight:700" text-anchor="end" fill="#73518b">0..1</text>
+<text x="46" y="777" style="font-family:Arial, sans-serif;font-size:19px;font-weight:400" text-anchor="start" fill="#425f71">Một mã tập dữ liệu là bắt buộc ở mỗi bản lưu. Việc tìm được hàng cha tương ứng dựa vào quy tắc của ứng dụng.</text>
+<text x="46" y="836" style="font-family:Arial, sans-serif;font-size:30px;font-weight:700" text-anchor="start" fill="#173a54">Từ payload_json đến các view phục vụ phân tích</text>
+<rect x="46" y="877" width="380" height="201" rx="6" fill="#eef5fa" stroke="#bcd1de" stroke-width="1.5"/>
+<text x="66" y="916" style="font-family:Consolas, monospace;font-size:25px;font-weight:700" text-anchor="start" fill="#245580">annotation_samples</text>
+<text x="66" y="955" style="font-family:Consolas, monospace;font-size:23px;font-weight:400" text-anchor="start" fill="#173a54">payload_json</text>
+<text x="66" y="997" style="font-family:Consolas, monospace;font-size:20px;font-weight:700" text-anchor="start" fill="#173a54">CROSS APPLY OPENJSON</text>
+<text x="66" y="1030" style="font-family:Arial, sans-serif;font-size:20px;font-weight:400" text-anchor="start" fill="#173a54">Tách train và test theo</text>
+<text x="66" y="1057" style="font-family:Consolas, monospace;font-size:20px;font-weight:400" text-anchor="start" fill="#173a54">dataset_name.</text>
+<rect x="605" y="867" width="585" height="130" rx="6" fill="#edf7f5" stroke="#c2d9d4" stroke-width="1.5"/>
+<text x="626" y="903" style="font-family:Consolas, monospace;font-size:22px;font-weight:700" text-anchor="start" fill="#00685e">training_data và test_data</text>
+<text x="626" y="940" style="font-family:Arial, sans-serif;font-size:20px;font-weight:400" text-anchor="start" fill="#173a54">16 cột mỗi view. Văn bản ưu tiên bản gốc.</text>
+<text x="626" y="971" style="font-family:Arial, sans-serif;font-size:20px;font-weight:400" text-anchor="start" fill="#173a54">4.237 hàng train và 300 hàng test.</text>
+<polyline points="426,975 514,975 514,932 604,932" stroke="#245580" fill="none" stroke-linejoin="round" stroke-width="2.6"/>
+<polyline points="590,922 604,932 590,942" stroke="#245580" fill="none" stroke-linejoin="round" stroke-width="2.6"/>
+<rect x="605" y="1022" width="585" height="130" rx="6" fill="#edf7f5" stroke="#c2d9d4" stroke-width="1.5"/>
+<text x="626" y="1058" style="font-family:Consolas, monospace;font-size:22px;font-weight:700" text-anchor="start" fill="#00685e">absa_training_data và absa_test_data</text>
+<text x="626" y="1095" style="font-family:Arial, sans-serif;font-size:20px;font-weight:400" text-anchor="start" fill="#173a54">57 cột mỗi view, gồm 45 trường ABSA.</text>
+<text x="626" y="1126" style="font-family:Arial, sans-serif;font-size:20px;font-weight:400" text-anchor="start" fill="#173a54">Điều kiện absa_guideline_version IS NOT NULL.</text>
+<polyline points="426,975 514,975 514,1087 604,1087" stroke="#245580" fill="none" stroke-linejoin="round" stroke-width="2.6"/>
+<polyline points="590,1077 604,1087 590,1097" stroke="#245580" fill="none" stroke-linejoin="round" stroke-width="2.6"/>
+<rect x="1370" y="934" width="424" height="218" rx="6" fill="#f4eff9" stroke="#d6c7e3" stroke-width="1.5"/>
+<text x="1391" y="974" style="font-family:Consolas, monospace;font-size:23px;font-weight:700" text-anchor="start" fill="#5f4982">absa_aspect_labels</text>
+<text x="1391" y="1011" style="font-family:Consolas, monospace;font-size:20px;font-weight:700" text-anchor="start" fill="#173a54">UNION ALL và VALUES</text>
+<text x="1391" y="1046" style="font-family:Arial, sans-serif;font-size:20px;font-weight:400" text-anchor="start" fill="#173a54">19 cột, 7 hàng mỗi đánh giá.</text>
+<text x="1391" y="1082" style="font-family:Arial, sans-serif;font-size:20px;font-weight:400" text-anchor="start" fill="#173a54">Train có 29.659 hàng khía cạnh.</text>
+<text x="1391" y="1116" style="font-family:Arial, sans-serif;font-size:20px;font-weight:400" text-anchor="start" fill="#173a54">Test có 2.100 hàng khía cạnh.</text>
+<polyline points="1190,1087 1370,1087" stroke="#245580" fill="none" stroke-linejoin="round" stroke-width="2.6"/>
+<polyline points="1355,1077 1370,1087 1355,1097" stroke="#245580" fill="none" stroke-linejoin="round" stroke-width="2.6"/>
+<polyline points="46,1202 1794,1202" stroke="#aebfc9" fill="none" stroke-linejoin="round" stroke-width="1.5"/>
+<text x="46" y="1237" style="font-family:Arial, sans-serif;font-size:20px;font-weight:700" text-anchor="start" fill="#00685e">Mũi tên liền màu xanh ở phần dưới chỉ hướng biến đổi dữ liệu qua view. Mũi tên đứt phía trên chỉ hướng tra cứu đối tượng.</text>
+<text x="46" y="1271" style="font-family:Arial, sans-serif;font-size:19px;font-weight:400" text-anchor="start" fill="#173a54">Các view đọc lại dữ liệu đã lưu. Số hàng khía cạnh bao gồm cả khía cạnh không được đề cập và các ô chưa đủ điều kiện chấm.</text>
+</svg>

@@ -1,0 +1,40 @@
+{
+  "date_vietnam": "2026-12-13",
+  "source_rows": 20616,
+  "empty_text_rows": 10958,
+  "nonempty_rows": 9658,
+  "unique_nonempty_texts": 8684,
+  "full_text_read_unique": 8684,
+  "missing_read_uids": 0,
+  "additional_same_text_instances": 974,
+  "unique_text_characters": 939601,
+  "eligible_runtime_rows": 9037,
+  "verdicts_unique_text": {
+    "pass": 5030,
+    "issue": 3328,
+    "uncertain": 299,
+    "not_analyzed": 27
+  },
+  "issue_flags_overlapping": {
+    "overall": 1071,
+    "aspect_missing": 1269,
+    "aspect_spurious": 1501,
+    "aspect_polarity": 887,
+    "filter": 85
+  },
+  "primary_rechecked_unambiguous_examples": 27,
+  "proposals_not_gold": true,
+  "evidence_substrings_verified": true,
+  "source_snapshot_sha256": "db9b00838e99f5fe92f94eb6c39d91e3de8651cd4e4d054b1abf16f51a463efa",
+  "sentiment_bundle_id": "133684a30797b2a4fe6b9f3269bf54023e5c2e5d30f3edff60dc448c6c3ac36b",
+  "absa_run_id": "2bcf793869d7f3d3b2aef8f68d1b227cbcabef0508453eb1355251aa03b6c9f6",
+  "snapshot_matches_earlier_capture": true,
+  "test_suite_passed": 403,
+  "browser_check_groups_passed": 19,
+  "limitations": [
+    "Assistant semantic review, not independent human gold or measured accuracy.",
+    "Identical raw texts read once with all product contexts retained, mapped to every review.",
+    "Proposals only; SQL, annotations and selected models were not changed.",
+    "Browser interaction checks were read-only."
+  ]
+}

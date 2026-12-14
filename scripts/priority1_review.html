@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đối chiếu nhãn P1 · 14/12/2026</title>
+<style>
+*{box-sizing:border-box}body{max-width:1100px;margin:auto;padding:clamp(14px,3vw,36px);background:#f3f6f7;color:#173345;font:16px/1.55 system-ui,sans-serif}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between}header,small{font-size:14px;color:#49616d}header{font-weight:650}a,b{color:#00675b}h1{font-size:clamp(25px,4vw,37px);line-height:1.2;letter-spacing:-.025em;margin:24px 0 8px}p{margin:6px 0 14px}nav{margin:16px 0}button,select,input,article{font:inherit;color:inherit;background:white;border:1px solid #cbd7dc;border-radius:10px;padding:10px 13px;max-width:100%;min-width:0}input{flex:1 1 220px}button,select,summary{cursor:pointer}button:hover,button[aria-pressed=true]{background:#d8eee8;border-color:#00816d}button[aria-pressed=true]{box-shadow:inset 0 -2px #00816d}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #277ea9}#tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px}#tabs button{text-align:left;font-size:14px}#tabs b{display:block;font-size:22px;font-variant-numeric:tabular-nums}#count{font-weight:700}article{margin:14px 0;padding:clamp(14px,2vw,24px);overflow-wrap:anywhere}article p{white-space:pre-wrap;font-size:18px;margin:14px 0}article h2{font-size:16px;margin:0}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px}section>div{background:#eef6f3;padding:12px;border-radius:8px}section .current{background:#f1f4f9}section div div{font-size:15px;margin-top:3px}summary{color:#245970;font-weight:600}details{margin-top:12px}details div{margin-top:6px;font-size:15px}aside{font-size:14px;color:#47616d}.bad{color:#9a431b}.good{color:#00675b}#more{width:100%}#notice{margin-bottom:18px}label{display:flex;gap:6px;align-items:center}label input{accent-color:#00675b;width:17px;height:17px;flex:0 0 auto}#tabs small{font-size:inherit}footer{margin-top:16px}
+</style>
+<header><span>PRIORITY 1 &nbsp; / &nbsp; 14.12.2026</span><a href="../index.html">Tra cứu 2.504 ca gốc</a></header>
+<h1>Đối chiếu nhãn đã duyệt</h1>
+<p>83 bình luận thực và 59 cặp đối chứng. Dùng để kiểm tra lỗi đã biết. Trang này chỉ đọc và hoạt động ngoại tuyến.</p>
+<nav id="tabs" aria-label="Nhãn đã duyệt"></nav>
+<aside id="notice"></aside>
+<nav aria-label="Bộ lọc">
+<select id="set" aria-label="Bộ dữ liệu"><option value="">Cả hai bộ</option><option value="regression">Bình luận thực</option><option value="challenge">Câu đối chứng</option></select>
+<select id="group" aria-label="Nhóm chính"><option value="">Cả 12 nhóm</option></select>
+<input type="search" id="q" placeholder="Tìm câu, mã, sản phẩm…" aria-label="Tìm câu, mã, sản phẩm">
+<button id="reset">Đặt lại</button></nav>
+<div class="row"><div id="count" aria-live="polite"></div><label><input type="checkbox" checked id="show">Hiện dự đoán hiện tại</label></div>
+<main></main><button id="more">Xem thêm</button>
+<footer><small>Nguồn nhãn ghi lại cách tạo đề xuất ban đầu. Người dùng dự án đã duyệt bộ kiểm tra ngày 14/12/2026.</small></footer>
+<script type="application/json" id="data"><!--DATA--></script>
+<script>
+const el=id=>document.getElementById(id), [groups,rows,checks]=JSON.parse(el('data').textContent);
+const names={positive:'Tích cực',negative:'Tiêu cực',mixed:'Hỗn hợp',excluded:'Loại',needs_review:'Cần người xem',no_vocabulary:'Không có từ trong từ điển',not_eligible:'Không đủ điều kiện'};
+const aspects={quality:'Chất lượng',price:'Giá cả',design:'Thiết kế',durability:'Độ bền',packaging:'Đóng gói',delivery:'Giao hàng',service:'Dịch vụ'};
+const sources={ai_synthetic:'AI soạn câu đối chứng',ai_review:'AI đề xuất trên câu thật',pilot_adjudicated:'Mẫu đã phân xử',user_example:'Ví dụ người dùng'};
+const state={not_present:'Vắng mặt',no_opinion:'Không có ý kiến',ambiguous:'Mơ hồ',unscored:'Không chấm',excluded_polarity:'Không chấm cảm xúc',...names};
+const main=document.querySelector('main'),getLabel=r=>r.overall||r.status;
+let chosen='needs_review',limit=10;
+function add(node,tag,text,cls){const child=document.createElement(tag);child.textContent=text;if(cls)child.className=cls;node.append(child);return child}
+for(const [id,name] of Object.entries(groups))el('group').add(new Option(name,id));
+for(const id of ['', 'needs_review','excluded','positive','negative','mixed']){
+ const button=add(el('tabs'),'button',names[id]||'Tất cả');button.dataset.key=id;
+ add(button,'b',rows.filter(r=>!id||getLabel(r)===id).length);
+ button.onclick=()=>{chosen=id;render()};
+}
+function panel(node,title,label,values,cls){
+ const area=add(node,'div','',cls);add(area,'small',title);add(area,'div',label).style.fontWeight=700;
+ for(const [a,v] of Object.entries(values))add(area,'div',aspects[a]+' · '+names[v]);
+ if(!Object.keys(values).length)add(area,'div','Chưa có khía cạnh mang cảm xúc');
+}
+function render(more=false){
+ if(!more)limit=10;
+ for(const button of el('tabs').children)button.setAttribute('aria-pressed',button.dataset.key===chosen);
+ const q=el('q').value.toLocaleLowerCase('vi').trim(),group=el('group').value,set=el('set').value,show=el('show').checked;
+ const subset=rows.filter(r=>(!chosen||getLabel(r)===chosen)&&(!set||r.dataset===set)&&(!group||group===r.focus_group)&&(!q||[r.sample_id,r.review_id,r.source_context,r.text].some(s=>s.toLocaleLowerCase('vi').includes(q))));
+ el('notice').textContent=chosen==='needs_review'?'Giữ nguyên câu và để trống Overall. Chỉ giữ khía cạnh có bằng chứng rõ. '+(show?'Hệ thống hiện gán cảm xúc cho '+checks.review_forced_overall+'/'+checks.review_referral.total+' câu cần người xem.':''):chosen==='excluded'?'Loại khỏi phần chấm cảm xúc. Có cả câu hỏi và thông báo không chứa nhận xét.':'Các số trên nút tính trên toàn bộ 201 câu. Bộ lọc bên dưới thu hẹp danh sách.';
+ el('count').textContent=subset.length+' câu · '+(names[chosen]||'Tất cả nhãn');main.replaceChildren();
+ for(const r of subset.slice(0,limit)){
+  const o=r.result,card=add(main,'article',''),head=add(card,'div','','row');
+  add(head,'h2',r.sample_id+' · '+groups[r.focus_group]);
+  if(show)add(head,'strong',o.full_ok==='1'?'Khớp':'Có sai lệch',o.full_ok==='1'?'good':'bad');
+  add(card,'aside',r.source_context+' · '+(r.review_id?'Review '+r.review_id:'Cặp '+r.pair_id));add(card,'p',r.text);
+  const sec=add(card,'section','');
+  panel(sec,'Đã duyệt',r.overall?'Overall · '+names[r.overall]:names[r.status]+' · Overall trống',JSON.parse(o.expected_absa));
+  if(show)panel(sec,'Hệ thống hiện tại',o.actual?'Overall · '+names[o.actual]:names[o.model_status],JSON.parse(o.actual_absa),'current');
+  const d=add(card,'details','');add(d,'summary','Bằng chứng, bảy khía cạnh và nguồn nhãn');
+  const proof=JSON.parse(r.evidence_json);
+  for(const [key,name] of Object.entries(aspects)){
+   const line=add(d,'div','');add(line,'b',name+' · '+state[r[key]]);
+   for(const [sign,span] of Object.entries(proof[key]||{}))line.append(' · '+names[sign]+' “'+span+'”');
+  }
+  add(d,'div',r.notes);add(d,'aside','Nguồn ban đầu · '+sources[r.label_source]);
+  if(r.pair_id){const pair=add(d,'button','Xem cả cặp '+r.pair_id);pair.onclick=()=>{clearFilters();el('q').value=r.pair_id;render();el('count').scrollIntoView()}}
+ }
+ if(!subset.length)add(main,'p','Không có câu phù hợp. Hãy bỏ bớt điều kiện lọc.');el('more').hidden=subset.length<=limit;
+}
+function clearFilters(){chosen=el('set').value=el('group').value=el('q').value=''}
+el('q').oninput=el('group').onchange=el('set').onchange=el('show').onchange=()=>render();
+el('reset').onclick=()=>{clearFilters();render()};el('more').onclick=()=>{limit+=10;render(true)};render();
+</script></html>
