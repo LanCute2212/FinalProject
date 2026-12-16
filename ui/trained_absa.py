@@ -27,10 +27,10 @@ def shared_absa_bundle(server: str, database: str):
 
 
 @st.cache_data(show_spinner=False, max_entries=6)
-def _predict_inputs(inputs, model_sha256, _bundle):
+def _predict_inputs(inputs, model_sha256, _bundle, bamibert_max_rows=None):
     # model_sha256 participates in the key; the loaded estimator is not hashed.
     del model_sha256
-    return predict_review_aspects(inputs, _bundle)
+    return predict_review_aspects(inputs, _bundle, bamibert_max_rows=bamibert_max_rows)
 
 
 def aspect_prediction_display(row) -> str:
@@ -49,12 +49,19 @@ def aspect_prediction_display(row) -> str:
     }.get(row.get("absa_prediction_status"), "Chưa có dự đoán ABSA")
 
 
-def attach_absa_predictions(frame: pd.DataFrame, *, server=None, database=None) -> pd.DataFrame:
+def attach_absa_predictions(
+    frame: pd.DataFrame, *, server=None, database=None, bamibert_max_rows: int | None = None,
+) -> pd.DataFrame:
     """Attach by position; source and overall labels remain independent."""
     bundle = shared_absa_bundle(server or os.getenv("SQLSERVER_SERVER") or "localhost",
                                 database or os.getenv("SQLSERVER_DATABASE") or DEFAULT_DATABASE_NAME)
     inputs = frame.loc[:, [c for c in INPUT_COLUMNS if c in frame]].reset_index(drop=True)
-    predictions = _predict_inputs(inputs, bundle["model_sha256"] if bundle else "unavailable", bundle)
+    digest = bundle["model_sha256"] if bundle else "unavailable"
+    if bamibert_max_rows is None:
+        # Keep the small public helper compatible with existing integrations.
+        predictions = _predict_inputs(inputs, digest, bundle)
+    else:
+        predictions = _predict_inputs(inputs, digest, bundle, bamibert_max_rows)
     result = frame.copy(deep=True)
     output_columns = [c for c in predictions if c not in INPUT_COLUMNS]
     for column in output_columns:
@@ -139,7 +146,16 @@ def render_aspect_sentiments(frame: pd.DataFrame, *, key: str, details=True) -> 
     with st.expander("Độ tin cậy mô hình", expanded=False):
         st.caption(f"Đã xử lý {format_number(predicted)}/{format_number(len(frame))} đánh giá. "
                    f"Trong số đã xử lý, {format_number(predicted - with_opinion)} đánh giá chưa phát hiện ý kiến thuộc 7 khía cạnh.")
-        if model_info:
+        bamibert_rows = frame.get(
+            "absa_prediction_source", pd.Series("", index=frame.index)
+        ).eq("trained_bamibert")
+        if bamibert_rows.any():
+            run_id = (
+                frame.loc[bamibert_rows, "absa_model_run_id"].iloc[0]
+                if "absa_model_run_id" in frame else "bami_v1"
+            )
+            st.caption(f"BamiBERT · phiên bản {str(run_id)[:12]}.")
+        elif model_info:
             score = model_info.get("report", {}).get("joint_pair_micro", {}).get("f1")
             score_text = f" · Pair-F1 trên test {format_number(score * 100, 2)}%" if score is not None else ""
             st.caption(f"Baseline TF-IDF + Logistic Regression · Phiên bản {str(model_info.get('run_id', ''))[:12]}{score_text}.")

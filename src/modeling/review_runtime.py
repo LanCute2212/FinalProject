@@ -95,7 +95,21 @@ def _restore_columns(result, frame):
     return result
 
 
-def classify_reviews(frame: pd.DataFrame, paths: dict) -> pd.DataFrame:
+def apply_bamibert_overall(frame: pd.DataFrame, *, max_rows: int | None = None) -> pd.DataFrame:
+    """Apply the approved BamiBERT model to a complete, bounded scope.
+
+    The dashboard uses this after its filters have reduced the population. A
+    broad scope is returned unchanged so a CPU-only model cannot block the
+    first page for hours. Offline P2/P5 callers keep the unbounded default.
+    """
+    from src.modeling.bamibert_runtime import apply_overall, enabled
+
+    if enabled():
+        return apply_overall(frame, max_rows=max_rows)
+    return frame
+
+
+def classify_reviews(frame: pd.DataFrame, paths: dict, *, use_bamibert: bool = True) -> pd.DataFrame:
     """Route before Overall. Human review never creates a fourth model class."""
     inputs, raw, decisions, restored = _inputs(frame)
     result = apply_sentiment_model(inputs, paths)
@@ -113,13 +127,12 @@ def classify_reviews(frame: pd.DataFrame, paths: dict) -> pd.DataFrame:
     result['sentiment_reason'] = codes
     result['routing_reason_vn'] = [REASONS.get(code, '') for code in codes]
     result['review_restored'] = restored
-    from src.modeling.bamibert_runtime import apply_overall, enabled
-    if enabled():
-        result = apply_overall(result)
+    if use_bamibert:
+        result = apply_bamibert_overall(result)
     return _restore_columns(result, frame)
 
 
-def predict_review_aspects(frame: pd.DataFrame, bundle) -> pd.DataFrame:
+def predict_review_aspects(frame: pd.DataFrame, bundle, *, bamibert_max_rows: int | None = None) -> pd.DataFrame:
     """Route before ABSA. On a referral only clear spans may emit an aspect."""
     inputs, raw, decisions, _ = _inputs(frame)
     # A model vocabulary miss is also a referral. Only a stricter restriction
@@ -132,7 +145,7 @@ def predict_review_aspects(frame: pd.DataFrame, bundle) -> pd.DataFrame:
     result = apply_absa_model(inputs, bundle)
     from src.modeling.bamibert_runtime import apply_aspects, enabled
     if enabled():
-        result = apply_aspects(result)
+        result = apply_aspects(result, max_rows=bamibert_max_rows)
     result['review_evidence_json'] = ''
     for i, decision in enumerate(decisions):
         if decision.status in ('excluded', 'needs_review'):

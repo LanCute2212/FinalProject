@@ -7,6 +7,7 @@ Hồ sơ này ghi nhận lần tích hợp checkpoint `bami_v1` vào runtime c�
 - `models/bamibert/deployment_manifest.json` khóa revision BamiBERT, hash encoder và hash `checkpoints/priority3/bami_v1/best.pt`.
 - `src/modeling/bamibert_runtime.py` chỉ bật khi `BAMIBERT_ENABLED` có giá trị `1`, `true`, `on` hoặc `yes`.
 - `src/modeling/review_runtime.py` gọi BamiBERT sau routing P2 cho Overall và bảy khía cạnh.
+- Dashboard dùng SQL baseline cho phạm vi rộng, sau đó gọi BamiBERT khi phạm vi bộ lọc còn tối đa 128 đánh giá. Giới hạn có thể đổi bằng `BAMIBERT_DASHBOARD_MAX_ROWS`.
 - Tắt biến môi trường sẽ dùng lại model SQL baseline đang được chọn.
 
 ## Lệnh xác minh

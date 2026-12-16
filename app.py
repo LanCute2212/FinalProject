@@ -86,7 +86,7 @@ from ui.evidence import RATING_GROUPS, criterion_label, evidence_rows
 from ui.review_workflow import listing_csv
 from ui.analysis_cache import cached_report
 from ui.sentiment_workflow import render_independent_test
-from ui.trained_sentiment import shared_sentiment_paths, classify_reviews
+from ui.trained_sentiment import apply_bamibert_overall, shared_sentiment_paths, classify_reviews
 from ui.trained_absa import attach_absa_predictions, render_aspect_sentiments, shared_absa_bundle
 from ui.absa_workflow import render_absa_training
 
@@ -383,17 +383,42 @@ def _shared_model_paths():
                                   os.getenv("SQLSERVER_DATABASE") or DEFAULT_DATABASE_NAME)
 
 
+def _dashboard_bamibert_limit() -> int:
+    """Keep CPU inference bounded until a user narrows the dashboard scope."""
+    raw = os.getenv("BAMIBERT_DASHBOARD_MAX_ROWS", "128").strip()
+    try:
+        value = int(raw)
+    except ValueError:
+        value = 128
+    return max(1, min(value, 2000))
+
+
 def _classify_dashboard_reviews(frame):
-    return classify_reviews(frame, _shared_model_paths())
+    # Keep the first dashboard render on the fast SQL baseline. BamiBERT is
+    # applied after filters reduce the scope, so a 20k-row bank cannot block
+    # the page while a CPU-only encoder runs for hours.
+    return classify_reviews(frame, _shared_model_paths(), use_bamibert=False)
 
 
 def _analyze_scope(view, server, database):
-    """Attach ABSA before product suggestions and before resolving evidence."""
+    """Attach bounded BamiBERT and ABSA before product suggestions/evidence."""
     if view.empty:
         return view
+    bamibert_limit = _dashboard_bamibert_limit()
+    bamibert_skipped = False
+    try:
+        from src.modeling.bamibert_runtime import enabled as bamibert_enabled
+        if bamibert_enabled():
+            bamibert_skipped = len(view) > bamibert_limit
+            with st.spinner("Đang phân tích cảm xúc bằng BamiBERT trong phạm vi đang xem…"):
+                view = apply_bamibert_overall(view, max_rows=bamibert_limit)
+    except Exception:
+        logger.exception("Không thể tải hoặc áp dụng BamiBERT cho Overall.")
     try:
         with st.spinner("Đang phân tích cảm xúc theo từng khía cạnh…"):
-            view = attach_absa_predictions(view, server=server, database=database)
+            view = attach_absa_predictions(
+                view, server=server, database=database, bamibert_max_rows=bamibert_limit,
+            )
     except Exception:
         logger.exception("Không thể tải hoặc áp dụng mô hình ABSA.")
         view = view.copy()
@@ -401,6 +426,12 @@ def _analyze_scope(view, server, database):
         view["absa_sentiment_display"] = "Chưa tải được mô hình ABSA"
     if view["absa_prediction_status"].eq("unavailable").any():
         st.warning("Chưa có kết quả ABSA cho một số đánh giá. Các dòng này chỉ dùng cảm xúc chung để tính ý tiêu cực.")
+    if bamibert_skipped:
+        st.info(
+            f"BamiBERT đang bật nhưng tạm dùng baseline cho phạm vi {format_number(len(view))} đánh giá. "
+            f"Hãy lọc theo sản phẩm, sàn hoặc thời gian xuống tối đa {format_number(bamibert_limit)} đánh giá "
+            "để chạy BamiBERT đầy đủ trên CPU."
+        )
     view["unfavorable_source"] = review_signals(view)["unfavorable_source"]
     if "sentiment_predicted" in view:
         view["rating_text_contradiction"] = rating_disagreement(view["rating"], overall_labels(view))
@@ -1212,7 +1243,10 @@ def render_absa_simulator(aspects: dict) -> None:
                     processed = PreprocessingPipeline().process_single_text(text)
                     sample = pd.DataFrame([{"comment_text_raw": text, **processed,
                                             "is_valid_for_text_analysis": not processed.get("is_spam")}])
-                    predicted = attach_absa_predictions(_classify_dashboard_reviews(sample)).iloc[0]
+                    sample = apply_bamibert_overall(
+                        _classify_dashboard_reviews(sample), max_rows=1,
+                    )
+                    predicted = attach_absa_predictions(sample, bamibert_max_rows=1).iloc[0]
                 st.session_state["simulator_result"] = (text, predicted.to_dict())
             except Exception:
                 logger.exception("Không thể phân tích nhận xét.")
@@ -2884,6 +2918,21 @@ def render_sidebar_data_status(placeholder, *, loaded: bool = False, failed: boo
     )
 
 
+def render_bamibert_status() -> None:
+    """Show whether the approved BamiBERT runtime is available for this server."""
+    from src.modeling.bamibert_runtime import status
+
+    info = status()
+    if not info["available"]:
+        st.caption(f"BamiBERT · chưa sẵn sàng · {info['reason']}")
+    elif info["enabled"]:
+        st.caption(
+            f"BamiBERT · đang bật · {info['run']} · tối đa {_dashboard_bamibert_limit()} đánh giá/lần"
+        )
+    else:
+        st.caption(f"BamiBERT · đã tắt · {info['reason']}")
+
+
 def render_admin_workspace(page, renderer, *args, **kwargs) -> None:
     """Give every admin tool the same visual shell and return action."""
     groups = {
@@ -3011,6 +3060,7 @@ def main() -> None:
                     st.rerun()
                 data_status = st.empty()
                 render_sidebar_data_status(data_status)
+                render_bamibert_status()
             with st.container(key="sidebar_help"):
                 with st.expander("Hướng dẫn sử dụng", expanded=False):
                     st.markdown(

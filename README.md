@@ -221,6 +221,8 @@ $env:BAMIBERT_ENABLED = "1"
 
 Runtime kiểm tra manifest, hash encoder và hash checkpoint trước lần suy luận đầu tiên. Xóa biến môi trường hoặc đặt `$env:BAMIBERT_ENABLED = "0"` rồi khởi động lại để quay về bundle SQL đang được chọn.
 
+Dashboard tải nhanh bằng cách chạy bundle SQL baseline cho toàn bộ phạm vi ban đầu. Khi đã lọc phạm vi còn tối đa 128 đánh giá, dashboard sẽ chạy BamiBERT cho Overall và bảy khía cạnh. Có thể đổi giới hạn bằng `$env:BAMIBERT_DASHBOARD_MAX_ROWS`, tối đa 2000. Lý do là encoder CPU cần nhiều thời gian khi chạy trên toàn bộ khoảng 20 nghìn đánh giá cùng lúc.
+
 Hồ sơ replay và kiểm nghiệm sau deploy nằm trong `docs/full-check/2026-12-16-priority-5-bamibert/`. Kết quả hiện còn trạng thái `independent_acceptance: false`, vì vậy dashboard đã có đường chạy BamiBERT và rollback nhưng hồ sơ chưa xác nhận dùng tự động không cần người rà soát.
 
 ## 3. Các quy tắc nghiệp vụ (Business Rules) được đảm bảo trong Pipeline

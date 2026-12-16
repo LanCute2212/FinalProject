@@ -106,6 +106,8 @@ COLUMN_LABELS_VN = {
     "absa_sentiment_display": "Cảm xúc theo từng khía cạnh",
     "sentiment_status": "Trạng thái phân tích cảm xúc",
     "sentiment_model_sha256": "Phiên bản mô hình cảm xúc",
+    "bamibert_model_run_id": "Phiên bản BamiBERT",
+    "bamibert_truncated": "BamiBERT cắt câu dài",
     "review_id": "Mã đánh giá",
     "shop_id": "Mã cửa hàng",
     "product_id": "Mã sản phẩm",
@@ -190,6 +192,7 @@ _SOURCE_LABELS = {
     "review_routing": "Phân loại nội dung",
     "manual": "Người gán nhãn", "model": "Mô hình", "rating": "Theo số sao",
     "heuristic": "Quy tắc", "keyword": "Từ khóa",
+    "trained_bamibert": "BamiBERT",
 }
 
 

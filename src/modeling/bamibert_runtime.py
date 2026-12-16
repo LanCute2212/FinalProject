@@ -31,6 +31,8 @@ _CACHE_LIMIT = 2048
 _LOCK = RLock()
 _MODEL = None
 _TEXT_CACHE: OrderedDict[str, tuple[str, dict[str, str], bool]] = OrderedDict()
+_VALIDATED_SIGNATURE = None
+_VALIDATED_MANIFEST = None
 
 
 def _sha256(path: Path) -> str:
@@ -71,6 +73,26 @@ def _validate_manifest(value: dict) -> dict:
     return value
 
 
+def _manifest_signature(value: dict) -> tuple:
+    names = tuple(sorted(value.get("base_files", {})))
+    paths = [MANIFEST, *(MODEL_DIR / name for name in names), RUN_DIR / "best.pt"]
+    return tuple((str(path), path.stat().st_mtime_ns, path.stat().st_size) for path in paths if path.exists())
+
+
+def _validated_manifest() -> dict:
+    """Validate large model hashes once per unchanged artifact set."""
+    global _VALIDATED_SIGNATURE, _VALIDATED_MANIFEST
+    value = load_manifest()
+    if value is None:
+        raise ValueError("Chưa có manifest BamiBERT.")
+    signature = _manifest_signature(value)
+    with _LOCK:
+        if _VALIDATED_SIGNATURE != signature or _VALIDATED_MANIFEST is None:
+            _VALIDATED_MANIFEST = _validate_manifest(value)
+            _VALIDATED_SIGNATURE = signature
+        return _VALIDATED_MANIFEST
+
+
 def enabled() -> bool:
     """Return the approved runtime state, with an explicit environment rollback."""
     value = load_manifest()
@@ -79,8 +101,34 @@ def enabled() -> bool:
     flag = os.getenv(ENVIRONMENT_FLAG, "").strip().casefold()
     if flag not in {"1", "true", "on", "yes"}:
         return False
-    _validate_manifest(value)
+    _validated_manifest()
     return True
+
+
+def status() -> dict[str, object]:
+    """Return a safe status object for the dashboard's model indicator."""
+    value = load_manifest()
+    if value is None:
+        return {"available": False, "enabled": False, "run": "", "reason": "Thiếu manifest BamiBERT."}
+    flag = os.getenv(ENVIRONMENT_FLAG, "").strip().casefold()
+    if flag not in {"1", "true", "on", "yes"}:
+        return {
+            "available": bool(value.get("deployment_ready") is True),
+            "enabled": False,
+            "run": value.get("run", RUN_ID),
+            "reason": "Chưa bật trong tiến trình hiện tại",
+        }
+    try:
+        _validated_manifest()
+    except (OSError, ValueError) as exc:
+        return {"available": False, "enabled": False, "run": value.get("run", ""), "reason": str(exc)}
+    active = flag in {"1", "true", "on", "yes"} and value.get("runtime_enabled") is True
+    return {
+        "available": True,
+        "enabled": active,
+        "run": value.get("run", RUN_ID),
+        "reason": "Đang sử dụng" if active else "Chưa bật trong tiến trình hiện tại",
+    }
 
 
 def _raw_texts(frame: pd.DataFrame) -> pd.Series:
@@ -95,7 +143,7 @@ def _raw_texts(frame: pd.DataFrame) -> pd.Series:
 def _load_model():
     global _MODEL
     with _LOCK:
-        manifest = _validate_manifest(load_manifest() or {})
+        manifest = _validated_manifest()
         if _MODEL is not None:
             return _MODEL, manifest
         os.environ["HF_HUB_OFFLINE"] = "1"
@@ -150,7 +198,7 @@ def predict_texts(texts: list[str] | tuple[str, ...]) -> list[tuple[str, dict[st
         raise RuntimeError("BamiBERT chưa được bật trong runtime.")
     values = [str(text) for text in texts]
     with _LOCK:
-        manifest = _validate_manifest(load_manifest() or {})
+        manifest = _validated_manifest()
         missing = list(dict.fromkeys(text for text in values if text not in _TEXT_CACHE))
         existing = {text: _TEXT_CACHE[text] for text in values if text in _TEXT_CACHE}
         produced = _predict_missing(missing, manifest)
@@ -174,21 +222,28 @@ def _predicted_positions(frame: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
     return eligible, raw
 
 
-def _positions(eligible: pd.Series) -> list[int]:
+def _positions(eligible: pd.Series, *, max_rows: int | None = None) -> list[int]:
     """Use positional offsets so duplicate source indexes stay aligned."""
-    return [position for position, flag in enumerate(eligible.tolist()) if flag]
+    positions = [position for position, flag in enumerate(eligible.tolist()) if flag]
+    if max_rows is None:
+        return positions
+    if isinstance(max_rows, bool) or not isinstance(max_rows, int) or max_rows < 0:
+        raise ValueError("max_rows phải là số nguyên không âm hoặc None.")
+    # A broad dashboard scope must stay responsive. The caller can retry with
+    # a product/date filter instead of silently returning a partial model view.
+    return positions if len(positions) <= max_rows else []
 
 
-def apply_overall(frame: pd.DataFrame) -> pd.DataFrame:
+def apply_overall(frame: pd.DataFrame, *, max_rows: int | None = None) -> pd.DataFrame:
     result = frame.copy(deep=True)
     for name, default in (("bamibert_model_run_id", ""), ("bamibert_truncated", False)):
         if name not in result:
             result[name] = default
     eligible, raw = _predicted_positions(result)
-    positions = _positions(eligible)
+    positions = _positions(eligible, max_rows=max_rows)
     if not positions:
         return result
-    manifest = _validate_manifest(load_manifest() or {})
+    manifest = _validated_manifest()
     predictions = predict_texts(raw.iloc[positions].tolist())
     digest = manifest["checkpoint_sha256"]
     for position, (overall, _, truncated) in zip(positions, predictions, strict=True):
@@ -203,16 +258,16 @@ def apply_overall(frame: pd.DataFrame) -> pd.DataFrame:
     return result
 
 
-def apply_aspects(frame: pd.DataFrame) -> pd.DataFrame:
+def apply_aspects(frame: pd.DataFrame, *, max_rows: int | None = None) -> pd.DataFrame:
     result = frame.copy(deep=True)
     for name, default in (("bamibert_model_run_id", ""), ("bamibert_truncated", False)):
         if name not in result:
             result[name] = default
     eligible, raw = _predicted_positions(result)
-    positions = _positions(eligible)
+    positions = _positions(eligible, max_rows=max_rows)
     if not positions:
         return result
-    manifest = _validate_manifest(load_manifest() or {})
+    manifest = _validated_manifest()
     predictions = predict_texts(raw.iloc[positions].tolist())
     digest = manifest["checkpoint_sha256"]
     for position, (_, signs, truncated) in zip(positions, predictions, strict=True):
@@ -230,8 +285,10 @@ def apply_aspects(frame: pd.DataFrame) -> pd.DataFrame:
 
 
 def clear_cache() -> None:
-    global _MODEL
+    global _MODEL, _VALIDATED_SIGNATURE, _VALIDATED_MANIFEST
     with _LOCK:
         _MODEL = None
         _TEXT_CACHE.clear()
+        _VALIDATED_SIGNATURE = None
+        _VALIDATED_MANIFEST = None
 
