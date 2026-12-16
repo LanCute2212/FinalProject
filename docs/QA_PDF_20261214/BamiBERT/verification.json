@@ -1,0 +1,83 @@
+{
+  "scored_cells": 2015,
+  "complete_reviews": 268,
+  "groups": 18,
+  "scores": {
+    "A": {
+      "tp": 265,
+      "fp": 178,
+      "fn": 138,
+      "precision": 0.5981941309255079,
+      "recall": 0.6575682382133995,
+      "micro": 0.6264775413711584,
+      "macro": 0.5820287235727376,
+      "exact": 112
+    },
+    "B": {
+      "tp": 265,
+      "fp": 299,
+      "fn": 138,
+      "precision": 0.4698581560283688,
+      "recall": 0.6575682382133995,
+      "micro": 0.5480868665977249,
+      "macro": 0.5015500836238583,
+      "exact": 75
+    },
+    "C": {
+      "tp": 279,
+      "fp": 179,
+      "fn": 124,
+      "precision": 0.6091703056768559,
+      "recall": 0.6923076923076923,
+      "micro": 0.6480836236933798,
+      "macro": 0.5896938062528163,
+      "exact": 112
+    }
+  },
+  "A_C_exact": {
+    "both_correct": 90,
+    "only_A": 22,
+    "only_C": 22,
+    "neither": 134
+  },
+  "A_C_cells": {
+    "different": 155,
+    "only_C_right": 66,
+    "only_A_right": 65,
+    "both_wrong": 24
+  },
+  "C_minus_A_pp": {
+    "precision": 1.0976174751348045,
+    "recall": 3.47394540942928,
+    "micro": 2.1606082322221387,
+    "macro": 0.7665082680078705
+  },
+  "paired_bootstrap": {
+    "draws": 10000,
+    "seed": 42,
+    "unit": "product group",
+    "method": "multinomial, paired test clusters, empirical percentiles 2.5 and 97.5. Fixed predictions. Exploratory only.",
+    "micro_delta_pp": {
+      "B_minus_A": [
+        -12.751214384511888,
+        -3.540914148118394
+      ],
+      "C_minus_A": [
+        -1.7136551583291064,
+        5.177090918793732
+      ]
+    }
+  },
+  "out_of_fold_review": {
+    "train_cells": 29659,
+    "unknown": 40,
+    "unknown_reviews": 31,
+    "any_difference": 13,
+    "any_difference_reviews": 12,
+    "A_vs_B": 13,
+    "A_vs_C": 4,
+    "equal_all": 27,
+    "label_edits": 0,
+    "restriction": "Train-only out-of-fold predictions after train CV. Prioritize human inspection. No assertion of label correctness. Every unresolved cell still requires review."
+  }
+}

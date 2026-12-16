@@ -16,7 +16,8 @@ from typing import Callable, Mapping
 
 import pandas as pd
 
-from ui.filters import valid_review_mask
+from scripts.run_eda import report_text
+from ui.reporting import overall_labels, valid_review_mask
 
 
 _REPORT_CACHE_MAXSIZE = 4
@@ -32,16 +33,14 @@ def _aspect_payload(aspects: Mapping[str, list[str]]) -> str:
     )
 
 
-def _signature(frame: pd.DataFrame, aspects_json: str) -> tuple[str, str]:
-    text_column = "comment_text_clean" if "comment_text_clean" in frame else "comment_text_raw"
-    if text_column not in frame:
-        raise ValueError("File đầu vào cần có cột comment_text_clean hoặc comment_text_raw.")
+def _signature(frame: pd.DataFrame, aspects_json: str) -> tuple[str, pd.Series]:
+    texts = report_text(frame)
     if "rating" not in frame:
         raise ValueError("File đầu vào cần có cột rating.")
 
     digest = hashlib.sha256()
     for column, series in (
-        (text_column, frame[text_column]),
+        ("text", texts),
         ("rating", frame["rating"]),
     ):
         digest.update(column.encode("utf-8"))
@@ -50,13 +49,12 @@ def _signature(frame: pd.DataFrame, aspects_json: str) -> tuple[str, str]:
     valid = valid_review_mask(frame).to_numpy(dtype=bool)
     digest.update(valid.tobytes())
     digest.update(len(frame).to_bytes(8, byteorder="little", signed=False))
-    digest.update(text_column.encode("utf-8"))
     digest.update(aspects_json.encode("utf-8"))
-    for column in ("sentiment_predicted", "sentiment_model_sha256"):
+    for column in ("sentiment_predicted", "sentiment_status", "sentiment_model_sha256"):
         if column in frame:
             digest.update(column.encode())
             digest.update(pd.util.hash_pandas_object(frame[column].reset_index(drop=True), index=False).values.tobytes())
-    return digest.hexdigest(), text_column
+    return digest.hexdigest(), texts
 
 
 def clear_report_cache() -> None:
@@ -79,7 +77,7 @@ def cached_report(
     if not isinstance(frame, pd.DataFrame):
         raise TypeError("frame phải là pandas.DataFrame.")
     aspects_json = _aspect_payload(aspects)
-    content_key, text_column = _signature(frame, aspects_json)
+    content_key, texts = _signature(frame, aspects_json)
     key = hashlib.sha256(f"{id(builder)}:{content_key}".encode("ascii")).hexdigest()
     with _report_lock:
         cached = _report_cache.get(key)
@@ -88,12 +86,12 @@ def cached_report(
 
     if cached is None:
         source = pd.DataFrame({
-            text_column: frame[text_column].to_numpy(copy=True),
+            "comment_text_clean": texts.to_numpy(copy=True),
             "rating": frame["rating"].to_numpy(copy=True),
             "is_valid_for_analysis": valid_review_mask(frame).to_numpy(dtype=bool),
         })
         if "sentiment_predicted" in frame:
-            source["sentiment_predicted"] = frame["sentiment_predicted"].to_numpy(copy=True)
+            source["sentiment_predicted"] = overall_labels(frame).to_numpy(copy=True)
         derived, summary = builder(source, dict(json.loads(aspects_json)))
         columns = ["rating", "text_length_words", "rating_text_contradiction"]
         columns.extend(

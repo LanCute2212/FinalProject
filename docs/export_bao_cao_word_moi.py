@@ -77,7 +77,7 @@ def render_one(item: tuple[int, str]) -> tuple[int, Path]:
         return index, out
     command = ["node", str(CLI), "-i", str(inp), "-o", str(out),
                "-p", str(TEMP / "puppeteer.json"), "-c", str(TEMP / "mermaid.json"),
-               "--size", "1800", "-s", "2", "-b", "white"]
+               "--width", "1800", "--height", "1800", "-s", "2", "-b", "white"]
     result = subprocess.run(command, capture_output=True, encoding="utf-8", errors="replace", timeout=100)
     if result.returncode or not out.exists():
         raise RuntimeError(f"Diagram {index}: {result.stderr[-4000:]}")

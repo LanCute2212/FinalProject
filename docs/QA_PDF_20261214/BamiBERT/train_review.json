@@ -1,0 +1,12 @@
+{
+  "train_cells": 29659,
+  "unknown": 40,
+  "unknown_reviews": 31,
+  "any_difference": 13,
+  "any_difference_reviews": 12,
+  "A_vs_B": 13,
+  "A_vs_C": 4,
+  "equal_all": 27,
+  "label_edits": 0,
+  "restriction": "Train-only out-of-fold predictions after train CV. Prioritize human inspection. No assertion of label correctness. Every unresolved cell still requires review."
+}

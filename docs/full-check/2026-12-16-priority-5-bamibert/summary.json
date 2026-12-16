@@ -1,0 +1,391 @@
+{
+  "acceptance_source": {
+    "cutoff": "2026-12-14",
+    "processed": {
+      "latest": "2026-11-25T11:03:36+07:00",
+      "missing": 0,
+      "on_or_after": 0,
+      "rows": 20644
+    },
+    "sql": {
+      "latest": "2026-11-28T08:10:19+07:00",
+      "missing": 0,
+      "on_or_after": 0,
+      "rows": 20616
+    },
+    "tiki_csv_and_json": {
+      "latest": "2026-11-28T08:10:19+07:00",
+      "missing": 0,
+      "on_or_after": 0,
+      "rows": 21088
+    }
+  },
+  "audit": {
+    "changed": 3790,
+    "changed_among_shared_predictions": 3611,
+    "matched_keys": 20616,
+    "normalized_texts": 20616,
+    "transitions": {
+      "no_vocabulary -> excluded": 23,
+      "no_vocabulary -> needs_review": 38,
+      "not_eligible -> excluded": 5,
+      "not_eligible -> not_eligible": 11565,
+      "not_eligible -> predicted": 9,
+      "predicted -> excluded": 30,
+      "predicted -> needs_review": 74,
+      "predicted -> predicted": 8872
+    }
+  },
+  "by_group": {
+    "cung_khia_canh": {
+      "exact_aspects": 3,
+      "extra": 1,
+      "fn": 5,
+      "fp": 5,
+      "full_all": 3,
+      "full_scored": 3,
+      "micro_f1": 0.375,
+      "missing": 1,
+      "outcomes": {
+        "mixed": 3,
+        "negative": 2,
+        "positive": 3
+      },
+      "overall_ok": 7,
+      "polarity": 4,
+      "route_ok": 8,
+      "rows": 8,
+      "scored": 8,
+      "tp": 3
+    },
+    "dinh_tuyen": {
+      "exact_aspects": 3,
+      "extra": 0,
+      "fn": 1,
+      "fp": 0,
+      "full_all": 4,
+      "full_scored": 2,
+      "micro_f1": 0.8571428571428571,
+      "missing": 1,
+      "outcomes": {
+        "excluded": 2,
+        "mixed": 1,
+        "negative": 3,
+        "positive": 2
+      },
+      "overall_ok": 3,
+      "polarity": 0,
+      "route_ok": 6,
+      "rows": 8,
+      "scored": 4,
+      "tp": 3
+    },
+    "dung_dich": {
+      "exact_aspects": 4,
+      "extra": 4,
+      "fn": 0,
+      "fp": 4,
+      "full_all": 4,
+      "full_scored": 4,
+      "micro_f1": 0.8,
+      "missing": 0,
+      "outcomes": {
+        "negative": 8
+      },
+      "overall_ok": 8,
+      "polarity": 0,
+      "route_ok": 8,
+      "rows": 8,
+      "scored": 8,
+      "tp": 8
+    },
+    "mia_mai": {
+      "exact_aspects": 2,
+      "extra": 1,
+      "fn": 5,
+      "fp": 2,
+      "full_all": 2,
+      "full_scored": 2,
+      "micro_f1": 0.46153846153846156,
+      "missing": 4,
+      "outcomes": {
+        "negative": 6,
+        "positive": 2
+      },
+      "overall_ok": 6,
+      "polarity": 1,
+      "route_ok": 8,
+      "rows": 8,
+      "scored": 8,
+      "tp": 3
+    },
+    "ngu_canh": {
+      "exact_aspects": 4,
+      "extra": 0,
+      "fn": 4,
+      "fp": 2,
+      "full_all": 4,
+      "full_scored": 4,
+      "micro_f1": 0.5714285714285714,
+      "missing": 2,
+      "outcomes": {
+        "negative": 2,
+        "positive": 6
+      },
+      "overall_ok": 6,
+      "polarity": 2,
+      "route_ok": 8,
+      "rows": 8,
+      "scored": 8,
+      "tp": 4
+    },
+    "nhieu_ve": {
+      "exact_aspects": 2,
+      "extra": 1,
+      "fn": 8,
+      "fp": 6,
+      "full_all": 2,
+      "full_scored": 2,
+      "micro_f1": 0.5333333333333333,
+      "missing": 3,
+      "outcomes": {
+        "mixed": 6,
+        "negative": 1,
+        "positive": 1
+      },
+      "overall_ok": 7,
+      "polarity": 5,
+      "route_ok": 8,
+      "rows": 8,
+      "scored": 8,
+      "tp": 8
+    },
+    "phu_dinh": {
+      "exact_aspects": 5,
+      "extra": 0,
+      "fn": 3,
+      "fp": 3,
+      "full_all": 4,
+      "full_scored": 4,
+      "micro_f1": 0.5,
+      "missing": 0,
+      "outcomes": {
+        "negative": 6,
+        "positive": 2
+      },
+      "overall_ok": 6,
+      "polarity": 3,
+      "route_ok": 8,
+      "rows": 8,
+      "scored": 8,
+      "tp": 3
+    },
+    "thieu_y": {
+      "exact_aspects": 2,
+      "extra": 1,
+      "fn": 1,
+      "fp": 1,
+      "full_all": 4,
+      "full_scored": 2,
+      "micro_f1": 0.8333333333333334,
+      "missing": 1,
+      "outcomes": {
+        "mixed": 2,
+        "needs_review": 2,
+        "negative": 4
+      },
+      "overall_ok": 4,
+      "polarity": 0,
+      "route_ok": 6,
+      "rows": 8,
+      "scored": 4,
+      "tp": 5
+    }
+  },
+  "by_text": {
+    "changed": 3730,
+    "original_verdicts": {
+      "Chưa thấy lỗi rõ": 5030,
+      "Cần phân xử": 299,
+      "Website không phân tích": 27,
+      "Đề xuất có lỗi": 3328
+    },
+    "proposed_issues": {
+      "changed_mismatch": 1531,
+      "new_match": 1023,
+      "not_eligible": 1,
+      "open_aspects": 6,
+      "referred": 50,
+      "unchanged_mismatch": 717
+    },
+    "unique": 8684,
+    "with_text": 9658
+  },
+  "deployment_ready": true,
+  "diagnostic": {
+    "exact_aspects": 25,
+    "extra": 8,
+    "fn": 27,
+    "fp": 23,
+    "full_all": 27,
+    "full_scored": 23,
+    "micro_f1": 0.5967741935483871,
+    "missing": 12,
+    "outcomes": {
+      "excluded": 2,
+      "mixed": 12,
+      "needs_review": 2,
+      "negative": 32,
+      "positive": 16
+    },
+    "overall_ok": 47,
+    "polarity": 15,
+    "route_ok": 60,
+    "rows": 64,
+    "scored": 56,
+    "tp": 37
+  },
+  "examples": {
+    "exact_aspects": 12,
+    "extra": 2,
+    "fn": 11,
+    "fp": 5,
+    "full_all": 13,
+    "full_scored": 11,
+    "micro_f1": 0.7419354838709677,
+    "missing": 8,
+    "outcomes": {
+      "excluded": 2,
+      "mixed": 2,
+      "needs_review": 1,
+      "negative": 10,
+      "positive": 12
+    },
+    "overall_ok": 19,
+    "polarity": 3,
+    "route_ok": 25,
+    "rows": 27,
+    "scored": 23,
+    "tp": 23
+  },
+  "held": {
+    "excluded": {
+      "exact_aspects": 0,
+      "extra": 0,
+      "fn": 0,
+      "fp": 0,
+      "full_all": 2,
+      "full_scored": 0,
+      "micro_f1": null,
+      "missing": 0,
+      "outcomes": {
+        "excluded": 2,
+        "negative": 2
+      },
+      "overall_ok": 0,
+      "polarity": 0,
+      "route_ok": 2,
+      "rows": 4,
+      "scored": 0,
+      "tp": 0
+    },
+    "needs_review": {
+      "exact_aspects": 0,
+      "extra": 0,
+      "fn": 0,
+      "fp": 0,
+      "full_all": 2,
+      "full_scored": 0,
+      "micro_f1": null,
+      "missing": 0,
+      "outcomes": {
+        "needs_review": 2,
+        "negative": 2
+      },
+      "overall_ok": 0,
+      "polarity": 0,
+      "route_ok": 2,
+      "rows": 4,
+      "scored": 0,
+      "tp": 0
+    }
+  },
+  "independent_acceptance": false,
+  "inputs": {
+    "batch_001_adjudicated.csv": "bd449cdee746d76aa05a62423afb16712e68ae49d85051f379c40235f8997814",
+    "case_crosswalk.csv": "11afc62f9cbb9c3a195fa05b3d1408bfbefc412d33165b2c01b9f1709a23b844",
+    "confirmed_examples.csv": "bf298f425a07b15b3ae0608d208208c49009dbd207c19a3704a2b65b303dca73",
+    "diagnostic_inputs.csv": "275a02da03e6376dc83629c5685c347d7b013de40389e4505c458d1122c65c96",
+    "semantic_review_all_8684.csv": "ec029403214bac77be0b6f98fcd9f59e5381051714874fc75c8ca96aa1face10",
+    "website_review_audit_all_20616.csv": "a3295bca66a5ef1d3308b8bfe952e2d11b84923f7ae3dd778aeba3a344b61513"
+  },
+  "matching_simulator": 27,
+  "model": "bamibert_v1",
+  "novelty": {
+    "audit": {
+      "exact": [],
+      "near_085": [],
+      "rows": 8684,
+      "texts_checked": 8684
+    },
+    "manual": {
+      "exact": [],
+      "near_085": [],
+      "rows": 370,
+      "texts_checked": 370
+    },
+    "p3": {
+      "exact": [],
+      "near_085": [],
+      "rows": 501,
+      "texts_checked": 501
+    },
+    "sql": {
+      "exact": [],
+      "near_085": [],
+      "rows": 21116,
+      "texts_checked": 10158
+    },
+    "test": {
+      "exact": [],
+      "near_085": [],
+      "rows": 300,
+      "texts_checked": 300
+    },
+    "train": {
+      "exact": [],
+      "near_085": [],
+      "rows": 4237,
+      "texts_checked": 4237
+    }
+  },
+  "pilot": {
+    "both": 2,
+    "known_match": 3,
+    "overall_ok": 5,
+    "route_ok": 12,
+    "rows": 12,
+    "scored": 8,
+    "train_overlap": 6
+  },
+  "previous_full_ok": 0,
+  "runtime_enabled": true,
+  "test_sensitivity": {
+    "all": {
+      "accuracy": 0.8515901060070671,
+      "correct": 241,
+      "macro_f1": 0.8330717351287702,
+      "n": 283
+    },
+    "neighbor_ids": 3,
+    "neighbor_pairs": 11,
+    "test_rows": 300,
+    "without_neighbors": {
+      "accuracy": 0.851063829787234,
+      "correct": 240,
+      "macro_f1": 0.8326120484415386,
+      "n": 282
+    }
+  },
+  "used_for_training": false
+}

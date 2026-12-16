@@ -219,7 +219,7 @@ def absa_prediction_rows(frame: pd.DataFrame):
                 "sentiment_label": LABEL_NAMES[sentiment], "sentiment_label_VN": LABEL_NAMES[sentiment],
                 "absa_model_sha256": record.get("absa_model_sha256", ""),
                 "absa_model_run_id": record.get("absa_model_run_id", ""),
-                "prediction_source": "trained_absa_baseline",
+                "prediction_source": record.get("absa_prediction_source", "trained_absa_baseline"),
                 "presence_probability": record.get(f"pred_{aspect}_presence_probability", np.nan),
                 "sentiment_probability": record.get(f"pred_{aspect}_{sentiment}_conditional_probability", np.nan),
             })

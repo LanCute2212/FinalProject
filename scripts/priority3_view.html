@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>P3 · Tra cứu 501 bình luận</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.5 'Segoe UI',Arial,sans-serif;margin:0;color:#183353;background:#f3f7fc}main{max-width:1190px;margin:auto;padding:30px 20px}h1{font-size:clamp(24px,4vw,32px);line-height:1.18;margin:6px 0 14px;letter-spacing:-.7px}small{color:#087969;font-weight:700;letter-spacing:.09em}p{margin:.6em 0 1em}.p3table,.wide{overflow-x:auto;border:1px solid #d9e3ef;border-radius:12px;background:white}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}th,td{padding:9px 12px;border-bottom:1px solid #e2e9f2}tr:last-child td{border-bottom:0}th{color:#345476;background:#e9eff8;font-size:13px}tr>:first-child{position:sticky;left:0;text-align:left;font-weight:600;background:#f7faff}tr:hover td{background:#f1f8fd}td.ok{color:#006b5b;background:#edfaf6}td.bad{color:#923607;background:#fff0e6;font-weight:600}section{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;margin-top:15px}aside,article{min-width:0}article{position:sticky;top:12px;align-self:start}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px}select,input,button{font:inherit;border:1px solid #cddaea;background:#fff;color:inherit;border-radius:8px;padding:8px 10px;min-width:0;width:100%}label{font-size:14px;font-weight:600}select,input{margin-top:4px;font-weight:400}button{cursor:pointer;text-align:left}button:hover,button:focus-visible{background:#eaf4ff}button[aria-pressed=true]{background:#174a9d;color:white}button[aria-pressed=true] span{color:#fff}button span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400;color:#4b617b}button b{font-size:13px}#list{max-height:550px;overflow-y:auto;display:grid;gap:5px;align-content:start;padding-right:5px}#comment{white-space:pre-wrap;overflow-wrap:anywhere;padding:15px;background:white;border-left:4px solid #078574;border-radius:5px 12px 12px 5px;margin:8px 0 14px;font-size:17px}#info,#count{font-weight:600;padding-bottom:7px}nav{display:flex;gap:8px;margin-top:10px}nav button{text-align:center}button:disabled{cursor:default;opacity:.6}.hint{color:#4b657c;font-size:14px}.caption{font-size:13px;color:#4b657c}#extra:empty{display:none}#extra{font-weight:600;color:#7c4216}.note{border-top:1px solid #d9e3ef;margin-top:16px;padding-top:10px;color:#475d77;font-size:14px}
+@media(max-width:840px){section{grid-template-columns:100%}main{padding:16px 12px}#list{max-height:165px}article{position:static}td,th{padding:8px}form{grid-template-columns:repeat(2,minmax(0,1fr))}form label:last-child{grid-column:span 2}}
+</style>
+</head>
+<body><main>
+<small>KIỂM NGHIỆM P3 &nbsp; / &nbsp; 15.12.2026 &nbsp; · &nbsp; NGOẠI TUYẾN</small>
+<h1>300 câu test và 201 câu khó</h1>
+<!--SCORES-->
+<p class="hint">Overall chấm 283 câu test và 165 câu khó. Có 17 câu test không có nhãn Overall. Trong bộ khó, 25 câu cần người đọc và 11 câu bị loại được kiểm tra riêng. Đạt đủ đòi hỏi đúng cả cách xử lý và các khía cạnh đã chốt.</p>
+<form id="filters">
+<label>Bộ dữ liệu<select id="scope"><option value="all">Tất cả 501 câu</option><option value="test">300 câu test</option><option value="hard">201 câu khó</option><option value="regression">83 câu thật</option><option value="challenge">118 câu đối chứng</option></select></label>
+<label>Nhóm câu khó<select id="group"><option value="">Tất cả các nhóm</option></select></label>
+<label>Chọn kết quả<select id="mode"><option value="all">Tất cả kết quả</option><option value="examples">Hai ví dụ giao hàng</option><option value="gain">C+ sửa đúng Overall</option><option value="loss">C+ làm sai Overall</option><option value="c">C sai Overall</option><option value="d">C+ sai Overall</option><option value="absa">C+ sai ABSA</option><option value="needs_review">Cần người đọc</option><option value="excluded">Bị loại</option><option value="no">Không chấm Overall</option></select></label>
+<label>Tìm bình luận<input id="query" type="search" placeholder="Mã, cặp hoặc từ khóa"></label>
+</form>
+<noscript>Hãy bật JavaScript cục bộ để xem chi tiết từng câu. Bảng tổng kết vẫn có thể đọc trực tiếp.</noscript>
+<section><aside><div id="count" role="status"></div><div id="list"></div></aside>
+<article id="detail" aria-live="polite"><div id="info"></div><div id="comment"></div><div id="extra"></div><div class="wide"><table id="compare"></table></div>
+<nav><button id="prev">← Câu trước</button><button id="next">Câu sau →</button></nav>
+<p class="caption">Ô màu cam là dự đoán sai. Dấu — chỉ khía cạnh không có ý kiến. Ô không chấm được bỏ qua khi tính điểm. Với câu cần đọc, các khía cạnh có bằng chứng vẫn được giữ.</p></article></section>
+<p class="note">BamiBERT ở vòng 6 được đánh giá với cùng bộ lọc P2. 455 câu nhận dự đoán, 31 câu cần đọc và 15 câu bị loại. Mô hình chính vẫn giữ nguyên. Bộ khó được dùng để kiểm tra các lỗi đã biết.</p>
+</main>
+<script type="application/json" id="source"><!--PAYLOAD--></script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const {rows,labels,aspects,names,groups,sets}=JSON.parse(el('source').textContent);
+const models=Object.keys(names);
+for(const [k,v] of Object.entries(groups)) el('group').add(new Option(v,k));
+const text=(node,value)=>node.textContent=value;
+const node=(tag,value,parent)=>{const x=document.createElement(tag);text(x,value);parent.appendChild(x);return x};
+function keep(r,mode){
+ const c=r.models.C.overall_ok,d=r.models.C_context.overall_ok;
+ switch(mode){
+  case 'examples':return r.source==='user_example';
+  case 'gain':return c===false&&d===true;
+  case 'loss':return c===true&&d===false;
+  case 'c':return c===false;
+  case 'd':return d===false;
+  case 'absa':return r.known.some(a=>r.aspects[a]!==r.models.C_context.aspects[a]);
+  case 'no':return !r.overall;
+  case 'all':return true;
+  default:return r.route===mode;
+ }
+}
+let filtered=[],position=0;
+function select(i,scroll=true){
+ if(!filtered.length)return;
+ const list=el('list');
+ if(list.children[position])list.children[position].setAttribute('aria-pressed','false');
+ position=(i+filtered.length)%filtered.length;
+ const active=list.children[position];active.setAttribute('aria-pressed','true');
+ if(scroll)list.scrollTop=active.offsetTop-list.children[0].offsetTop-list.clientHeight/2+active.clientHeight/2;
+ const r=filtered[position];
+ text(el('info'),[r.id,sets[r.dataset],groups[r.group],r.pair_id].filter(Boolean).join('  ·  '));
+ text(el('comment'),r.text);
+ text(el('extra'),r.truncated?'BamiBERT giữ phần đầu và cuối của câu dài này.':'');
+ const table=el('compare');table.replaceChildren();
+ const tr=table.insertRow();for(const value of ['Nội dung','Chuẩn',...Object.values(names)])node('th',value,tr);
+ const has=Boolean(r.overall)||r.dataset!=='test';
+ function draw(title,reference,values,known){
+  const line=table.insertRow();text(line.insertCell(),title);text(line.insertCell(),known?labels[reference]:'Không chấm');
+  for(const x of values){const cell=line.insertCell();text(cell,labels[x]);if(known&&Boolean(x||reference))cell.className=x===reference?'ok':'bad'}
+ }
+ draw('Overall',r.overall||r.status,models.map(k=>r.models[k].overall||r.route),has);
+ for(const [a,title] of Object.entries(aspects))draw(title,r.aspects[a]||'',models.map(k=>r.models[k].aspects[a]||''),r.known.includes(a));
+}
+function refresh(){
+ const scope=el('scope').value,group=el('group').value,mode=el('mode').value,search=el('query').value.trim().toLocaleLowerCase('vi');
+ el('group').disabled=scope==='test';
+ filtered=rows.filter(r=>(scope==='all'||r.dataset===scope||(scope==='hard'&&r.dataset!=='test'))&&(!group||scope==='test'||r.group===group)&&keep(r,mode)&&[r.id,r.pair_id,r.text].join(' ').toLocaleLowerCase('vi').includes(search));
+ const list=el('list');list.replaceChildren();position=0;
+ text(el('count'),filtered.length?filtered.length+' câu phù hợp':'Không có câu phù hợp. Hãy đổi bộ lọc.');
+ el('detail').hidden=filtered.length===0;
+ el('prev').disabled=el('next').disabled=filtered.length<2;
+ filtered.forEach((r,i)=>{const b=node('button','',list);b.setAttribute('aria-pressed','false');node('b',[r.id,sets[r.dataset],groups[r.group]].filter(Boolean).join(' · '),b);node('span',r.text,b);b.addEventListener('click',()=>select(i,false))});
+ list.scrollTop=0;select(0,false);
+}
+el('filters').addEventListener('submit',e=>e.preventDefault());el('filters').addEventListener('input',refresh);
+el('prev').onclick=()=>select(position-1);el('next').onclick=()=>select(position+1);refresh();
+</script></body></html>

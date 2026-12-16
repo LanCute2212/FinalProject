@@ -1,0 +1,3054 @@
+{
+  "started": "2026-12-15T01:28:39+07:00",
+  "completed": "2026-12-15T01:29:44+07:00",
+  "snapshot": "e2bcfe7a5ed80655cabde78fce0ecfe571fa316944479eb8448e69303cf3dcd8",
+  "mask_sha256": "0e80ffbc8e3be32890aed5cd24be8c21572ea0e555af69c5d0b1f2697b8534bd",
+  "products_disjoint": {
+    "identity_overlap": 0,
+    "review_overlap": 0,
+    "product_overlap": 0,
+    "normalized_exact_text_overlap": 0,
+    "scope": "NFC + casefold + collapsed whitespace; no claim about every semantic near-duplicate"
+  },
+  "train": {
+    "rows": 4237,
+    "products": 38,
+    "completed_rows": 4206,
+    "incomplete_rows": 31,
+    "known_presence_cells": 29619,
+    "unresolved_presence_cells": 40,
+    "confirmed_pairs": 6350,
+    "completed_empty_pair_set_rows": 432,
+    "support": {
+      "quality": {
+        "positive": 1590,
+        "negative": 516,
+        "mixed": 184
+      },
+      "price": {
+        "positive": 441,
+        "negative": 47,
+        "mixed": 1
+      },
+      "design": {
+        "positive": 771,
+        "negative": 87,
+        "mixed": 46
+      },
+      "durability": {
+        "positive": 32,
+        "negative": 100,
+        "mixed": 0
+      },
+      "packaging": {
+        "positive": 683,
+        "negative": 138,
+        "mixed": 6
+      },
+      "delivery": {
+        "positive": 1193,
+        "negative": 131,
+        "mixed": 5
+      },
+      "service": {
+        "positive": 214,
+        "negative": 162,
+        "mixed": 3
+      }
+    },
+    "annotation_sources": {
+      "unspecified_in_submitted_file": 4237
+    },
+    "annotators_unspecified": 4237,
+    "presence_definition": "An evaluative aspect-sentiment pair, not every aspect mention. no_opinion/excluded_polarity are known no-pair targets; unresolved targets are masked.",
+    "evidence_spans": 6977,
+    "structural_errors": 0
+  },
+  "test_before": {
+    "rows": 300,
+    "products": 18,
+    "completed_rows": 272,
+    "incomplete_rows": 28,
+    "known_presence_cells": 2020,
+    "unresolved_presence_cells": 80,
+    "confirmed_pairs": 407,
+    "completed_empty_pair_set_rows": 21,
+    "support": {
+      "quality": {
+        "positive": 43,
+        "negative": 117,
+        "mixed": 10
+      },
+      "price": {
+        "positive": 13,
+        "negative": 11,
+        "mixed": 1
+      },
+      "design": {
+        "positive": 26,
+        "negative": 25,
+        "mixed": 2
+      },
+      "durability": {
+        "positive": 0,
+        "negative": 7,
+        "mixed": 0
+      },
+      "packaging": {
+        "positive": 19,
+        "negative": 23,
+        "mixed": 0
+      },
+      "delivery": {
+        "positive": 41,
+        "negative": 21,
+        "mixed": 0
+      },
+      "service": {
+        "positive": 7,
+        "negative": 41,
+        "mixed": 0
+      }
+    },
+    "annotation_sources": {
+      "unspecified_in_submitted_file": 300
+    },
+    "annotators_unspecified": 300,
+    "presence_definition": "An evaluative aspect-sentiment pair, not every aspect mention. no_opinion/excluded_polarity are known no-pair targets; unresolved targets are masked.",
+    "evidence_spans": 465,
+    "structural_errors": 0
+  },
+  "test_after": {
+    "rows": 300,
+    "products": 18,
+    "completed_rows": 268,
+    "incomplete_rows": 32,
+    "known_presence_cells": 2015,
+    "unresolved_presence_cells": 85,
+    "confirmed_pairs": 403,
+    "completed_empty_pair_set_rows": 21,
+    "support": {
+      "quality": {
+        "positive": 42,
+        "negative": 117,
+        "mixed": 10
+      },
+      "price": {
+        "positive": 13,
+        "negative": 11,
+        "mixed": 1
+      },
+      "design": {
+        "positive": 25,
+        "negative": 25,
+        "mixed": 2
+      },
+      "durability": {
+        "positive": 0,
+        "negative": 7,
+        "mixed": 0
+      },
+      "packaging": {
+        "positive": 19,
+        "negative": 22,
+        "mixed": 0
+      },
+      "delivery": {
+        "positive": 41,
+        "negative": 20,
+        "mixed": 0
+      },
+      "service": {
+        "positive": 7,
+        "negative": 41,
+        "mixed": 0
+      }
+    },
+    "annotation_sources": {
+      "unspecified_in_submitted_file": 300
+    },
+    "annotators_unspecified": 300,
+    "presence_definition": "An evaluative aspect-sentiment pair, not every aspect mention. no_opinion/excluded_polarity are known no-pair targets; unresolved targets are masked."
+  },
+  "results": {
+    "A": {
+      "weight": "balanced",
+      "features": 60000,
+      "metrics": {
+        "rows": 300,
+        "complete_rows_for_exact_match": 268,
+        "exact_match_correct_rows": 112,
+        "exact_match_accuracy_complete_rows": 0.417910447761194,
+        "no_vocabulary_rows": 0,
+        "joint_pair_micro": {
+          "true_positive": 265,
+          "false_positive": 178,
+          "false_negative": 138,
+          "precision": 0.5981941309255079,
+          "recall": 0.6575682382133995,
+          "f1": 0.6264775413711584,
+          "support": 403,
+          "predicted": 443
+        },
+        "joint_pair_macro_aspect_f1": 0.5820287235727376,
+        "joint_pair_macro_supported_aspects_f1": 0.5820287235727376,
+        "joint_pair_macro_21_classes_zero_filled": 0.36539993638955837,
+        "joint_pair_macro_supported_classes_f1": 0.4795874165112953,
+        "per_aspect": {
+          "quality": {
+            "presence": {
+              "true_positive": 145,
+              "false_positive": 29,
+              "false_negative": 24,
+              "precision": 0.8333333333333334,
+              "recall": 0.8579881656804734,
+              "f1": 0.8454810495626822,
+              "support": 169,
+              "predicted": 174,
+              "known_rows": 282,
+              "true_negative": 84
+            },
+            "joint_pair": {
+              "true_positive": 111,
+              "false_positive": 63,
+              "false_negative": 58,
+              "precision": 0.6379310344827587,
+              "recall": 0.6568047337278107,
+              "f1": 0.6472303206997084,
+              "support": 169,
+              "predicted": 174
+            },
+            "sentiment_given_gold_aspect": {
+              "rows": 169,
+              "accuracy": 0.7869822485207101,
+              "macro_f1_all_three_zero_filled": 0.6295036533131771,
+              "macro_f1_supported_classes": 0.6295036533131771,
+              "per_class": {
+                "positive": {
+                  "true_positive": 39,
+                  "false_positive": 17,
+                  "false_negative": 3,
+                  "precision": 0.6964285714285714,
+                  "recall": 0.9285714285714286,
+                  "f1": 0.7959183673469388,
+                  "support": 42,
+                  "predicted": 56
+                },
+                "negative": {
+                  "true_positive": 91,
+                  "false_positive": 8,
+                  "false_negative": 26,
+                  "precision": 0.9191919191919192,
+                  "recall": 0.7777777777777778,
+                  "f1": 0.8425925925925926,
+                  "support": 117,
+                  "predicted": 99
+                },
+                "mixed": {
+                  "true_positive": 3,
+                  "false_positive": 11,
+                  "false_negative": 7,
+                  "precision": 0.21428571428571427,
+                  "recall": 0.3,
+                  "f1": 0.25,
+                  "support": 10,
+                  "predicted": 14
+                }
+              },
+              "confusion_labels": [
+                "positive",
+                "negative",
+                "mixed"
+              ],
+              "confusion_matrix": [
+                [
+                  39,
+                  1,
+                  2
+                ],
+                [
+                  17,
+                  91,
+                  9
+                ],
+                [
+                  0,
+                  7,
+                  3
+                ]
+              ],
+              "no_prediction_rows": 0
+            },
+            "unresolved_presence_targets_masked": 18
+          },
+          "price": {
+            "presence": {
+              "true_positive": 22,
+              "false_positive": 8,
+              "false_negative": 3,
+              "precision": 0.7333333333333333,
+              "recall": 0.88,
+              "f1": 0.8,
+              "support": 25,
+              "predicted": 30,
+              "known_rows": 291,
+              "true_negative": 258
+            },
+            "joint_pair": {
+              "true_positive": 13,
+              "false_positive": 17,
+              "false_negative": 12,
+              "precision": 0.43333333333333335,
+              "recall": 0.52,
+              "f1": 0.4727272727272727,
+              "support": 25,
+              "predicted": 30
+            },
+            "sentiment_given_gold_aspect": {
+              "rows": 25,
+              "accuracy": 0.56,
+              "macro_f1_all_three_zero_filled": 0.3241830065359477,
+              "macro_f1_supported_classes": 0.3241830065359477,
+              "per_class": {
+                "positive": {
+                  "true_positive": 12,
+                  "false_positive": 9,
+                  "false_negative": 1,
+                  "precision": 0.5714285714285714,
+                  "recall": 0.9230769230769231,
+                  "f1": 0.7058823529411765,
+                  "support": 13,
+                  "predicted": 21
+                },
+                "negative": {
+                  "true_positive": 2,
+                  "false_positive": 2,
+                  "false_negative": 9,
+                  "precision": 0.5,
+                  "recall": 0.18181818181818182,
+                  "f1": 0.26666666666666666,
+                  "support": 11,
+                  "predicted": 4
+                },
+                "mixed": {
+                  "true_positive": 0,
+                  "false_positive": 0,
+                  "false_negative": 1,
+                  "precision": null,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 1,
+                  "predicted": 0
+                }
+              },
+              "confusion_labels": [
+                "positive",
+                "negative",
+                "mixed"
+              ],
+              "confusion_matrix": [
+                [
+                  12,
+                  1,
+                  0
+                ],
+                [
+                  9,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ]
+              ],
+              "no_prediction_rows": 0
+            },
+            "unresolved_presence_targets_masked": 9
+          },
+          "design": {
+            "presence": {
+              "true_positive": 30,
+              "false_positive": 14,
+              "false_negative": 22,
+              "precision": 0.6818181818181818,
+              "recall": 0.5769230769230769,
+              "f1": 0.625,
+              "support": 52,
+              "predicted": 44,
+              "known_rows": 290,
+              "true_negative": 224
+            },
+            "joint_pair": {
+              "true_positive": 21,
+              "false_positive": 23,
+              "false_negative": 31,
+              "precision": 0.4772727272727273,
+              "recall": 0.40384615384615385,
+              "f1": 0.4375,
+              "support": 52,
+              "predicted": 44
+            },
+            "sentiment_given_gold_aspect": {
+              "rows": 52,
+              "accuracy": 0.6538461538461539,
+              "macro_f1_all_three_zero_filled": 0.4485380116959064,
+              "macro_f1_supported_classes": 0.4485380116959064,
+              "per_class": {
+                "positive": {
+                  "true_positive": 23,
+                  "false_positive": 12,
+                  "false_negative": 2,
+                  "precision": 0.6571428571428571,
+                  "recall": 0.92,
+                  "f1": 0.7666666666666667,
+                  "support": 25,
+                  "predicted": 35
+                },
+                "negative": {
+                  "true_positive": 11,
+                  "false_positive": 2,
+                  "false_negative": 14,
+                  "precision": 0.8461538461538461,
+                  "recall": 0.44,
+                  "f1": 0.5789473684210527,
+                  "support": 25,
+                  "predicted": 13
+                },
+                "mixed": {
+                  "true_positive": 0,
+                  "false_positive": 4,
+                  "false_negative": 2,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 2,
+                  "predicted": 4
+                }
+              },
+              "confusion_labels": [
+                "positive",
+                "negative",
+                "mixed"
+              ],
+              "confusion_matrix": [
+                [
+                  23,
+                  1,
+                  1
+                ],
+                [
+                  11,
+                  11,
+                  3
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ],
+              "no_prediction_rows": 0
+            },
+            "unresolved_presence_targets_masked": 10
+          },
+          "durability": {
+            "presence": {
+              "true_positive": 4,
+              "false_positive": 9,
+              "false_negative": 3,
+              "precision": 0.3076923076923077,
+              "recall": 0.5714285714285714,
+              "f1": 0.4,
+              "support": 7,
+              "predicted": 13,
+              "known_rows": 289,
+              "true_negative": 273
+            },
+            "joint_pair": {
+              "true_positive": 4,
+              "false_positive": 9,
+              "false_negative": 3,
+              "precision": 0.3076923076923077,
+              "recall": 0.5714285714285714,
+              "f1": 0.4,
+              "support": 7,
+              "predicted": 13
+            },
+            "sentiment_given_gold_aspect": {
+              "rows": 7,
+              "accuracy": 1.0,
+              "macro_f1_all_three_zero_filled": 0.3333333333333333,
+              "macro_f1_supported_classes": 1.0,
+              "per_class": {
+                "positive": {
+                  "true_positive": 0,
+                  "false_positive": 0,
+                  "false_negative": 0,
+                  "precision": null,
+                  "recall": null,
+                  "f1": null,
+                  "support": 0,
+                  "predicted": 0
+                },
+                "negative": {
+                  "true_positive": 7,
+                  "false_positive": 0,
+                  "false_negative": 0,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 7,
+                  "predicted": 7
+                },
+                "mixed": {
+                  "true_positive": 0,
+                  "false_positive": 0,
+                  "false_negative": 0,
+                  "precision": null,
+                  "recall": null,
+                  "f1": null,
+                  "support": 0,
+                  "predicted": 0
+                }
+              },
+              "confusion_labels": [
+                "positive",
+                "negative",
+                "mixed"
+              ],
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  7,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "no_prediction_rows": 0
+            },
+            "unresolved_presence_targets_masked": 11
+          },
+          "packaging": {
+            "presence": {
+              "true_positive": 34,
+              "false_positive": 9,
+              "false_negative": 7,
+              "precision": 0.7906976744186046,
+              "recall": 0.8292682926829268,
+              "f1": 0.8095238095238095,
+              "support": 41,
+              "predicted": 43,
+              "known_rows": 288,
+              "true_negative": 238
+            },
+            "joint_pair": {
+              "true_positive": 32,
+              "false_positive": 11,
+              "false_negative": 9,
+              "precision": 0.7441860465116279,
+              "recall": 0.7804878048780488,
+              "f1": 0.7619047619047619,
+              "support": 41,
+              "predicted": 43
+            },
+            "sentiment_given_gold_aspect": {
+              "rows": 41,
+              "accuracy": 0.9512195121951219,
+              "macro_f1_all_three_zero_filled": 0.6339712918660286,
+              "macro_f1_supported_classes": 0.950956937799043,
+              "per_class": {
+                "positive": {
+                  "true_positive": 18,
+                  "false_positive": 1,
+                  "false_negative": 1,
+                  "precision": 0.9473684210526315,
+                  "recall": 0.9473684210526315,
+                  "f1": 0.9473684210526315,
+                  "support": 19,
+                  "predicted": 19
+                },
+                "negative": {
+                  "true_positive": 21,
+                  "false_positive": 1,
+                  "false_negative": 1,
+                  "precision": 0.9545454545454546,
+                  "recall": 0.9545454545454546,
+                  "f1": 0.9545454545454546,
+                  "support": 22,
+                  "predicted": 22
+                },
+                "mixed": {
+                  "true_positive": 0,
+                  "false_positive": 0,
+                  "false_negative": 0,
+                  "precision": null,
+                  "recall": null,
+                  "f1": null,
+                  "support": 0,
+                  "predicted": 0
+                }
+              },
+              "confusion_labels": [
+                "positive",
+                "negative",
+                "mixed"
+              ],
+              "confusion_matrix": [
+                [
+                  18,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  21,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "no_prediction_rows": 0
+            },
+            "unresolved_presence_targets_masked": 12
+          },
+          "delivery": {
+            "presence": {
+              "true_positive": 55,
+              "false_positive": 8,
+              "false_negative": 6,
+              "precision": 0.873015873015873,
+              "recall": 0.9016393442622951,
+              "f1": 0.8870967741935484,
+              "support": 61,
+              "predicted": 63,
+              "known_rows": 291,
+              "true_negative": 222
+            },
+            "joint_pair": {
+              "true_positive": 50,
+              "false_positive": 13,
+              "false_negative": 11,
+              "precision": 0.7936507936507936,
+              "recall": 0.819672131147541,
+              "f1": 0.8064516129032258,
+              "support": 61,
+              "predicted": 63
+            },
+            "sentiment_given_gold_aspect": {
+              "rows": 61,
+              "accuracy": 0.8852459016393442,
+              "macro_f1_all_three_zero_filled": 0.5809495131988357,
+              "macro_f1_supported_classes": 0.8714242697982535,
+              "per_class": {
+                "positive": {
+                  "true_positive": 37,
+                  "false_positive": 3,
+                  "false_negative": 4,
+                  "precision": 0.925,
+                  "recall": 0.9024390243902439,
+                  "f1": 0.9135802469135802,
+                  "support": 41,
+                  "predicted": 40
+                },
+                "negative": {
+                  "true_positive": 17,
+                  "false_positive": 4,
+                  "false_negative": 3,
+                  "precision": 0.8095238095238095,
+                  "recall": 0.85,
+                  "f1": 0.8292682926829268,
+                  "support": 20,
+                  "predicted": 21
+                },
+                "mixed": {
+                  "true_positive": 0,
+                  "false_positive": 0,
+                  "false_negative": 0,
+                  "precision": null,
+                  "recall": null,
+                  "f1": null,
+                  "support": 0,
+                  "predicted": 0
+                }
+              },
+              "confusion_labels": [
+                "positive",
+                "negative",
+                "mixed"
+              ],
+              "confusion_matrix": [
+                [
+                  37,
+                  4,
+                  0
+                ],
+                [
+                  3,
+                  17,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "no_prediction_rows": 0
+            },
+            "unresolved_presence_targets_masked": 9
+          },
+          "service": {
+            "presence": {
+              "true_positive": 38,
+              "false_positive": 38,
+              "false_negative": 10,
+              "precision": 0.5,
+              "recall": 0.7916666666666666,
+              "f1": 0.6129032258064516,
+              "support": 48,
+              "predicted": 76,
+              "known_rows": 284,
+              "true_negative": 198
+            },
+            "joint_pair": {
+              "true_positive": 34,
+              "false_positive": 42,
+              "false_negative": 14,
+              "precision": 0.4473684210526316,
+              "recall": 0.7083333333333334,
+              "f1": 0.5483870967741935,
+              "support": 48,
+              "predicted": 76
+            },
+            "sentiment_given_gold_aspect": {
+              "rows": 48,
+              "accuracy": 0.875,
+              "macro_f1_all_three_zero_filled": 0.49941927990708485,
+              "macro_f1_supported_classes": 0.7491289198606272,
+              "per_class": {
+                "positive": {
+                  "true_positive": 4,
+                  "false_positive": 3,
+                  "false_negative": 3,
+                  "precision": 0.5714285714285714,
+                  "recall": 0.5714285714285714,
+                  "f1": 0.5714285714285714,
+                  "support": 7,
+                  "predicted": 7
+                },
+                "negative": {
+                  "true_positive": 38,
+                  "false_positive": 3,
+                  "false_negative": 3,
+                  "precision": 0.926829268292683,
+                  "recall": 0.926829268292683,
+                  "f1": 0.926829268292683,
+                  "support": 41,
+                  "predicted": 41
+                },
+                "mixed": {
+                  "true_positive": 0,
+                  "false_positive": 0,
+                  "false_negative": 0,
+                  "precision": null,
+                  "recall": null,
+                  "f1": null,
+                  "support": 0,
+                  "predicted": 0
+                }
+              },
+              "confusion_labels": [
+                "positive",
+                "negative",
+                "mixed"
+              ],
+              "confusion_matrix": [
+                [
+                  4,
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  38,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "no_prediction_rows": 0
+            },
+            "unresolved_presence_targets_masked": 16
+          }
+        },
+        "joint_pair_per_class": {
+          "quality=positive": {
+            "true_positive": 33,
+            "false_positive": 30,
+            "false_negative": 9,
+            "precision": 0.5238095238095238,
+            "recall": 0.7857142857142857,
+            "f1": 0.6285714285714286,
+            "support": 42,
+            "predicted": 63
+          },
+          "quality=negative": {
+            "true_positive": 75,
+            "false_positive": 21,
+            "false_negative": 42,
+            "precision": 0.78125,
+            "recall": 0.6410256410256411,
+            "f1": 0.704225352112676,
+            "support": 117,
+            "predicted": 96
+          },
+          "quality=mixed": {
+            "true_positive": 3,
+            "false_positive": 12,
+            "false_negative": 7,
+            "precision": 0.2,
+            "recall": 0.3,
+            "f1": 0.24,
+            "support": 10,
+            "predicted": 15
+          },
+          "price=positive": {
+            "true_positive": 12,
+            "false_positive": 13,
+            "false_negative": 1,
+            "precision": 0.48,
+            "recall": 0.9230769230769231,
+            "f1": 0.631578947368421,
+            "support": 13,
+            "predicted": 25
+          },
+          "price=negative": {
+            "true_positive": 1,
+            "false_positive": 4,
+            "false_negative": 10,
+            "precision": 0.2,
+            "recall": 0.09090909090909091,
+            "f1": 0.125,
+            "support": 11,
+            "predicted": 5
+          },
+          "price=mixed": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1,
+            "predicted": 0
+          },
+          "design=positive": {
+            "true_positive": 17,
+            "false_positive": 15,
+            "false_negative": 8,
+            "precision": 0.53125,
+            "recall": 0.68,
+            "f1": 0.5964912280701754,
+            "support": 25,
+            "predicted": 32
+          },
+          "design=negative": {
+            "true_positive": 4,
+            "false_positive": 4,
+            "false_negative": 21,
+            "precision": 0.5,
+            "recall": 0.16,
+            "f1": 0.24242424242424243,
+            "support": 25,
+            "predicted": 8
+          },
+          "design=mixed": {
+            "true_positive": 0,
+            "false_positive": 4,
+            "false_negative": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2,
+            "predicted": 4
+          },
+          "durability=positive": {
+            "true_positive": 0,
+            "false_positive": 2,
+            "false_negative": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "support": 0,
+            "predicted": 2
+          },
+          "durability=negative": {
+            "true_positive": 4,
+            "false_positive": 7,
+            "false_negative": 3,
+            "precision": 0.36363636363636365,
+            "recall": 0.5714285714285714,
+            "f1": 0.4444444444444444,
+            "support": 7,
+            "predicted": 11
+          },
+          "durability=mixed": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "support": 0,
+            "predicted": 0
+          },
+          "packaging=positive": {
+            "true_positive": 17,
+            "false_positive": 4,
+            "false_negative": 2,
+            "precision": 0.8095238095238095,
+            "recall": 0.8947368421052632,
+            "f1": 0.85,
+            "support": 19,
+            "predicted": 21
+          },
+          "packaging=negative": {
+            "true_positive": 15,
+            "false_positive": 7,
+            "false_negative": 7,
+            "precision": 0.6818181818181818,
+            "recall": 0.6818181818181818,
+            "f1": 0.6818181818181818,
+            "support": 22,
+            "predicted": 22
+          },
+          "packaging=mixed": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "support": 0,
+            "predicted": 0
+          },
+          "delivery=positive": {
+            "true_positive": 36,
+            "false_positive": 3,
+            "false_negative": 5,
+            "precision": 0.9230769230769231,
+            "recall": 0.8780487804878049,
+            "f1": 0.9,
+            "support": 41,
+            "predicted": 39
+          },
+          "delivery=negative": {
+            "true_positive": 14,
+            "false_positive": 10,
+            "false_negative": 6,
+            "precision": 0.5833333333333334,
+            "recall": 0.7,
+            "f1": 0.6363636363636364,
+            "support": 20,
+            "predicted": 24
+          },
+          "delivery=mixed": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "support": 0,
+            "predicted": 0
+          },
+          "service=positive": {
+            "true_positive": 4,
+            "false_positive": 8,
+            "false_negative": 3,
+            "precision": 0.3333333333333333,
+            "recall": 0.5714285714285714,
+            "f1": 0.42105263157894735,
+            "support": 7,
+            "predicted": 12
+          },
+          "service=negative": {
+            "true_positive": 30,
+            "false_positive": 34,
+            "false_negative": 11,
+            "precision": 0.46875,
+            "recall": 0.7317073170731707,
+            "f1": 0.5714285714285714,
+            "support": 41,
+            "predicted": 64
+          },
+          "service=mixed": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "support": 0,
+            "predicted": 0
+          }
+        },
+        "metric_conventions": {
+          "selection": "Mean fold joint_pair_macro_aspect_f1: equal weight for all seven aspects, undefined F1 zero-filled only in this macro.",
+          "individual_undefined": "An individual PRF division with zero denominator is null; no true and no predicted examples yields null F1.",
+          "supported_macro": "Average F1 only for aspects/classes with positive gold support; reported alongside fixed-label macro, never substituted silently.",
+          "mask": "An unresolved aspect is excluded from all metrics for that aspect, including false positives; other known targets in that review remain usable.",
+          "joint": "A wrong polarity on a present aspect counts as both a false positive and a false negative pair.",
+          "sentiment_given_gold_aspect": "Conditional sentiment prediction on confirmed gold aspects, independent of predicted presence; end-to-end performance is joint_pair.",
+          "exact_match": "All seven emitted pairs must match; only complete review annotations qualify."
+        }
+      },
+      "training_support": {
+        "quality": {
+          "known_presence_rows": 4217,
+          "opinion_presence": {
+            "0": 1927,
+            "1": 2290
+          },
+          "sentiment": {
+            "positive": 1590,
+            "negative": 516,
+            "mixed": 184
+          },
+          "unobserved_sentiment_classes": [],
+          "presence_estimator": "logistic_regression",
+          "sentiment_estimator": "logistic_regression"
+        },
+        "price": {
+          "known_presence_rows": 4237,
+          "opinion_presence": {
+            "0": 3748,
+            "1": 489
+          },
+          "sentiment": {
+            "positive": 441,
+            "negative": 47,
+            "mixed": 1
+          },
+          "unobserved_sentiment_classes": [],
+          "presence_estimator": "logistic_regression",
+          "sentiment_estimator": "logistic_regression"
+        },
+        "design": {
+          "known_presence_rows": 4230,
+          "opinion_presence": {
+            "0": 3326,
+            "1": 904
+          },
+          "sentiment": {
+            "positive": 771,
+            "negative": 87,
+            "mixed": 46
+          },
+          "unobserved_sentiment_classes": [],
+          "presence_estimator": "logistic_regression",
+          "sentiment_estimator": "logistic_regression"
+        },
+        "durability": {
+          "known_presence_rows": 4234,
+          "opinion_presence": {
+            "0": 4102,
+            "1": 132
+          },
+          "sentiment": {
+            "positive": 32,
+            "negative": 100,
+            "mixed": 0
+          },
+          "unobserved_sentiment_classes": [
+            "mixed"
+          ],
+          "presence_estimator": "logistic_regression",
+          "sentiment_estimator": "logistic_regression"
+        },
+        "packaging": {
+          "known_presence_rows": 4237,
+          "opinion_presence": {
+            "0": 3410,
+            "1": 827
+          },
+          "sentiment": {
+            "positive": 683,
+            "negative": 138,
+            "mixed": 6
+          },
+          "unobserved_sentiment_classes": [],
+          "presence_estimator": "logistic_regression",
+          "sentiment_estimator": "logistic_regression"
+        },
+        "delivery": {
+          "known_presence_rows": 4236,
+          "opinion_presence": {
+            "0": 2907,
+            "1": 1329
+          },
+          "sentiment": {
+            "positive": 1193,
+            "negative": 131,
+            "mixed": 5
+          },
+          "unobserved_sentiment_classes": [],
+          "presence_estimator": "logistic_regression",
+          "sentiment_estimator": "logistic_regression"
+        },
+        "service": {
+          "known_presence_rows": 4228,
+          "opinion_presence": {
+            "0": 3849,
+            "1": 379
+          },
+          "sentiment": {
+            "positive": 214,
+            "negative": 162,
+            "mixed": 3
+          },
+          "unobserved_sentiment_classes": [],
+          "presence_estimator": "logistic_regression",
+          "sentiment_estimator": "logistic_regression"
+        }
+      }
+    },
+    "B": {
+      "weight": "balanced",
+      "features": 768,
+      "metrics": {
+        "rows": 300,
+        "complete_rows_for_exact_match": 268,
+        "exact_match_correct_rows": 75,
+        "exact_match_accuracy_complete_rows": 0.2798507462686567,
+        "no_vocabulary_rows": 0,
+        "joint_pair_micro": {
+          "true_positive": 265,
+          "false_positive": 299,
+          "false_negative": 138,
+          "precision": 0.4698581560283688,
+          "recall": 0.6575682382133995,
+          "f1": 0.5480868665977249,
+          "support": 403,
+          "predicted": 564
+        },
+        "joint_pair_macro_aspect_f1": 0.5015500836238583,
+        "joint_pair_macro_supported_aspects_f1": 0.5015500836238583,
+        "joint_pair_macro_21_classes_zero_filled": 0.3475305979357727,
+        "joint_pair_macro_supported_classes_f1": 0.4561339097907017,
+        "per_aspect": {
+          "quality": {
+            "presence": {
+              "true_positive": 141,
+              "false_positive": 24,
+              "false_negative": 28,
+              "precision": 0.8545454545454545,
+              "recall": 0.834319526627219,
+              "f1": 0.844311377245509,
+              "support": 169,
+              "predicted": 165,
+              "known_rows": 282,
+              "true_negative": 89
+            },
+            "joint_pair": {
+              "true_positive": 105,
+              "false_positive": 60,
+              "false_negative": 64,
+              "precision": 0.6363636363636364,
+              "recall": 0.621301775147929,
+              "f1": 0.6287425149700598,
+              "support": 169,
+              "predicted": 165
+            },
+            "sentiment_given_gold_aspect": {
+              "rows": 169,
+              "accuracy": 0.7751479289940828,
+              "macro_f1_all_three_zero_filled": 0.6687271778821074,
+              "macro_f1_supported_classes": 0.6687271778821074,
+              "per_class": {
+                "positive": {
+                  "true_positive": 34,
+                  "false_positive": 4,
+                  "false_negative": 8,
+                  "precision": 0.8947368421052632,
+                  "recall": 0.8095238095238095,
+                  "f1": 0.85,
+                  "support": 42,
+                  "predicted": 38
+                },
+                "negative": {
+                  "true_positive": 90,
+                  "false_positive": 6,
+                  "false_negative": 27,
+                  "precision": 0.9375,
+                  "recall": 0.7692307692307693,
+                  "f1": 0.8450704225352113,
+                  "support": 117,
+                  "predicted": 96
+                },
+                "mixed": {
+                  "true_positive": 7,
+                  "false_positive": 28,
+                  "false_negative": 3,
+                  "precision": 0.2,
+                  "recall": 0.7,
+                  "f1": 0.3111111111111111,
+                  "support": 10,
+                  "predicted": 35
+                }
+              },
+              "confusion_labels": [
+                "positive",
+                "negative",
+                "mixed"
+              ],
+              "confusion_matrix": [
+                [
+                  34,
+                  3,
+                  5
+                ],
+                [
+                  4,
+                  90,
+                  23
+                ],
+                [
+                  0,
+                  3,
+                  7
+                ]
+              ],
+              "no_prediction_rows": 0
+            },
+            "unresolved_presence_targets_masked": 18
+          },
+          "price": {
+            "presence": {
+              "true_positive": 20,
+              "false_positive": 23,
+              "false_negative": 5,
+              "precision": 0.46511627906976744,
+              "recall": 0.8,
+              "f1": 0.5882352941176471,
+              "support": 25,
+              "predicted": 43,
+              "known_rows": 291,
+              "true_negative": 243
+            },
+            "joint_pair": {
+              "true_positive": 13,
+              "false_positive": 30,
+              "false_negative": 12,
+              "precision": 0.3023255813953488,
+              "recall": 0.52,
+              "f1": 0.38235294117647056,
+              "support": 25,
+              "predicted": 43
+            },
+            "sentiment_given_gold_aspect": {
+              "rows": 25,
+              "accuracy": 0.72,
+              "macro_f1_all_three_zero_filled": 0.49,
+              "macro_f1_supported_classes": 0.49,
+              "per_class": {
+                "positive": {
+                  "true_positive": 9,
+                  "false_positive": 3,
+                  "false_negative": 4,
+                  "precision": 0.75,
+                  "recall": 0.6923076923076923,
+                  "f1": 0.72,
+                  "support": 13,
+                  "predicted": 12
+                },
+                "negative": {
+                  "true_positive": 9,
+                  "false_positive": 4,
+                  "false_negative": 2,
+                  "precision": 0.6923076923076923,
+                  "recall": 0.8181818181818182,
+                  "f1": 0.75,
+                  "support": 11,
+                  "predicted": 13
+                },
+                "mixed": {
+                  "true_positive": 0,
+                  "false_positive": 0,
+                  "false_negative": 1,
+                  "precision": null,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 1,
+                  "predicted": 0
+                }
+              },
+              "confusion_labels": [
+                "positive",
+                "negative",
+                "mixed"
+              ],
+              "confusion_matrix": [
+                [
+                  9,
+                  4,
+                  0
+                ],
+                [
+                  2,
+                  9,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "no_prediction_rows": 0
+            },
+            "unresolved_presence_targets_masked": 9
+          },
+          "design": {
+            "presence": {
+              "true_positive": 38,
+              "false_positive": 28,
+              "false_negative": 14,
+              "precision": 0.5757575757575758,
+              "recall": 0.7307692307692307,
+              "f1": 0.6440677966101694,
+              "support": 52,
+              "predicted": 66,
+              "known_rows": 290,
+              "true_negative": 210
+            },
+            "joint_pair": {
+              "true_positive": 28,
+              "false_positive": 38,
+              "false_negative": 24,
+              "precision": 0.42424242424242425,
+              "recall": 0.5384615384615384,
+              "f1": 0.4745762711864407,
+              "support": 52,
+              "predicted": 66
+            },
+            "sentiment_given_gold_aspect": {
+              "rows": 52,
+              "accuracy": 0.7884615384615384,
+              "macro_f1_all_three_zero_filled": 0.5515548281505728,
+              "macro_f1_supported_classes": 0.5515548281505728,
+              "per_class": {
+                "positive": {
+                  "true_positive": 19,
+                  "false_positive": 3,
+                  "false_negative": 6,
+                  "precision": 0.8636363636363636,
+                  "recall": 0.76,
+                  "f1": 0.8085106382978723,
+                  "support": 25,
+                  "predicted": 22
+                },
+                "negative": {
+                  "true_positive": 22,
+                  "false_positive": 5,
+                  "false_negative": 3,
+                  "precision": 0.8148148148148148,
+                  "recall": 0.88,
+                  "f1": 0.8461538461538461,
+                  "support": 25,
+                  "predicted": 27
+                },
+                "mixed": {
+                  "true_positive": 0,
+                  "false_positive": 3,
+                  "false_negative": 2,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 2,
+                  "predicted": 3
+                }
+              },
+              "confusion_labels": [
+                "positive",
+                "negative",
+                "mixed"
+              ],
+              "confusion_matrix": [
+                [
+                  19,
+                  4,
+                  2
+                ],
+                [
+                  2,
+                  22,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ],
+              "no_prediction_rows": 0
+            },
+            "unresolved_presence_targets_masked": 10
+          },
+          "durability": {
+            "presence": {
+              "true_positive": 6,
+              "false_positive": 53,
+              "false_negative": 1,
+              "precision": 0.1016949152542373,
+              "recall": 0.8571428571428571,
+              "f1": 0.18181818181818182,
+              "support": 7,
+              "predicted": 59,
+              "known_rows": 289,
+              "true_negative": 229
+            },
+            "joint_pair": {
+              "true_positive": 6,
+              "false_positive": 53,
+              "false_negative": 1,
+              "precision": 0.1016949152542373,
+              "recall": 0.8571428571428571,
+              "f1": 0.18181818181818182,
+              "support": 7,
+              "predicted": 59
+            },
+            "sentiment_given_gold_aspect": {
+              "rows": 7,
+              "accuracy": 1.0,
+              "macro_f1_all_three_zero_filled": 0.3333333333333333,
+              "macro_f1_supported_classes": 1.0,
+              "per_class": {
+                "positive": {
+                  "true_positive": 0,
+                  "false_positive": 0,
+                  "false_negative": 0,
+                  "precision": null,
+                  "recall": null,
+                  "f1": null,
+                  "support": 0,
+                  "predicted": 0
+                },
+                "negative": {
+                  "true_positive": 7,
+                  "false_positive": 0,
+                  "false_negative": 0,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 7,
+                  "predicted": 7
+                },
+                "mixed": {
+                  "true_positive": 0,
+                  "false_positive": 0,
+                  "false_negative": 0,
+                  "precision": null,
+                  "recall": null,
+                  "f1": null,
+                  "support": 0,
+                  "predicted": 0
+                }
+              },
+              "confusion_labels": [
+                "positive",
+                "negative",
+                "mixed"
+              ],
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  7,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "no_prediction_rows": 0
+            },
+            "unresolved_presence_targets_masked": 11
+          },
+          "packaging": {
+            "presence": {
+              "true_positive": 36,
+              "false_positive": 18,
+              "false_negative": 5,
+              "precision": 0.6666666666666666,
+              "recall": 0.8780487804878049,
+              "f1": 0.7578947368421053,
+              "support": 41,
+              "predicted": 54,
+              "known_rows": 288,
+              "true_negative": 229
+            },
+            "joint_pair": {
+              "true_positive": 34,
+              "false_positive": 20,
+              "false_negative": 7,
+              "precision": 0.6296296296296297,
+              "recall": 0.8292682926829268,
+              "f1": 0.7157894736842105,
+              "support": 41,
+              "predicted": 54
+            },
+            "sentiment_given_gold_aspect": {
+              "rows": 41,
+              "accuracy": 0.926829268292683,
+              "macro_f1_all_three_zero_filled": 0.6168186423505572,
+              "macro_f1_supported_classes": 0.9252279635258358,
+              "per_class": {
+                "positive": {
+                  "true_positive": 16,
+                  "false_positive": 0,
+                  "false_negative": 3,
+                  "precision": 1.0,
+                  "recall": 0.8421052631578947,
+                  "f1": 0.9142857142857143,
+                  "support": 19,
+                  "predicted": 16
+                },
+                "negative": {
+                  "true_positive": 22,
+                  "false_positive": 3,
+                  "false_negative": 0,
+                  "precision": 0.88,
+                  "recall": 1.0,
+                  "f1": 0.9361702127659575,
+                  "support": 22,
+                  "predicted": 25
+                },
+                "mixed": {
+                  "true_positive": 0,
+                  "false_positive": 0,
+                  "false_negative": 0,
+                  "precision": null,
+                  "recall": null,
+                  "f1": null,
+                  "support": 0,
+                  "predicted": 0
+                }
+              },
+              "confusion_labels": [
+                "positive",
+                "negative",
+                "mixed"
+              ],
+              "confusion_matrix": [
+                [
+                  16,
+                  3,
+                  0
+                ],
+                [
+                  0,
+                  22,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "no_prediction_rows": 0
+            },
+            "unresolved_presence_targets_masked": 12
+          },
+          "delivery": {
+            "presence": {
+              "true_positive": 53,
+              "false_positive": 14,
+              "false_negative": 8,
+              "precision": 0.7910447761194029,
+              "recall": 0.8688524590163934,
+              "f1": 0.828125,
+              "support": 61,
+              "predicted": 67,
+              "known_rows": 291,
+              "true_negative": 216
+            },
+            "joint_pair": {
+              "true_positive": 43,
+              "false_positive": 24,
+              "false_negative": 18,
+              "precision": 0.6417910447761194,
+              "recall": 0.7049180327868853,
+              "f1": 0.671875,
+              "support": 61,
+              "predicted": 67
+            },
+            "sentiment_given_gold_aspect": {
+              "rows": 61,
+              "accuracy": 0.819672131147541,
+              "macro_f1_all_three_zero_filled": 0.5431280493418025,
+              "macro_f1_supported_classes": 0.8146920740127037,
+              "per_class": {
+                "positive": {
+                  "true_positive": 30,
+                  "false_positive": 0,
+                  "false_negative": 11,
+                  "precision": 1.0,
+                  "recall": 0.7317073170731707,
+                  "f1": 0.8450704225352113,
+                  "support": 41,
+                  "predicted": 30
+                },
+                "negative": {
+                  "true_positive": 20,
+                  "false_positive": 11,
+                  "false_negative": 0,
+                  "precision": 0.6451612903225806,
+                  "recall": 1.0,
+                  "f1": 0.7843137254901961,
+                  "support": 20,
+                  "predicted": 31
+                },
+                "mixed": {
+                  "true_positive": 0,
+                  "false_positive": 0,
+                  "false_negative": 0,
+                  "precision": null,
+                  "recall": null,
+                  "f1": null,
+                  "support": 0,
+                  "predicted": 0
+                }
+              },
+              "confusion_labels": [
+                "positive",
+                "negative",
+                "mixed"
+              ],
+              "confusion_matrix": [
+                [
+                  30,
+                  11,
+                  0
+                ],
+                [
+                  0,
+                  20,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "no_prediction_rows": 0
+            },
+            "unresolved_presence_targets_masked": 9
+          },
+          "service": {
+            "presence": {
+              "true_positive": 39,
+              "false_positive": 71,
+              "false_negative": 9,
+              "precision": 0.35454545454545455,
+              "recall": 0.8125,
+              "f1": 0.4936708860759494,
+              "support": 48,
+              "predicted": 110,
+              "known_rows": 284,
+              "true_negative": 165
+            },
+            "joint_pair": {
+              "true_positive": 36,
+              "false_positive": 74,
+              "false_negative": 12,
+              "precision": 0.32727272727272727,
+              "recall": 0.75,
+              "f1": 0.45569620253164556,
+              "support": 48,
+              "predicted": 110
+            },
+            "sentiment_given_gold_aspect": {
+              "rows": 48,
+              "accuracy": 0.8958333333333334,
+              "macro_f1_all_three_zero_filled": 0.5349794238683128,
+              "macro_f1_supported_classes": 0.8024691358024691,
+              "per_class": {
+                "positive": {
+                  "true_positive": 5,
+                  "false_positive": 3,
+                  "false_negative": 2,
+                  "precision": 0.625,
+                  "recall": 0.7142857142857143,
+                  "f1": 0.6666666666666666,
+                  "support": 7,
+                  "predicted": 8
+                },
+                "negative": {
+                  "true_positive": 38,
+                  "false_positive": 2,
+                  "false_negative": 3,
+                  "precision": 0.95,
+                  "recall": 0.926829268292683,
+                  "f1": 0.9382716049382716,
+                  "support": 41,
+                  "predicted": 40
+                },
+                "mixed": {
+                  "true_positive": 0,
+                  "false_positive": 0,
+                  "false_negative": 0,
+                  "precision": null,
+                  "recall": null,
+                  "f1": null,
+                  "support": 0,
+                  "predicted": 0
+                }
+              },
+              "confusion_labels": [
+                "positive",
+                "negative",
+                "mixed"
+              ],
+              "confusion_matrix": [
+                [
+                  5,
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  38,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "no_prediction_rows": 0
+            },
+            "unresolved_presence_targets_masked": 16
+          }
+        },
+        "joint_pair_per_class": {
+          "quality=positive": {
+            "true_positive": 31,
+            "false_positive": 10,
+            "false_negative": 11,
+            "precision": 0.7560975609756098,
+            "recall": 0.7380952380952381,
+            "f1": 0.7469879518072289,
+            "support": 42,
+            "predicted": 41
+          },
+          "quality=negative": {
+            "true_positive": 67,
+            "false_positive": 19,
+            "false_negative": 50,
+            "precision": 0.7790697674418605,
+            "recall": 0.5726495726495726,
+            "f1": 0.6600985221674877,
+            "support": 117,
+            "predicted": 86
+          },
+          "quality=mixed": {
+            "true_positive": 7,
+            "false_positive": 31,
+            "false_negative": 3,
+            "precision": 0.18421052631578946,
+            "recall": 0.7,
+            "f1": 0.2916666666666667,
+            "support": 10,
+            "predicted": 38
+          },
+          "price=positive": {
+            "true_positive": 7,
+            "false_positive": 9,
+            "false_negative": 6,
+            "precision": 0.4375,
+            "recall": 0.5384615384615384,
+            "f1": 0.4827586206896552,
+            "support": 13,
+            "predicted": 16
+          },
+          "price=negative": {
+            "true_positive": 6,
+            "false_positive": 21,
+            "false_negative": 5,
+            "precision": 0.2222222222222222,
+            "recall": 0.5454545454545454,
+            "f1": 0.3157894736842105,
+            "support": 11,
+            "predicted": 27
+          },
+          "price=mixed": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1,
+            "predicted": 0
+          },
+          "design=positive": {
+            "true_positive": 17,
+            "false_positive": 16,
+            "false_negative": 8,
+            "precision": 0.5151515151515151,
+            "recall": 0.68,
+            "f1": 0.5862068965517241,
+            "support": 25,
+            "predicted": 33
+          },
+          "design=negative": {
+            "true_positive": 11,
+            "false_positive": 14,
+            "false_negative": 14,
+            "precision": 0.44,
+            "recall": 0.44,
+            "f1": 0.44,
+            "support": 25,
+            "predicted": 25
+          },
+          "design=mixed": {
+            "true_positive": 0,
+            "false_positive": 8,
+            "false_negative": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2,
+            "predicted": 8
+          },
+          "durability=positive": {
+            "true_positive": 0,
+            "false_positive": 9,
+            "false_negative": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "support": 0,
+            "predicted": 9
+          },
+          "durability=negative": {
+            "true_positive": 6,
+            "false_positive": 44,
+            "false_negative": 1,
+            "precision": 0.12,
+            "recall": 0.8571428571428571,
+            "f1": 0.21052631578947367,
+            "support": 7,
+            "predicted": 50
+          },
+          "durability=mixed": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "support": 0,
+            "predicted": 0
+          },
+          "packaging=positive": {
+            "true_positive": 14,
+            "false_positive": 5,
+            "false_negative": 5,
+            "precision": 0.7368421052631579,
+            "recall": 0.7368421052631579,
+            "f1": 0.7368421052631579,
+            "support": 19,
+            "predicted": 19
+          },
+          "packaging=negative": {
+            "true_positive": 20,
+            "false_positive": 15,
+            "false_negative": 2,
+            "precision": 0.5714285714285714,
+            "recall": 0.9090909090909091,
+            "f1": 0.7017543859649122,
+            "support": 22,
+            "predicted": 35
+          },
+          "packaging=mixed": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "support": 0,
+            "predicted": 0
+          },
+          "delivery=positive": {
+            "true_positive": 29,
+            "false_positive": 3,
+            "false_negative": 12,
+            "precision": 0.90625,
+            "recall": 0.7073170731707317,
+            "f1": 0.7945205479452054,
+            "support": 41,
+            "predicted": 32
+          },
+          "delivery=negative": {
+            "true_positive": 14,
+            "false_positive": 21,
+            "false_negative": 6,
+            "precision": 0.4,
+            "recall": 0.7,
+            "f1": 0.509090909090909,
+            "support": 20,
+            "predicted": 35
+          },
+          "delivery=mixed": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "support": 0,
+            "predicted": 0
+          },
+          "service=positive": {
+            "true_positive": 4,
+            "false_positive": 12,
+            "false_negative": 3,
+            "precision": 0.25,
+            "recall": 0.5714285714285714,
+            "f1": 0.34782608695652173,
+            "support": 7,
+            "predicted": 16
+          },
+          "service=negative": {
+            "true_positive": 32,
+            "false_positive": 62,
+            "false_negative": 9,
+            "precision": 0.3404255319148936,
+            "recall": 0.7804878048780488,
+            "f1": 0.4740740740740741,
+            "support": 41,
+            "predicted": 94
+          },
+          "service=mixed": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "support": 0,
+            "predicted": 0
+          }
+        },
+        "metric_conventions": {
+          "selection": "Mean fold joint_pair_macro_aspect_f1: equal weight for all seven aspects, undefined F1 zero-filled only in this macro.",
+          "individual_undefined": "An individual PRF division with zero denominator is null; no true and no predicted examples yields null F1.",
+          "supported_macro": "Average F1 only for aspects/classes with positive gold support; reported alongside fixed-label macro, never substituted silently.",
+          "mask": "An unresolved aspect is excluded from all metrics for that aspect, including false positives; other known targets in that review remain usable.",
+          "joint": "A wrong polarity on a present aspect counts as both a false positive and a false negative pair.",
+          "sentiment_given_gold_aspect": "Conditional sentiment prediction on confirmed gold aspects, independent of predicted presence; end-to-end performance is joint_pair.",
+          "exact_match": "All seven emitted pairs must match; only complete review annotations qualify."
+        }
+      },
+      "training_support": {
+        "quality": {
+          "known_presence_rows": 4217,
+          "opinion_presence": {
+            "0": 1927,
+            "1": 2290
+          },
+          "sentiment": {
+            "positive": 1590,
+            "negative": 516,
+            "mixed": 184
+          },
+          "unobserved_sentiment_classes": [],
+          "presence_estimator": "logistic_regression",
+          "sentiment_estimator": "logistic_regression"
+        },
+        "price": {
+          "known_presence_rows": 4237,
+          "opinion_presence": {
+            "0": 3748,
+            "1": 489
+          },
+          "sentiment": {
+            "positive": 441,
+            "negative": 47,
+            "mixed": 1
+          },
+          "unobserved_sentiment_classes": [],
+          "presence_estimator": "logistic_regression",
+          "sentiment_estimator": "logistic_regression"
+        },
+        "design": {
+          "known_presence_rows": 4230,
+          "opinion_presence": {
+            "0": 3326,
+            "1": 904
+          },
+          "sentiment": {
+            "positive": 771,
+            "negative": 87,
+            "mixed": 46
+          },
+          "unobserved_sentiment_classes": [],
+          "presence_estimator": "logistic_regression",
+          "sentiment_estimator": "logistic_regression"
+        },
+        "durability": {
+          "known_presence_rows": 4234,
+          "opinion_presence": {
+            "0": 4102,
+            "1": 132
+          },
+          "sentiment": {
+            "positive": 32,
+            "negative": 100,
+            "mixed": 0
+          },
+          "unobserved_sentiment_classes": [
+            "mixed"
+          ],
+          "presence_estimator": "logistic_regression",
+          "sentiment_estimator": "logistic_regression"
+        },
+        "packaging": {
+          "known_presence_rows": 4237,
+          "opinion_presence": {
+            "0": 3410,
+            "1": 827
+          },
+          "sentiment": {
+            "positive": 683,
+            "negative": 138,
+            "mixed": 6
+          },
+          "unobserved_sentiment_classes": [],
+          "presence_estimator": "logistic_regression",
+          "sentiment_estimator": "logistic_regression"
+        },
+        "delivery": {
+          "known_presence_rows": 4236,
+          "opinion_presence": {
+            "0": 2907,
+            "1": 1329
+          },
+          "sentiment": {
+            "positive": 1193,
+            "negative": 131,
+            "mixed": 5
+          },
+          "unobserved_sentiment_classes": [],
+          "presence_estimator": "logistic_regression",
+          "sentiment_estimator": "logistic_regression"
+        },
+        "service": {
+          "known_presence_rows": 4228,
+          "opinion_presence": {
+            "0": 3849,
+            "1": 379
+          },
+          "sentiment": {
+            "positive": 214,
+            "negative": 162,
+            "mixed": 3
+          },
+          "unobserved_sentiment_classes": [],
+          "presence_estimator": "logistic_regression",
+          "sentiment_estimator": "logistic_regression"
+        }
+      }
+    },
+    "C": {
+      "weight": "balanced",
+      "features": 60768,
+      "metrics": {
+        "rows": 300,
+        "complete_rows_for_exact_match": 268,
+        "exact_match_correct_rows": 112,
+        "exact_match_accuracy_complete_rows": 0.417910447761194,
+        "no_vocabulary_rows": 0,
+        "joint_pair_micro": {
+          "true_positive": 279,
+          "false_positive": 179,
+          "false_negative": 124,
+          "precision": 0.6091703056768559,
+          "recall": 0.6923076923076923,
+          "f1": 0.6480836236933798,
+          "support": 403,
+          "predicted": 458
+        },
+        "joint_pair_macro_aspect_f1": 0.5896938062528163,
+        "joint_pair_macro_supported_aspects_f1": 0.5896938062528163,
+        "joint_pair_macro_21_classes_zero_filled": 0.40634867029411526,
+        "joint_pair_macro_supported_classes_f1": 0.5333326297610264,
+        "per_aspect": {
+          "quality": {
+            "presence": {
+              "true_positive": 143,
+              "false_positive": 25,
+              "false_negative": 26,
+              "precision": 0.8511904761904762,
+              "recall": 0.8461538461538461,
+              "f1": 0.8486646884272997,
+              "support": 169,
+              "predicted": 168,
+              "known_rows": 282,
+              "true_negative": 88
+            },
+            "joint_pair": {
+              "true_positive": 115,
+              "false_positive": 53,
+              "false_negative": 54,
+              "precision": 0.6845238095238095,
+              "recall": 0.6804733727810651,
+              "f1": 0.6824925816023739,
+              "support": 169,
+              "predicted": 168
+            },
+            "sentiment_given_gold_aspect": {
+              "rows": 169,
+              "accuracy": 0.8165680473372781,
+              "macro_f1_all_three_zero_filled": 0.6866292003278304,
+              "macro_f1_supported_classes": 0.6866292003278304,
+              "per_class": {
+                "positive": {
+                  "true_positive": 38,
+                  "false_positive": 11,
+                  "false_negative": 4,
+                  "precision": 0.7755102040816326,
+                  "recall": 0.9047619047619048,
+                  "f1": 0.8351648351648352,
+                  "support": 42,
+                  "predicted": 49
+                },
+                "negative": {
+                  "true_positive": 95,
+                  "false_positive": 7,
+                  "false_negative": 22,
+                  "precision": 0.9313725490196079,
+                  "recall": 0.811965811965812,
+                  "f1": 0.867579908675799,
+                  "support": 117,
+                  "predicted": 102
+                },
+                "mixed": {
+                  "true_positive": 5,
+                  "false_positive": 13,
+                  "false_negative": 5,
+                  "precision": 0.2777777777777778,
+                  "recall": 0.5,
+                  "f1": 0.35714285714285715,
+                  "support": 10,
+                  "predicted": 18
+                }
+              },
+              "confusion_labels": [
+                "positive",
+                "negative",
+                "mixed"
+              ],
+              "confusion_matrix": [
+                [
+                  38,
+                  2,
+                  2
+                ],
+                [
+                  11,
+                  95,
+                  11
+                ],
+                [
+                  0,
+                  5,
+                  5
+                ]
+              ],
+              "no_prediction_rows": 0
+            },
+            "unresolved_presence_targets_masked": 18
+          },
+          "price": {
+            "presence": {
+              "true_positive": 21,
+              "false_positive": 10,
+              "false_negative": 4,
+              "precision": 0.6774193548387096,
+              "recall": 0.84,
+              "f1": 0.75,
+              "support": 25,
+              "predicted": 31,
+              "known_rows": 291,
+              "true_negative": 256
+            },
+            "joint_pair": {
+              "true_positive": 13,
+              "false_positive": 18,
+              "false_negative": 12,
+              "precision": 0.41935483870967744,
+              "recall": 0.52,
+              "f1": 0.4642857142857143,
+              "support": 25,
+              "predicted": 31
+            },
+            "sentiment_given_gold_aspect": {
+              "rows": 25,
+              "accuracy": 0.64,
+              "macro_f1_all_three_zero_filled": 0.4217443249701314,
+              "macro_f1_supported_classes": 0.4217443249701314,
+              "per_class": {
+                "positive": {
+                  "true_positive": 11,
+                  "false_positive": 7,
+                  "false_negative": 2,
+                  "precision": 0.6111111111111112,
+                  "recall": 0.8461538461538461,
+                  "f1": 0.7096774193548387,
+                  "support": 13,
+                  "predicted": 18
+                },
+                "negative": {
+                  "true_positive": 5,
+                  "false_positive": 2,
+                  "false_negative": 6,
+                  "precision": 0.7142857142857143,
+                  "recall": 0.45454545454545453,
+                  "f1": 0.5555555555555556,
+                  "support": 11,
+                  "predicted": 7
+                },
+                "mixed": {
+                  "true_positive": 0,
+                  "false_positive": 0,
+                  "false_negative": 1,
+                  "precision": null,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 1,
+                  "predicted": 0
+                }
+              },
+              "confusion_labels": [
+                "positive",
+                "negative",
+                "mixed"
+              ],
+              "confusion_matrix": [
+                [
+                  11,
+                  2,
+                  0
+                ],
+                [
+                  6,
+                  5,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "no_prediction_rows": 0
+            },
+            "unresolved_presence_targets_masked": 9
+          },
+          "design": {
+            "presence": {
+              "true_positive": 35,
+              "false_positive": 9,
+              "false_negative": 17,
+              "precision": 0.7954545454545454,
+              "recall": 0.6730769230769231,
+              "f1": 0.7291666666666666,
+              "support": 52,
+              "predicted": 44,
+              "known_rows": 290,
+              "true_negative": 229
+            },
+            "joint_pair": {
+              "true_positive": 30,
+              "false_positive": 14,
+              "false_negative": 22,
+              "precision": 0.6818181818181818,
+              "recall": 0.5769230769230769,
+              "f1": 0.625,
+              "support": 52,
+              "predicted": 44
+            },
+            "sentiment_given_gold_aspect": {
+              "rows": 52,
+              "accuracy": 0.8653846153846154,
+              "macro_f1_all_three_zero_filled": 0.7096370463078849,
+              "macro_f1_supported_classes": 0.7096370463078849,
+              "per_class": {
+                "positive": {
+                  "true_positive": 23,
+                  "false_positive": 3,
+                  "false_negative": 2,
+                  "precision": 0.8846153846153846,
+                  "recall": 0.92,
+                  "f1": 0.9019607843137255,
+                  "support": 25,
+                  "predicted": 26
+                },
+                "negative": {
+                  "true_positive": 21,
+                  "false_positive": 1,
+                  "false_negative": 4,
+                  "precision": 0.9545454545454546,
+                  "recall": 0.84,
+                  "f1": 0.8936170212765957,
+                  "support": 25,
+                  "predicted": 22
+                },
+                "mixed": {
+                  "true_positive": 1,
+                  "false_positive": 3,
+                  "false_negative": 1,
+                  "precision": 0.25,
+                  "recall": 0.5,
+                  "f1": 0.3333333333333333,
+                  "support": 2,
+                  "predicted": 4
+                }
+              },
+              "confusion_labels": [
+                "positive",
+                "negative",
+                "mixed"
+              ],
+              "confusion_matrix": [
+                [
+                  23,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  21,
+                  2
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ]
+              ],
+              "no_prediction_rows": 0
+            },
+            "unresolved_presence_targets_masked": 10
+          },
+          "durability": {
+            "presence": {
+              "true_positive": 5,
+              "false_positive": 24,
+              "false_negative": 2,
+              "precision": 0.1724137931034483,
+              "recall": 0.7142857142857143,
+              "f1": 0.2777777777777778,
+              "support": 7,
+              "predicted": 29,
+              "known_rows": 289,
+              "true_negative": 258
+            },
+            "joint_pair": {
+              "true_positive": 5,
+              "false_positive": 24,
+              "false_negative": 2,
+              "precision": 0.1724137931034483,
+              "recall": 0.7142857142857143,
+              "f1": 0.2777777777777778,
+              "support": 7,
+              "predicted": 29
+            },
+            "sentiment_given_gold_aspect": {
+              "rows": 7,
+              "accuracy": 1.0,
+              "macro_f1_all_three_zero_filled": 0.3333333333333333,
+              "macro_f1_supported_classes": 1.0,
+              "per_class": {
+                "positive": {
+                  "true_positive": 0,
+                  "false_positive": 0,
+                  "false_negative": 0,
+                  "precision": null,
+                  "recall": null,
+                  "f1": null,
+                  "support": 0,
+                  "predicted": 0
+                },
+                "negative": {
+                  "true_positive": 7,
+                  "false_positive": 0,
+                  "false_negative": 0,
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 7,
+                  "predicted": 7
+                },
+                "mixed": {
+                  "true_positive": 0,
+                  "false_positive": 0,
+                  "false_negative": 0,
+                  "precision": null,
+                  "recall": null,
+                  "f1": null,
+                  "support": 0,
+                  "predicted": 0
+                }
+              },
+              "confusion_labels": [
+                "positive",
+                "negative",
+                "mixed"
+              ],
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  7,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "no_prediction_rows": 0
+            },
+            "unresolved_presence_targets_masked": 11
+          },
+          "packaging": {
+            "presence": {
+              "true_positive": 35,
+              "false_positive": 12,
+              "false_negative": 6,
+              "precision": 0.7446808510638298,
+              "recall": 0.8536585365853658,
+              "f1": 0.7954545454545454,
+              "support": 41,
+              "predicted": 47,
+              "known_rows": 288,
+              "true_negative": 235
+            },
+            "joint_pair": {
+              "true_positive": 32,
+              "false_positive": 15,
+              "false_negative": 9,
+              "precision": 0.6808510638297872,
+              "recall": 0.7804878048780488,
+              "f1": 0.7272727272727273,
+              "support": 41,
+              "predicted": 47
+            },
+            "sentiment_given_gold_aspect": {
+              "rows": 41,
+              "accuracy": 0.926829268292683,
+              "macro_f1_all_three_zero_filled": 0.6168186423505572,
+              "macro_f1_supported_classes": 0.9252279635258358,
+              "per_class": {
+                "positive": {
+                  "true_positive": 16,
+                  "false_positive": 0,
+                  "false_negative": 3,
+                  "precision": 1.0,
+                  "recall": 0.8421052631578947,
+                  "f1": 0.9142857142857143,
+                  "support": 19,
+                  "predicted": 16
+                },
+                "negative": {
+                  "true_positive": 22,
+                  "false_positive": 3,
+                  "false_negative": 0,
+                  "precision": 0.88,
+                  "recall": 1.0,
+                  "f1": 0.9361702127659575,
+                  "support": 22,
+                  "predicted": 25
+                },
+                "mixed": {
+                  "true_positive": 0,
+                  "false_positive": 0,
+                  "false_negative": 0,
+                  "precision": null,
+                  "recall": null,
+                  "f1": null,
+                  "support": 0,
+                  "predicted": 0
+                }
+              },
+              "confusion_labels": [
+                "positive",
+                "negative",
+                "mixed"
+              ],
+              "confusion_matrix": [
+                [
+                  16,
+                  3,
+                  0
+                ],
+                [
+                  0,
+                  22,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "no_prediction_rows": 0
+            },
+            "unresolved_presence_targets_masked": 12
+          },
+          "delivery": {
+            "presence": {
+              "true_positive": 54,
+              "false_positive": 11,
+              "false_negative": 7,
+              "precision": 0.8307692307692308,
+              "recall": 0.8852459016393442,
+              "f1": 0.8571428571428571,
+              "support": 61,
+              "predicted": 65,
+              "known_rows": 291,
+              "true_negative": 219
+            },
+            "joint_pair": {
+              "true_positive": 50,
+              "false_positive": 15,
+              "false_negative": 11,
+              "precision": 0.7692307692307693,
+              "recall": 0.819672131147541,
+              "f1": 0.7936507936507936,
+              "support": 61,
+              "predicted": 65
+            },
+            "sentiment_given_gold_aspect": {
+              "rows": 61,
+              "accuracy": 0.9344262295081968,
+              "macro_f1_all_three_zero_filled": 0.6182539682539683,
+              "macro_f1_supported_classes": 0.9273809523809524,
+              "per_class": {
+                "positive": {
+                  "true_positive": 38,
+                  "false_positive": 1,
+                  "false_negative": 3,
+                  "precision": 0.9743589743589743,
+                  "recall": 0.926829268292683,
+                  "f1": 0.95,
+                  "support": 41,
+                  "predicted": 39
+                },
+                "negative": {
+                  "true_positive": 19,
+                  "false_positive": 3,
+                  "false_negative": 1,
+                  "precision": 0.8636363636363636,
+                  "recall": 0.95,
+                  "f1": 0.9047619047619048,
+                  "support": 20,
+                  "predicted": 22
+                },
+                "mixed": {
+                  "true_positive": 0,
+                  "false_positive": 0,
+                  "false_negative": 0,
+                  "precision": null,
+                  "recall": null,
+                  "f1": null,
+                  "support": 0,
+                  "predicted": 0
+                }
+              },
+              "confusion_labels": [
+                "positive",
+                "negative",
+                "mixed"
+              ],
+              "confusion_matrix": [
+                [
+                  38,
+                  3,
+                  0
+                ],
+                [
+                  1,
+                  19,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "no_prediction_rows": 0
+            },
+            "unresolved_presence_targets_masked": 9
+          },
+          "service": {
+            "presence": {
+              "true_positive": 37,
+              "false_positive": 37,
+              "false_negative": 11,
+              "precision": 0.5,
+              "recall": 0.7708333333333334,
+              "f1": 0.6065573770491803,
+              "support": 48,
+              "predicted": 74,
+              "known_rows": 284,
+              "true_negative": 199
+            },
+            "joint_pair": {
+              "true_positive": 34,
+              "false_positive": 40,
+              "false_negative": 14,
+              "precision": 0.4594594594594595,
+              "recall": 0.7083333333333334,
+              "f1": 0.5573770491803278,
+              "support": 48,
+              "predicted": 74
+            },
+            "sentiment_given_gold_aspect": {
+              "rows": 48,
+              "accuracy": 0.9166666666666666,
+              "macro_f1_all_three_zero_filled": 0.5551684088269454,
+              "macro_f1_supported_classes": 0.8327526132404182,
+              "per_class": {
+                "positive": {
+                  "true_positive": 5,
+                  "false_positive": 2,
+                  "false_negative": 2,
+                  "precision": 0.7142857142857143,
+                  "recall": 0.7142857142857143,
+                  "f1": 0.7142857142857143,
+                  "support": 7,
+                  "predicted": 7
+                },
+                "negative": {
+                  "true_positive": 39,
+                  "false_positive": 2,
+                  "false_negative": 2,
+                  "precision": 0.9512195121951219,
+                  "recall": 0.9512195121951219,
+                  "f1": 0.9512195121951219,
+                  "support": 41,
+                  "predicted": 41
+                },
+                "mixed": {
+                  "true_positive": 0,
+                  "false_positive": 0,
+                  "false_negative": 0,
+                  "precision": null,
+                  "recall": null,
+                  "f1": null,
+                  "support": 0,
+                  "predicted": 0
+                }
+              },
+              "confusion_labels": [
+                "positive",
+                "negative",
+                "mixed"
+              ],
+              "confusion_matrix": [
+                [
+                  5,
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  39,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "no_prediction_rows": 0
+            },
+            "unresolved_presence_targets_masked": 16
+          }
+        },
+        "joint_pair_per_class": {
+          "quality=positive": {
+            "true_positive": 35,
+            "false_positive": 19,
+            "false_negative": 7,
+            "precision": 0.6481481481481481,
+            "recall": 0.8333333333333334,
+            "f1": 0.7291666666666666,
+            "support": 42,
+            "predicted": 54
+          },
+          "quality=negative": {
+            "true_positive": 75,
+            "false_positive": 19,
+            "false_negative": 42,
+            "precision": 0.7978723404255319,
+            "recall": 0.6410256410256411,
+            "f1": 0.7109004739336493,
+            "support": 117,
+            "predicted": 94
+          },
+          "quality=mixed": {
+            "true_positive": 5,
+            "false_positive": 15,
+            "false_negative": 5,
+            "precision": 0.25,
+            "recall": 0.5,
+            "f1": 0.3333333333333333,
+            "support": 10,
+            "predicted": 20
+          },
+          "price=positive": {
+            "true_positive": 10,
+            "false_positive": 9,
+            "false_negative": 3,
+            "precision": 0.5263157894736842,
+            "recall": 0.7692307692307693,
+            "f1": 0.625,
+            "support": 13,
+            "predicted": 19
+          },
+          "price=negative": {
+            "true_positive": 3,
+            "false_positive": 9,
+            "false_negative": 8,
+            "precision": 0.25,
+            "recall": 0.2727272727272727,
+            "f1": 0.2608695652173913,
+            "support": 11,
+            "predicted": 12
+          },
+          "price=mixed": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1,
+            "predicted": 0
+          },
+          "design=positive": {
+            "true_positive": 18,
+            "false_positive": 7,
+            "false_negative": 7,
+            "precision": 0.72,
+            "recall": 0.72,
+            "f1": 0.72,
+            "support": 25,
+            "predicted": 25
+          },
+          "design=negative": {
+            "true_positive": 11,
+            "false_positive": 1,
+            "false_negative": 14,
+            "precision": 0.9166666666666666,
+            "recall": 0.44,
+            "f1": 0.5945945945945946,
+            "support": 25,
+            "predicted": 12
+          },
+          "design=mixed": {
+            "true_positive": 1,
+            "false_positive": 6,
+            "false_negative": 1,
+            "precision": 0.14285714285714285,
+            "recall": 0.5,
+            "f1": 0.2222222222222222,
+            "support": 2,
+            "predicted": 7
+          },
+          "durability=positive": {
+            "true_positive": 0,
+            "false_positive": 2,
+            "false_negative": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "support": 0,
+            "predicted": 2
+          },
+          "durability=negative": {
+            "true_positive": 5,
+            "false_positive": 22,
+            "false_negative": 2,
+            "precision": 0.18518518518518517,
+            "recall": 0.7142857142857143,
+            "f1": 0.29411764705882354,
+            "support": 7,
+            "predicted": 27
+          },
+          "durability=mixed": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "support": 0,
+            "predicted": 0
+          },
+          "packaging=positive": {
+            "true_positive": 15,
+            "false_positive": 2,
+            "false_negative": 4,
+            "precision": 0.8823529411764706,
+            "recall": 0.7894736842105263,
+            "f1": 0.8333333333333334,
+            "support": 19,
+            "predicted": 17
+          },
+          "packaging=negative": {
+            "true_positive": 17,
+            "false_positive": 13,
+            "false_negative": 5,
+            "precision": 0.5666666666666667,
+            "recall": 0.7727272727272727,
+            "f1": 0.6538461538461539,
+            "support": 22,
+            "predicted": 30
+          },
+          "packaging=mixed": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "support": 0,
+            "predicted": 0
+          },
+          "delivery=positive": {
+            "true_positive": 37,
+            "false_positive": 1,
+            "false_negative": 4,
+            "precision": 0.9736842105263158,
+            "recall": 0.9024390243902439,
+            "f1": 0.9367088607594937,
+            "support": 41,
+            "predicted": 38
+          },
+          "delivery=negative": {
+            "true_positive": 13,
+            "false_positive": 14,
+            "false_negative": 7,
+            "precision": 0.48148148148148145,
+            "recall": 0.65,
+            "f1": 0.5531914893617021,
+            "support": 20,
+            "predicted": 27
+          },
+          "delivery=mixed": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "support": 0,
+            "predicted": 0
+          },
+          "service=positive": {
+            "true_positive": 4,
+            "false_positive": 5,
+            "false_negative": 3,
+            "precision": 0.4444444444444444,
+            "recall": 0.5714285714285714,
+            "f1": 0.5,
+            "support": 7,
+            "predicted": 9
+          },
+          "service=negative": {
+            "true_positive": 30,
+            "false_positive": 35,
+            "false_negative": 11,
+            "precision": 0.46153846153846156,
+            "recall": 0.7317073170731707,
+            "f1": 0.5660377358490566,
+            "support": 41,
+            "predicted": 65
+          },
+          "service=mixed": {
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "support": 0,
+            "predicted": 0
+          }
+        },
+        "metric_conventions": {
+          "selection": "Mean fold joint_pair_macro_aspect_f1: equal weight for all seven aspects, undefined F1 zero-filled only in this macro.",
+          "individual_undefined": "An individual PRF division with zero denominator is null; no true and no predicted examples yields null F1.",
+          "supported_macro": "Average F1 only for aspects/classes with positive gold support; reported alongside fixed-label macro, never substituted silently.",
+          "mask": "An unresolved aspect is excluded from all metrics for that aspect, including false positives; other known targets in that review remain usable.",
+          "joint": "A wrong polarity on a present aspect counts as both a false positive and a false negative pair.",
+          "sentiment_given_gold_aspect": "Conditional sentiment prediction on confirmed gold aspects, independent of predicted presence; end-to-end performance is joint_pair.",
+          "exact_match": "All seven emitted pairs must match; only complete review annotations qualify."
+        }
+      },
+      "training_support": {
+        "quality": {
+          "known_presence_rows": 4217,
+          "opinion_presence": {
+            "0": 1927,
+            "1": 2290
+          },
+          "sentiment": {
+            "positive": 1590,
+            "negative": 516,
+            "mixed": 184
+          },
+          "unobserved_sentiment_classes": [],
+          "presence_estimator": "logistic_regression",
+          "sentiment_estimator": "logistic_regression"
+        },
+        "price": {
+          "known_presence_rows": 4237,
+          "opinion_presence": {
+            "0": 3748,
+            "1": 489
+          },
+          "sentiment": {
+            "positive": 441,
+            "negative": 47,
+            "mixed": 1
+          },
+          "unobserved_sentiment_classes": [],
+          "presence_estimator": "logistic_regression",
+          "sentiment_estimator": "logistic_regression"
+        },
+        "design": {
+          "known_presence_rows": 4230,
+          "opinion_presence": {
+            "0": 3326,
+            "1": 904
+          },
+          "sentiment": {
+            "positive": 771,
+            "negative": 87,
+            "mixed": 46
+          },
+          "unobserved_sentiment_classes": [],
+          "presence_estimator": "logistic_regression",
+          "sentiment_estimator": "logistic_regression"
+        },
+        "durability": {
+          "known_presence_rows": 4234,
+          "opinion_presence": {
+            "0": 4102,
+            "1": 132
+          },
+          "sentiment": {
+            "positive": 32,
+            "negative": 100,
+            "mixed": 0
+          },
+          "unobserved_sentiment_classes": [
+            "mixed"
+          ],
+          "presence_estimator": "logistic_regression",
+          "sentiment_estimator": "logistic_regression"
+        },
+        "packaging": {
+          "known_presence_rows": 4237,
+          "opinion_presence": {
+            "0": 3410,
+            "1": 827
+          },
+          "sentiment": {
+            "positive": 683,
+            "negative": 138,
+            "mixed": 6
+          },
+          "unobserved_sentiment_classes": [],
+          "presence_estimator": "logistic_regression",
+          "sentiment_estimator": "logistic_regression"
+        },
+        "delivery": {
+          "known_presence_rows": 4236,
+          "opinion_presence": {
+            "0": 2907,
+            "1": 1329
+          },
+          "sentiment": {
+            "positive": 1193,
+            "negative": 131,
+            "mixed": 5
+          },
+          "unobserved_sentiment_classes": [],
+          "presence_estimator": "logistic_regression",
+          "sentiment_estimator": "logistic_regression"
+        },
+        "service": {
+          "known_presence_rows": 4228,
+          "opinion_presence": {
+            "0": 3849,
+            "1": 379
+          },
+          "sentiment": {
+            "positive": 214,
+            "negative": 162,
+            "mixed": 3
+          },
+          "unobserved_sentiment_classes": [],
+          "presence_estimator": "logistic_regression",
+          "sentiment_estimator": "logistic_regression"
+        }
+      }
+    }
+  },
+  "baseline_reproduced_2100_cells": true,
+  "previously_evaluated_test": true
+}

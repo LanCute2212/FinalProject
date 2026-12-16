@@ -1,0 +1,202 @@
+﻿sample_id,dataset,focus_group,label_source,status,expected,actual,model_status,absa_status,routing_ok,overall_ok,expected_absa,actual_absa,exact_absa,tp,fp,fn,extra,missing,wrong_polarity,full_ok
+R6070,regression,negation,ai_review,completed,positive,negative,predicted,predicted,1,0,{},"{""quality"": ""negative""}",0,0,1,0,1,0,0,0
+R3717,regression,negation,ai_review,completed,positive,negative,predicted,predicted,1,0,"{""quality"": ""positive""}","{""quality"": ""negative""}",0,0,1,1,0,0,1,0
+R2420,regression,negation,ai_review,completed,positive,mixed,predicted,predicted,1,0,"{""quality"": ""positive""}","{""quality"": ""negative""}",0,0,1,1,0,0,1,0
+R6154,regression,negation,ai_review,completed,positive,negative,predicted,predicted,1,0,{},{},1,0,0,0,0,0,0,0
+R7190,regression,negation,ai_review,completed,mixed,mixed,predicted,predicted,1,1,"{""quality"": ""mixed""}","{""quality"": ""negative""}",0,0,1,1,0,0,1,0
+R7517,regression,negation,ai_review,completed,positive,negative,predicted,predicted,1,0,"{""quality"": ""positive""}","{""quality"": ""negative""}",0,0,1,1,0,0,1,0
+R1960,regression,sarcasm,ai_review,completed,negative,negative,predicted,predicted,1,1,"{""packaging"": ""negative""}","{""quality"": ""negative"", ""packaging"": ""negative""}",0,1,1,0,1,0,0,0
+R2599,regression,sarcasm,ai_review,completed,negative,negative,predicted,predicted,1,1,"{""price"": ""negative"", ""service"": ""negative""}",{},0,0,0,2,0,2,0,0
+R2992,regression,sarcasm,ai_review,completed,positive,negative,predicted,predicted,1,0,"{""quality"": ""positive"", ""price"": ""positive""}","{""quality"": ""negative""}",0,0,1,2,0,1,1,0
+R4319,regression,sarcasm,ai_review,completed,negative,mixed,predicted,predicted,1,0,"{""price"": ""negative"", ""service"": ""negative""}","{""quality"": ""negative"", ""price"": ""positive"", ""design"": ""negative"", ""service"": ""negative""}",0,1,3,1,2,0,1,0
+R4359,regression,sarcasm,ai_review,completed,mixed,negative,predicted,predicted,1,0,"{""quality"": ""positive"", ""durability"": ""negative""}","{""quality"": ""negative"", ""durability"": ""negative"", ""service"": ""negative""}",0,1,2,1,1,0,1,0
+R4491,regression,sarcasm,ai_review,completed,negative,negative,predicted,predicted,1,1,"{""quality"": ""negative""}","{""quality"": ""mixed""}",0,0,1,1,0,0,1,0
+R5505,regression,sarcasm,ai_review,completed,mixed,mixed,predicted,predicted,1,1,"{""quality"": ""positive"", ""design"": ""negative""}","{""quality"": ""negative"", ""design"": ""positive""}",0,0,2,2,0,0,2,0
+R5628,regression,sarcasm,ai_review,completed,negative,negative,predicted,predicted,1,1,"{""quality"": ""negative"", ""service"": ""negative""}",{},0,0,0,2,0,2,0,0
+R1034,regression,sarcasm,ai_review,completed,negative,negative,predicted,predicted,1,1,"{""service"": ""negative""}","{""quality"": ""positive""}",0,0,1,1,1,1,0,0
+R1351,regression,sarcasm,ai_review,completed,mixed,negative,predicted,predicted,1,0,"{""delivery"": ""mixed"", ""service"": ""negative""}","{""delivery"": ""negative"", ""service"": ""negative""}",0,1,1,1,0,0,1,0
+R76,regression,humor,user_example,completed,positive,negative,predicted,predicted,1,0,"{""delivery"": ""positive""}","{""delivery"": ""positive""}",1,1,0,0,0,0,0,0
+R6967,regression,humor,ai_review,completed,positive,negative,predicted,predicted,1,0,"{""design"": ""positive"", ""delivery"": ""positive""}","{""design"": ""positive"", ""service"": ""negative""}",0,1,1,1,1,1,0,0
+R7796,regression,humor,ai_review,completed,positive,negative,predicted,predicted,1,0,"{""quality"": ""positive"", ""design"": ""positive""}","{""quality"": ""negative"", ""design"": ""positive""}",0,1,1,1,0,0,1,0
+R6158,regression,humor,ai_review,completed,negative,mixed,predicted,predicted,1,0,"{""quality"": ""negative""}","{""quality"": ""negative""}",1,1,0,0,0,0,0,0
+R8635,regression,humor,ai_review,completed,positive,positive,predicted,predicted,1,1,"{""packaging"": ""positive"", ""delivery"": ""positive""}","{""quality"": ""positive"", ""design"": ""positive"", ""packaging"": ""positive"", ""delivery"": ""positive""}",0,2,2,0,2,0,0,0
+R580,regression,humor,ai_review,completed,positive,mixed,predicted,predicted,1,0,{},{},1,0,0,0,0,0,0,0
+R6287,regression,humor,ai_review,completed,mixed,mixed,predicted,predicted,1,1,"{""quality"": ""positive"", ""design"": ""mixed"", ""delivery"": ""positive""}","{""design"": ""positive"", ""delivery"": ""positive""}",0,1,1,2,0,1,1,0
+R6252,regression,humor,ai_review,completed,positive,mixed,predicted,predicted,1,0,"{""quality"": ""positive"", ""design"": ""positive""}","{""quality"": ""positive"", ""design"": ""positive"", ""durability"": ""negative""}",0,2,1,0,1,0,0,0
+R187,regression,context,pilot_adjudicated,completed,negative,mixed,predicted,predicted,1,0,"{""quality"": ""negative"", ""service"": ""negative""}","{""packaging"": ""negative"", ""delivery"": ""positive"", ""service"": ""negative""}",0,1,2,1,2,1,0,0
+R1582,regression,context,pilot_adjudicated,completed,positive,mixed,predicted,predicted,1,0,"{""quality"": ""positive"", ""packaging"": ""positive"", ""delivery"": ""positive""}","{""quality"": ""mixed"", ""packaging"": ""negative""}",0,0,2,3,0,1,2,0
+R2002,regression,context,ai_review,completed,positive,negative,predicted,predicted,1,0,"{""price"": ""positive"", ""design"": ""positive""}","{""quality"": ""negative"", ""design"": ""positive""}",0,1,1,1,1,1,0,0
+R2439,regression,context,ai_review,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive""}","{""quality"": ""positive"", ""packaging"": ""negative""}",0,1,1,0,1,0,0,0
+R7153,regression,context,ai_review,completed,positive,negative,predicted,predicted,1,0,"{""delivery"": ""positive""}","{""delivery"": ""negative"", ""service"": ""negative""}",0,0,2,1,1,0,1,0
+R5602,regression,context,ai_review,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive"", ""delivery"": ""positive""}","{""delivery"": ""positive""}",0,1,0,1,0,1,0,0
+R1996,regression,context,ai_review,completed,negative,negative,predicted,predicted,1,1,"{""durability"": ""negative""}","{""quality"": ""negative"", ""durability"": ""negative""}",0,1,1,0,1,0,0,0
+R4902,regression,context,ai_review,completed,mixed,negative,predicted,predicted,1,0,"{""service"": ""mixed""}","{""service"": ""negative""}",0,0,1,1,0,0,1,0
+R5317,regression,multi_clause,ai_review,completed,mixed,mixed,predicted,predicted,1,1,"{""design"": ""positive"", ""delivery"": ""positive"", ""service"": ""negative""}","{""design"": ""positive"", ""delivery"": ""positive"", ""service"": ""positive""}",0,2,1,1,0,0,1,0
+R6238,regression,multi_clause,ai_review,completed,negative,positive,predicted,predicted,1,0,"{""design"": ""negative"", ""durability"": ""negative""}","{""quality"": ""positive"", ""durability"": ""negative""}",0,1,1,1,1,1,0,0
+R7363,regression,multi_clause,ai_review,completed,mixed,negative,predicted,predicted,1,0,"{""quality"": ""negative"", ""packaging"": ""positive""}","{""quality"": ""negative"", ""packaging"": ""negative""}",0,1,1,1,0,0,1,0
+R6650,regression,multi_clause,ai_review,completed,mixed,mixed,predicted,predicted,1,1,"{""quality"": ""mixed"", ""design"": ""positive"", ""service"": ""mixed""}","{""quality"": ""mixed"", ""design"": ""negative"", ""durability"": ""negative"", ""service"": ""positive""}",0,1,3,2,1,0,2,0
+R1870,regression,multi_clause,ai_review,completed,negative,negative,predicted,predicted,1,1,"{""quality"": ""negative""}","{""quality"": ""positive"", ""design"": ""positive""}",0,0,2,1,1,0,1,0
+R254,regression,mixed,ai_review,completed,mixed,positive,predicted,predicted,1,0,"{""delivery"": ""negative""}","{""delivery"": ""negative""}",1,1,0,0,0,0,0,0
+R8641,regression,mixed,ai_review,completed,mixed,negative,predicted,predicted,1,0,"{""quality"": ""positive"", ""design"": ""negative""}","{""quality"": ""positive""}",0,1,0,1,0,1,0,0
+R2074,regression,mixed,ai_review,completed,mixed,mixed,predicted,predicted,1,1,"{""delivery"": ""mixed""}","{""delivery"": ""negative""}",0,0,1,1,0,0,1,0
+R4182,regression,mixed,ai_review,completed,mixed,negative,predicted,predicted,1,0,"{""quality"": ""mixed"", ""service"": ""positive""}","{""quality"": ""negative"", ""durability"": ""negative"", ""service"": ""positive""}",0,1,2,1,1,0,1,0
+R6398,regression,mixed,ai_review,completed,mixed,mixed,predicted,predicted,1,1,"{""quality"": ""positive"", ""price"": ""positive"", ""design"": ""positive"", ""delivery"": ""negative""}","{""quality"": ""positive"", ""price"": ""positive"", ""design"": ""positive"", ""packaging"": ""negative""}",0,3,1,1,1,1,0,0
+R875,regression,mixed,ai_review,completed,mixed,negative,predicted,predicted,1,0,"{""quality"": ""mixed"", ""service"": ""positive""}","{""service"": ""negative""}",0,0,1,2,0,1,1,0
+R1202,regression,target,ai_review,completed,positive,positive,predicted,predicted,1,1,{},"{""delivery"": ""negative""}",0,0,1,0,1,0,0,0
+R8028,regression,target,ai_review,completed,negative,positive,predicted,predicted,1,0,{},{},1,0,0,0,0,0,0,0
+R7182,regression,target,ai_review,completed,positive,mixed,predicted,predicted,1,0,"{""quality"": ""positive"", ""design"": ""positive""}","{""design"": ""mixed""}",0,0,1,2,0,1,1,0
+R1555,regression,target,ai_review,completed,positive,positive,predicted,predicted,1,1,"{""design"": ""positive"", ""delivery"": ""positive""}","{""quality"": ""positive"", ""design"": ""positive"", ""delivery"": ""positive""}",0,2,1,0,1,0,0,0
+R6413,regression,target,ai_review,completed,negative,negative,predicted,predicted,1,1,"{""service"": ""negative""}","{""packaging"": ""negative"", ""delivery"": ""negative""}",0,0,2,1,2,1,0,0
+R8443,regression,target,ai_review,completed,negative,positive,predicted,predicted,1,0,"{""quality"": ""negative""}","{""quality"": ""positive""}",0,0,1,1,0,0,1,0
+R5679,regression,extra_aspect,ai_review,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive"", ""design"": ""positive""}","{""quality"": ""positive"", ""design"": ""positive"", ""delivery"": ""positive""}",0,2,1,0,1,0,0,0
+R1297,regression,extra_aspect,ai_review,completed,positive,positive,predicted,predicted,1,1,"{""delivery"": ""positive""}","{""delivery"": ""positive"", ""service"": ""positive""}",0,1,1,0,1,0,0,0
+R8248,regression,extra_aspect,ai_review,completed,positive,mixed,predicted,predicted,1,0,"{""quality"": ""positive""}","{""quality"": ""positive"", ""design"": ""negative""}",0,1,1,0,1,0,0,0
+R7150,regression,extra_aspect,ai_review,completed,negative,negative,predicted,predicted,1,1,"{""quality"": ""negative""}","{""quality"": ""negative"", ""delivery"": ""negative""}",0,1,1,0,1,0,0,0
+R8578,regression,extra_aspect,ai_review,excluded,,,excluded,excluded,1,,{},{},,,,,,,,1
+R142,regression,extra_aspect,ai_review,completed,negative,negative,predicted,predicted,1,1,"{""service"": ""negative""}","{""quality"": ""negative"", ""service"": ""negative""}",0,1,1,0,1,0,0,0
+R2851,regression,spam_offtopic,pilot_adjudicated,excluded,,,excluded,excluded,1,,{},{},,,,,,,,1
+R8255,regression,spam_offtopic,pilot_adjudicated,excluded,,,excluded,excluded,1,,{},{},,,,,,,,1
+R4498,regression,spam_offtopic,ai_review,excluded,,,excluded,excluded,1,,{},{},,,,,,,,1
+R3870,regression,spam_offtopic,ai_review,excluded,,,excluded,excluded,1,,{},{},,,,,,,,1
+R85,regression,spam_offtopic,ai_review,excluded,,,excluded,excluded,1,,{},{},,,,,,,,1
+R1077,regression,spam_offtopic,ai_review,completed,negative,mixed,predicted,predicted,1,0,"{""design"": ""negative""}","{""quality"": ""positive"", ""price"": ""positive""}",0,0,2,1,2,1,0,0
+R4711,regression,spam_offtopic,ai_review,excluded,,,excluded,excluded,1,,{},{},,,,,,,,1
+R3898,regression,incomplete,ai_review,needs_review,,,needs_review,needs_review,1,,{},{},,,,,,,,1
+R739,regression,incomplete,ai_review,needs_review,,,needs_review,predicted,1,,"{""packaging"": ""positive"", ""delivery"": ""negative""}","{""packaging"": ""positive"", ""delivery"": ""negative""}",,,,,,,,1
+R2083,regression,incomplete,ai_review,needs_review,,,needs_review,predicted,1,,"{""delivery"": ""positive""}","{""delivery"": ""positive""}",,,,,,,,1
+R2812,regression,incomplete,ai_review,needs_review,,,needs_review,needs_review,1,,{},{},,,,,,,,1
+R1536,regression,incomplete,ai_review,needs_review,,,needs_review,needs_review,1,,{},{},,,,,,,,1
+R8045,regression,incomplete,ai_review,needs_review,,,needs_review,needs_review,1,,{},{},,,,,,,,1
+R1416,regression,typo,ai_review,completed,positive,mixed,predicted,predicted,1,0,"{""delivery"": ""positive""}","{""delivery"": ""positive""}",1,1,0,0,0,0,0,0
+R7364,regression,typo,ai_review,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive"", ""packaging"": ""positive"", ""delivery"": ""positive""}","{""delivery"": ""positive""}",0,1,0,2,0,2,0,0
+R8016,regression,typo,ai_review,completed,positive,positive,predicted,predicted,1,1,"{""delivery"": ""positive""}","{""quality"": ""positive"", ""delivery"": ""positive""}",0,1,1,0,1,0,0,0
+R879,regression,typo,ai_review,completed,negative,negative,predicted,predicted,1,1,"{""delivery"": ""negative""}","{""delivery"": ""negative"", ""service"": ""negative""}",0,1,1,0,1,0,0,0
+R2131,regression,typo,ai_review,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive"", ""design"": ""positive""}",{},0,0,0,2,0,2,0,0
+R2469,regression,typo,ai_review,completed,mixed,mixed,predicted,predicted,1,1,"{""quality"": ""mixed"", ""design"": ""positive"", ""packaging"": ""negative"", ""delivery"": ""positive""}","{""quality"": ""positive"", ""design"": ""positive"", ""packaging"": ""positive"", ""delivery"": ""positive""}",0,2,2,2,0,0,2,0
+R2396,regression,user_review,pilot_adjudicated,needs_review,,,needs_review,needs_review,1,,{},{},,,,,,,,1
+R6909,regression,user_review,pilot_adjudicated,needs_review,,,needs_review,needs_review,1,,{},{},,,,,,,,1
+R5481,regression,user_review,ai_review,needs_review,,,needs_review,predicted,1,,"{""design"": ""positive""}","{""design"": ""positive""}",,,,,,,,1
+R1943,regression,user_review,ai_review,needs_review,,,needs_review,predicted,1,,"{""design"": ""positive""}","{""design"": ""positive""}",,,,,,,,1
+R6733,regression,user_review,ai_review,needs_review,,,needs_review,predicted,1,,"{""delivery"": ""negative""}","{""delivery"": ""negative""}",,,,,,,,1
+R2098,regression,user_review,ai_review,needs_review,,,needs_review,predicted,1,,"{""quality"": ""positive""}","{""quality"": ""positive""}",,,,,,,,1
+R7452,regression,user_review,ai_review,needs_review,,,needs_review,needs_review,1,,{},{},,,,,,,,1
+R7890,regression,user_review,ai_review,needs_review,,,needs_review,needs_review,1,,{},{},,,,,,,,1
+R8679,regression,sarcasm,user_example,completed,negative,positive,predicted,predicted,1,0,"{""delivery"": ""negative""}","{""delivery"": ""positive""}",0,0,1,1,0,0,1,0
+NG01A,challenge,negation,ai_synthetic,completed,positive,negative,predicted,predicted,1,0,"{""quality"": ""positive""}","{""quality"": ""negative""}",0,0,1,1,0,0,1,0
+NG01B,challenge,negation,ai_synthetic,completed,negative,negative,predicted,predicted,1,1,"{""quality"": ""negative""}","{""quality"": ""negative""}",1,1,0,0,0,0,0,1
+NG02A,challenge,negation,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,{},{},1,0,0,0,0,0,0,1
+NG02B,challenge,negation,ai_synthetic,completed,negative,positive,predicted,predicted,1,0,{},{},1,0,0,0,0,0,0,0
+NG03A,challenge,negation,ai_synthetic,completed,negative,positive,predicted,predicted,1,0,"{""quality"": ""negative""}","{""quality"": ""positive""}",0,0,1,1,0,0,1,0
+NG03B,challenge,negation,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive""}","{""quality"": ""negative""}",0,0,1,1,0,0,1,0
+NG04A,challenge,negation,ai_synthetic,completed,positive,negative,predicted,predicted,1,0,"{""quality"": ""positive""}","{""quality"": ""negative""}",0,0,1,1,0,0,1,0
+NG04B,challenge,negation,ai_synthetic,completed,positive,negative,predicted,predicted,1,0,"{""quality"": ""positive""}","{""quality"": ""negative""}",0,0,1,1,0,0,1,0
+MI01A,challenge,sarcasm,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""delivery"": ""positive""}","{""delivery"": ""positive""}",1,1,0,0,0,0,0,1
+MI01B,challenge,sarcasm,ai_synthetic,completed,negative,positive,predicted,predicted,1,0,"{""delivery"": ""negative""}","{""delivery"": ""positive""}",0,0,1,1,0,0,1,0
+MI02A,challenge,sarcasm,ai_synthetic,completed,negative,positive,predicted,predicted,1,0,"{""quality"": ""negative""}","{""quality"": ""positive""}",0,0,1,1,0,0,1,0
+MI02B,challenge,sarcasm,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive""}","{""quality"": ""positive""}",1,1,0,0,0,0,0,1
+MI03A,challenge,sarcasm,ai_synthetic,completed,positive,negative,predicted,predicted,1,0,"{""service"": ""positive""}","{""service"": ""negative""}",0,0,1,1,0,0,1,0
+MI03B,challenge,sarcasm,ai_synthetic,completed,negative,negative,predicted,predicted,1,1,"{""service"": ""negative""}","{""service"": ""negative""}",1,1,0,0,0,0,0,1
+MI04A,challenge,sarcasm,ai_synthetic,completed,negative,positive,predicted,predicted,1,0,"{""packaging"": ""negative""}","{""packaging"": ""positive""}",0,0,1,1,0,0,1,0
+MI04B,challenge,sarcasm,ai_synthetic,completed,positive,negative,predicted,predicted,1,0,"{""packaging"": ""positive""}","{""packaging"": ""positive""}",1,1,0,0,0,0,0,0
+MI05A,challenge,sarcasm,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""durability"": ""positive""}","{""quality"": ""positive"", ""durability"": ""positive""}",0,1,1,0,1,0,0,0
+MI05B,challenge,sarcasm,ai_synthetic,completed,negative,positive,predicted,predicted,1,0,"{""durability"": ""negative""}","{""durability"": ""negative""}",1,1,0,0,0,0,0,0
+MI06A,challenge,sarcasm,ai_synthetic,completed,negative,positive,predicted,predicted,1,0,"{""price"": ""negative""}","{""price"": ""positive""}",0,0,1,1,0,0,1,0
+MI06B,challenge,sarcasm,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""price"": ""positive""}","{""price"": ""positive""}",1,1,0,0,0,0,0,1
+MI07A,challenge,sarcasm,ai_synthetic,completed,negative,positive,predicted,predicted,1,0,"{""quality"": ""negative""}","{""quality"": ""positive""}",0,0,1,1,0,0,1,0
+MI07B,challenge,sarcasm,ai_synthetic,completed,negative,positive,predicted,predicted,1,0,"{""quality"": ""negative""}","{""quality"": ""positive""}",0,0,1,1,0,0,1,0
+MI08A,challenge,sarcasm,ai_synthetic,completed,negative,positive,predicted,predicted,1,0,"{""delivery"": ""negative""}","{""quality"": ""positive"", ""delivery"": ""positive""}",0,0,2,1,1,0,1,0
+MI08B,challenge,sarcasm,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""delivery"": ""positive""}","{""delivery"": ""positive""}",1,1,0,0,0,0,0,1
+MI09A,challenge,sarcasm,ai_synthetic,completed,positive,negative,predicted,predicted,1,0,"{""price"": ""positive""}","{""price"": ""positive"", ""service"": ""negative""}",0,1,1,0,1,0,0,0
+MI09B,challenge,sarcasm,ai_synthetic,completed,negative,negative,predicted,predicted,1,1,"{""price"": ""negative"", ""service"": ""negative""}","{""price"": ""positive"", ""service"": ""negative""}",0,1,1,1,0,0,1,0
+HD01A,challenge,humor,ai_synthetic,completed,negative,positive,predicted,predicted,1,0,"{""delivery"": ""negative""}","{""delivery"": ""positive""}",0,0,1,1,0,0,1,0
+HD01B,challenge,humor,ai_synthetic,completed,positive,mixed,predicted,predicted,1,0,"{""delivery"": ""positive""}","{""delivery"": ""positive""}",1,1,0,0,0,0,0,0
+HD02A,challenge,humor,ai_synthetic,completed,positive,negative,predicted,predicted,1,0,"{""delivery"": ""positive""}",{},0,0,0,1,0,1,0,0
+HD02B,challenge,humor,ai_synthetic,completed,positive,negative,predicted,predicted,1,0,"{""delivery"": ""positive""}",{},0,0,0,1,0,1,0,0
+HD03A,challenge,humor,ai_synthetic,completed,positive,negative,predicted,predicted,1,0,"{""quality"": ""positive""}",{},0,0,0,1,0,1,0,0
+HD03B,challenge,humor,ai_synthetic,completed,negative,negative,predicted,predicted,1,1,"{""quality"": ""negative""}",{},0,0,0,1,0,1,0,0
+HD04A,challenge,humor,ai_synthetic,completed,mixed,negative,predicted,predicted,1,0,"{""quality"": ""mixed""}","{""quality"": ""negative""}",0,0,1,1,0,0,1,0
+HD04B,challenge,humor,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive""}",{},0,0,0,1,0,1,0,0
+HD05A,challenge,humor,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive""}","{""quality"": ""positive""}",1,1,0,0,0,0,0,1
+HD05B,challenge,humor,ai_synthetic,completed,positive,negative,predicted,predicted,1,0,"{""quality"": ""positive""}","{""quality"": ""positive""}",1,1,0,0,0,0,0,0
+HD06A,challenge,humor,ai_synthetic,completed,negative,positive,predicted,predicted,1,0,{},{},1,0,0,0,0,0,0,0
+HD06B,challenge,humor,ai_synthetic,completed,positive,negative,predicted,predicted,1,0,{},{},1,0,0,0,0,0,0,0
+HD07A,challenge,humor,ai_synthetic,completed,negative,negative,predicted,predicted,1,1,"{""design"": ""negative""}","{""quality"": ""negative""}",0,0,1,1,1,1,0,0
+HD07B,challenge,humor,ai_synthetic,completed,negative,negative,predicted,predicted,1,1,"{""design"": ""negative""}","{""quality"": ""positive""}",0,0,1,1,1,1,0,0
+NC01A,challenge,context,ai_synthetic,completed,positive,negative,predicted,predicted,1,0,"{""quality"": ""positive""}","{""quality"": ""negative""}",0,0,1,1,0,0,1,0
+NC01B,challenge,context,ai_synthetic,completed,negative,negative,predicted,predicted,1,1,"{""quality"": ""negative""}","{""quality"": ""negative""}",1,1,0,0,0,0,0,1
+NC02A,challenge,context,ai_synthetic,completed,negative,positive,predicted,predicted,1,0,"{""quality"": ""negative""}","{""quality"": ""positive"", ""design"": ""positive""}",0,0,2,1,1,0,1,0
+NC02B,challenge,context,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive""}","{""quality"": ""positive"", ""design"": ""positive""}",0,1,1,0,1,0,0,0
+NC03A,challenge,context,ai_synthetic,completed,positive,negative,predicted,predicted,1,0,"{""delivery"": ""positive""}",{},0,0,0,1,0,1,0,0
+NC03B,challenge,context,ai_synthetic,completed,negative,negative,predicted,predicted,1,1,"{""delivery"": ""negative""}","{""quality"": ""negative""}",0,0,1,1,1,1,0,0
+NC04A,challenge,context,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive""}","{""quality"": ""positive"", ""durability"": ""positive""}",0,1,1,0,1,0,0,0
+NC04B,challenge,context,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive""}","{""quality"": ""positive"", ""durability"": ""positive""}",0,1,1,0,1,0,0,0
+MV01A,challenge,multi_clause,ai_synthetic,completed,mixed,positive,predicted,predicted,1,0,"{""quality"": ""positive"", ""packaging"": ""positive"", ""delivery"": ""negative""}","{""packaging"": ""positive""}",0,1,0,2,0,2,0,0
+MV01B,challenge,multi_clause,ai_synthetic,completed,mixed,positive,predicted,predicted,1,0,"{""quality"": ""positive"", ""packaging"": ""positive"", ""delivery"": ""negative""}","{""packaging"": ""positive""}",0,1,0,2,0,2,0,0
+MV02A,challenge,multi_clause,ai_synthetic,completed,mixed,positive,predicted,predicted,1,0,"{""quality"": ""mixed""}","{""quality"": ""positive""}",0,0,1,1,0,0,1,0
+MV02B,challenge,multi_clause,ai_synthetic,completed,mixed,positive,predicted,predicted,1,0,"{""quality"": ""mixed""}","{""quality"": ""positive""}",0,0,1,1,0,0,1,0
+MV03A,challenge,multi_clause,ai_synthetic,completed,mixed,mixed,predicted,predicted,1,1,"{""quality"": ""negative"", ""design"": ""positive""}","{""quality"": ""positive"", ""design"": ""positive""}",0,1,1,1,0,0,1,0
+MV03B,challenge,multi_clause,ai_synthetic,completed,positive,mixed,predicted,predicted,1,0,"{""quality"": ""positive"", ""design"": ""positive""}","{""quality"": ""positive"", ""design"": ""positive""}",1,2,0,0,0,0,0,0
+TC01A,challenge,mixed,ai_synthetic,completed,mixed,mixed,predicted,predicted,1,1,"{""quality"": ""mixed""}","{""quality"": ""positive""}",0,0,1,1,0,0,1,0
+TC01B,challenge,mixed,ai_synthetic,completed,positive,mixed,predicted,predicted,1,0,"{""quality"": ""positive""}","{""quality"": ""positive""}",1,1,0,0,0,0,0,0
+TC02A,challenge,mixed,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""packaging"": ""positive""}","{""packaging"": ""positive""}",1,1,0,0,0,0,0,1
+TC02B,challenge,mixed,ai_synthetic,completed,mixed,mixed,predicted,predicted,1,1,"{""quality"": ""negative"", ""packaging"": ""positive""}","{""quality"": ""positive"", ""packaging"": ""positive""}",0,1,1,1,0,0,1,0
+TC03A,challenge,mixed,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive""}","{""quality"": ""positive""}",1,1,0,0,0,0,0,1
+TC03B,challenge,mixed,ai_synthetic,completed,mixed,positive,predicted,predicted,1,0,"{""quality"": ""mixed""}","{""quality"": ""positive""}",0,0,1,1,0,0,1,0
+DT01A,challenge,target,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive""}","{""quality"": ""positive""}",1,1,0,0,0,0,0,1
+DT01B,challenge,target,ai_synthetic,completed,negative,positive,predicted,predicted,1,0,"{""quality"": ""negative""}","{""quality"": ""positive""}",0,0,1,1,0,0,1,0
+DT02A,challenge,target,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive""}","{""quality"": ""positive""}",1,1,0,0,0,0,0,1
+DT02B,challenge,target,ai_synthetic,completed,negative,positive,predicted,predicted,1,0,"{""quality"": ""negative""}","{""quality"": ""positive""}",0,0,1,1,0,0,1,0
+DT03A,challenge,target,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive""}","{""quality"": ""positive"", ""delivery"": ""positive""}",0,1,1,0,1,0,0,0
+DT03B,challenge,target,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""delivery"": ""positive""}","{""delivery"": ""positive"", ""service"": ""positive""}",0,1,1,0,1,0,0,0
+DT04A,challenge,target,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""delivery"": ""positive""}","{""quality"": ""positive""}",0,0,1,1,1,1,0,0
+DT04B,challenge,target,ai_synthetic,completed,negative,positive,predicted,predicted,1,0,"{""delivery"": ""negative""}","{""quality"": ""positive""}",0,0,1,1,1,1,0,0
+AB01A,challenge,extra_aspect,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""delivery"": ""positive""}","{""delivery"": ""positive""}",1,1,0,0,0,0,0,1
+AB01B,challenge,extra_aspect,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""packaging"": ""positive"", ""delivery"": ""positive""}","{""quality"": ""positive"", ""delivery"": ""positive""}",0,1,1,1,1,1,0,0
+AB02A,challenge,extra_aspect,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive""}","{""quality"": ""positive"", ""price"": ""positive"", ""delivery"": ""positive""}",0,1,2,0,2,0,0,0
+AB02B,challenge,extra_aspect,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive"", ""price"": ""positive""}","{""quality"": ""positive"", ""price"": ""positive"", ""delivery"": ""positive""}",0,2,1,0,1,0,0,0
+AB03A,challenge,extra_aspect,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive""}","{""durability"": ""negative"", ""service"": ""negative""}",0,0,2,1,2,1,0,0
+AB03B,challenge,extra_aspect,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive"", ""service"": ""positive""}","{""service"": ""positive""}",0,1,0,1,0,1,0,0
+AB04A,challenge,extra_aspect,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""design"": ""positive""}","{""quality"": ""positive"", ""design"": ""positive"", ""durability"": ""positive""}",0,1,2,0,2,0,0,0
+AB04B,challenge,extra_aspect,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""design"": ""positive"", ""durability"": ""positive""}","{""design"": ""positive"", ""durability"": ""positive""}",1,2,0,0,0,0,0,1
+AB05A,challenge,extra_aspect,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive""}","{""quality"": ""positive"", ""delivery"": ""positive""}",0,1,1,0,1,0,0,0
+AB05B,challenge,extra_aspect,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive"", ""delivery"": ""positive""}","{""quality"": ""positive"", ""delivery"": ""positive""}",1,2,0,0,0,0,0,1
+SP01A,challenge,spam_offtopic,ai_synthetic,excluded,,,excluded,excluded,1,,{},{},,,,,,,,1
+SP01B,challenge,spam_offtopic,ai_synthetic,completed,positive,negative,predicted,predicted,1,0,"{""price"": ""positive""}","{""price"": ""positive""}",1,1,0,0,0,0,0,0
+SP02A,challenge,spam_offtopic,ai_synthetic,excluded,,,excluded,excluded,1,,{},{},,,,,,,,1
+SP02B,challenge,spam_offtopic,ai_synthetic,completed,negative,negative,predicted,predicted,1,1,"{""quality"": ""negative""}","{""quality"": ""negative""}",1,1,0,0,0,0,0,1
+SP03A,challenge,spam_offtopic,ai_synthetic,excluded,,,excluded,excluded,1,,{},{},,,,,,,,1
+SP03B,challenge,spam_offtopic,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive"", ""service"": ""positive""}",{},0,0,0,2,0,2,0,0
+SP04A,challenge,spam_offtopic,ai_synthetic,excluded,,,excluded,excluded,1,,{},{},,,,,,,,1
+SP04B,challenge,spam_offtopic,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive""}","{""quality"": ""positive""}",1,1,0,0,0,0,0,1
+SP05A,challenge,spam_offtopic,ai_synthetic,completed,negative,negative,predicted,predicted,1,1,"{""quality"": ""negative""}","{""quality"": ""negative""}",1,1,0,0,0,0,0,1
+SP05B,challenge,spam_offtopic,ai_synthetic,completed,negative,negative,predicted,predicted,1,1,"{""quality"": ""negative""}","{""quality"": ""negative""}",1,1,0,0,0,0,0,1
+TH01A,challenge,incomplete,ai_synthetic,needs_review,,,needs_review,needs_review,1,,{},{},,,,,,,,1
+TH01B,challenge,incomplete,ai_synthetic,completed,negative,negative,predicted,predicted,1,1,"{""quality"": ""negative""}","{""quality"": ""negative"", ""service"": ""negative""}",0,1,1,0,1,0,0,0
+TH02A,challenge,incomplete,ai_synthetic,needs_review,,,needs_review,needs_review,1,,{},{},,,,,,,,1
+TH02B,challenge,incomplete,ai_synthetic,completed,negative,negative,predicted,predicted,1,1,"{""design"": ""negative""}",{},0,0,0,1,0,1,0,0
+TH03A,challenge,incomplete,ai_synthetic,needs_review,,,needs_review,needs_review,1,,{},{},,,,,,,,1
+TH03B,challenge,incomplete,ai_synthetic,completed,mixed,mixed,predicted,predicted,1,1,"{""quality"": ""mixed""}","{""quality"": ""negative""}",0,0,1,1,0,0,1,0
+TH04A,challenge,incomplete,ai_synthetic,needs_review,,,needs_review,needs_review,1,,{},{},,,,,,,,1
+TH04B,challenge,incomplete,ai_synthetic,completed,negative,negative,predicted,predicted,1,1,"{""quality"": ""negative""}","{""quality"": ""negative"", ""service"": ""positive""}",0,1,1,0,1,0,0,0
+TH05A,challenge,incomplete,ai_synthetic,needs_review,,,needs_review,needs_review,1,,{},{},,,,,,,,1
+TH05B,challenge,incomplete,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive""}","{""quality"": ""positive"", ""delivery"": ""positive""}",0,1,1,0,1,0,0,0
+CT01A,challenge,typo,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""packaging"": ""positive"", ""delivery"": ""positive""}","{""packaging"": ""positive"", ""delivery"": ""positive""}",1,2,0,0,0,0,0,1
+CT01B,challenge,typo,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""packaging"": ""positive"", ""delivery"": ""positive""}","{""quality"": ""positive"", ""packaging"": ""positive"", ""delivery"": ""positive""}",0,2,1,0,1,0,0,0
+CT02A,challenge,typo,ai_synthetic,completed,positive,negative,predicted,predicted,1,0,"{""quality"": ""positive""}","{""quality"": ""negative""}",0,0,1,1,0,0,1,0
+CT02B,challenge,typo,ai_synthetic,completed,positive,negative,predicted,predicted,1,0,"{""quality"": ""positive""}","{""quality"": ""positive""}",1,1,0,0,0,0,0,0
+CT03A,challenge,typo,ai_synthetic,completed,negative,negative,predicted,predicted,1,1,"{""quality"": ""negative""}","{""quality"": ""negative"", ""durability"": ""negative""}",0,1,1,0,1,0,0,0
+CT03B,challenge,typo,ai_synthetic,completed,negative,negative,predicted,predicted,1,1,"{""quality"": ""negative""}","{""quality"": ""negative"", ""durability"": ""negative""}",0,1,1,0,1,0,0,0
+CT04A,challenge,typo,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive""}","{""quality"": ""positive""}",1,1,0,0,0,0,0,1
+CT04B,challenge,typo,ai_synthetic,completed,negative,negative,predicted,predicted,1,1,"{""quality"": ""negative""}","{""quality"": ""negative""}",1,1,0,0,0,0,0,1
+XN01A,challenge,user_review,ai_synthetic,needs_review,,,needs_review,needs_review,1,,{},{},,,,,,,,1
+XN01B,challenge,user_review,ai_synthetic,completed,positive,negative,predicted,predicted,1,0,"{""quality"": ""positive""}","{""quality"": ""negative""}",0,0,1,1,0,0,1,0
+XN02A,challenge,user_review,ai_synthetic,needs_review,,,needs_review,predicted,1,,"{""design"": ""positive""}","{""design"": ""positive""}",,,,,,,,1
+XN02B,challenge,user_review,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""design"": ""positive""}","{""quality"": ""positive"", ""design"": ""positive""}",0,1,1,0,1,0,0,0
+XN03A,challenge,user_review,ai_synthetic,needs_review,,,needs_review,needs_review,1,,{},{},,,,,,,,1
+XN03B,challenge,user_review,ai_synthetic,completed,negative,negative,predicted,predicted,1,1,"{""design"": ""negative""}","{""quality"": ""negative"", ""design"": ""negative""}",0,1,1,0,1,0,0,0
+XN04A,challenge,user_review,ai_synthetic,needs_review,,,needs_review,needs_review,1,,{},{},,,,,,,,1
+XN04B,challenge,user_review,ai_synthetic,completed,positive,positive,predicted,predicted,1,1,"{""quality"": ""positive""}","{""quality"": ""positive""}",1,1,0,0,0,0,0,1
+XN05A,challenge,user_review,ai_synthetic,needs_review,,,needs_review,needs_review,1,,{},{},,,,,,,,1
+XN05B,challenge,user_review,ai_synthetic,completed,positive,negative,predicted,predicted,1,0,{},"{""quality"": ""positive"", ""design"": ""negative""}",0,0,2,0,2,0,0,0
+XN06A,challenge,user_review,ai_synthetic,needs_review,,,needs_review,needs_review,1,,{},{},,,,,,,,1
+XN06B,challenge,user_review,ai_synthetic,completed,negative,negative,predicted,predicted,1,1,"{""quality"": ""negative""}",{},0,0,0,1,0,1,0,0

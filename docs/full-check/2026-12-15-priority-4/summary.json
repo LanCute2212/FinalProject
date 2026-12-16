@@ -1,0 +1,61 @@
+{
+  "sql_rows": 21116,
+  "mock_rows": 500,
+  "public_rows": 20616,
+  "public_keys_sha256": "2a16aa8300184274db0a2267f8a055834738a865087d7a998bd3e1471eade761",
+  "source_categories": 61,
+  "categories": 43,
+  "eligible_categories": 42,
+  "products": 60,
+  "eligible_products": 57,
+  "months_with_predictions": 113,
+  "other_scopes": 8,
+  "routing": {
+    "excluded": 58,
+    "needs_review": 112,
+    "not_eligible": 11565,
+    "predicted": 8881
+  },
+  "initially_valid": 9037,
+  "recovered": 9,
+  "absa_status_eligible": {
+    "no_vocabulary": 3,
+    "predicted": 8878
+  },
+  "overall_model_sha256": [
+    "bdfb3d114b42ec4c4ebe9ad0dc75633d03cc474aa8fc626bb5c8c98b63167eae"
+  ],
+  "absa_model_sha256": "2bcf793869d7f3d3b2aef8f68d1b227cbcabef0508453eb1355251aa03b6c9f6",
+  "keyword_sha256": "a1f7661cd38ff889b9d090422d160b4ee26de5006db755f4f25e11bb8c860fcd",
+  "attention_ids_sha256": "36ee161266ca80e1645d353643738011dfc6db8892f861177aeb57f60ec7c812",
+  "mismatch_ids_sha256": "a01c2ffab992e0dbd7fe4d3d491cb1e3176f19f4b81ac7bf73a9c93cc5f9e328",
+  "popular_attention": 242,
+  "popular_unfavorable": 242,
+  "default": {
+    "n": 8881,
+    "valid": 8881,
+    "negative": 1471,
+    "mixed": 1775,
+    "positive": 5635,
+    "absa": 8878,
+    "with_opinions": 7668,
+    "unfavorable": 3432,
+    "aspect_only": 186,
+    "mismatch": 2110,
+    "overlap": 2081,
+    "attention": 3461,
+    "pairs": 13785,
+    "stars_1_2": 939,
+    "mean_stars": 4.385993,
+    "unfavorable_pct": 38.644297,
+    "keyword_quality": 2034,
+    "keyword_price": 1117,
+    "keyword_design": 1879,
+    "keyword_durability": 211,
+    "keyword_packaging": 1620,
+    "keyword_delivery": 2433,
+    "keyword_service": 298,
+    "valid_ids_sha256": "ded31f65ccf96faef0b791413961cde0651299d83e5849b52facb89ad95c0877",
+    "unfavorable_ids_sha256": "d6e03cd9aac1a94acc82d8ab1d7994e95a5c259a769990c6982f4e86ea29c7f6"
+  }
+}

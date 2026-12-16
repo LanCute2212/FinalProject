@@ -1,0 +1,33 @@
+{
+  "status": "user_reviewed_diagnostic",
+  "version": "p1-2026-12-14-v1",
+  "sources": {
+    "proposals.csv": "f8868743d7d0e80bb446e331b42f03fd3892608bd2f7ed442d82ecbafc1da927",
+    "inventory.json": "5db360f289c932ecfa76819308a30d2631c51a231d3f111737538aaaae56edd1",
+    "ANNOTATION_GUIDELINE.md": "f396201d7cc95e8a7f7fe61b76f1b56dc5d59eaf6ae3f07fc2c071fdd20db806",
+    "QUY_TAC_GAN_NHAN_ABSA_V3.md": "64bbade3bb0f9bab193037d332d041ed006b86bfe2dd8611b4473bd3cf0ce4e4",
+    "manual_labels_test.csv": "78a354614d13a9ccd4c1ee699a9afb90adb2fb04d53ceb275dcfee18a6357d91",
+    "review_decision.json": "992081348b3e7dcd9f0b6e5fccf965084af2bd0f508708305e2587f9085b48d1",
+    "runtime.json": "0556a4e76698c66779d02d74d487ad25442efa239615fdf12c225a58e5d8a803",
+    "test_data.csv": "ef7ed7bd6a6bc980ec0f3285fdaaaffb65609f77a62e87580a491713766179d7",
+    "candidate_predictions": "da810f06f628afd9f2f220bddec15c1fe32b00b60d4d2f4932e01e460d53df36",
+    "candidate_holdout": "ccb3aa57626fd9dc7932ce19be1befb4332631d48a0b89bde73feff762ca665e"
+  },
+  "counts": {
+    "ai_review": 75,
+    "user_example": 2,
+    "pilot_adjudicated": 6,
+    "ai_synthetic": 118
+  },
+  "pairs": {
+    "1": 18,
+    "0": 40,
+    "not_observable": 1
+  },
+  "outputs": {
+    "scores.csv": "14201fad8cf28d285922cafc448c8d728403ea1c97c26f82ccff7d52d69351f5",
+    "outcomes.csv": "77b2a2bf2f9455bd1a39137775cfc03f9bf4192a43fd516234f5523c0cfcf48c",
+    "pair_scores.csv": "b39911f362c901c7cc0c3cfb4c4caf4c7319d68a4762873bf2a561d05d084329",
+    "criteria.json": "868c6f29b8733a03b459553852bb95db83539836e542be63a9e87b93a0bc978a"
+  }
+}

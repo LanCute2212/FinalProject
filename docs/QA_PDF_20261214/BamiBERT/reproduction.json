@@ -1,0 +1,59 @@
+{
+  "ref_model_sha256": "2bcf793869d7f3d3b2aef8f68d1b227cbcabef0508453eb1355251aa03b6c9f6",
+  "initial_start": "2026-12-15T01:24:01+07:00",
+  "initial_end": "2026-12-15T01:29:44+07:00",
+  "repeat_start": "2026-12-15T01:39:46+07:00",
+  "repeat_end": "2026-12-15T01:44:27+07:00",
+  "same_environment": true,
+  "identical_sha256": {
+    "aspect_f1.csv": "63f83691c1aa4e63e57443f21ecf046c96c63b629033ceaad7aa34428ab4d8df",
+    "cv_scores.csv": "64bbb0aabfb81c2574a4d71f51c1700013f9a46cbd3f67f75fc3275d9ddd5148",
+    "test_768.npy": "fe6fb7e52b43217c6f142a943471f6890cb28613b2cc6ba628552a482c0ee2e2",
+    "test_cells.csv": "b681d2a8720bd2698b82e337a9d3e284a5cdbca8fd1dd26ff7e59b57473e58fc",
+    "train_768.npy": "f32ac6ffc1b8b4c2c3f7d61b91fdd003561a6ad88a770c5cfbb25f03853a12c7",
+    "train_review.csv": "50468c45754eb005c8ccf488939eb68cbefc4458281a9cc6cf1ddd29ccdf5db6",
+    "train_review.json": "7f5239d36c1ccbfa15de05d7a4f2960eb9fabbbdb202aad6c3c5833220bfbfb8"
+  },
+  "other_files": {
+    "cv_report.json": {
+      "excluded_timing_keys": [
+        "decisions_recorded"
+      ],
+      "run_1": "8755e771fe3a02724e1035a2c0c92583426196c91ffa729092174c8bed87f41b",
+      "run_2": "d23b211f42335a129a618e6ee23f315a5733a96191b80b9a85bcbd75f498e41b",
+      "content_equal_except_timings": true
+    },
+    "encoder.json": {
+      "excluded_timing_keys": [
+        "start",
+        "end",
+        "train.elapsed_seconds",
+        "test.elapsed_seconds"
+      ],
+      "run_1": "d8a97a1002b8f4571ae93e7fb66256528c4a1e055c1da7201b9d9061e9e27995",
+      "run_2": "ff78b6b9f97ad375ba970b6d76806b3ef4826e59817d67148e0ea6d2e6519c36",
+      "content_equal_except_timings": true
+    },
+    "protocol.json": {
+      "excluded_timing_keys": [
+        "started"
+      ],
+      "run_1": "77a930145c9657a7ab70fd0c9f259227873e331a58b11f61b652e5bdceb9e4b2",
+      "run_2": "286b4c280d0f9ada4c8da9d9f129ef4faf68707e2c14eb5e62f93d2f87a3e280",
+      "content_equal_except_timings": true
+    },
+    "test_report.json": {
+      "excluded_timing_keys": [
+        "started",
+        "completed"
+      ],
+      "run_1": "2c6d8b694cb57292fd1243f592115697d5f048d123f9c0574465ea90512073db",
+      "run_2": "d9cdbb3dd2f8f93704aa409cdb23a8f391359e6a9de3e4848c760cb16481bcba",
+      "content_equal_except_timings": true
+    }
+  },
+  "verification_matches_both": true,
+  "verify_script_sha256": "a0c9297f31ef58b9f02c75a2991aceeed0ac5e8632e33a60049c9ae78b1e8178",
+  "npy_files_included": false,
+  "assessment": "Reproducibility check on the same held-out split. This is not a new validation sample."
+}

@@ -1,0 +1,13 @@
+﻿id,uid,train_overlap,expected,actual,route_ok,overall_ok,expected_aspects,actual_aspects,known_cells,masked_aspects,known_match
+pilot-068bca3c78d929e5,2396,False,needs_review,needs_review,True,,,,5,quality design,True
+pilot-d4a13c7e67f3aea2,6909,False,needs_review,needs_review,True,,,,6,quality,True
+pilot-cd59e8acfb06f2e7,3559,True,positive,positive,True,True,delivery+,delivery+,7,,True
+pilot-7af2690eb9494391,187,False,negative,mixed,True,False,quality- service-,packaging- delivery+ service-,7,,False
+pilot-71c8513e320536f2,7661,True,negative,mixed,True,False,quality- packaging-,quality- packaging-,7,,True
+pilot-6c8a11ff813c15e3,4014,True,negative,mixed,True,False,quality-,quality- delivery+,6,delivery,True
+pilot-43ccbd796b0a9867,1582,False,positive,mixed,True,False,quality+ packaging+ delivery+,quality~ packaging-,7,,False
+pilot-06a7d4372b4fb2ac,7949,True,positive,positive,True,True,quality+,durability-,7,,False
+pilot-42c03cab6a68f48e,8255,False,excluded,excluded,True,,,,0,quality price design durability packaging delivery service,
+pilot-89ad97bb413489e4,2851,False,excluded,excluded,True,,,,0,quality price design durability packaging delivery service,
+pilot-321ea448a39d9f57,3895,True,positive,positive,True,True,delivery+,delivery+,7,,True
+pilot-96bf16c6b3c1d60b,2009,True,negative,negative,True,True,durability-,durability-,7,,True

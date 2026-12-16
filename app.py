@@ -32,7 +32,8 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.svm import LinearSVC
 
-from scripts.run_eda import build_report, load_aspects
+from scripts.run_eda import build_report, find_matches, load_aspects
+from src.review_scope import rating_disagreement
 from src.features.aspect_discovery import discover_aspect_candidates, normalize_phrase
 from src.features.feature_engineering import FeatureEngineeringPipeline
 from src.modeling.sentiment_evaluation import (
@@ -53,11 +54,21 @@ from src.sentiment_schema import (
     compatible_model, label_needs_review,
 )
 from src.preprocessing.pipeline import PreprocessingPipeline
+from src.product_metadata import report_products
+from src.auth import (
+    User,
+    authenticate,
+    authentication_enabled,
+    has_permission,
+    load_users,
+)
 from src.storage.sql_server_store import DEFAULT_DATABASE_NAME, SQLServerStore
 
 # Import Design System & Chart Modules
 import ui.charts as charts
 from ui.reporting import (
+    SIGNAL_HELP, category_summary, overall_labels, reporting_status, review_signals,
+    ScopeMetrics, scope_metrics, signal_summary, unique_review_rows,
     aspect_label_vn,
     attention_summary,
     public_review_rows,
@@ -65,14 +76,15 @@ from ui.reporting import (
 )
 from ui.filters import (
     ALL, default_filters, filter_reviews, product_catalog, product_keys, review_dates,
-    valid_review_mask, validate_dates,
+    local_timestamps, valid_review_mask, validate_dates,
 )
 from ui.presentation import (
     format_number, format_date, status_label_vn, display_review_table, review_csv_bytes,
     review_table_data, review_table_style, review_table_columns,
 )
 from ui.evidence import RATING_GROUPS, criterion_label, evidence_rows
-from ui.analysis_cache import cached_aspect_rows, cached_report
+from ui.review_workflow import listing_csv
+from ui.analysis_cache import cached_report
 from ui.sentiment_workflow import render_independent_test
 from ui.trained_sentiment import shared_sentiment_paths, classify_reviews
 from ui.trained_absa import attach_absa_predictions, render_aspect_sentiments, shared_absa_bundle
@@ -82,6 +94,7 @@ logger = logging.getLogger(__name__)
 
 
 ROOT = Path(__file__).parent
+
 DEFAULT_DATA = ROOT / "data" / "processed" / "reviews_processed.csv"
 ASPECT_DATA = ROOT / "data" / "dictionaries" / "aspect_keywords.json"
 ASPECT_CANDIDATES_IGNORED_PATH = ROOT / "data" / "processed" / "aspect_candidates_ignored.json"
@@ -118,26 +131,31 @@ def load_data(
     data_source: str = "SQL Server",
     sql_server: str = "localhost",
     database_name: str = DEFAULT_DATABASE_NAME,
+    *, reporting: bool = False,
 ) -> pd.DataFrame:
     del mtime
+    catalog = None
     if data_source == "SQL Server":
         started = time.perf_counter()
         with SQLServerStore(
             server=sql_server,
             database_name=database_name,
+            initialize=False,
         ) as store:
             logger.info("Kết nối và kiểm tra DB hoàn tất sau %.2f giây.", time.perf_counter() - started)
             store.ping()
             started = time.perf_counter()
             frame = store.load_reviews_dataframe(include_raw_payload=False)
+            if reporting:
+                catalog = store.load_product_catalog()
             logger.info("Đã đọc %s đánh giá sau %.2f giây.", len(frame), time.perf_counter() - started)
     else:
-        frame = pd.read_csv(path)
+        frame = pd.read_csv(path, dtype={"review_id": str, "product_id": str, "shop_id": str})
     if "rating" in frame.columns:
-        frame["rating"] = pd.to_numeric(frame["rating"], errors="coerce").fillna(0).astype(int)
+        frame["rating"] = pd.to_numeric(frame["rating"], errors="coerce")
     if "created_at" in frame.columns:
-        frame["created_at"] = pd.to_datetime(frame["created_at"], errors="coerce")
-    return frame
+        frame["created_at"] = local_timestamps(frame["created_at"])
+    return report_products(frame, catalog) if reporting else frame
 
 
 def cached_build_report(frame: pd.DataFrame, aspects: Dict[str, List[str]]) -> Tuple[pd.DataFrame, Dict]:
@@ -145,7 +163,7 @@ def cached_build_report(frame: pd.DataFrame, aspects: Dict[str, List[str]]) -> T
 
 
 def valid_rows(frame: pd.DataFrame) -> pd.DataFrame:
-    return frame.loc[valid_review_mask(frame)].copy()
+    return unique_review_rows(frame.loc[valid_review_mask(frame)].copy())
 
 
 @st.cache_data(show_spinner=False, ttl=60)
@@ -356,7 +374,7 @@ def sentiment_label_vn(rating: pd.Series) -> pd.Series:
 
 
 def sentiment_summary(frame: pd.DataFrame) -> pd.DataFrame:
-    labels = frame.get("sentiment_predicted", pd.Series("", index=frame.index)).map(LABEL_NAMES)
+    labels = overall_labels(frame).map(LABEL_NAMES)
     return labels.value_counts().reindex(list(LABEL_NAMES.values()), fill_value=0).rename_axis("Sắc thái").to_frame("Số lượng đánh giá")
 
 
@@ -369,23 +387,37 @@ def _classify_dashboard_reviews(frame):
     return classify_reviews(frame, _shared_model_paths())
 
 
+def _analyze_scope(view, server, database):
+    """Attach ABSA before product suggestions and before resolving evidence."""
+    if view.empty:
+        return view
+    try:
+        with st.spinner("Đang phân tích cảm xúc theo từng khía cạnh…"):
+            view = attach_absa_predictions(view, server=server, database=database)
+    except Exception:
+        logger.exception("Không thể tải hoặc áp dụng mô hình ABSA.")
+        view = view.copy()
+        view["absa_prediction_status"] = "unavailable"
+        view["absa_sentiment_display"] = "Chưa tải được mô hình ABSA"
+    if view["absa_prediction_status"].eq("unavailable").any():
+        st.warning("Chưa có kết quả ABSA cho một số đánh giá. Các dòng này chỉ dùng cảm xúc chung để tính ý tiêu cực.")
+    view["unfavorable_source"] = review_signals(view)["unfavorable_source"]
+    if "sentiment_predicted" in view:
+        view["rating_text_contradiction"] = rating_disagreement(view["rating"], overall_labels(view))
+    if "filter_status" in view:
+        view["filter_status"] = reporting_status(view)
+    return view
+
+
 def _classify_collected_reviews(frame, *, server=None, database=None):
     return classify_reviews(frame, load_shared_runtime_paths(ROOT, server=server, database=database))
 
 
 def build_aspect_mentions(text, aspects, meta=None):
     """Detect mentions only; no sentiment lexicon or untrained aspect polarity."""
-    normalized = re.sub(r"[\s_]+", " ", str(text or "").casefold())
     rows = []
     for aspect, keywords in aspects.items():
-        matches = []
-        for keyword in keywords:
-            term = re.sub(r"[\s_]+", " ", keyword.casefold()).strip()
-            for match in re.finditer(r"(?<!\w)" + re.escape(term) + r"(?!\w)", normalized):
-                if aspect == "price" and term.startswith("giá") and re.search(r"đánh\s+$", normalized[:match.start()]):
-                    continue
-                matches.append(keyword)
-                break
+        matches = find_matches(text, keywords, aspect=aspect)
         if matches:
             rows.append({"aspect": aspect, "sentiment": "Chưa huấn luyện theo khía cạnh",
                          "matched_keywords": ", ".join(matches), **(meta or {})})
@@ -569,7 +601,7 @@ def render_review_browser(frame: pd.DataFrame, columns=None, *, key: str) -> pd.
 
 def render_evidence_actions(
     frame: pd.DataFrame, aspects: dict, *, key: str, kind: str,
-    options: dict[str, str], aspect_method: str = "report",
+    options: dict[str, str],
 ) -> None:
     """Put a counted, explicit way to open the supporting rows in each card."""
     if not options:
@@ -580,13 +612,72 @@ def render_evidence_actions(
         st.session_state[widget_key] = saved.get(key) if saved.get(key) in options else next(iter(options))
     chosen = st.selectbox("Chọn nhóm để đọc", list(options), key=widget_key, format_func=options.get)
     saved[key] = chosen
-    criterion = {"kind": kind, "value": chosen, "aspect_method": aspect_method}
+    criterion = {"kind": kind, "value": chosen}
     count = len(evidence_rows(frame, criterion, aspects, aspect_matcher=build_aspect_mentions))
     st.button(
         f"Xem {format_number(count)} đánh giá liên quan", key=f"{key}_open_evidence",
         disabled=count == 0, on_click=open_review_evidence,
         args=(criterion, criterion_label(kind, chosen)), width="stretch",
     )
+
+
+def render_scope_counts(metrics: ScopeMetrics, *, key: str, subset: str = "") -> None:
+    """Separate ratings, eligible text, successful predictions and opinion pairs."""
+    with st.container(key=f"{key}_scope_counts"):
+        with st.expander("Đối chiếu số liệu trong bộ lọc"):
+            if subset:
+                st.caption(f"Phạm vi riêng của danh sách này · {subset}")
+            st.caption(f"Đang xem {format_number(metrics.total)} đánh giá có số sao hợp lệ. "
+                       f"Trong đó có {format_number(metrics.valid)} đánh giá đủ điều kiện phân tích nội dung.")
+            st.caption(f"Biểu đồ cảm xúc chung dùng {format_number(metrics.overall)} đánh giá có nhãn. "
+                       f"Tỷ lệ có ý tiêu cực dùng {format_number(metrics.scored)} đánh giá có nhãn chung hoặc ý kiến theo khía cạnh.")
+            st.caption(f"Mô hình khía cạnh đã xử lý {format_number(metrics.absa)} đánh giá. "
+                       f"Có {format_number(metrics.with_opinions)} đánh giá chứa {format_number(metrics.pairs)} "
+                       "cặp khía cạnh và cảm xúc. Mỗi hàng của biểu đồ có mẫu số riêng.")
+            st.caption("Điểm sao chung tính trên toàn bộ đánh giá đang xem. Bảng ngành hàng, bảng theo sàn và "
+                       "thống kê từ khóa chỉ dùng đánh giá đủ điều kiện phân tích. Bộ lọc riêng của từng danh sách chỉ ảnh hưởng danh sách và tệp tải xuống tương ứng.")
+
+
+def render_overall_chart(valid: pd.DataFrame, aspects: dict, metrics: ScopeMetrics, *, product: bool) -> None:
+    if not metrics.overall:
+        render_empty_state("Chưa có kết quả cảm xúc chung", "Chưa có đánh giá mang nhãn trong phạm vi này.")
+        return
+    chart = charts.chart_sentiment_distribution if product else charts.chart_sentiment_donut
+    key = "product_sentiments" if product else "overview_sentiments"
+    charts.render_chart_card(
+        "Cảm xúc toàn bình luận" if product else "Cảm xúc từ nội dung",
+        f"Mỗi đánh giá có một nhãn chung. Tỷ lệ tính trên {format_number(metrics.overall)} đánh giá có kết quả cảm xúc chung.",
+        chart(sentiment_summary(valid), height=360),
+        actions=lambda: render_evidence_actions(valid, aspects, key=key, kind="sentiment", options=LABEL_NAMES),
+    )
+
+
+def render_keyword_chart(valid: pd.DataFrame, aspects: dict, summary: dict, *, key: str) -> None:
+    coverage = summary.get("aspect_coverage", {})
+    if not coverage or valid.empty:
+        render_empty_state("Chưa có số liệu về nội dung", "Chưa có dữ liệu từ khóa trong phạm vi này.")
+        return
+    ordered = sorted(coverage, key=lambda name: -coverage[name]["reviews"])
+    counts = pd.DataFrame([{"Khía cạnh": aspect_label_vn(name), "Số lượt nhắc": coverage[name]["reviews"]}
+                           for name in ordered])
+    charts.render_chart_card(
+        "Nội dung được khách hàng nhắc tới",
+        f"Mỗi đánh giá được tính tối đa một lần cho mỗi khía cạnh có từ khóa. Có {format_number(len(valid))} đánh giá hợp lệ.",
+        charts.chart_aspect_frequency(counts, height=360),
+        actions=lambda: render_evidence_actions(valid, aspects, key=key, kind="aspect",
+                                                options={name: aspect_label_vn(name) for name in ordered}),
+    )
+
+
+def render_signal_link(metrics: ScopeMetrics, key: str) -> None:
+    negative = metrics.unfavorable
+    extra = metrics.aspect_only
+    with st.container(horizontal=True, vertical_alignment="center"):
+        st.button(f"Đọc {format_number(negative)} đánh giá có ý tiêu cực", key=f"{key}_open_unfavorable",
+                  on_click=open_review_evidence, disabled=not negative,
+                  args=({"kind": "sentiment", "value": "unfavorable"}, criterion_label("sentiment", "unfavorable")))
+        st.caption(f"{format_number(extra)} đánh giá chỉ có tín hiệu tiêu cực ở khía cạnh. "
+                   "Biểu đồ cảm xúc chung giữ nguyên dự đoán của mô hình.")
 
 
 # ==============================================================================
@@ -608,15 +699,18 @@ def render_overview_landscape(
         render_empty_state("Không có đánh giá phù hợp", "Hãy mở rộng thời gian hoặc đặt lại bộ lọc phía trên.")
         return
 
-    negative = int(valid.get("sentiment_predicted", pd.Series(dtype=str)).isin(("negative", "mixed")).sum())
-    predicted_count = int(valid.get("sentiment_predicted", pd.Series(dtype=str)).isin(LABELS).sum())
-    neg_pct = (negative / predicted_count * 100) if predicted_count else 0.0
-    avg_rating = view["rating"].mean() if not view.empty else 0.0
+    metrics = scope_metrics(view)
+    negative, scored = metrics.unfavorable, metrics.scored
+    predicted_count = metrics.overall
+    neg_pct = metrics.unfavorable_rate
+    avg_rating = metrics.mean_rating
 
     try:
         report_details, report_summary = cached_build_report(view, aspects)
         attention_counts = attention_summary(report_details)
     except Exception:
+        logger.exception("Không thể tổng hợp dữ liệu báo cáo.")
+        st.warning("Chưa tổng hợp được chỉ số chú ý và từ khóa. Hãy cập nhật dữ liệu rồi thử lại.")
         attention_counts = None
         report_summary = {}
         report_details = pd.DataFrame()
@@ -632,45 +726,31 @@ def render_overview_landscape(
         delta_type = "good" if avg_rating >= 4.2 else "bad" if avg_rating < 3.5 else "neutral"
         render_kpi("Điểm đánh giá trung bình", f"{format_number(avg_rating, 2)} / 5", delta="Trung bình số sao", delta_type=delta_type, tooltip="Trung bình số sao của các đánh giá đang xem")
     with cols[2]:
-        delta_type = "bad" if neg_pct >= 10 else "good"
-        render_kpi("Có ý tiêu cực", format_number(negative), delta=f"Tiêu cực + Hỗn hợp · {format_number(neg_pct, 1)}% trong nhóm đã dự đoán", delta_type=delta_type, tooltip="Số đánh giá hợp lệ được dự đoán Tiêu cực hoặc Hỗn hợp. Tỷ lệ tính trên các đánh giá có kết quả cảm xúc.")
+        delta_type = "bad" if scored and neg_pct >= 10 else "good" if scored else "neutral"
+        delta = f"{format_number(neg_pct, 1)}% trên {format_number(scored)} đánh giá có kết quả" if scored else "Chưa có dự đoán"
+        render_kpi("Có ý tiêu cực", format_number(negative), delta=delta, delta_type=delta_type, tooltip=SIGNAL_HELP)
     with cols[3]:
         attention_count = attention_counts["count"] if attention_counts is not None else None
-        render_kpi("Đánh giá nên xem trước", format_number(attention_count) if attention_count is not None else "Chưa xác định", delta="Có ý tiêu cực hoặc số sao khác nội dung" if attention_counts is not None else "Chưa tạo được kết quả", delta_type="bad" if attention_count else "neutral", tooltip="Danh sách hợp nhất Tiêu cực, Hỗn hợp và số sao khác nội dung; loại trùng theo từng đánh giá. Vì có thêm điều kiện hợp lệ và nhận diện đánh giá, số này không phải phép cộng các KPI.")
+        render_kpi("Đánh giá nên xem trước", format_number(attention_count) if attention_count is not None else "Chưa xác định", delta="Có ý tiêu cực hoặc số sao khác nội dung" if attention_counts is not None else "Chưa tạo được kết quả", delta_type="bad" if attention_count else "neutral", tooltip="Gộp ý tiêu cực và số sao khác cảm xúc chung. Mỗi đánh giá chỉ được tính một lần.")
+
+    render_signal_link(metrics, "overview")
+    render_scope_counts(metrics, key="overview")
 
     with st.container(key="charts_overview"):
         c1, c2 = st.columns(2)
     with c1:
-        fig_sent = charts.chart_sentiment_donut(sentiment_summary(valid), height=360)
-        charts.render_chart_card(
-            "Cảm xúc từ nội dung", "Dự đoán của mô hình đã huấn luyện; số sao được hiển thị riêng.", fig_sent,
-            actions=lambda: render_evidence_actions(valid, aspects, key="overview_sentiments", kind="sentiment", options=LABEL_NAMES),
-        )
+        render_overall_chart(valid, aspects, metrics, product=False)
     with c2:
-        coverage = report_summary.get("aspect_coverage", {})
-        if coverage:
-            aspect_counts = pd.DataFrame([
-                {"Khía cạnh": aspect_label_vn(name), "Số lượt nhắc": item["reviews"]}
-                for name, item in coverage.items()
-            ]).sort_values("Số lượt nhắc", ascending=False)
-            fig_aspects = charts.chart_aspect_frequency(aspect_counts, height=360)
-            charts.render_chart_card(
-                "Nội dung được khách hàng nhắc tới", "Lượt nhắc theo từ khóa; có thể là khen, chê hoặc nhận xét trung tính.", fig_aspects,
-                actions=lambda: render_evidence_actions(valid, aspects, key="overview_aspects", kind="aspect", options={name: aspect_label_vn(name) for name in coverage}),
-            )
-        else:
-            render_empty_state("Chưa có số liệu về nội dung", "Chưa tổng hợp được các chủ đề được nhắc trong phạm vi này.")
+        render_keyword_chart(valid, aspects, report_summary, key="overview_aspects")
 
     with st.container(key="overview_monthly_trend"):
         trend = valid.dropna(subset=["created_at"]).copy() if "created_at" in valid else pd.DataFrame()
         if not trend.empty:
-            trend["sentiment"] = trend.get("sentiment_predicted", pd.Series("", index=trend.index)).map(LABEL_NAMES)
+            trend["sentiment"] = overall_labels(trend).map(LABEL_NAMES)
             trend = trend.dropna(subset=["sentiment"])
-            trend["tháng"] = trend["created_at"].dt.to_period("M").astype(str)
-            chart_data = trend.pivot_table(
-                index="tháng", columns="sentiment", values="review_id",
-                aggfunc="count", fill_value=0,
-            ).reindex(columns=list(LABEL_NAMES.values()), fill_value=0)
+            trend["tháng"] = local_timestamps(trend["created_at"]).dt.strftime("%Y-%m")
+            chart_data = pd.crosstab(trend["tháng"], trend["sentiment"]).reindex(
+                columns=list(LABEL_NAMES.values()), fill_value=0)
             if not chart_data.empty:
                 fig_trend = charts.chart_sentiment_trend(chart_data)
                 charts.render_chart_card(
@@ -684,7 +764,7 @@ def render_overview_landscape(
 
     with st.expander("Thông tin dữ liệu đang xem"):
         st.caption(f"Có {format_number(len(valid))} đánh giá đủ nội dung phân tích trên {format_number(len(view))} đánh giá đang xem. Nhóm bị bộ lọc loại bỏ không có trong thống kê bên dưới.")
-        status_counts = view.get("filter_status", pd.Series(["VALID"] * len(view))).value_counts()
+        status_counts = reporting_status(view).value_counts()
         status_counts.index = [status_label_vn(value) for value in status_counts.index]
         status_counts = status_counts.groupby(level=0).sum()
         if len(status_counts) > 1 or int(status_counts.sum()) != len(view):
@@ -709,53 +789,65 @@ def render_overview_category(view: pd.DataFrame, valid: pd.DataFrame) -> None:
         render_empty_state("Chưa có thông tin ngành hàng", "Chưa có đánh giá hợp lệ kèm thông tin ngành hàng trong bộ lọc này.")
         return
 
-    valid = valid.copy()
-    valid["category"] = valid["category"].astype("string").fillna("Chưa phân loại").str.split(">").str[0].str.strip()
-    cat_counts = valid["category"].value_counts()
-    top_categories = cat_counts.head(12).index
-
-    cat_summary = (
-        valid.groupby("category", dropna=False)
-        .agg(
-            total_reviews=("review_id", "count"),
-            avg_rating=("rating", "mean"),
-            low_rating=("rating", lambda s: int((s <= 2).sum())),
-            low_rating_pct=("rating", lambda s: round(float((s <= 2).mean() * 100), 1)),
-            **({"total_likes": ("like_count", "sum")} if "like_count" in valid.columns else {}),
-        )
-        .sort_values(["total_reviews"], ascending=[False])
-        .reset_index()
-    )
-    cat_summary["avg_rating"] = cat_summary["avg_rating"].round(2)
+    cat_summary = category_summary(valid)
+    top_categories = cat_summary["category"].head(12)
+    options = {name: name for name in cat_summary["category"]}
 
     def category_actions():
-        volume_col, rating_col = st.columns(2)
-        with volume_col:
-            render_evidence_actions(valid, {}, key="category_volume", kind="category_group", options={str(category): str(category) for category in top_categories})
-        with rating_col:
-            render_evidence_actions(valid, {}, key="category_rating", kind="category_group", options={str(category): str(category) for category in top_categories})
+        saved = st.session_state.setdefault("evidence_choices", {})
+        selected = saved.get("category_volume")
+        chosen = st.selectbox("Chọn ngành để đọc đánh giá", list(options), key="category_volume_evidence_choice",
+                              index=list(options).index(selected) if selected in options else 0)
+        saved["category_volume"] = chosen
+        row = cat_summary.loc[cat_summary["category"].eq(chosen)].iloc[0]
+        volume_col, signal_col = st.columns(2)
+        for col, kind, count, label, key in (
+            (volume_col, "category", row["total_reviews"], "hợp lệ", "category_volume"),
+            (signal_col, "category_unfavorable", row["unfavorable"], "có ý tiêu cực", "category_signal"),
+        ):
+            col.button(f"Đọc {format_number(count)} đánh giá {label}", key=f"{key}_open_evidence",
+                       disabled=not count, on_click=open_review_evidence, width="stretch",
+                       args=({"kind": kind, "value": chosen}, criterion_label(kind, chosen)))
 
     scatter_data = cat_summary.loc[cat_summary["category"].isin(top_categories)].rename(columns={"low_rating_pct": "negative_rate"})
     charts.render_chart_card(
         "Số đánh giá theo ngành hàng",
-        "12 ngành hàng nhiều đánh giá nhất. Chấm càng lớn, tỷ lệ 1–2 sao càng cao; mốc 4 sao để đối chiếu. Bảng dưới chứa đầy đủ.",
+        f"Biểu đồ hiển thị {len(top_categories)}/{len(cat_summary)} ngành có nhiều đánh giá hợp lệ nhất. "
+        "Chấm càng lớn, tỷ lệ 1–2 sao càng cao. Bảng dưới có đủ các ngành trong phạm vi này.",
         charts.chart_category_scatter(scatter_data), actions=category_actions,
     )
 
     st.markdown("##### Bảng chỉ số chi tiết từng ngành hàng")
 
-    category_display = cat_summary.rename(columns={
-        "category": "Ngành hàng", "total_reviews": "Đánh giá hợp lệ",
-        "avg_rating": "Điểm trung bình", "low_rating": "Đánh giá 1–2 sao",
-        "low_rating_pct": "Tỷ lệ đánh giá 1–2 sao", "total_likes": "Lượt thích",
-    })
-    formats = {column: format_number for column in ("Đánh giá hợp lệ", "Đánh giá 1–2 sao", "Lượt thích") if column in category_display}
-    formats.update({"Điểm trung bình": lambda value: f"{format_number(value, 2)} / 5", "Tỷ lệ đánh giá 1–2 sao": lambda value: f"{format_number(value, 1)}%"})
+    render_category_table(cat_summary, key="overview_categories_csv")
+
+
+def render_category_table(summary: pd.DataFrame, *, key: str) -> None:
+    category_display = category_table(summary)
+    formats = {column: format_number for column in ("Đánh giá hợp lệ", "Đánh giá 1–2 sao", "Lượt thích", "Có kết quả", "Có ý tiêu cực") if column in category_display}
+    formats.update({"Điểm trung bình": lambda value: f"{format_number(value, 2)} / 5",
+                    "Tỷ lệ đánh giá 1–2 sao": lambda value: f"{format_number(value, 1)}%",
+                    "Tỷ lệ có ý tiêu cực (%)": lambda value: f"{format_number(value, 1)}%" if pd.notna(value) else "—"})
     styled = category_display.style.format(formats).map(
         lambda value: f"background-color: rgba(36,84,214,{0.04 + float(value) / 100 * 0.16:.3f}); color: #142b4b",
         subset=["Tỷ lệ đánh giá 1–2 sao"],
     )
     st.dataframe(styled, width="stretch", hide_index=True)
+    st.caption(SIGNAL_HELP)
+    download_category_table(category_display, key=key)
+
+
+def category_table(summary: pd.DataFrame) -> pd.DataFrame:
+    return summary.rename(columns={
+        "category": "Ngành hàng", "total_reviews": "Đánh giá hợp lệ", "avg_rating": "Điểm trung bình",
+        "low_rating": "Đánh giá 1–2 sao", "low_rating_pct": "Tỷ lệ đánh giá 1–2 sao", "total_likes": "Lượt thích",
+        "scored": "Có kết quả", "unfavorable": "Có ý tiêu cực", "unfavorable_rate": "Tỷ lệ có ý tiêu cực (%)",
+    })
+
+
+def download_category_table(table: pd.DataFrame, *, key: str) -> None:
+    st.download_button("Tải bảng ngành hàng (.csv)", table.to_csv(index=False, float_format="%.6f").encode("utf-8-sig"),
+                       "chi_so_nganh_hang.csv", "text/csv", key=key, on_click="ignore")
 
 
 def render_overview_platform(view: pd.DataFrame, valid: pd.DataFrame) -> None:
@@ -770,7 +862,7 @@ def render_overview_platform(view: pd.DataFrame, valid: pd.DataFrame) -> None:
         plat_counts = valid["platform"].value_counts()
         fig_pie = charts.chart_platform_pie(plat_counts)
         charts.render_chart_card(
-            "Tỷ lệ đánh giá đã thu thập theo sàn", "Tính trong dữ liệu đang xem, không đại diện cho thị phần các sàn.", fig_pie,
+            "Tỷ lệ đánh giá hợp lệ theo sàn", "Tính trên các đánh giá đủ điều kiện phân tích trong bộ lọc.", fig_pie,
             actions=lambda: render_evidence_actions(valid, {}, key="platform_volume", kind="platform", options={str(platform): str(platform).capitalize() for platform in plat_counts.index}),
         )
     with c2:
@@ -785,7 +877,7 @@ def render_overview_platform(view: pd.DataFrame, valid: pd.DataFrame) -> None:
     plat_table = (
         valid.groupby("platform")
         .agg(
-            total=("review_id", "count"),
+            total=("rating", "size"),
             avg_star=("rating", "mean"),
             negative_count=("rating", lambda s: int((s <= 2).sum())),
             negative_rate=("rating", lambda s: round(float((s <= 2).mean() * 100), 1)),
@@ -819,7 +911,7 @@ def render_absa_product(
     view: pd.DataFrame, aspects: dict, *, show_header: bool = True
 ) -> None:
     from html import escape
-    from ui.presentation import display_review_table, format_number, review_csv_bytes
+    from ui.presentation import display_review_table, format_number
 
     if show_header:
         render_page_header(
@@ -846,16 +938,9 @@ def render_absa_product(
     plat_val = selected["platform"].dropna().iloc[0] if "platform" in selected.columns and not selected["platform"].dropna().empty else "Chưa rõ"
     max_likes = int(selected["like_count"].max()) if "like_count" in selected.columns and not selected["like_count"].dropna().empty else 0
 
-    p_avg = selected["rating"].mean() if not selected.empty else 0.0
-    category_text = str(cat_val).strip()
-    product_text = str(selected_product).strip()
-    if product_text and category_text.casefold().endswith(product_text.casefold()):
-        category_text = category_text[:-len(product_text)].rstrip(" >")
-    category_parts = [part.strip() for part in category_text.split(">") if part.strip()]
-    category_parts = list(dict.fromkeys(part for part in category_parts if _search_normalize(part) != _search_normalize(selected_product)))
-    if len(category_parts) > 3:
-        category_parts = [category_parts[0], "…", *category_parts[-2:]]
-    category_path = " / ".join(category_parts) or "Chưa phân loại"
+    metrics = scope_metrics(selected)
+    p_avg = metrics.mean_rating
+    category_path = str(cat_val).strip() or "Chưa phân loại"
     rating_counts = selected["rating"].value_counts().reindex(range(1, 6), fill_value=0)
     rating_total = int(rating_counts.sum())
     histogram = "".join(
@@ -884,51 +969,39 @@ def render_absa_product(
     with cols[0]:
         render_kpi("Đánh giá đang xem", format_number(len(selected)), delta=f"{format_number(len(valid))} hợp lệ", tooltip="Số đánh giá sản phẩm trong bộ lọc hiện tại")
     with cols[1]:
-        p_neg = int(selected.get("sentiment_predicted", pd.Series(dtype=str)).isin(("negative", "mixed")).sum())
-        p_neg_pct = (p_neg / len(selected) * 100) if len(selected) else 0.0
-        render_kpi("Có ý tiêu cực", format_number(p_neg), delta=f"{format_number(p_neg_pct, 1)}% đang xem", delta_type="bad" if p_neg > 0 else "good", tooltip="Mô hình dự đoán Tiêu cực hoặc Hỗn hợp từ nội dung")
+        p_neg, scored = metrics.unfavorable, metrics.scored
+        delta = f"{format_number(p_neg / scored * 100, 1)}% trên {format_number(scored)} đánh giá có kết quả" if scored else "Chưa có dự đoán"
+        render_kpi("Có ý tiêu cực", format_number(p_neg), delta=delta, delta_type="bad" if p_neg else "good" if scored else "neutral", tooltip=SIGNAL_HELP)
 
+    render_signal_link(metrics, "product")
+    render_scope_counts(metrics, key="product")
     with st.container(key="charts_product"):
         c1, c2 = st.columns(2)
     with c1:
-        fig_prod_sent = charts.chart_sentiment_distribution(sentiment_summary(valid), height=360)
-        charts.render_chart_card(
-            "Cảm xúc toàn bình luận", "Mô hình cảm xúc chung phân loại toàn nội dung thành Tích cực, Tiêu cực, Hỗn hợp.", fig_prod_sent,
-            actions=lambda: render_evidence_actions(valid, aspects, key="product_sentiments", kind="sentiment", options=LABEL_NAMES),
-        )
+        render_overall_chart(valid, aspects, metrics, product=True)
     with c2:
-        selected_valid = valid_rows(selected)
-        text_column = "comment_text_clean" if "comment_text_clean" in selected_valid else "comment_text_raw"
-        matched = cached_aspect_rows(selected_valid[text_column].fillna("").astype(str), aspects, build_aspect_mentions)
-        mention_counts = {aspect: 0 for aspect in aspects}
-        for review_matches in matched:
-            for aspect, _, _ in review_matches:
-                mention_counts[aspect] = mention_counts.get(aspect, 0) + 1
-        aspect_rows = [
-            {"Khía cạnh": aspect_label_vn(aspect), "Số lượt nhắc": count}
-            for aspect, count in mention_counts.items()
-        ]
-        fig_asp = charts.chart_aspect_frequency(pd.DataFrame(aspect_rows).sort_values("Số lượt nhắc", ascending=False), height=360)
-        charts.render_chart_card(
-            "Nội dung được khách hàng nhắc tới", "Đếm theo từ khóa; một lượt nhắc có thể là lời khen, lời chê hoặc nhận xét trung tính.", fig_asp,
-            actions=lambda: render_evidence_actions(valid, aspects, key="product_aspects", kind="aspect", options={name: aspect_label_vn(name) for name in aspects}, aspect_method="local"),
-        )
+        _, summary = cached_build_report(selected, aspects)
+        render_keyword_chart(valid, aspects, summary, key="product_aspects")
 
-    render_absa_matrix(selected, aspects)
+    render_absa_matrix(valid, aspects)
 
     st.markdown("##### Đọc đánh giá của sản phẩm")
     prod_reviews = selected.copy()
-
-    display_cols = [c for c in ["created_at", "reviewer_name", "rating", "sentiment_display", "absa_sentiment_display", "like_count", "comment_text_raw"] if c in prod_reviews.columns]
+    if 'sentiment_status' in selected and selected['sentiment_status'].eq('needs_review').any():
+        from ui.review_decisions import SESSION, with_session_decisions
+        prod_reviews = with_session_decisions(selected, st.session_state.get(SESSION, {}))
+    columns = ["created_at", "reviewer_name", "rating", "sentiment_display", "session_assessment",
+               "absa_sentiment_display", "like_count", "comment_text_raw"]
+    if 'routing_reason_vn' in prod_reviews and prod_reviews['routing_reason_vn'].fillna('').ne('').any():
+        columns.append('routing_reason_vn')
+    display_cols = [c for c in columns if c in prod_reviews.columns]
     visible_reviews = render_review_browser(prod_reviews, display_cols, key="product_reviews")
-    st.download_button(
-        "Tải đánh giá của sản phẩm",
-        review_csv_bytes(visible_reviews[display_cols]),
-        "danh_gia_san_pham.csv",
-        "text/csv",
-        help="Tệp bảng tính (.csv) chứa toàn bộ đánh giá của sản phẩm trong bộ lọc hiện tại.",
-        key="download_product_reviews",
-    )
+    if not visible_reviews.empty:
+        st.download_button(
+            "Tải đánh giá của sản phẩm", listing_csv(visible_reviews, display_cols),
+            "danh_gia_san_pham.csv", "text/csv", key="download_product_reviews", on_click="ignore",
+            help="Tệp chứa toàn bộ đánh giá của sản phẩm sau các bộ lọc, gồm tất cả các trang.",
+        )
 
 
 def render_absa_matrix(view: pd.DataFrame, aspects: dict) -> None:
@@ -1121,6 +1194,7 @@ def render_absa_simulator(aspects: dict) -> None:
         "Hỗn hợp": "Sản phẩm xài ổn áp nhưng giao hàng chậm, hộp bị móp méo và giá hơi đắt.",
         "Tiếng lóng": "sp okela lắm nha mn, ship nhanh cực ưng bụng luôn",
         "Nội dung rác": "hình ảnh và video chỉ mang tính chất nhận xu ạ",
+        "Cần người nhận định": "Giao hàng sớm, còn lúc sử dụng thì…",
     }
     choice = st.selectbox("Ví dụ", ["Tự nhập", *examples], key="simulator_example")
     if st.session_state.get("simulator_previous_example") != choice:
@@ -1137,7 +1211,7 @@ def render_absa_simulator(aspects: dict) -> None:
                 with st.spinner("Đang phân tích…"):
                     processed = PreprocessingPipeline().process_single_text(text)
                     sample = pd.DataFrame([{"comment_text_raw": text, **processed,
-                                            "is_valid_for_text_analysis": not processed.get("is_spam") and not processed.get("low_information")}])
+                                            "is_valid_for_text_analysis": not processed.get("is_spam")}])
                     predicted = attach_absa_predictions(_classify_dashboard_reviews(sample)).iloc[0]
                 st.session_state["simulator_result"] = (text, predicted.to_dict())
             except Exception:
@@ -1148,6 +1222,11 @@ def render_absa_simulator(aspects: dict) -> None:
         row = result[1]
         if row.get("sentiment_predicted"):
             render_kpi("Cảm xúc dự đoán", row["sentiment_display"], delta="Mô hình đã huấn luyện")
+        elif row.get('sentiment_status') in ('needs_review', 'excluded'):
+            from ui.review_decisions import render_assessment
+            render_assessment(row, simulator=True)
+            if row['sentiment_status'] == 'excluded':
+                return
         else:
             st.info("Chưa thể dự đoán: nội dung rác, quá ít thông tin hoặc ngoài vốn từ của mô hình.")
         st.markdown("##### Cảm xúc theo từng khía cạnh")
@@ -1157,7 +1236,10 @@ def render_absa_simulator(aspects: dict) -> None:
                  for a in ASPECTS if row.get(f"pred_{a}_sentiment") in SENTIMENT_NAMES]
         if pairs:
             st.dataframe(pd.DataFrame(pairs), hide_index=True, width="stretch")
-            st.caption("Dự đoán riêng bằng baseline ABSA đã huấn luyện trên nhãn theo khía cạnh.")
+            if row.get('review_evidence_json'):
+                st.caption('Chỉ hiển thị các ý có bằng chứng rõ theo quy tắc. Cảm xúc chung vẫn để trống.')
+            else:
+                st.caption("Dự đoán riêng bằng baseline ABSA đã huấn luyện trên nhãn theo khía cạnh.")
         else:
             st.info(row.get("absa_sentiment_display", "Chưa có dự đoán ABSA."))
         with st.expander("Lượt nhắc tham khảo · từ khóa"):
@@ -1176,7 +1258,7 @@ def render_absa_simulator(aspects: dict) -> None:
 def render_risk_attention(
     view: pd.DataFrame, aspects: dict, *, show_header: bool = True
 ) -> None:
-    from ui.presentation import format_number, review_csv_bytes
+    from ui.presentation import format_number
     from ui.review_workflow import review_text
     from ui.reporting import CONTRADICTION_CODES
 
@@ -1195,9 +1277,11 @@ def render_risk_attention(
     # or have a blank raw field. Keep the fallback on this display/export copy.
     attention = attention.copy(deep=True)
     attention["comment_text_raw"] = [
-        review_text(row) for row in attention.to_dict("records")
+        review_text(row) for row in attention.reindex(columns=["comment_text_raw", "comment_text", "text"]).to_dict("records")
     ]
-    unfavorable = attention.get("sentiment_predicted", pd.Series("", index=attention.index)).isin(("negative", "mixed"))
+    flags = review_signals(attention)
+    unfavorable = flags["unfavorable"]
+    attention["unfavorable_source"] = flags["unfavorable_source"]
     mismatch = attention.get("rating_text_contradiction", pd.Series("", index=attention.index)).astype("string").fillna("").str.strip().str.upper().isin(CONTRADICTION_CODES)
     liked = pd.to_numeric(attention.get("like_count", pd.Series(0, index=attention.index)), errors="coerce").ge(5)
     attention["loai_tin_hieu"] = [
@@ -1223,7 +1307,11 @@ def render_risk_attention(
             format_func=lambda name: f"{name} · {format_number(int(tab_masks[name].sum()))}",
             horizontal=True, label_visibility="collapsed",
         )
-        st.caption("Mỗi đánh giá được tính một lần trong Tất cả; các nhóm có thể trùng nhau. Nhiều lượt thích: từ 5 lượt.")
+        overlap = int((unfavorable & mismatch).sum())
+        st.caption(f"Có {format_number(int(unfavorable.sum()))} đánh giá có ý tiêu cực và {format_number(int(mismatch.sum()))} đánh giá có số sao khác cảm xúc chung. "
+                   f"Trong đó {format_number(overlap)} đánh giá thuộc cả hai nhóm, nên tổng cộng là {format_number(len(attention))} đánh giá riêng biệt. "
+                   "Nhóm nhiều lượt thích gồm các đánh giá cần chú ý có từ 5 lượt thích.")
+        st.caption(SIGNAL_HELP)
     st.session_state["attention_signal_view"] = sig_choice
     attention = attention.loc[tab_masks[sig_choice]].copy()
     # Presentation order only: keep the selected population and exported values.
@@ -1231,22 +1319,22 @@ def render_risk_attention(
     if sort_columns:
         attention = attention.sort_values(
             sort_columns, ascending=False, kind="stable", na_position="last",
-            key=lambda column: pd.to_numeric(column, errors="coerce") if column.name == "like_count" else pd.to_datetime(column, errors="coerce", utc=True),
+            key=lambda column: pd.to_numeric(column, errors="coerce") if column.name == "like_count" else local_timestamps(column),
         )
 
     if attention.empty:
         render_empty_state("Chưa có đánh giá cần xem trước", "Không có đánh giá đáp ứng lý do đã chọn trong phạm vi hiện tại.")
         return
 
-    columns = ["loai_tin_hieu", "sentiment_display", "absa_sentiment_display", "created_at", "platform", "category", "product_name", "reviewer_name", "rating", "like_count", "comment_text_raw"]
+    columns = ["loai_tin_hieu", "unfavorable_source", "sentiment_display", "absa_sentiment_display", "created_at", "platform", "category", "product_name", "reviewer_name", "rating", "like_count", "comment_text_raw"]
     attention_columns = [column for column in columns if column in attention]
     visible_reviews = render_review_browser(attention, attention_columns, key="attention_reviews")
     if not visible_reviews.empty:
         st.download_button(
             "Tải danh sách đang xem",
-            review_csv_bytes(visible_reviews[attention_columns]),
+            listing_csv(visible_reviews, attention_columns),
             "danh_sach_danh_gia_can_chu_y.csv",
-            "text/csv",
+            "text/csv", on_click="ignore",
             help="Tệp bảng tính (.csv) chứa toàn bộ đánh giá sau bộ lọc chung, tab lý do và tình trạng theo dõi, gồm tất cả các trang.",
         )
 
@@ -1261,11 +1349,15 @@ def render_risk_alerts(view: pd.DataFrame, aspects: dict) -> None:
         return
 
     details, summary = cached_build_report(valid, aspects)
-    negative_rate = float(valid.get("sentiment_predicted", pd.Series("", index=valid.index)).isin(("negative", "mixed")).mean() * 100)
+    metrics = scope_metrics(view)
+    render_scope_counts(metrics, key="attention")
+    signals = review_signals(valid)
+    scored = metrics.scored
+    negative_rate = metrics.unfavorable_rate
     alerts = []
 
-    if negative_rate >= 15:
-        alerts.append(("Cao", "Tỷ lệ phản hồi có ý tiêu cực cao", f"Có {format_number(negative_rate, 1)}% đánh giá hợp lệ có ý Tiêu cực hoặc Hỗn hợp, đạt ngưỡng cảnh báo mặc định 15%. Đọc nguyên văn để xác định nguyên nhân.", {"kind": "sentiment", "value": "unfavorable"}))
+    if negative_rate is not None and negative_rate >= 15:
+        alerts.append(("Cao", "Tỷ lệ phản hồi có ý tiêu cực cao", f"Có {format_number(negative_rate, 1)}% trong {format_number(scored)} đánh giá có kết quả mang ý tiêu cực ở cảm xúc chung hoặc khía cạnh. Ngưỡng cảnh báo là 15%.", {"kind": "sentiment", "value": "unfavorable"}))
     mismatch_count = attention_summary(details)["mismatch_count"]
     if mismatch_count > 0:
         alerts.append(("Trung bình", "Số sao có dấu hiệu khác nội dung", f"Có {format_number(mismatch_count)} đánh giá có số sao khác cảm xúc mô hình dự đoán. Hãy đọc nguyên văn trước khi kết luận hoặc chỉnh dữ liệu.", {"kind": "mismatch"}))
@@ -1273,23 +1365,19 @@ def render_risk_alerts(view: pd.DataFrame, aspects: dict) -> None:
     coverage = summary["aspect_coverage"]
     if coverage and any(item["reviews"] > 0 for item in coverage.values()):
         top_aspect = max(coverage, key=lambda name: coverage[name]["reviews"])
-        alerts.append(("Thông tin", "Nội dung được nhắc nhiều nhất", f"'{aspect_label_vn(top_aspect)}' xuất hiện trong {format_number(coverage[top_aspect]['reviews'])} đánh giá hợp lệ ({format_number(coverage[top_aspect]['rate_percent'], 1)}%). Lượt nhắc có thể là khen, chê hoặc nhận xét trung tính.", {"kind": "aspect", "value": top_aspect, "aspect_method": "report"}))
+        alerts.append(("Thông tin", "Nội dung được nhắc nhiều nhất", f"'{aspect_label_vn(top_aspect)}' xuất hiện trong {format_number(coverage[top_aspect]['reviews'])} đánh giá hợp lệ ({format_number(coverage[top_aspect]['rate_percent'], 1)}%). Lượt nhắc có thể là khen, chê hoặc nhận xét trung tính.", {"kind": "aspect", "value": top_aspect}))
 
     if "category" in valid.columns:
-        cat_neg = valid.assign(_unfavorable=valid.get("sentiment_predicted", pd.Series("", index=valid.index)).isin(("negative", "mixed"))).groupby("category")["_unfavorable"].mean() * 100
-        if not cat_neg.empty:
-            worst_cat = cat_neg.idxmax()
-            worst_rate = cat_neg.max()
-            if worst_rate >= 8:
-                category_count = int(valid["category"].eq(worst_cat).sum())
-                category_parts = [part.strip() for part in str(worst_cat).split(">") if part.strip()]
-                category_display = " / ".join(category_parts if len(category_parts) <= 2 else [category_parts[0], "…", category_parts[-1]])
-                if len(category_display) > 100:
-                    category_display = category_display[:97].rstrip() + "…"
-                alerts.append(("Cao", "Ngành hàng nên đọc đánh giá trước", f"'{category_display}' có tỷ lệ có ý tiêu cực cao nhất: {format_number(worst_rate, 1)}% trên {format_number(category_count)} đánh giá hợp lệ. Ngưỡng cảnh báo mặc định: 8%. Đọc nội dung trước khi quyết định.", {"kind": "category_unfavorable", "value": str(worst_cat)}))
+        worst = highest_signal_category(valid)
+        if worst is not None and worst["unfavorable_rate"] >= 8:
+            message = (f"{worst.name} có {format_number(worst['unfavorable'])}/{format_number(worst['scored'])} "
+                       f"đánh giá có ý tiêu cực ({format_number(worst['unfavorable_rate'], 1)}%). "
+                       "Ngưỡng cảnh báo là 8%. Hãy đối chiếu số lượng đánh giá của từng ngành.")
+            alerts.append(("Cao", "Ngành hàng nên đọc đánh giá trước", message,
+                           {"kind": "category_unfavorable", "value": str(worst.name)}))
 
     if "like_count" in valid.columns:
-        high_like_neg = valid[valid.get("sentiment_predicted", pd.Series("", index=valid.index)).isin(("negative", "mixed")) & (pd.to_numeric(valid["like_count"], errors="coerce") >= 5)]
+        high_like_neg = valid[signals["unfavorable"] & (pd.to_numeric(valid["like_count"], errors="coerce") >= 5)]
         if not high_like_neg.empty:
             alerts.append(("Cao", "Phản hồi có ý tiêu cực, nhiều lượt thích", f"Có {format_number(len(high_like_neg))} phản hồi có ý tiêu cực nhận từ 5 lượt thích trở lên trong dữ liệu đang xem. Bạn có thể đọc các đánh giá này trước để tìm hiểu điều khách hàng phản ánh.", {"kind": "liked_unfavorable"}))
 
@@ -1324,8 +1412,16 @@ def render_risk_alerts(view: pd.DataFrame, aspects: dict) -> None:
 
 
 def render_risk_explorer(view: pd.DataFrame, *, show_header: bool = True) -> None:
-    from ui.presentation import display_review_table, format_number, review_csv_bytes, status_label_vn
+    from ui.presentation import format_number, status_label_vn
     from ui.review_workflow import review_browser_layout, review_browser_layout_targets
+    from ui.review_decisions import SESSION, with_session_decisions
+
+    if 'sentiment_status' in view:
+        view = view.copy()
+        if 'filter_status' in view:
+            view['filter_status'] = reporting_status(view)
+        if view['sentiment_status'].eq('needs_review').any():
+            view = with_session_decisions(view, st.session_state.get(SESSION, {}))
 
     if show_header:
         render_page_header(
@@ -1405,23 +1501,26 @@ def render_risk_explorer(view: pd.DataFrame, *, show_header: bool = True) -> Non
     elif sort_by == "Mới nhất" and "created_at" in table:
         table = table.sort_values(
             by="created_at", ascending=False, na_position="last", kind="mergesort",
-            key=lambda values: pd.to_datetime(values, errors="coerce", utc=True),
+            key=local_timestamps,
         )
 
-    columns = ["sentiment_display", "absa_sentiment_display", "created_at", "platform", "category", "product_name", "reviewer_name", "rating", "like_count", "filter_status", "comment_text_raw"]
+    columns = ["sentiment_display", "session_assessment", "absa_sentiment_display", "created_at", "platform", "category", "product_name", "reviewer_name", "rating", "like_count", "filter_status", "comment_text_raw"]
+    if 'routing_reason_vn' in table and table['routing_reason_vn'].fillna('').ne('').any():
+        columns.append('routing_reason_vn')
     visible_columns = [column for column in columns if column in table]
-    st.caption(f"Tìm thấy **{format_number(len(table))}** đánh giá phù hợp")
+    results_count = st.empty()
     if table.empty:
         st.info("Không tìm thấy nhận xét phù hợp. Hãy đổi từ khóa hoặc bỏ bớt điều kiện lọc.")
     with review_browser_layout(followup=followup_target, size=size_target, empty_notice_rendered=table.empty):
         visible_reviews = render_review_browser(table, visible_columns, key="all_reviews")
+    results_count.caption(f"Tìm thấy **{format_number(len(visible_reviews))}** đánh giá phù hợp")
     if not visible_reviews.empty:
         with st.container(key="all_reviews_export"):
             st.download_button(
                 "Tải danh sách đang xem",
-                review_csv_bytes(visible_reviews[visible_columns]),
+                listing_csv(visible_reviews, visible_columns),
                 "ket_qua_tra_cuu_danh_gia.csv",
-                "text/csv",
+                "text/csv", on_click="ignore",
                 help="Tệp bảng tính (.csv) chứa đúng các đánh giá phù hợp với bộ lọc và từ khóa hiện tại.",
             )
 
@@ -2031,6 +2130,12 @@ def render_research_labeling(view: pd.DataFrame, aspects: dict) -> None:
 
 
 
+def render_filtered_research_report(frame: pd.DataFrame, aspects: dict, server: str, database: str) -> None:
+    st.caption("Báo cáo dùng chung bộ lọc với các trang người bán. Bạn có thể thay đổi phạm vi ngay tại đây.")
+    view, _ = render_review_filters(frame, report_only=True)
+    render_research_report(_analyze_scope(view, server, database), aspects)
+
+
 def render_research_report(view: pd.DataFrame, aspects: dict) -> None:
     render_page_header(
         title="Báo cáo tổng hợp đề tài",
@@ -2043,44 +2148,45 @@ def render_research_report(view: pd.DataFrame, aspects: dict) -> None:
     valid = valid_rows(view)
     report_details, summary = cached_build_report(view, aspects)
 
+    metrics = scope_metrics(view)
+    attention = attention_summary(report_details)
+    render_scope_counts(metrics, key="research")
     st.markdown("##### 1. Thống kê mô tả tổng thể dữ liệu")
-    report_rows = [
-        {"Chỉ số nghiên cứu": "Số đánh giá đang xem", "Giá trị": f"{format_number(len(view))} dòng"},
-        {"Chỉ số nghiên cứu": "Đánh giá đủ điều kiện phân tích", "Giá trị": f"{format_number(len(valid))} dòng ({format_number(len(valid)/len(view)*100, 1)}%)"},
-        {"Chỉ số nghiên cứu": "Đánh giá chưa đủ điều kiện trong bộ lọc này", "Giá trị": f"{format_number(len(view) - len(valid))} dòng"},
-        {"Chỉ số nghiên cứu": "Điểm đánh giá trung bình trong bộ lọc này", "Giá trị": f"{format_number(view['rating'].mean(), 2)} / 5"},
-        {"Chỉ số nghiên cứu": "Số đánh giá 1–2 sao đang xem", "Giá trị": f"{format_number((view['rating'] <= 2).sum())} dòng"},
-        {"Chỉ số nghiên cứu": "Tỷ lệ đánh giá 1–2 sao trong bộ lọc này", "Giá trị": f"{format_number((view['rating'] <= 2).mean() * 100, 1)}%"},
-        {"Chỉ số nghiên cứu": "Đánh giá hợp lệ có dấu hiệu số sao khác nội dung", "Giá trị": f"{format_number(attention_summary(report_details)['mismatch_count'])} trường hợp"},
+    def amount(n):
+        return f"{format_number(n)} đánh giá"
+
+    indicators = [
+        ("Số đánh giá đang xem", amount(metrics.total)),
+        ("Đánh giá đủ điều kiện phân tích", amount(metrics.valid)),
+        ("Đánh giá chưa đủ điều kiện trong bộ lọc này", amount(metrics.total - metrics.valid)),
+        ("Điểm đánh giá trung bình trong bộ lọc này", f"{format_number(metrics.mean_rating, 2)} / 5"),
+        ("Số đánh giá 1–2 sao đang xem", amount(metrics.low_stars)),
+        ("Tỷ lệ đánh giá 1–2 sao trong bộ lọc này", f"{format_number(metrics.low_stars / metrics.total * 100, 1)}%"),
+        ("Có kết quả cảm xúc chung", amount(metrics.overall)),
+        *((f"Cảm xúc chung · {name}", amount(count))
+          for name, count in sentiment_summary(valid)["Số lượng đánh giá"].items()),
+        ("Được mô hình khía cạnh xử lý", amount(metrics.absa)),
+        ("Có ý kiến theo khía cạnh", amount(metrics.with_opinions)),
+        ("Số cặp khía cạnh và cảm xúc", f"{format_number(metrics.pairs)} cặp"),
+        ("Có ý tiêu cực ở cảm xúc chung hoặc khía cạnh",
+         f"{format_number(metrics.unfavorable)}/{format_number(metrics.scored)} đánh giá có kết quả" if metrics.scored else "Chưa có dự đoán"),
+        ("Chỉ có ý tiêu cực ở khía cạnh", amount(metrics.aspect_only)),
+        ("Số sao khác cảm xúc chung", amount(attention["mismatch_count"])),
+        ("Đồng thời có ý tiêu cực và số sao khác cảm xúc chung", amount(attention["overlap_count"])),
+        ("Đánh giá nên xem trước", amount(attention["count"])),
     ]
+    report_rows = [{"Chỉ số nghiên cứu": label, "Giá trị": value} for label, value in indicators]
     report_df = pd.DataFrame(report_rows)
     st.dataframe(report_df, width="stretch", hide_index=True)
 
-    if "category" in valid.columns:
+    if "category" in valid.columns and not valid.empty:
         st.markdown("##### 2. Số liệu theo ngành hàng")
-        cat_stats = valid.groupby("category").agg(
-            total_reviews=("review_id", "count"),
-            avg_rating=("rating", "mean"),
-            negative_reviews=("rating", lambda s: int((s <= 2).sum())),
-            negative_rate=("rating", lambda s: round(float((s <= 2).mean() * 100), 1)),
-            total_likes=("like_count", "sum") if "like_count" in valid.columns else ("review_id", "count")
-        ).reset_index()
-        cat_stats["avg_rating"] = cat_stats["avg_rating"].round(2)
-
-        cat_display = pd.DataFrame({
-            "Ngành hàng": cat_stats["category"],
-            "Số đánh giá": cat_stats["total_reviews"].map(format_number),
-            "Điểm trung bình": cat_stats["avg_rating"].map(lambda value: f"{format_number(value, 2)} / 5"),
-            "Đánh giá 1–2 sao": cat_stats["negative_reviews"].map(format_number),
-            "Tỷ lệ đánh giá 1–2 sao": cat_stats["negative_rate"].map(lambda value: f"{format_number(value, 1)}%"),
-            "Tổng lượt thích": cat_stats["total_likes"].map(format_number),
-        })
-        st.dataframe(cat_display, width="stretch", hide_index=True)
+        render_category_table(category_summary(valid), key="research_categories_csv")
 
     st.markdown("##### 3. Nội dung được nhận diện theo từ khóa")
-    st.caption("Tỷ lệ tính trên các đánh giá hợp lệ đang xem; một lượt nhắc chưa xác định đó là lời khen hay lời chê.")
+    st.caption(f"Tỷ lệ tính trên {format_number(metrics.valid)} đánh giá hợp lệ. Mỗi khía cạnh tính tối đa một lần trong mỗi đánh giá.")
     coverage_rows = [
-        {"Khía cạnh sản phẩm": aspect_label_vn(asp), "Số lượt xuất hiện": format_number(data["reviews"]), "Tỷ lệ được nhắc": f"{format_number(data['rate_percent'], 2)}%"}
+        {"Khía cạnh sản phẩm": aspect_label_vn(asp), "Số lượt xuất hiện": format_number(data["reviews"]), "Tỷ lệ được nhắc": f"{format_number(data['rate_percent'], 2)}%" if metrics.valid else "—"}
         for asp, data in summary.get("aspect_coverage", {}).items()
     ]
     cov_df = pd.DataFrame(coverage_rows)
@@ -2090,7 +2196,7 @@ def render_research_report(view: pd.DataFrame, aspects: dict) -> None:
         "Tải bảng chỉ số tổng hợp (.csv)",
         report_df.to_csv(index=False).encode("utf-8-sig"),
         "bao_cao_khoa_hoc_customer_voice.csv",
-        "text/csv",
+        "text/csv", on_click="ignore",
     )
 
 
@@ -2344,6 +2450,15 @@ def render_crawler(
 # ==============================================================================
 
 
+def highest_signal_category(valid: pd.DataFrame):
+    if "category" not in valid:
+        return None
+    grouped = signal_summary(valid, "category").dropna(subset=["unfavorable_rate"])
+    if grouped.empty:
+        return None
+    return grouped.sort_values(["unfavorable_rate", "scored"], ascending=False, kind="stable").iloc[0]
+
+
 def render_dynamic_executive_summary(
     view: pd.DataFrame, valid: pd.DataFrame, summary: dict, details: pd.DataFrame
 ) -> None:
@@ -2352,7 +2467,7 @@ def render_dynamic_executive_summary(
 
     # A mention can be praise, criticism or neutral; do not call it a complaint.
     coverage = summary.get("aspect_coverage", {})
-    if coverage:
+    if any(item["reviews"] for item in coverage.values()):
         top_aspect_name = max(coverage, key=lambda k: coverage[k]["reviews"])
         top_aspect_cnt = coverage[top_aspect_name]["reviews"]
         card1_val = aspect_label_vn(top_aspect_name)
@@ -2363,13 +2478,12 @@ def render_dynamic_executive_summary(
 
     card2_val = "Chưa có thông tin"
     card2_desc = "Chưa có thông tin ngành hàng trong dữ liệu đang xem."
-    if "category" in valid.columns and valid["category"].notna().any():
-        cat_neg = valid.assign(_unfavorable=valid.get("sentiment_predicted", pd.Series("", index=valid.index)).isin(("negative", "mixed"))).groupby("category")["_unfavorable"].mean() * 100
-        worst_cat = cat_neg.idxmax()
-        worst_rate = cat_neg.max()
-        category_count = int(valid["category"].eq(worst_cat).sum())
-        card2_val = f"{format_number(worst_rate, 1)}% có ý tiêu cực"
-        card2_desc = f"Ngành hàng <b>{escape(str(worst_cat))}</b>, trên {format_number(category_count)} đánh giá hợp lệ; tỷ lệ cao nhất trong mẫu đang xem."
+    worst = highest_signal_category(valid)
+    if worst is not None:
+        card2_val = f"{format_number(worst['unfavorable_rate'], 1)}% có ý tiêu cực"
+        card2_desc = (f"Ngành hàng <b>{escape(str(worst.name))}</b> có "
+                      f"{format_number(worst['unfavorable'])}/{format_number(worst['scored'])} đánh giá có kết quả "
+                      "mang ý tiêu cực. Cần xem quy mô mẫu khi so sánh.")
 
     # 3. Sàn hài lòng hơn (Tính toán động từ dữ liệu nền tảng)
     if "platform" in valid.columns and valid["platform"].nunique() >= 2:
@@ -2451,6 +2565,7 @@ SCOPE_WIDGET_DEFAULTS = {
 
 
 def reset_review_scope() -> None:
+    st.session_state["review_content_scope"] = "scope"
     apply_review_scope(default_filters())
 
 
@@ -2488,12 +2603,11 @@ def render_product_suggestions(frame: pd.DataFrame) -> None:
     catalog = product_catalog(frame)
     grouped = frame.assign(_product_key=product_keys(frame)).groupby("_product_key", sort=False)
     counts = grouped.size()
-    rates = frame.assign(
-        _product_key=product_keys(frame),
-        _negative=frame.get("sentiment_predicted", pd.Series("", index=frame.index)).isin(("negative", "mixed")),
-    ).groupby("_product_key", sort=False)["_negative"].mean() * 100
+    valid = valid_rows(frame)
+    rates_table = signal_summary(valid.assign(_product_key=product_keys(valid)), "_product_key")
+    rates = rates_table["unfavorable_rate"].dropna()
     suggestions = [("Nhiều đánh giá nhất", counts.idxmax(), "volume")]
-    has_sentiment = frame.get("sentiment_predicted", pd.Series("", index=frame.index)).isin(LABELS).any()
+    has_sentiment = not rates.empty
     if has_sentiment and rates.max() > 0:
         suggestions.append(("Tỷ lệ có ý tiêu cực cao nhất", rates.idxmax(), "negative"))
     st.markdown("### Chọn sản phẩm để bắt đầu")
@@ -2504,22 +2618,24 @@ def render_product_suggestions(frame: pd.DataFrame) -> None:
             with column:
                 with st.container(border=True, key=f"product_suggestion_{reason}"):
                     value = f"{format_number(int(counts[product]))} đánh giá" if reason == "volume" else f"{format_number(float(rates[product]), 1)}% có ý tiêu cực"
+                    detail = (f"{format_number(int(counts[product]))} đánh giá trong phạm vi đang xem" if reason == "volume" else
+                              f"{format_number(rates_table.at[product, 'unfavorable'])}/{format_number(rates_table.at[product, 'scored'])} đánh giá có kết quả")
                     st.markdown(
                         f'<div class="product-suggestion"><span>{escape(label)}</span>'
                         f'<h3>{escape(catalog.get(product, "Sản phẩm chưa có tên"))}</h3>'
                         f'<strong>{escape(value)}</strong>'
-                        f'<p>{format_number(int(counts[product]))} đánh giá trong phạm vi đang xem</p></div>',
+                        f'<p>{detail}</p></div>',
                         unsafe_allow_html=True,
                     )
                     st.button("Xem sản phẩm", key=f"product_suggestion_{reason}_open", on_click=select_report_product, args=(product,), width="stretch")
-    st.caption("Có ý tiêu cực gồm Tiêu cực và Hỗn hợp; tỷ lệ gợi ý tính trên đánh giá đang xem của từng sản phẩm. Nhóm ít đánh giá cần đọc đối chiếu với nhận xét gốc.")
+    st.caption(SIGNAL_HELP + " Nhóm ít đánh giá cần đọc đối chiếu với nhận xét gốc.")
     if not has_sentiment:
         st.caption("Chưa có kết quả cảm xúc để gợi ý sản phẩm theo tỷ lệ có ý tiêu cực.")
     elif rates.max() == 0:
         st.caption("Chưa ghi nhận ý tiêu cực trong phạm vi đang xem.")
 
 
-def render_review_filters(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+def render_review_filters(frame: pd.DataFrame, *, report_only: bool = False) -> tuple[pd.DataFrame, dict]:
     """Draft form values are applied together and retained across seller pages."""
     if "review_scope" not in st.session_state:
         st.session_state["review_scope"] = default_filters()
@@ -2545,15 +2661,12 @@ def render_review_filters(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
         if st.session_state[key] and st.session_state[key] not in options:
             st.session_state[key] = ALL
 
-    product_page = st.session_state.get("seller_page") == "Sản phẩm"
+    product_page = not report_only and st.session_state.get("seller_page") == "Sản phẩm"
     if product_page:
         # The immediate picker must show the applied product, including after
         # a rejected form submission on another page left an unapplied draft.
         current_product = applied.get("product", ALL)
-        if current_product not in catalog:
-            current_product = ALL
-            st.session_state["review_scope"] = {**applied, "product": ALL}
-        st.session_state["scope_product"] = current_product
+        st.session_state["scope_product"] = current_product if current_product in catalog else ALL
         with st.container(key="product_picker"):
             st.selectbox(
                 "Sản phẩm", [ALL, *catalog], key="scope_product",
@@ -2612,8 +2725,17 @@ def render_review_filters(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
                 "dates": chosen_dates, "ratings": ratings, "valid_only": valid_only,
             }
     applied = st.session_state["review_scope"]
-    view = filter_reviews(frame, applied)
-    scope_parts = [catalog.get(applied.get("product"), "Tất cả sản phẩm")]
+    queue_label = ''
+    if (not report_only and st.session_state.get('seller_page') == 'Tất cả đánh giá' and 'sentiment_status' in frame
+            and not st.session_state.get('review_evidence')):
+        from ui.review_decisions import content_scope
+        view, queue_label = content_scope(frame, applied)
+    else:
+        view = filter_reviews(frame, applied)
+    if any(applied.get(field) and applied[field] not in choices for field, choices in (
+            ("product", catalog), ("platform", platforms), ("category", categories))):
+        st.warning("Có lựa chọn không còn trong dữ liệu. Hãy chọn lại hoặc đặt lại bộ lọc để xem phạm vi khác.")
+    scope_parts = [catalog.get(applied["product"], "Sản phẩm không còn trong dữ liệu") if applied.get("product") else "Tất cả sản phẩm"]
     platform_text = applied.get("platform", ALL).capitalize() or "Tất cả sàn"
     if not applied.get("product") or platform_text not in scope_parts[0].split(" · ")[1:]:
         if not applied.get("product") or applied.get("platform"):
@@ -2626,19 +2748,30 @@ def render_review_filters(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
         scope_parts.append(applied["category"])
     if tuple(applied.get("ratings", (1, 5))) != (1, 5):
         scope_parts.append(f"{applied['ratings'][0]}–{applied['ratings'][1]} sao")
-    scope_parts.append("Đủ nội dung phân tích" if applied.get("valid_only", True) else "Gồm đánh giá chưa đủ nội dung")
+    scope_parts.append(queue_label or ("Đủ nội dung phân tích" if applied.get("valid_only", True) else "Gồm đánh giá chưa đủ nội dung"))
     if applied != default_filters():
         filter_actions.button("Đặt lại bộ lọc", key="reset_scope_quick", on_click=reset_review_scope)
-    if st.session_state.get("seller_page") == "Tổng quan":
-        filter_actions.button("Xem đánh giá cần chú ý", type="primary", on_click=open_seller_page, args=("Đánh giá cần chú ý",))
+    if not report_only and st.session_state.get("seller_page") == "Tổng quan":
+        filter_actions.button("Xem đánh giá cần chú ý", type="primary", on_click=open_attention_list)
     with st.container(key="review_scope_summary"):
         chips = "".join(f'<span class="scope-chip" title="{escape(str(part), quote=True)}">{escape(str(part))}</span>' for part in scope_parts)
         st.markdown(f'<div class="scope-chips" aria-label="Bộ lọc đang áp dụng">{chips}</div>', unsafe_allow_html=True)
     if applied.get("dates"):
-        undated = int(review_dates(frame).isna().sum())
+        before_dates = filter_reviews(frame, {**applied, "dates": ()})
+        undated = int(review_dates(before_dates).isna().sum())
         if undated:
             st.caption(f"{format_number(undated)} đánh giá thiếu ngày không được đưa vào khoảng thời gian đã chọn.")
     return view, applied
+
+
+def open_attention_list() -> None:
+    """Open the entire overview count, even after previously filtering one tab."""
+    from ui.review_workflow import reset_review_browser
+
+    reset_review_browser("attention_reviews")
+    st.session_state["attention_signal_view"] = "Tất cả"
+    st.session_state["risk_signal_filter_selection"] = "Tất cả"
+    open_seller_page("Đánh giá cần chú ý")
 
 
 def open_seller_page(page: str) -> None:
@@ -2689,10 +2822,13 @@ def open_review_product(platform: str, product_id: str) -> None:
         "page": st.session_state.get("seller_page", "Tất cả đánh giá"),
         "scope": st.session_state.get("review_scope", default_filters()).copy(),
         "evidence": st.session_state.pop("review_evidence", None),
+        "content_scope": st.session_state.get("review_content_scope", "scope"),
     }
     selected = st.session_state.get("review_scope", default_filters()).copy()
     selected["product"] = json.dumps([str(platform).strip().casefold(), "id", str(product_id).strip()], ensure_ascii=False)
     selected["platform"] = str(platform).strip().casefold()
+    if st.session_state["product_return_context"]["content_scope"] in ("needs_review", "excluded"):
+        selected["valid_only"] = False
     apply_review_scope(selected)
     st.session_state["seller_page"] = "Sản phẩm"
     st.session_state["admin_mode"] = False
@@ -2701,6 +2837,7 @@ def open_review_product(platform: str, product_id: str) -> None:
 def return_from_product() -> None:
     context = st.session_state.pop("product_return_context", {})
     apply_review_scope(context.get("scope", default_filters()))
+    st.session_state["review_content_scope"] = context.get("content_scope", "scope")
     if context.get("evidence"):
         st.session_state["review_evidence"] = context["evidence"]
     st.session_state["seller_page"] = context.get("page", "Tất cả đánh giá")
@@ -2781,7 +2918,73 @@ def render_collection_files() -> None:
         render_collection_admin_files(str(ROOT / "data" / "raw"))
 
 
+def current_user() -> Optional[User]:
+    """Return the authenticated Streamlit session identity."""
+    identity = st.session_state.get("authenticated_user")
+    if not identity:
+        return None
+    try:
+        users = load_users()
+    except (OSError, ValueError, json.JSONDecodeError):
+        return None
+    return users.get(identity)
+
+
+def user_can(permission: str) -> bool:
+    user = current_user()
+    return user is None and not authentication_enabled() or (
+        user is not None and has_permission(user.role, permission)
+    )
+
+
+def render_login() -> None:
+    """Render the authentication boundary before any data is loaded."""
+    st.markdown("## Đăng nhập hệ thống")
+    st.caption("Dùng tài khoản được quản trị viên cấp để truy cập đúng chức năng.")
+    try:
+        users = load_users()
+    except (OSError, ValueError, json.JSONDecodeError) as error:
+        st.error(f"Cấu hình tài khoản không hợp lệ: {error}")
+        return
+    if not users:
+        st.error("Chưa có tài khoản ứng dụng. Quản trị viên cần cấu hình CVA_USERS_JSON hoặc CVA_USERS_FILE.")
+        return
+    with st.form("login_form"):
+        username = st.text_input("Tên tài khoản")
+        password = st.text_input("Mật khẩu", type="password")
+        submitted = st.form_submit_button("Đăng nhập", type="primary", use_container_width=True)
+    if submitted:
+        user = authenticate(username, password, users)
+        if user is None:
+            st.error("Tên tài khoản hoặc mật khẩu không đúng.")
+        else:
+            st.session_state["authenticated_user"] = user.username
+            st.session_state.pop("login_error", None)
+            st.rerun()
+
+
+def render_identity_sidebar() -> None:
+    user = current_user()
+    if user is None:
+        return
+    role_names = {
+        "analyst": "Người bán / người phân tích",
+        "annotator": "Người gán nhãn",
+        "research_admin": "Quản trị viên nghiên cứu",
+    }
+    st.caption(f"Đang đăng nhập · {user.username}")
+    st.caption(role_names.get(user.role, user.role))
+    if st.button("Đăng xuất", key="logout", use_container_width=True):
+        st.session_state.pop("authenticated_user", None)
+        st.session_state.pop("admin_mode", None)
+        st.rerun()
+
+
 def main() -> None:
+    if authentication_enabled() and current_user() is None:
+        render_login()
+        return
+
     with st.sidebar:
         with st.container(key="sidebar_shell"):
             st.markdown(
@@ -2790,6 +2993,7 @@ def main() -> None:
                 '<div class="brand-kicker">Hiểu đánh giá, cải thiện bán hàng</div>'
                 '</div>', unsafe_allow_html=True,
             )
+            render_identity_sidebar()
             st.markdown('<p class="sidebar-section-label">KHÔNG GIAN NGƯỜI BÁN</p>', unsafe_allow_html=True)
             pages = ["Tổng quan", "Sản phẩm", "Đánh giá cần chú ý", "Tất cả đánh giá", "Thêm đánh giá"]
             with st.container(key="sidebar_navigation"):
@@ -2818,16 +3022,24 @@ def main() -> None:
             with st.container(key="sidebar_footer"):
                 admin_active = bool(st.session_state.get("admin_mode", False))
                 with st.container(key="sidebar_admin_active" if admin_active else "sidebar_admin"):
-                    with st.expander("Công cụ quản trị", expanded=admin_active):
-                        st.caption("Xác nhận mở khu vực gán nhãn, huấn luyện và báo cáo.")
-                        admin = st.checkbox("Mở công cụ quản trị", key="admin_mode")
-                        admin_page = None
-                        if admin:
-                            admin_page = st.selectbox(
-                                "Công cụ quản trị",
-                                ["Gán nhãn", "Huấn luyện / kiểm thử", "Huấn luyện ABSA", "Từ khóa khía cạnh", "Thử phân tích", "Báo cáo đề tài", "Tệp thu thập"],
-                                key="admin_page",
-                            )
+                    admin = False
+                    admin_page = None
+                    if user_can("admin_tools"):
+                        with st.expander("Công cụ quản trị", expanded=admin_active):
+                            st.caption("Chức năng được mở theo quyền của tài khoản đang đăng nhập.")
+                            admin = st.checkbox("Mở công cụ quản trị", key="admin_mode")
+                            if admin:
+                                role = current_user().role if current_user() else (
+                                    "research_admin" if not authentication_enabled() else ""
+                                )
+                                admin_pages = ["Báo cáo đề tài"]
+                                if has_permission(role, "edit_annotations"):
+                                    admin_pages.insert(0, "Gán nhãn")
+                                if has_permission(role, "manage_models"):
+                                    admin_pages[1:1] = ["Huấn luyện / kiểm thử", "Huấn luyện ABSA", "Từ khóa khía cạnh", "Thử phân tích"]
+                                if has_permission(role, "manage_collection_files"):
+                                    admin_pages.append("Tệp thu thập")
+                                admin_page = st.selectbox("Công cụ quản trị", admin_pages, key="admin_page")
                 st.markdown(
                     '<div class="sidebar-footer">'
                     '<p class="sidebar-project-label">ĐỀ TÀI NGHIÊN CỨU</p>'
@@ -2837,6 +3049,19 @@ def main() -> None:
     sql_server = os.getenv("SQLSERVER_SERVER") or "localhost"
     database_name = os.getenv("SQLSERVER_DATABASE") or DEFAULT_DATABASE_NAME
 
+    admin_permissions = {
+        "Gán nhãn": "edit_annotations",
+        "Huấn luyện / kiểm thử": "manage_models",
+        "Huấn luyện ABSA": "manage_models",
+        "Từ khóa khía cạnh": "manage_models",
+        "Thử phân tích": "manage_models",
+        "Báo cáo đề tài": "admin_tools",
+        "Tệp thu thập": "manage_collection_files",
+    }
+    if admin and admin_page in admin_permissions and not user_can(admin_permissions[admin_page]):
+        st.error("Tài khoản hiện tại không có quyền thực hiện công cụ này.")
+        return
+
     if admin and admin_page == "Huấn luyện ABSA":
         render_admin_workspace(admin_page, render_absa_training, root=ROOT, server=sql_server, database=database_name)
         return
@@ -2845,8 +3070,11 @@ def main() -> None:
         render_admin_workspace(admin_page, render_collection_files)
         return
 
-    if not admin and nav_page == "Thêm đánh giá":
+    if not admin and nav_page == "Thêm đánh giá" and user_can("collect_reviews"):
         render_crawler(sql_server=sql_server, database_name=database_name)
+        return
+    if not admin and nav_page == "Thêm đánh giá":
+        st.error("Tài khoản hiện tại chỉ được xem báo cáo và xuất dữ liệu.")
         return
     if admin and admin_page == "Thử phân tích":
 
@@ -2873,7 +3101,8 @@ def main() -> None:
         return
     try:
         df = load_data(str(DEFAULT_DATA), 0.0, data_source="SQL Server",
-                       sql_server=sql_server, database_name=database_name)
+                       sql_server=sql_server, database_name=database_name,
+                       reporting=not admin or admin_page == "Báo cáo đề tài")
     except Exception:
         logger.exception("Không thể nạp dữ liệu đánh giá.")
         render_sidebar_data_status(data_status, failed=True)
@@ -2891,7 +3120,8 @@ def main() -> None:
             render_admin_workspace(admin_page, render_aspect_discovery, df, aspects)
         else:
             try:
-                render_admin_workspace(admin_page, render_research_report, _classify_dashboard_reviews(df), aspects)
+                data = _classify_dashboard_reviews(df)
+                render_admin_workspace(admin_page, render_filtered_research_report, data, aspects, sql_server, database_name)
             except Exception:
                 logger.exception("Không thể tạo báo cáo bằng mô hình đã huấn luyện.")
                 st.error("Chưa tải được mô hình cảm xúc từ DB. Nhấn Cập nhật dữ liệu rồi thử lại.")
@@ -2908,7 +3138,7 @@ def main() -> None:
     titles = {
         "Tổng quan": ("Tổng quan đánh giá", "Xem tình hình đánh giá và chọn phản hồi cần đọc trước."),
         "Sản phẩm": ("Sản phẩm — Khách hàng nói gì?", "Chọn sản phẩm để xem cảm xúc từng khía cạnh, số sao và nhận xét gốc."),
-        "Đánh giá cần chú ý": ("Đánh giá cần chú ý", "Phản hồi Tiêu cực, Hỗn hợp hoặc có số sao khác cảm xúc dự đoán."),
+        "Đánh giá cần chú ý": ("Đánh giá cần chú ý", "Có ý tiêu cực ở cảm xúc chung, theo khía cạnh hoặc số sao khác cảm xúc chung."),
         "Tất cả đánh giá": ("Tất cả đánh giá", "Tìm nhận xét theo nội dung và tải danh sách phù hợp."),
     }
     if nav_page != "Tổng quan" or df.empty:
@@ -2933,6 +3163,7 @@ def main() -> None:
             view, applied = render_review_filters(df)
     else:
         view, applied = render_review_filters(df)
+    view = _analyze_scope(view, sql_server, database_name)
     if nav_page == "Tất cả đánh giá" and st.session_state.get("review_evidence"):
         context = st.session_state["review_evidence"]
         st.info("Đang đọc đánh giá liên quan · " + str(context["label"]))
@@ -2947,21 +3178,13 @@ def main() -> None:
         st.info("Không có đánh giá phù hợp với bộ lọc đang áp dụng. Hãy mở rộng lựa chọn hoặc nhấn Đặt lại.")
         return
     if nav_page == "Sản phẩm" and not applied.get("product"):
+        render_scope_counts(scope_metrics(view), key="suggestions")
         render_product_suggestions(view)
         return
-    try:
-        with st.spinner("Đang phân tích cảm xúc theo từng khía cạnh…"):
-            view = attach_absa_predictions(view, server=sql_server, database=database_name)
-    except Exception:
-        logger.exception("Không thể tải hoặc áp dụng mô hình ABSA.")
-        view = view.copy()
-        view["absa_prediction_status"] = "unavailable"
-        view["absa_sentiment_display"] = "Chưa tải được mô hình ABSA"
-        st.warning("Chưa tải được mô hình ABSA. Kiểm tra kết nối rồi nhấn Cập nhật dữ liệu.")
     valid = valid_rows(view)
     if nav_page == "Tổng quan":
         render_overview_landscape(view, valid, aspects, show_header=False)
-        render_aspect_sentiments(view, key="overview_absa")
+        render_aspect_sentiments(valid, key="overview_absa")
         with st.container(key="overview_comparisons"):
             st.markdown("### So sánh trong phạm vi đang xem")
             category_tab, platform_tab = st.tabs(["Theo ngành hàng", "Theo sàn"])
@@ -2977,6 +3200,11 @@ def main() -> None:
     elif nav_page == "Tất cả đánh giá":
         from ui.review_workflow import review_browser_layout
 
+        subset = st.session_state.get("review_evidence", {}).get("label", "")
+        if not subset:
+            subset = {"needs_review": "Cần người nhận định", "excluded": "Đã loại khỏi phân tích"}.get(
+                st.session_state.get("review_content_scope"), "")
+        render_scope_counts(scope_metrics(view), key="reviews", subset=subset)
         with review_browser_layout(toolbar=all_reviews_controls):
             render_risk_explorer(view, show_header=False)
 

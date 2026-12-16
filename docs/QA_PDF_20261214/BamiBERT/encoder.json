@@ -1,0 +1,62 @@
+{
+  "start": "2026-12-15T01:24:01+07:00",
+  "encoder": "Qualcomm-AI-Research/BamiBERT",
+  "revision": "57bc1340debbe4e348ec549047a763caebe4a977",
+  "dataset": "e2bcfe7a5ed80655cabde78fce0ecfe571fa316944479eb8448e69303cf3dcd8",
+  "arch": "RoBERTa",
+  "max_length": 256,
+  "batch": 12,
+  "seed": 42,
+  "mode": "frozen, eval, CPU, float32, last hidden layer mean excluding padding and added special tokens",
+  "python": "3.11.17",
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "transformers": "5.5.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "tokenizers": "0.22.2",
+    "safetensors": "0.8.0"
+  },
+  "model_files": {
+    "config.json": "353049455318fb3fcdc42f4e275211834809143eeb67b5728d4eff556be05d5f",
+    "model.safetensors": "c8c8abe5914f2543bd6a65019b685dacf25ad39da5f01b680b082876e1947627",
+    "tokenizer.json": "183448efae14b63980e4000b292eee87a60459e2fd8190d5969691512cdb5fe6",
+    "tokenizer_config.json": "bfbeb28d815cf0debebd2131d2f75f3507e7f0b6df627b069721b31468779f69",
+    "special_tokens_map.json": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150"
+  },
+  "source": "d7b4680376301bd11f74d15c53b5709a0853bb3844dc4f68ad2f7004368dd0a5",
+  "sample_shape": [
+    1,
+    11,
+    768
+  ],
+  "train": {
+    "rows": 4237,
+    "shape": [
+      4237,
+      768
+    ],
+    "median_tokens_incl_special": 20.0,
+    "max_tokens_incl_special": 2665,
+    "tokens_over_limit": 11,
+    "input_sha256": "6b11b22ad5bfdcc9b73034102e79f3b52ad643af69a5761889a463bbb562e4da",
+    "embedding_sha256": "f32ac6ffc1b8b4c2c3f7d61b91fdd003561a6ad88a770c5cfbb25f03853a12c7",
+    "elapsed_seconds": 159.83
+  },
+  "end": "2026-12-15T01:27:07+07:00",
+  "test": {
+    "rows": 300,
+    "shape": [
+      300,
+      768
+    ],
+    "median_tokens_incl_special": 26.0,
+    "max_tokens_incl_special": 206,
+    "tokens_over_limit": 0,
+    "input_sha256": "aa75c8f499a615152f645e43e93c4166c4b77c4f860a62d450655ada7e65c806",
+    "embedding_sha256": "fe6fb7e52b43217c6f142a943471f6890cb28613b2cc6ba628552a482c0ee2e2",
+    "elapsed_seconds": 17.89
+  }
+}

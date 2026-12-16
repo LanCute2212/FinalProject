@@ -57,6 +57,8 @@ Chương này mô tả cách bốn chức năng trọng tâm được triển kh
 
 **Thành phần và dữ liệu vào/ra.** Nhánh sentiment dùng `sentiment_runtime.py:apply_sentiment_model`, nạp bundle đã publish và áp lên văn bản review đủ điều kiện. Nhánh ABSA dùng `absa_runtime.py:load_active_absa` và `apply_absa_model`; mỗi review sinh trạng thái dự đoán theo khía cạnh. Input là review nguồn, không phải rating/nhãn/evidence. Output có nhãn hoặc trạng thái unavailable/not eligible; dashboard tổng hợp metrics/biểu đồ và cho mở review nguồn. Run ABSA mới chỉ được archive mặc định disabled; thao tác chọn trong phần quản trị mới bật run [7], [11].
 
+**BamiBERT trong runtime.** Checkpoint `bami_v1` được khóa trong `models/bamibert/deployment_manifest.json`, gồm base revision, checkpoint SHA-256, cấu hình chạy và trạng thái rollback. `src/modeling/review_runtime.py` gọi `bamibert_runtime.py` cho Overall và bảy khía cạnh khi `BAMIBERT_ENABLED` nhận giá trị bật; khi tắt biến môi trường, dashboard dùng lại bundle SQL baseline. Replay kiểm nghiệm P5 trên 64 ca ghi nhận routing đúng 60/64, Overall đúng 47/56 ca được chấm và ABSA micro-F1 59,68%. Audit trên 20.616 review có 3.790 dòng thay đổi so với baseline, nên đây là bằng chứng đường chạy và tác động của model, không phải nhãn vàng mới. Hồ sơ ghi `independent_acceptance=false` và `used_for_training=false` [14].
+
 **Kết quả huấn luyện ABSA.** Run `baseline_20261211_061436_5f1c089d` sử dụng 4.237 review train và 300 test review; các trường ABSA gắn vào cùng hàng train/test sentiment. View `absa_aspect_labels` khai triển mỗi review thành bảy aspect nên có 29.659 hàng train và 2.100 hàng test; đó không phải số review mới. Có 6.350 cặp `confirmed` trên train và 407 trên test trước mask chấm. Sau mask, 403 cặp đủ điều kiện đánh giá và 268 review đủ điều kiện exact-match. Trong product-grouped CV trên train, candidate `balanced` đạt macro pair-F1 70,41% (so với 57,83% không trọng số). Test ghi nhận pair precision 59,82%, recall 65,76%, pair micro-F1 62,65%, macro pair-F1 theo bảy aspect 58,20%, exact-match 41,79% (112/268) [11].
 
 | Metric ABSA | Giá trị | Đơn vị / phạm vi |
@@ -70,6 +72,8 @@ Chương này mô tả cách bốn chức năng trọng tâm được triển kh
 | Exact-match | 41,79% (112/268) | Review đủ điều kiện phải khớp toàn bộ cặp |
 
 Phân bố lớp thưa làm hạn chế diễn giải: train không có durability-mixed, price-mixed chỉ có một mẫu, service-mixed có ba mẫu; test thiếu mixed ở durability/packaging/delivery/service và không có durability-positive. Vì vậy, các chỉ số tổng hợp cần đi cùng support theo lớp; việc thiếu một lớp không chứng minh mô hình nhận diện tốt lớp đó. Dashboard ABSA sau run ngày 11/12 cần được chụp ảnh thật trước khi nộp nếu nhóm muốn dùng ảnh chứng minh giao diện mới.
+
+Chuỗi mẫu số của phép đánh giá là `300 review test → 407 cặp confirmed trước mask → 403 cặp đủ điều kiện chấm → 268 review complete cho exact-match`. Mask chỉ loại ô `needs_review` hoặc `ambiguous` khỏi target tương ứng; các aspect đã rõ trong cùng review vẫn được giữ lại. Vì vậy, exact-match `112/268` phản ánh metric strict trên review complete, không phải tỷ lệ tính trên toàn bộ 300 review test.
 
 **Kiểm thử.** Nhánh ABSA có 53/53 kiểm thử đặc thù đạt trong hồ sơ test của nhóm, bao gồm validate/mask, training, artifact hash, runtime và xử lý trạng thái unavailable. Đây là kiểm thử code, không thay thế kiểm tra người dùng trên SQL host cuối cùng. Ảnh [CẦN BỔ SUNG: chụp dashboard sau khi bật run ABSA ngày 11/12/2026, gồm bộ lọc, biểu đồ bảy khía cạnh và review evidence].
 
@@ -239,7 +243,7 @@ CSV processed vận hành cũ được tạo từ snapshot khác; các cờ ch�
 | Khả năng tái lập | Snapshot fingerprint, model hash, CV report, test mask | Có lưu artifact và metadata cho các lần chạy được dẫn |
 | Tính sẵn sàng | Model run ABSA phải được chọn; SQL Server là phụ thuộc runtime | Cần cấu hình host, credentials và trạng thái mô hình active đúng |
 | Khả năng bảo trì | Chia module UI/crawler/preprocessing/storage/modeling | Có ranh giới module; một số UI tests cần cập nhật theo luồng model mới |
-| Bảo mật/phân quyền | Chưa có đăng nhập/role-based access trong app | Chưa đáp ứng nếu chuyển sang nhiều người dùng ngoài nhóm; cần thiết kế riêng |
+| Bảo mật/phân quyền | Có `src/auth.py`, PBKDF2, session identity và kiểm tra quyền trong `app.py`; mặc định chưa bật và chưa có registry tài khoản của môi trường triển khai | Chưa nghiệm thu multi-user; cần cấu hình secret ngoài repository, bật authentication, kiểm tra quyền từng chức năng và kiểm thử host đích |
 | Tương thích nguồn | Tiki/Shopee adapters có trong code; live Tiki 403 | Chưa khẳng định truy cập live ổn định; nguồn có thể thay đổi/chặn |
 
 Các chỉ số nghiên cứu có giới hạn về đại diện và provenance. Train/test sentiment tập trung ở dữ liệu dự án; snapshot 09/12 gồm 4 nhãn assistant-adjudicated có ủy quyền, còn snapshot audit 10/12 có 17 mẫu loại và metric khác. Kết quả ABSA thiếu một số tổ hợp lớp nên chưa cho phép khái quát đầy đủ. CSV vận hành cũ và SQL có khác biệt cờ chất lượng cần đối soát theo khóa. Crawler có thể bị giới hạn bởi nền tảng. Những giới hạn này được gom ở đây để người đọc phân biệt kết quả code, snapshot thí nghiệm và mức sẵn sàng triển khai [8]–[13].

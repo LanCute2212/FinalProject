@@ -1,0 +1,180 @@
+﻿audit_row,uid,before,after,original,actual,previous_aspects,actual_aspects,reason
+67,64,no_vocabulary,excluded,,,,,noise
+89,85,predicted,excluded,positive,,service+,,seller_reply
+115,108,no_vocabulary,excluded,,,,,noise
+271,151,no_vocabulary,needs_review,,,,,missing_context
+279,152,predicted,needs_review,positive,,quality+,,missing_context
+425,172,no_vocabulary,needs_review,,,,,missing_context
+448,178,not_eligible,excluded,,,,,noise
+539,214,predicted,needs_review,positive,,,,missing_context
+754,305,no_vocabulary,excluded,,,quality+,,noise
+930,350,predicted,excluded,negative,,delivery-,,no_opinion
+1046,388,predicted,excluded,positive,,,,no_opinion
+1262,527,predicted,needs_review,positive,,,,missing_context
+1320,551,predicted,needs_review,negative,,,,missing_context
+1369,577,predicted,needs_review,positive,,,,missing_context
+1575,739,predicted,needs_review,negative,,packaging-,packaging+ delivery-,fragment
+1612,772,predicted,needs_review,negative,,quality-,,missing_context
+1723,818,no_vocabulary,needs_review,,,,,unrecognized
+1733,822,predicted,needs_review,positive,,,,missing_context
+1747,827,no_vocabulary,needs_review,,,,,unrecognized
+1924,893,predicted,needs_review,positive,,,,missing_context
+1982,915,predicted,needs_review,positive,,,,missing_context
+2021,929,predicted,needs_review,negative,,quality- service+,,unclear_word
+2096,978,not_eligible,predicted,,positive,,,
+2099,305,no_vocabulary,excluded,,,quality+,,noise
+2160,1006,no_vocabulary,needs_review,,,quality+,,unrecognized
+2245,1052,no_vocabulary,needs_review,,,,,unrecognized
+2257,1057,predicted,needs_review,negative,,,,missing_context
+2517,1188,predicted,needs_review,negative,,quality-,,unclear_word
+2549,1217,predicted,needs_review,negative,,service-,,unclear_word
+2805,1394,predicted,needs_review,negative,,service-,,unclear_word
+2821,527,predicted,needs_review,positive,,,,missing_context
+3013,1462,no_vocabulary,needs_review,,,,,missing_context
+3021,1465,no_vocabulary,excluded,,,,,noise
+3037,1470,predicted,needs_review,negative,,quality-,,missing_context
+3044,1473,predicted,excluded,positive,,,,no_opinion
+3122,1499,no_vocabulary,excluded,,,,,noise
+3133,1504,not_eligible,predicted,,positive,,quality+ price+,
+3137,1508,no_vocabulary,needs_review,,,,,unrecognized
+3289,1536,predicted,needs_review,mixed,,,,fragment
+3315,1542,predicted,needs_review,negative,,quality- design-,,missing_context
+3422,1596,predicted,needs_review,positive,,,,missing_context
+3602,1714,no_vocabulary,needs_review,,,,,unrecognized
+3896,1786,no_vocabulary,needs_review,,,,,unrecognized
+4183,1905,predicted,needs_review,positive,,design+ delivery+,delivery+,unclear_word
+4310,1942,not_eligible,predicted,,positive,,,
+4312,1943,predicted,needs_review,negative,,quality- design+,design+,unclear_word
+4538,2083,predicted,needs_review,positive,,delivery+,delivery+,unclear_word
+4590,2098,predicted,needs_review,positive,,quality+,quality+,unclear_intent
+4694,2121,predicted,excluded,positive,,,,no_opinion
+4729,305,no_vocabulary,excluded,,,quality+,,noise
+4735,772,predicted,needs_review,negative,,quality-,,missing_context
+4748,2139,predicted,needs_review,positive,,service+,,missing_context
+4751,2140,predicted,excluded,positive,,,,no_opinion
+5029,2242,predicted,excluded,positive,,,,no_opinion
+5103,2254,no_vocabulary,needs_review,,,,,unrecognized
+5131,2265,no_vocabulary,needs_review,,,,,missing_context
+5252,2318,no_vocabulary,needs_review,,,,,unrecognized
+5264,305,no_vocabulary,excluded,,,quality+,,noise
+5312,2339,predicted,excluded,negative,,delivery-,,no_opinion
+5408,2396,predicted,needs_review,positive,,quality+,,missing_context
+5727,2467,no_vocabulary,needs_review,,,,,unrecognized
+6038,2551,not_eligible,excluded,,,,,noise
+6249,2636,predicted,needs_review,positive,,,,fragment
+6341,822,predicted,needs_review,positive,,,,missing_context
+6389,772,predicted,needs_review,negative,,quality-,,missing_context
+6940,2798,no_vocabulary,needs_review,,,,,unrecognized
+6969,2804,no_vocabulary,excluded,,,,,noise
+7010,2812,predicted,needs_review,positive,,quality+ delivery+,,missing_context
+7066,2830,predicted,needs_review,positive,,,,missing_context
+7070,2832,no_vocabulary,needs_review,,,,,missing_context
+7086,2836,predicted,needs_review,positive,,,,missing_context
+7099,2838,predicted,needs_review,positive,,,,missing_context
+7131,2847,no_vocabulary,needs_review,,,,,unrecognized
+7155,2851,no_vocabulary,excluded,,,,,noise
+7356,2931,no_vocabulary,needs_review,,,,,unrecognized
+7443,2953,predicted,needs_review,positive,,,,missing_context
+7533,3010,no_vocabulary,needs_review,,,,,unrecognized
+7585,3058,predicted,excluded,positive,,,,no_opinion
+7657,2830,predicted,needs_review,positive,,,,missing_context
+8055,2339,predicted,excluded,negative,,delivery-,,no_opinion
+8073,3282,no_vocabulary,needs_review,,,,,missing_context
+8101,3290,no_vocabulary,excluded,,,,,noise
+8181,3318,predicted,needs_review,positive,,,,missing_context
+8202,305,no_vocabulary,excluded,,,quality+,,noise
+8408,3377,predicted,needs_review,positive,,,,missing_context
+8464,3416,no_vocabulary,excluded,,,,,noise
+8471,3423,no_vocabulary,excluded,,,,,noise
+8666,305,no_vocabulary,excluded,,,quality+,,noise
+8952,3619,predicted,needs_review,negative,,quality-,,unclear_word
+9072,3652,no_vocabulary,excluded,,,,,noise
+9212,3687,no_vocabulary,needs_review,,,,,unrecognized
+9301,1462,no_vocabulary,needs_review,,,,,missing_context
+9404,527,predicted,needs_review,positive,,,,missing_context
+9604,3790,no_vocabulary,needs_review,,,,,missing_context
+9723,3842,no_vocabulary,needs_review,,,,,unrecognized
+9768,3857,predicted,needs_review,positive,,,,missing_context
+9804,3870,predicted,excluded,negative,,quality-,,off_topic
+9876,3898,predicted,needs_review,positive,,design+,,fragment
+9904,3909,predicted,needs_review,negative,,quality- packaging- service-,,unclear_word
+10197,3977,predicted,excluded,positive,,design+,,no_opinion
+10238,3987,not_eligible,predicted,,positive,,,
+10300,4003,no_vocabulary,excluded,,,,,noise
+10351,4018,not_eligible,predicted,,positive,,quality+,
+10495,4040,no_vocabulary,needs_review,,,,,unrecognized
+11125,388,predicted,excluded,positive,,,,no_opinion
+11149,4371,predicted,needs_review,negative,,quality- price-,,unclear_word
+11231,4452,predicted,needs_review,positive,,quality+,,unclear_word
+11269,4490,not_eligible,predicted,,positive,,design+ service+,
+11277,4498,predicted,excluded,positive,,quality+,,off_topic
+11913,4711,predicted,excluded,negative,,delivery-,,no_opinion
+11925,4713,predicted,needs_review,negative,,quality- packaging-,,missing_reference
+12352,4869,predicted,excluded,negative,,service-,,no_opinion
+12384,3652,no_vocabulary,excluded,,,,,noise
+12581,4962,predicted,needs_review,positive,,,,missing_context
+12781,388,predicted,excluded,positive,,,,no_opinion
+12793,5007,predicted,needs_review,mixed,,design+ service-,quality+,fragment
+13228,5166,predicted,needs_review,negative,,delivery- service-,delivery-,missing_reference
+13336,5274,no_vocabulary,needs_review,,,,,unrecognized
+13561,5394,predicted,needs_review,positive,,delivery+,,unclear_word
+13684,5434,predicted,needs_review,negative,,service-,,unclear_word
+13790,5481,predicted,needs_review,positive,,design+,design+,unclear_word
+13907,5520,no_vocabulary,needs_review,,,,,unrecognized
+13918,5525,predicted,needs_review,mixed,,quality~ design- service-,design+,unclear_word
+14091,5619,predicted,needs_review,negative,,delivery- service-,,unclear_word
+14178,5704,predicted,excluded,negative,,,,no_opinion
+14179,5705,not_eligible,predicted,,positive,,delivery+,
+14372,5892,predicted,needs_review,negative,,service-,,unclear_word
+14751,6093,predicted,needs_review,positive,,,,missing_context
+15479,6356,predicted,needs_review,positive,,,,missing_context
+15512,6363,predicted,excluded,negative,,design-,,no_opinion
+15660,6487,not_eligible,predicted,,positive,,design+ packaging+ delivery+ service+,
+15704,6531,predicted,needs_review,positive,,,,missing_context
+16068,6733,predicted,needs_review,mixed,,delivery-,delivery-,unclear_word
+16155,6793,predicted,needs_review,positive,,,,missing_context
+16219,2836,predicted,needs_review,positive,,,,missing_context
+16242,6812,predicted,needs_review,positive,,,,missing_context
+16252,6816,predicted,excluded,negative,,,,no_opinion
+16360,305,no_vocabulary,excluded,,,quality+,,noise
+16413,6861,predicted,needs_review,mixed,,quality~ price+ design- service-,,unclear_word
+16545,6909,predicted,needs_review,mixed,,quality-,,unclear_word
+16588,6947,predicted,excluded,positive,,,,no_opinion
+16605,6959,no_vocabulary,excluded,,,,,noise
+16765,7002,no_vocabulary,needs_review,,,,,unrecognized
+16783,7008,no_vocabulary,needs_review,,,,,unrecognized
+17025,7087,not_eligible,excluded,,,,,noise
+17108,7169,predicted,excluded,negative,,delivery- service-,,no_opinion
+17166,7226,not_eligible,predicted,,positive,,,
+17191,7249,predicted,needs_review,negative,,quality- service-,,missing_reference
+17408,7349,no_vocabulary,excluded,,,,,noise
+17649,7452,predicted,needs_review,negative,,quality-,,missing_context
+17686,4962,predicted,needs_review,positive,,,,missing_context
+17736,7494,predicted,excluded,negative,,service-,,no_opinion
+18116,7715,not_eligible,excluded,,,,,noise
+18258,7850,no_vocabulary,needs_review,,,,,missing_context
+18311,7875,no_vocabulary,needs_review,,,,,unrecognized
+18369,7890,predicted,needs_review,negative,,quality-,,unclear_intent
+18535,7954,predicted,needs_review,mixed,,price-,,unclear_word
+18559,7965,predicted,needs_review,positive,,quality+,,missing_context
+18580,7967,no_vocabulary,needs_review,,,,,unrecognized
+18706,7997,no_vocabulary,needs_review,,,,,unrecognized
+18719,8001,predicted,excluded,positive,,design+,,no_opinion
+18755,8008,predicted,needs_review,positive,,,,missing_context
+18767,8013,no_vocabulary,needs_review,,,,,unrecognized
+18817,8031,predicted,excluded,positive,,,,no_opinion
+18882,8045,predicted,needs_review,positive,,,,unclear_word
+18902,8061,no_vocabulary,needs_review,,,,,unrecognized
+18943,8075,no_vocabulary,excluded,,,,,noise
+18952,305,no_vocabulary,excluded,,,quality+,,noise
+19104,8179,not_eligible,excluded,,,,,reward
+19179,8254,predicted,excluded,positive,,,,advertising
+19180,8255,predicted,excluded,positive,,,,advertising
+19250,8321,predicted,excluded,negative,,quality-,,no_opinion
+19370,8352,predicted,excluded,negative,,,,no_opinion
+19586,8428,no_vocabulary,needs_review,,,,,unrecognized
+19636,8449,predicted,needs_review,positive,,,,missing_context
+19692,8463,no_vocabulary,needs_review,,,,,missing_context
+19836,7002,no_vocabulary,needs_review,,,,,unrecognized
+19938,8525,predicted,needs_review,positive,,quality+,,fragment
+20158,8578,predicted,excluded,negative,,service-,,no_opinion

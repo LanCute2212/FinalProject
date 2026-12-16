@@ -22,10 +22,12 @@ from src.storage.sql_server_store import (
     DEFAULT_DATABASE_NAME, FollowupConflictError, SQLServerStore,
 )
 from ui.presentation import (
-    format_date, format_number, review_table_columns, review_table_data,
+    format_date, format_number, review_csv_bytes, review_table_columns, review_table_data,
     review_table_style,
 )
-from ui.reporting import CONTRADICTION_CODES, aspect_label_vn
+from ui.reporting import (
+    CONTRADICTION_CODES, aspect_label_vn, review_signals, unique_review_rows,
+)
 
 
 logger = logging.getLogger(__name__)
@@ -112,7 +114,8 @@ def attach_followups(frame: pd.DataFrame, followups: pd.DataFrame) -> pd.DataFra
         if identity:
             states[identity] = row
     result = frame.copy(deep=True)
-    records = [states.get(review_identity(row), {}) for row in frame.to_dict("records")]
+    keys = frame.reindex(columns=IDENTITY_COLUMNS)
+    records = [states.get(review_identity(row), {}) for row in keys.to_dict("records")]
     result["followup_status"] = [row.get("followup_status", "unseen") for row in records]
     result["followup_version"] = [int(row.get("followup_version", 0)) for row in records]
     return result
@@ -120,26 +123,42 @@ def attach_followups(frame: pd.DataFrame, followups: pd.DataFrame) -> pd.DataFra
 
 def distinct_review_rows(frame: pd.DataFrame) -> pd.DataFrame:
     """An aspect-expanded review appears once; incomplete identities stay separate."""
-    seen = set()
-    positions = []
-    for position, row in enumerate(frame.to_dict("records")):
-        identity = review_identity(row)
-        if identity and identity in seen:
-            continue
-        if identity:
-            seen.add(identity)
-        positions.append(position)
-    return frame.iloc[positions].copy()
+    return unique_review_rows(frame).copy()
+
+
+def _signal_source(row) -> str:
+    if "unfavorable_source" in row:
+        return _text(row.get("unfavorable_source"))
+    return review_signals(pd.DataFrame([row]))["unfavorable_source"].iat[0]
+
+
+def listing_csv(frame: pd.DataFrame, columns) -> bytes:
+    """Export the entire post-follow-up listing with traceable business keys."""
+    result = frame.copy()
+    if "unfavorable_source" not in result:
+        result["unfavorable_source"] = review_signals(result)["unfavorable_source"]
+    if "followup_status" in result:
+        result["followup_status"] = result["followup_status"].map(FOLLOWUP_LABELS).fillna("Chưa nạp được")
+    export = [*IDENTITY_COLUMNS, "product_name", "category", *columns, "unfavorable_source",
+              "rating_text_contradiction", "followup_status"]
+    return review_csv_bytes(result.loc[:, [key for key in dict.fromkeys(export) if key in result]])
+
+
+def _has_contradiction(row) -> bool:
+    if _text(row.get("sentiment_status")) not in ("", "predicted"):
+        return False
+    return _text(row.get("rating_text_contradiction")).upper() in CONTRADICTION_CODES
 
 
 def review_reasons(row) -> list[str]:
     reasons = []
-    if row.get("sentiment_predicted") in ("negative", "mixed"):
-        reasons.append("Mô hình dự đoán nhận xét có ý tiêu cực. Hãy đọc nguyên văn để xác nhận.")
+    source = _signal_source(row)
+    if source:
+        reasons.append(f"Có ý tiêu cực theo dự đoán ở {source}. Hãy đọc nguyên văn để xác nhận.")
     rating = pd.to_numeric(row.get("rating"), errors="coerce")
     if pd.notna(rating) and 1 <= rating <= 2:
         reasons.append("Khách hàng chấm 1–2 sao. Hãy đọc nhận xét để xác định điều chưa hài lòng.")
-    if _text(row.get("rating_text_contradiction")).upper() in CONTRADICTION_CODES:
+    if _has_contradiction(row):
         reasons.append("Số sao có thể khác cảm xúc mô hình dự đoán. Hãy đọc nguyên văn để xác nhận." if "sentiment_predicted" in row else "Quy tắc từ khóa gợi ý số sao có thể khác nội dung. Đây là dấu hiệu cần kiểm tra, chưa phải kết luận của mô hình cảm xúc.")
     return reasons
 
@@ -290,6 +309,12 @@ def _render_review_detail(row, key, factory, sql_server, database_name, on_open_
     st.markdown("##### Nội dung đầy đủ của đánh giá")
     st.button("Đóng chi tiết", key=f"{key}_close_detail", on_click=_close_detail, args=(key,))
     st.text(_text(row.get("product_name")) or "Sản phẩm chưa có tên", width="stretch")
+    identity_labels = [_text(row.get("category"))]
+    for field, label in (("product_id", "Mã sản phẩm"), ("review_id", "Mã đánh giá")):
+        if _text(row.get(field)):
+            identity_labels.append(f"{label} {_text(row.get(field))}")
+    if any(identity_labels):
+        st.text(" · ".join(filter(None, identity_labels)), width="stretch")
     rating = pd.to_numeric(row.get("rating"), errors="coerce")
     stars = f"{format_number(rating)} / 5 sao" if pd.notna(rating) else "Chưa có số sao"
     st.caption(" · ".join(filter(None, [
@@ -297,7 +322,7 @@ def _render_review_detail(row, key, factory, sql_server, database_name, on_open_
         _text(row.get("reviewer_name")),
     ])))
     raw = review_text(row)
-    if row.get("sentiment_display"):
+    if row.get("sentiment_display") and row.get("sentiment_status") not in ("needs_review", "excluded"):
         st.caption("Cảm xúc mô hình: " + str(row["sentiment_display"]))
     if row.get("absa_sentiment_display"):
         st.caption("Cảm xúc theo khía cạnh: " + str(row["absa_sentiment_display"]))
@@ -305,6 +330,9 @@ def _render_review_detail(row, key, factory, sql_server, database_name, on_open_
         st.text(raw, width="stretch")
     else:
         st.info("Đánh giá này chưa có nội dung nhận xét.")
+    if row.get('sentiment_status') in ('needs_review', 'excluded'):
+        from ui.review_decisions import render_assessment
+        render_assessment(row)
     for reason in review_reasons(row):
         st.info(reason)
     identity = review_identity(row)
@@ -418,6 +446,8 @@ def _review_card_html(row) -> str:
     sentiment = _text(row.get("sentiment_predicted"))
     sentiment_class = sentiment if sentiment in sentiments else "unknown"
     sentiment_label = sentiments.get(sentiment, "Chưa có dự đoán")
+    if row.get('sentiment_status') in ('needs_review', 'excluded'):
+        sentiment_label = _text(row.get('sentiment_display'))
     name_parts = _text(row.get("reviewer_name")).split()
     customer = " ".join([name_parts[-1], *(part[0] + "." for part in name_parts[:-1])]) if name_parts else "Khách hàng"
     rating = pd.to_numeric(row.get("rating"), errors="coerce")
@@ -425,9 +455,11 @@ def _review_card_html(row) -> str:
     likes = pd.to_numeric(row.get("like_count"), errors="coerce")
     likes_label = f"{format_number(likes)} lượt thích" if pd.notna(likes) else "Chưa có số lượt thích"
     reasons = []
-    if sentiment in ("negative", "mixed"):
+    if _text(row.get('session_assessment')):
+        reasons.append('Bạn chọn · ' + _text(row.get('session_assessment')))
+    if _signal_source(row):
         reasons.append("Có ý tiêu cực")
-    if _text(row.get("rating_text_contradiction")).upper() in CONTRADICTION_CODES:
+    if _has_contradiction(row):
         reasons.append("Số sao khác nội dung")
     if pd.notna(rating) and 1 <= rating <= 2:
         reasons.append("Khách chấm 1–2 sao")

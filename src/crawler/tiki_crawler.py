@@ -4,6 +4,7 @@ import requests
 from typing import List, Dict, Any, Optional
 from datetime import datetime
 from src.crawler.base_crawler import BaseCrawler
+from src.product_metadata import category_leaf, clean_label, tiki_category
 from src.utils.logger import get_logger
 
 logger = get_logger("tiki_crawler")
@@ -36,20 +37,10 @@ class TikiCrawler(BaseCrawler):
             if resp.status_code == 200:
                 data = resp.json()
                 
-                # Trích xuất danh mục sản phẩm từ breadcrumbs hoặc categories
-                category = "Chưa phân loại"
-                breadcrumbs = data.get("breadcrumbs", [])
-                if breadcrumbs and isinstance(breadcrumbs, list):
-                    names = [b.get("name") for b in breadcrumbs if isinstance(b, dict) and b.get("name")]
-                    if names:
-                        category = " > ".join(names[-2:]) if len(names) >= 2 else names[0]
-                elif data.get("categories", {}).get("name"):
-                    category = str(data["categories"]["name"])
-
                 return {
                     "product_id": str(product_id),
-                    "product_name": data.get("name", f"Sản phẩm {product_id}"),
-                    "category": category,
+                    "product_name": clean_label(data.get("name")) or f"Sản phẩm {product_id}",
+                    "category": tiki_category(data),
                     "seller_id": str(data.get("current_seller", {}).get("id", "default_seller"))
                 }
         except Exception as e:
@@ -77,10 +68,8 @@ class TikiCrawler(BaseCrawler):
         self.reset()
         self.last_error = None
         info = self.get_product_info(product_id)
-        if not product_name:
-            product_name = info["product_name"]
-        if not category:
-            category = info.get("category", "Chưa phân loại")
+        product_name = clean_label(product_name) or info["product_name"]
+        category = category_leaf(clean_label(category) or info.get("category"), product_name, info["product_name"])
         if shop_id == "auto":
             shop_id = info["seller_id"]
         self.product_info = {

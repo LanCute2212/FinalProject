@@ -2,9 +2,17 @@ import argparse
 import json
 import os
 import re
+import sys
+from pathlib import Path
+import unicodedata
+from functools import lru_cache
 from typing import Dict, Iterable, List
 
 import pandas as pd
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.review_scope import CONTRADICTION_CODES, overall_labels, rating_disagreement, valid_review_mask
 
 
 DEFAULT_ASPECTS = "data/dictionaries/aspect_keywords.json"
@@ -18,12 +26,34 @@ def load_aspects(path: str) -> Dict[str, List[str]]:
         return json.load(file)
 
 
-def find_matches(text: str, keywords: Iterable[str]) -> List[str]:
-    normalized = re.sub(r"[\s_]+", " ", str(text or "").lower()).strip()
-    return [
-        keyword for keyword in keywords
-        if re.sub(r"[\s_]+", " ", keyword.lower()).strip() in normalized
-    ]
+def report_text(frame: pd.DataFrame) -> pd.Series:
+    """Use the same text for coverage, the report cache and the linked list."""
+    columns = [c for c in ("comment_text_clean", "comment_text_raw", "comment_text", "text") if c in frame]
+    if not columns:
+        raise ValueError("File đầu vào cần có cột comment_text_clean hoặc comment_text_raw.")
+    text = frame[columns[0]].fillna("").astype(str)
+    for column in columns[1:]:
+        text = text.where(text.str.strip().ne(""), frame[column].fillna("").astype(str))
+    return text
+
+
+def _normalized(text: str) -> str:
+    return re.sub(r"[\s_]+", " ", unicodedata.normalize("NFC", text).casefold()).strip()
+
+
+@lru_cache(maxsize=512)
+def _keyword_pattern(keyword: str, aspect: str):
+    term = _normalized(keyword)
+    prefix = r"(?<!\w)" + (r"(?<!đánh )" if aspect == "price" and term.startswith("giá") else "")
+    return re.compile(prefix + re.escape(term) + r"(?!\w)") if term else None
+
+
+def find_matches(text: str, keywords: Iterable[str], *, aspect: str | None = None) -> List[str]:
+    """New reports use whole terms. Unscoped calls retain the legacy substring API."""
+    normalized = _normalized("" if pd.isna(text) else str(text))
+    if aspect is None:
+        return [keyword for keyword in keywords if keyword.strip() and _normalized(keyword) in normalized]
+    return [word for word in keywords if (pattern := _keyword_pattern(word, aspect)) and pattern.search(normalized)]
 
 
 def classify_contradiction(rating: int, text: str) -> str:
@@ -38,37 +68,31 @@ def classify_contradiction(rating: int, text: str) -> str:
 
 
 def build_report(df: pd.DataFrame, aspects: Dict[str, List[str]]) -> tuple[pd.DataFrame, Dict]:
-    text_column = "comment_text_clean" if "comment_text_clean" in df else "comment_text_raw"
-    if text_column not in df:
-        raise ValueError("File đầu vào cần có cột comment_text_clean hoặc comment_text_raw.")
+    texts = report_text(df)
     if "rating" not in df:
         raise ValueError("File đầu vào cần có cột rating.")
 
     result = df.copy()
     result["rating"] = pd.to_numeric(result["rating"], errors="coerce")
-    result["text_length_words"] = result[text_column].fillna("").astype(str).str.split().str.len()
+    result["text_length_words"] = texts.str.split().str.len()
     if "sentiment_predicted" in result:
-        result["rating_text_contradiction"] = "NONE"
-        negative = result["sentiment_predicted"].isin(("negative", "mixed"))
-        positive = result["sentiment_predicted"].isin(("positive", "mixed"))
-        result.loc[result["rating"].ge(4) & negative, "rating_text_contradiction"] = "HIGH_RATING_WITH_NEGATIVE_SIGNAL"
-        result.loc[result["rating"].le(2) & positive, "rating_text_contradiction"] = "LOW_RATING_WITH_POSITIVE_SIGNAL"
+        result["rating_text_contradiction"] = rating_disagreement(result["rating"], overall_labels(result))
     else:
         # Offline legacy baseline only. The dashboard always supplies predictions.
         result["rating_text_contradiction"] = [
             classify_contradiction(int(rating), text) if pd.notna(rating) else "INVALID_RATING"
-            for rating, text in zip(result["rating"], result[text_column])
+            for rating, text in zip(result["rating"], texts)
         ]
 
-    valid_mask = result.get("is_valid_for_analysis", pd.Series(True, index=result.index)).fillna(False).astype(bool)
+    valid_mask = valid_review_mask(result)
     valid = result[valid_mask]
     aspect_counts = {}
     for aspect, keywords in aspects.items():
         match_column = f"aspect_{aspect}_matches"
-        result[match_column] = result[text_column].apply(lambda text: ", ".join(find_matches(text, keywords)))
+        result[match_column] = texts.map(lambda text: ", ".join(find_matches(text, keywords, aspect=aspect)))
         aspect_counts[aspect] = int(result.loc[valid_mask, match_column].ne("").sum())
 
-    contradiction_mask = result["rating_text_contradiction"].ne("NONE")
+    contradiction_mask = valid_mask & result["rating_text_contradiction"].isin(CONTRADICTION_CODES)
     summary = {
         "total_reviews": int(len(result)),
         "valid_reviews": int(len(valid)),

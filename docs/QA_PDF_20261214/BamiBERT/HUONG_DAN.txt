@@ -1,0 +1,50 @@
+﻿BamiBERT VÀ ABSA    /    HỒ SƠ THỰC NGHIỆM    /    15.12.2026 (UTC+7)
+
+Đọc 04_PDF_co_ghi_chu.pdf từ trang 134 và dùng 05_BamiBERT_ABSA.docx để sửa báo cáo. Mục 2.5.4 nằm ở trang 136. Xem Bảng 4.8 mới ở trang 139, phân tích ở 140 và F1 theo khía cạnh ở 141. Bản 05 bổ sung cho bản 03. Phần mới thay đoạn ABSA ở hai bản tóm tắt và kết luận, các phần khác giữ đề xuất trước đó.
+
+1. PHẠM VI VÀ KẾT QUẢ
+
+Với A, đặc trưng gồm TF-IDF từ 1–2 gram và ký tự char_wb 3–5 gram. B chỉ dùng đặc trưng của BamiBERT giữ cố định. C nối A và B, không dò hệ số kết hợp. Cả ba đều huấn luyện lại bảy bộ phát hiện ý kiến và bảy bộ phân loại sắc thái bằng hồi quy logistic. Không tinh chỉnh trọng số Transformer, không tự gán hoặc sửa nhãn, không kết nối SQL, không đăng ký mô hình mới vào dashboard. Chương trình không lưu bộ phân loại B/C để triển khai.
+
+Cấu hình    CV macro     Test P     Test R     Micro-F1    Macro-F1      Đúng trọn vẹn
+A              70,41      59,82      65,76        62,65       58,20       112/268 (41,79%)
+B              59,86      46,99      65,76        54,81       50,16        75/268 (27,99%)
+C              71,96      60,92      69,23        64,81       58,97       112/268 (41,79%)
+
+Đơn vị là %. CV macro tính trên tập huấn luyện. Bốn chỉ số còn lại ngoài tỷ lệ đúng trọn vẹn tính theo cặp trên 2.015 ô đủ điều kiện có 403 cặp chuẩn. Macro-F1 lấy trung bình trên bảy khía cạnh. Số cặp đúng, sai và bị bỏ sót lần lượt là 265/178/138, 265/299/138 và 279/179/124. Mặt nạ 5 ô bổ sung làm số cặp giảm từ 407 xuống 403 và số bình luận đủ nhãn từ 272 xuống 268. Tập kiểm tra tổng thể 283/17 thuộc bài toán khác.
+
+C tăng 2,16 điểm phần trăm micro-F1 so với A trên cùng tập kiểm tra đã dùng trước đây. A và C cùng đúng 90 bình luận, riêng mỗi bên đúng thêm 22 bình luận khác nhau. Kết quả từng khía cạnh khác nhau. Độ bền chỉ có 7 cặp trên tập kiểm tra và cả 7 đều tiêu cực. Nhãn hỗn hợp về độ bền chưa xuất hiện trên tập huấn luyện. Khoảng phân vị lấy mẫu lại theo 18 nhóm sản phẩm cho chênh lệch C trừ A là −1,71 đến +5,18 điểm phần trăm, có chứa 0. Đây là phân tích thăm dò với dự đoán cố định. Cần thêm tập kiểm tra độc lập khi đánh giá khả năng khái quát hoặc quyết định triển khai.
+
+2. TRA CỨU MINH CHỨNG
+
+• protocol.json ghi quy tắc so sánh và mã băm tệp nguồn. encoder.json ghi môi trường, phiên bản mô hình, kích thước, mã băm, giới hạn 256 token, lô 12 và thời gian mã hóa. Có 11 bình luận huấn luyện bị cắt ngắn và 0 bình luận kiểm tra bị cắt ngắn.
+• cv_report.json và cv_scores.csv ghi ba lượt chia sản phẩm, cả hai chế độ trọng số và cấu hình đã chọn trên tập huấn luyện. Các cột điểm thô dùng thang 0–1. Hàng selected=True được báo cáo trong Bảng 4.8. SD là độ lệch chuẩn mẫu trên ba lượt.
+• test_report.json và aspect_f1.csv ghi điểm kiểm tra và số cặp của từng khía cạnh. test_cells.csv gồm 300 × 7 ô, dùng số thứ tự thay cho ID nguồn. Cột gold bằng MASKED khi scored bằng 0. Một trường trống trong cột nhãn hoặc dự đoán biểu thị không có cặp. Với scored bằng 0, loại toàn bộ ô khỏi các phép chấm, kể cả khi có dự đoán. complete bằng 1 khi cả bảy ô đều được chấm. Thứ tự dòng đầu vào tính từ 1, bỏ tiêu đề. Các dòng 211 và 163 là hai ví dụ đã diễn đạt lại ở mục 4.7.3.
+• train_review.csv gồm 40 ô chưa xác định thuộc 31 bình luận trong tập huấn luyện, sắp theo mức độ bất đồng. Mỗi dự đoán do bộ phân loại học từ hai phần còn lại tạo ra. Chế độ trọng số đã chọn bằng kiểm định chéo trên tập huấn luyện. Với 13 ô thuộc 12 bình luận có A_ne_B = 1, cần ưu tiên rà soát. Trong đó, 4 ô có thêm A_ne_C = 1. Cần đọc và gán nhãn độc lập theo hướng dẫn trước khi xem gợi ý. Các ô còn lại cũng cần được xác minh. Đây là danh sách ưu tiên, chưa có đánh giá mức tăng chất lượng nhãn.
+• verify_bami.py và verification.json tính lại độ chuẩn xác, độ bao phủ, F1, số bình luận khớp hoàn toàn, đối chiếu A với C và lấy mẫu lại theo nhóm sản phẩm. Sử dụng 10.000 lần lấy mẫu có hoàn lại, mỗi lần 18 nhóm với xác suất như nhau. Dùng cùng số lần lặp của từng nhóm cho mọi cấu hình, tính micro-F1 gộp rồi lấy phân vị của hiệu theo từng lần. Hạt giống ngẫu nhiên là 42.
+• reproduction.json và lan_chay_1.txt, lan_chay_2.txt lưu đối chiếu hai lần chạy trên cùng thiết bị, bộ dữ liệu và phiên bản phần mềm. Hai ma trận vectơ, các bảng CSV và danh sách rà soát trùng khớp từng byte. Báo cáo JSON trùng nội dung sau khi bỏ thời điểm và số giây thực thi. Đây là kiểm tra khả năng tái lập trên cùng dữ liệu.
+• Tai_lieu_tham_khao.bib chứa ba mục nguồn đề xuất [18]–[20]. Bài báo tại https://arxiv.org/abs/2607.02259 và kho mô hình tại https://huggingface.co/Qualcomm-AI-Research/BamiBERT/tree/57bc1340debbe4e348ec549047a763caebe4a977. Tệp README.md trên máy trùng nội dung bản công khai của phiên bản đã dùng, SHA-256 6b23dbeffa7ed1e3b4ccf95fb5d6b9eb2f8e8041b334042f54f9c3926c128b61.
+
+3. TÍNH LẠI ĐIỂM TỪ CÁC BẢNG CÓ SẴN
+
+Trong PowerShell ở gốc dự án, chạy lệnh sau bằng Python có NumPy. Lệnh này không cần mô hình, tệp bình luận gốc hoặc SQL. Lệnh ghi lại verification.json, vì vậy nếu chỉ cần xem kết quả hãy mở trực tiếp tệp JSON.
+
+.venv/Scripts/python.exe -B docs/QA_PDF_20261214/BamiBERT/verify_bami.py
+
+4. TÁI LẬP TỪ VĂN BẢN GỐC
+
+Cần môi trường dự án và các gói trong requirements-bamibert.txt. Đã dùng Python 3.11.17 trên Windows, PyTorch CPU, ba luồng cho phần mã hóa. Phiên bản cụ thể ở encoder.json. Giữ nguyên cấu trúc mã nguồn, dữ liệu và trọng số. Không dùng Python với tùy chọn -O vì các bước kiểm chứng dùng assert. Chạy từ thư mục gốc dự án với thư mục đầu ra riêng.
+
+$folder = 'docs/QA_PDF_20261214/BamiBERT'
+$out = 'scratch/absa_bamibert_recheck_' + (Get-Date -Format 'yyyyMMdd_HHmmss')
+.venv/Scripts/python.exe -B -u "$folder/encode_bami.py" --out $out
+if ($LASTEXITCODE -ne 0) { throw 'Không trích được vectơ' }
+.venv/Scripts/python.exe -B -u "$folder/compare_bami.py" --out $out
+if ($LASTEXITCODE -ne 0) { throw 'Không đối chiếu được kết quả' }
+.venv/Scripts/python.exe -B "$folder/verify_bami.py" --out $out
+
+Tệp gốc được đọc từ data/processed/absa/e2bcfe7a5ed80655cabde78fce0ecfe571fa316944479eb8448e69303cf3dcd8/ và data/processed/evaluation/absa/baseline_20261211_061436_5f1c089d/. Tệp trọng số ở models/bamibert/model.safetensors. Không đóng gói văn bản nguồn, vectơ của bình luận, trọng số hoặc thông tin xác thực trong thư mục minh chứng này. Không gửi các bảng theo dòng ra bên ngoài nhóm khi chưa rà quyền chia sẻ.
+
+Tham chiếu cấu hình A có SHA-256 2bcf793869d7f3d3b2aef8f68d1b227cbcabef0508453eb1355251aa03b6c9f6.
+Mô hình BamiBERT có SHA-256 c8c8abe5914f2543bd6a65019b685dacf25ad39da5f01b680b082876e1947627.
+Mặt nạ kiểm tra có SHA-256 0e80ffbc8e3be32890aed5cd24be8c21572ea0e555af69c5d0b1f2697b8534bd.

@@ -1,0 +1,65 @@
+﻿id,group,expected,expected_aspects,actual,actual_aspects,reason,absa_status,route_ok,overall_ok,exact_aspects,full_ok,tp,fp,fn,extra,missing,polarity
+P5-01,phu_dinh,positive,quality+,positive,quality-,,predicted,True,True,False,False,0,1,1,0,0,1
+P5-02,phu_dinh,negative,quality-,negative,quality-,,predicted,True,True,True,True,1,0,0,0,0,0
+P5-03,phu_dinh,positive,quality+,positive,quality+,,predicted,True,True,True,True,1,0,0,0,0,0
+P5-04,phu_dinh,negative,quality-,negative,quality-,,predicted,True,True,True,True,1,0,0,0,0,0
+P5-05,phu_dinh,positive,,negative,,,predicted,True,False,True,False,0,0,0,0,0,0
+P5-06,phu_dinh,negative,,negative,,,predicted,True,True,True,True,0,0,0,0,0,0
+P5-07,phu_dinh,positive,delivery+,negative,delivery-,,predicted,True,False,False,False,0,1,1,0,0,1
+P5-08,phu_dinh,negative,delivery-,negative,delivery+,,predicted,True,True,False,False,0,1,1,0,0,1
+P5-09,mia_mai,negative,delivery-,negative,delivery+,,predicted,True,True,False,False,0,1,1,0,0,1
+P5-10,mia_mai,positive,delivery+,positive,,,predicted,True,True,False,False,0,0,1,0,1,0
+P5-11,mia_mai,positive,delivery+,negative,,,predicted,True,False,False,False,0,0,1,0,1,0
+P5-12,mia_mai,negative,delivery-,negative,,,predicted,True,True,False,False,0,0,1,0,1,0
+P5-13,mia_mai,negative,packaging-,negative,packaging-,,predicted,True,True,True,True,1,0,0,0,0,0
+P5-14,mia_mai,positive,packaging+,negative,quality+ packaging+,,predicted,True,False,False,False,1,1,0,1,0,0
+P5-15,mia_mai,negative,service-,negative,service-,,predicted,True,True,True,True,1,0,0,0,0,0
+P5-16,mia_mai,positive,service+,positive,,,predicted,True,True,False,False,0,0,1,0,1,0
+P5-17,ngu_canh,positive,quality+,positive,quality+,,predicted,True,True,True,True,1,0,0,0,0,0
+P5-18,ngu_canh,negative,quality-,positive,quality+,,predicted,True,False,False,False,0,1,1,0,0,1
+P5-19,ngu_canh,positive,design+,positive,,,predicted,True,True,False,False,0,0,1,0,1,0
+P5-20,ngu_canh,negative,design-,negative,,,predicted,True,True,False,False,0,0,1,0,1,0
+P5-21,ngu_canh,positive,price+,positive,price+,,predicted,True,True,True,True,1,0,0,0,0,0
+P5-22,ngu_canh,negative,price-,positive,price+,,predicted,True,False,False,False,0,1,1,0,0,1
+P5-23,ngu_canh,positive,delivery+,positive,delivery+,,predicted,True,True,True,True,1,0,0,0,0,0
+P5-24,ngu_canh,negative,delivery-,negative,delivery-,,predicted,True,True,True,True,1,0,0,0,0,0
+P5-25,dung_dich,negative,quality-,negative,quality-,,predicted,True,True,True,True,1,0,0,0,0,0
+P5-26,dung_dich,negative,packaging-,negative,packaging- delivery-,,predicted,True,True,False,False,1,1,0,1,0,0
+P5-27,dung_dich,negative,service-,negative,service-,,predicted,True,True,True,True,1,0,0,0,0,0
+P5-28,dung_dich,negative,delivery-,negative,delivery- service-,,predicted,True,True,False,False,1,1,0,1,0,0
+P5-29,dung_dich,negative,design-,negative,quality- design-,,predicted,True,True,False,False,1,1,0,1,0,0
+P5-30,dung_dich,negative,quality-,negative,quality-,,predicted,True,True,True,True,1,0,0,0,0,0
+P5-31,dung_dich,negative,durability-,negative,durability-,,predicted,True,True,True,True,1,0,0,0,0,0
+P5-32,dung_dich,negative,quality-,negative,quality- packaging-,,predicted,True,True,False,False,1,1,0,1,0,0
+P5-33,nhieu_ve,mixed,quality+ delivery-,mixed,quality-,,predicted,True,True,False,False,0,1,2,0,1,1
+P5-34,nhieu_ve,positive,quality+ delivery+,positive,quality+ delivery+,,predicted,True,True,True,True,2,0,0,0,0,0
+P5-35,nhieu_ve,mixed,price- design+,mixed,price-,,predicted,True,True,False,False,1,0,1,0,1,0
+P5-36,nhieu_ve,mixed,price+ design-,mixed,price-,,predicted,True,True,False,False,0,1,2,0,1,1
+P5-37,nhieu_ve,mixed,packaging+ service-,negative,packaging- service-,,predicted,True,False,False,False,1,1,1,0,0,1
+P5-38,nhieu_ve,mixed,packaging- service+,mixed,packaging- service+,,predicted,True,True,True,True,2,0,0,0,0,0
+P5-39,nhieu_ve,mixed,price+ durability-,mixed,quality~ price- durability-,,predicted,True,True,False,False,1,2,1,1,0,1
+P5-40,nhieu_ve,mixed,price- durability+,mixed,price- durability-,,predicted,True,True,False,False,1,1,1,0,0,1
+P5-41,cung_khia_canh,mixed,quality~,mixed,quality-,,predicted,True,True,False,False,0,1,1,0,0,1
+P5-42,cung_khia_canh,positive,quality+,positive,quality+,,predicted,True,True,True,True,1,0,0,0,0,0
+P5-43,cung_khia_canh,mixed,service~,mixed,service-,,predicted,True,True,False,False,0,1,1,0,0,1
+P5-44,cung_khia_canh,negative,service-,negative,service-,,predicted,True,True,True,True,1,0,0,0,0,0
+P5-45,cung_khia_canh,mixed,delivery~,mixed,delivery+,,predicted,True,True,False,False,0,1,1,0,0,1
+P5-46,cung_khia_canh,positive,delivery+,positive,delivery+,,predicted,True,True,True,True,1,0,0,0,0,0
+P5-47,cung_khia_canh,mixed,design~,positive,design+,,predicted,True,False,False,False,0,1,1,0,0,1
+P5-48,cung_khia_canh,negative,design-,negative,quality-,,predicted,True,True,False,False,0,1,1,1,1,0
+P5-49,dinh_tuyen,excluded,,negative,,,predicted,False,,True,False,0,0,0,0,0,0
+P5-50,dinh_tuyen,positive,design+,positive,design+,,predicted,True,True,True,True,1,0,0,0,0,0
+P5-51,dinh_tuyen,excluded,,excluded,,no_opinion,excluded,True,,True,True,0,0,0,0,0,0
+P5-52,dinh_tuyen,negative,service-,negative,,,predicted,True,True,False,False,0,0,1,0,1,0
+P5-53,dinh_tuyen,excluded,,negative,,,predicted,False,,True,False,0,0,0,0,0,0
+P5-54,dinh_tuyen,positive,packaging+,positive,packaging+,,predicted,True,True,True,True,1,0,0,0,0,0
+P5-55,dinh_tuyen,excluded,,excluded,,reward,excluded,True,,True,True,0,0,0,0,0,0
+P5-56,dinh_tuyen,positive,delivery+,mixed,delivery+,,predicted,True,False,True,False,1,0,0,0,0,0
+P5-57,thieu_y,needs_review,delivery+,needs_review,delivery+,fragment,predicted,True,,True,True,1,0,0,0,0,0
+P5-58,thieu_y,mixed,quality- delivery+,mixed,quality- delivery+,,predicted,True,True,True,True,2,0,0,0,0,0
+P5-59,thieu_y,needs_review,packaging+,needs_review,packaging+,fragment,predicted,True,,True,True,1,0,0,0,0,0
+P5-60,thieu_y,mixed,packaging+ service-,mixed,packaging+ delivery- service-,,predicted,True,True,False,False,2,1,0,1,0,0
+P5-61,thieu_y,needs_review,,negative,,,predicted,False,,True,False,0,0,0,0,0,0
+P5-62,thieu_y,negative,quality-,negative,quality-,,predicted,True,True,True,True,1,0,0,0,0,0
+P5-63,thieu_y,needs_review,,negative,service-,,predicted,False,,False,False,0,1,0,1,0,0
+P5-64,thieu_y,negative,service-,negative,,,predicted,True,True,False,False,0,0,1,0,1,0

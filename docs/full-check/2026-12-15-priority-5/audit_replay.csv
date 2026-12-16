@@ -1,0 +1,28 @@
+﻿id,group,expected,expected_aspects,actual,actual_aspects,reason,absa_status,route_ok,overall_ok,exact_aspects,full_ok,tp,fp,fn,extra,missing,polarity,audit_row,previous,previous_aspects,previous_full_ok,simulator,simulator_aspects,same_as_simulator
+audit-76,audit,positive,delivery+,negative,delivery+,,predicted,True,False,True,False,1,0,0,0,0,0,79,negative,delivery+,False,negative,delivery+,True
+audit-169,audit,negative,service-,negative,service+,,predicted,True,True,False,False,0,1,1,0,0,1,418,negative,service+,False,negative,service+,True
+audit-214,audit,excluded,,needs_review,,missing_context,needs_review,False,,True,False,0,0,0,0,0,0,539,positive,,False,needs_review,,True
+audit-6967,audit,positive,design+ delivery+,negative,design+ service-,,predicted,True,False,False,False,1,1,1,1,1,0,16615,negative,design+ service-,False,negative,design+ service-,True
+audit-7153,audit,positive,delivery+,negative,delivery- service-,,predicted,True,False,False,False,0,2,1,1,0,1,17092,negative,delivery- service-,False,negative,delivery- service-,True
+audit-7039,audit,positive,quality+,negative,quality+,,predicted,True,False,True,False,1,0,0,0,0,0,16898,negative,quality+,False,negative,quality+,True
+audit-7048,audit,positive,quality+,positive,quality-,,predicted,True,True,False,False,0,1,1,0,0,1,16938,positive,quality-,False,positive,quality-,True
+audit-8443,audit,negative,quality-,positive,quality+,,predicted,True,False,False,False,0,1,1,0,0,1,19620,positive,quality+,False,positive,quality+,True
+audit-8461,audit,negative,service-,positive,service+,,predicted,True,False,False,False,0,1,1,0,0,1,19686,positive,service+,False,positive,service+,True
+audit-8578,audit,excluded,,excluded,,no_opinion,excluded,True,,True,True,0,0,0,0,0,0,20158,negative,service-,False,excluded,,True
+audit-8641,audit,mixed,quality+ design-,negative,quality+,,predicted,True,False,False,False,1,0,1,0,1,0,20386,negative,quality+,False,negative,quality+,True
+audit-8254,audit,excluded,,excluded,,advertising,excluded,True,,True,True,0,0,0,0,0,0,19179,positive,,False,excluded,,True
+audit-6760,audit,excluded,,positive,quality+,,predicted,False,,False,False,0,1,0,1,0,0,16099,positive,quality+,False,positive,quality+,True
+audit-7582,audit,positive,quality+,mixed,quality-,,predicted,True,False,False,False,0,1,1,0,0,1,17852,mixed,quality-,False,mixed,quality-,True
+audit-6070,audit,positive,,negative,quality-,,predicted,True,False,False,False,0,1,0,1,0,0,14705,negative,quality-,False,negative,quality-,True
+audit-6325,audit,negative,quality- price-,negative,quality+,,predicted,True,True,False,False,0,1,2,0,1,1,15277,negative,quality+,False,negative,quality+,True
+audit-5608,audit,positive,quality+,negative,quality- design-,,predicted,True,False,False,False,0,2,1,1,0,1,14080,negative,quality- design-,False,negative,quality- design-,True
+audit-5416,audit,positive,service+,negative,service-,,predicted,True,False,False,False,0,1,1,0,0,1,13646,negative,service-,False,negative,service-,True
+audit-5317,audit,mixed,design+ delivery+ service-,mixed,design+ delivery+ service+,,predicted,True,True,False,False,2,1,1,0,0,1,13379,mixed,design+ delivery+ service+,False,mixed,design+ delivery+ service+,True
+audit-6163,audit,negative,service-,negative,quality- service+,,predicted,True,True,False,False,0,2,1,1,0,1,14919,negative,quality- service+,False,negative,quality- service+,True
+audit-6238,audit,negative,design- durability-,positive,quality+ durability-,,predicted,True,False,False,False,1,1,1,1,1,0,15113,positive,quality+ durability-,False,positive,quality+ durability-,True
+audit-8248,audit,positive,quality+,mixed,quality+ design-,,predicted,True,False,False,False,1,1,0,1,0,0,19173,mixed,quality+ design-,False,mixed,quality+ design-,True
+audit-82,audit,positive,packaging+ delivery+,positive,packaging+ delivery+ service+,,predicted,True,True,False,False,2,1,0,1,0,0,85,positive,packaging+ delivery+ service+,False,positive,packaging+ delivery+ service+,True
+audit-109,audit,positive,quality+ packaging+ delivery+,positive,packaging+ delivery+,,predicted,True,True,False,False,2,0,1,0,1,0,116,positive,packaging+ delivery+,False,positive,packaging+ delivery+,True
+audit-142,audit,negative,service-,negative,quality- service-,,predicted,True,True,False,False,1,1,0,1,0,0,208,negative,quality- service-,False,negative,quality- service-,True
+audit-199,audit,positive,quality+ price+ packaging+,positive,quality+ price+,,predicted,True,True,False,False,2,0,1,0,1,0,497,positive,quality+ price+,False,positive,quality+ price+,True
+audit-220,audit,positive,quality+ packaging+,positive,packaging+,,predicted,True,True,False,False,1,0,1,0,1,0,552,positive,packaging+,False,positive,packaging+,True

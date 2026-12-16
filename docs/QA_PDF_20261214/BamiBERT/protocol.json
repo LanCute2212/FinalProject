@@ -1,0 +1,28 @@
+{
+  "A": "TF-IDF word(1,2) and char_wb(3,5), each L2 normalized, at most 30000 features per block",
+  "B": "BamiBERT, last hidden layer mean on text tokens, subtract train centroid then row L2 normalization",
+  "C": "column concatenation A + B with no further scaling or tuning",
+  "labels": "ABSA v3. Seven presence and seven conditional polarity heads. Same masks, thresholds and product folds for all variants.",
+  "heads": "project _fit_heads, logistic regression C=1, lbfgs, max_iter=1000, tol=0.001, random_state=42, presence threshold 0.5",
+  "grouping": "3-fold GroupKFold by (platform,product_id), train only, sklearn defaults",
+  "select": "maximize unweighted average over folds of macro-aspect pair F1, separately per representation, tie -> unweighted",
+  "weights": [
+    "unweighted",
+    "balanced"
+  ],
+  "test_previously_evaluated": true,
+  "dashboard_changed": false,
+  "dataset": "e2bcfe7a5ed80655cabde78fce0ecfe571fa316944479eb8448e69303cf3dcd8",
+  "reference": "baseline_20261211_061436_5f1c089d",
+  "encoder_updated": false,
+  "random_state": 42,
+  "interpretation": "Offline comparison of representations and classifiers on the existing split. No external validation, label corrections, or deployment.",
+  "started": "2026-12-15T01:28:39+07:00",
+  "code_sha256": {
+    "src\\modeling\\absa_data.py": "3d78bac01910bf25c3b3de9c06124ba82faa53c301f248bdbdae478c91b6ff73",
+    "src\\modeling\\absa_baseline.py": "9fb8efc0b50f89c94b788a7f9e62301fb5f4325bd1b41665b2d9e869e955fc71",
+    "scripts\\check_bamibert.py": "66a4f68ff3b69a01a76dbdf504f6e6d4723881ac8d2ad0b64d6d072fcd6225e2",
+    "requirements-bamibert.txt": "b860f03a17222fb0c83f0a8d964fea27bf1fa89edacadf7b066235b680ce71c8"
+  },
+  "analysis_sha256": "75a42c3a211dad87e8d2e0e3153870227e0aba232e29386e42f5c870d6f5ae4d"
+}

@@ -1,3 +1,12 @@
 # Dataset bytes are part of model/report hashes; preserve original CSV newlines.
 # Trailing spaces inside quoted review text are source data, not formatting errors.
 *.csv -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+
+# The local P3 checkpoint and comparison verify these inputs and reports byte for byte.
+/scripts/train_priority3.py text eol=lf
+/scripts/priority3_data.py text eol=lf
+/src/modeling/bamibert_experiment.py text eol=lf
+/src/modeling/context_review.py text eol=lf
+/docs/full-check/2026-12-15-priority-2/*.json text eol=lf
+/docs/full-check/2026-12-15-priority-3/results/**/*.json text eol=lf
+/docs/full-check/2026-12-15-priority-3/P3_501.html text eol=lf

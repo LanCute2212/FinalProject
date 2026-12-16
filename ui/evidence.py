@@ -8,10 +8,14 @@ from typing import Any
 
 import pandas as pd
 
-from scripts.run_eda import build_report, find_matches
-from ui.filters import valid_review_mask
+from scripts.run_eda import build_report, find_matches, report_text
+from ui.analysis_cache import cached_report
+from ui.filters import local_timestamps, valid_review_mask
 from ui.presentation import status_label_vn
-from ui.reporting import CONTRADICTION_CODES, public_review_rows, review_attention_rows
+from ui.reporting import (
+    CONTRADICTION_CODES, overall_labels, public_review_rows, reporting_status,
+    review_attention_rows, unfavorable_mask, unique_review_rows,
+)
 
 
 RATING_GROUPS = {"low": "1–2 sao", "neutral": "3 sao", "high": "4–5 sao"}
@@ -26,9 +30,8 @@ def evidence_rows(
 ) -> pd.DataFrame:
     """Apply an insight inside the already applied product/platform/date scope.
 
-    Overview keyword counts use the report's substring matcher. The product
-    aspect baseline uses its clause/word-boundary matcher instead. Keeping that
-    distinction prevents a number on a chart from opening a different sample.
+    Live keyword charts all use the same whole-term matcher. Explicit old
+    report/local criteria can still be replayed from saved navigation state.
     """
     view = public_review_rows(frame)
     if not criterion:
@@ -38,16 +41,15 @@ def evidence_rows(
     if kind == "all":
         return view
     if kind == "status":
-        statuses = view.get("filter_status", pd.Series("VALID", index=view.index))
+        statuses = reporting_status(view)
         return view.loc[statuses.map(status_label_vn).eq(value)].copy()
 
-    valid = view.loc[valid_review_mask(view)].copy()
+    valid = unique_review_rows(view.loc[valid_review_mask(view)].copy())
     if valid.empty:
         return valid
     ratings = pd.to_numeric(valid.get("rating", pd.Series(index=valid.index, dtype=float)), errors="coerce")
     if kind == "sentiment":
-        predictions = valid.get("sentiment_predicted", pd.Series("", index=valid.index))
-        mask = predictions.isin(("negative", "mixed")) if value == "unfavorable" else predictions.eq(value)
+        mask = unfavorable_mask(valid) if value == "unfavorable" else overall_labels(valid).eq(value)
         return valid.loc[mask].copy()
     if kind == "rating":
         masks = {
@@ -57,7 +59,7 @@ def evidence_rows(
         }
         return valid.loc[masks.get(value, pd.Series(False, index=valid.index))].copy()
     if kind in {"attention", "mismatch"}:
-        details, _ = build_report(valid, dict(aspects))
+        details, _ = cached_report(valid, {}, build_report)
         attention = review_attention_rows(details)
         if kind == "mismatch":
             return attention.loc[attention["rating_text_contradiction"].isin(CONTRADICTION_CODES)].copy()
@@ -65,16 +67,16 @@ def evidence_rows(
     if kind == "aspect":
         if value not in aspects:
             return valid.iloc[:0].copy()
-        text_column = "comment_text_clean" if "comment_text_clean" in valid else "comment_text_raw"
-        if text_column not in valid:
+        if not any(c in valid for c in ("comment_text_clean", "comment_text_raw", "comment_text", "text")):
             return valid.iloc[:0].copy()
-        texts = valid[text_column].fillna("").astype(str)
+        texts = report_text(valid)
         if criterion.get("aspect_method") == "local":
             if aspect_matcher is None:
                 raise ValueError("Cần dùng cùng phương pháp nhận diện với biểu đồ sản phẩm.")
             mask = texts.map(lambda text: bool(aspect_matcher(text, {value: aspects[value]})))
         else:
-            mask = texts.map(lambda text: bool(find_matches(text, aspects[value])))
+            aspect = None if criterion.get("aspect_method") == "report" else value
+            mask = texts.map(lambda text: bool(find_matches(text, aspects[value], aspect=aspect)))
         return valid.loc[mask].copy()
     if kind in {"category", "category_group", "category_low", "category_unfavorable", "platform"}:
         column = "platform" if kind == "platform" else "category"
@@ -87,23 +89,22 @@ def evidence_rows(
         if kind == "category_low":
             mask &= ratings.between(1, 2)
         if kind == "category_unfavorable":
-            mask &= valid.get("sentiment_predicted", pd.Series("", index=valid.index)).isin(("negative", "mixed"))
+            mask &= unfavorable_mask(valid)
         return valid.loc[mask].copy()
     if kind == "liked_low":
         likes = pd.to_numeric(valid.get("like_count", pd.Series(0, index=valid.index)), errors="coerce")
         return valid.loc[ratings.between(1, 2) & likes.ge(5)].copy()
     if kind == "liked_unfavorable":
         likes = pd.to_numeric(valid.get("like_count", pd.Series(0, index=valid.index)), errors="coerce")
-        unfavorable = valid.get("sentiment_predicted", pd.Series("", index=valid.index)).isin(("negative", "mixed"))
+        unfavorable = unfavorable_mask(valid)
         return valid.loc[unfavorable & likes.ge(5)].copy()
     if kind == "month":
         if "created_at" not in valid:
             return valid.iloc[:0].copy()
-        # The trend chart uses the same stored month, including undated exclusion.
-        dates = pd.to_datetime(valid["created_at"], errors="coerce")
-        mask = dates.dt.to_period("M").astype(str).eq(value)
+        dates = local_timestamps(valid["created_at"])
+        mask = dates.notna() & dates.dt.to_period("M").astype(str).eq(value)
         if "sentiment_predicted" in valid:
-            mask &= valid["sentiment_predicted"].isin(("negative", "mixed", "positive"))
+            mask &= overall_labels(valid).isin(("negative", "mixed", "positive"))
         return valid.loc[mask].copy()
     # Unknown/stale criteria must never broaden a supposedly specific sample.
     return valid.iloc[:0].copy()
@@ -116,12 +117,14 @@ def criterion_label(kind: str, value: str, aspects: Mapping[str, Any] | None = N
         return f"Đánh giá {RATING_GROUPS.get(value, value)}"
     if kind == "sentiment":
         from src.sentiment_schema import LABEL_NAMES
-        return "Cảm xúc: " + ("Tiêu cực hoặc Hỗn hợp" if value == "unfavorable" else LABEL_NAMES.get(value, value))
+        return "Có ý tiêu cực · Cảm xúc chung hoặc khía cạnh" if value == "unfavorable" else "Cảm xúc chung · " + LABEL_NAMES.get(value, value)
     if kind == "aspect":
         return f"Nội dung: {aspect_label_vn(value)}"
     if kind == "platform":
         return f"Sàn: {str(value).capitalize()}"
     if kind in {"category", "category_group", "category_low", "category_unfavorable"}:
+        if kind == "category_unfavorable":
+            return "Có ý tiêu cực · " + str(value)
         prefix = "Đánh giá 1–2 sao · " if kind == "category_low" else "Ngành hàng: "
         return prefix + str(value)
     if kind == "month":

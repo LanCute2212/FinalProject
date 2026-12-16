@@ -1,6 +1,6 @@
 # CHƯƠNG 1. ĐẶT VẤN ĐỀ VÀ XÁC ĐỊNH YÊU CẦU
 
-Chương này xác định bối cảnh nghiệp vụ, phạm vi kỹ thuật và những yêu cầu mà Customer Voice Analytics cần đáp ứng. Phân tích bắt đầu từ tình huống người bán cần hiểu phản hồi phân tán ở nhiều review, sau đó chuyển thành quy trình, tác nhân, yêu cầu chức năng và điều kiện chất lượng. Các yêu cầu được viết dựa trên chức năng đang có; những phần chưa triển khai như đăng nhập, phân quyền và thu thập Lazada được giữ ở phạm vi phát triển.
+Chương này xác định bối cảnh nghiệp vụ, phạm vi kỹ thuật và những yêu cầu mà Customer Voice Analytics cần đáp ứng. Phân tích bắt đầu từ tình huống người bán cần hiểu phản hồi phân tán ở nhiều review, sau đó chuyển thành quy trình, tác nhân, yêu cầu chức năng và điều kiện chất lượng. Các yêu cầu được viết dựa trên chức năng đang có; thu thập Lazada vẫn được giữ ở phạm vi phát triển.
 
 ## 1.1. Bối cảnh và bài toán
 
@@ -22,9 +22,9 @@ Bảng 1.1 so sánh các cách tiếp cận thường dùng theo lợi ích và 
 | Đọc thủ công | Có thể hiểu sắc thái và hoàn cảnh cụ thể | Khó mở rộng khi số review lớn | Đọc bằng chứng và rà soát nhãn |
 | Từ khóa/heuristic ABSA | Dễ giải thích và kiểm tra luật | Phụ thuộc độ phủ từ điển, phạm vi mệnh đề và quy tắc | Dùng khám phá từ khóa và xử lý dữ liệu lịch sử |
 | TF-IDF và mô hình tuyến tính | Gọn nhẹ, phù hợp văn bản thưa, dễ tái lập | Không biểu diễn đầy đủ ngữ cảnh dài và mỉa mai | Sentiment và baseline ABSA đang chạy |
-| PhoBERT hoặc mô hình ngôn ngữ | Có thể biểu diễn ngữ cảnh sâu hơn | Cần cấu hình, tài nguyên và đánh giá độc lập | Hướng nghiên cứu; chưa tích hợp |
+| Mô hình ngôn ngữ tiền huấn luyện | Có thể biểu diễn ngữ cảnh sâu hơn | Cần cấu hình, tài nguyên và đánh giá độc lập | BamiBERT `bami_v1` đã có runtime opt-in; PhoBERT là hướng tham khảo |
 
-Trong phiên bản hiện tại, nhánh sentiment tổng thể so sánh TF-IDF với Logistic Regression, Linear SVM và Multinomial Naive Bayes. Nhánh ABSA được mở rộng thành baseline có giám sát từ các nhãn theo khía cạnh. PhoBERT được nhắc trong tài liệu định hướng nhưng không có trong luồng chạy hiện tại; do đó báo cáo không trình bày nó như mô hình đã triển khai [6], [7].
+Trong phiên bản hiện tại, nhánh sentiment tổng thể so sánh TF-IDF với Logistic Regression, Linear SVM và Multinomial Naive Bayes. Nhánh ABSA được mở rộng thành baseline có giám sát từ các nhãn theo khía cạnh. Ngoài các baseline này, checkpoint BamiBERT `bami_v1` đã được tích hợp vào runtime dashboard theo chế độ opt-in, có manifest và hash để kiểm tra artifact. Replay P5 là kiểm nghiệm có kiểm soát, chưa phải nghiệm thu độc lập. PhoBERT được nhắc trong tài liệu định hướng nhưng không có trong luồng chạy hiện tại [6], [7].
 
 ## 1.3. Mục tiêu, đối tượng và phạm vi
 
@@ -46,7 +46,7 @@ Mục tiêu tổng quát là phát triển một công cụ giúp người phân
 | Người gán nhãn | Tạo hoặc cập nhật nhãn có căn cứ | Đọc review nguồn, lưu sentiment/ABSA, xem phiên bản |
 | Quản trị viên nghiên cứu | Kiểm tra dữ liệu và model | Audit, đánh giá, huấn luyện, kiểm thử, chọn runtime |
 
-Các tác nhân này mô tả mục tiêu sử dụng. Ứng dụng chưa có cơ chế đăng nhập hay phân quyền theo tài khoản nên không đồng nhất các tác nhân nghiệp vụ với role bảo mật.
+Các tác nhân này mô tả mục tiêu sử dụng và luồng trách nhiệm trong UML. Mã nguồn triển khai đăng nhập, lưu identity phiên và kiểm tra quyền theo role khi cấu hình `CVA_AUTH_ENABLED` cùng registry tài khoản bên ngoài repository. Server kiểm thử hiện tại đã bật authentication và các trang quản trị được định tuyến theo quyền; nghiệm thu nhiều người dùng độc lập vẫn cần thực hiện trước khi mở rộng vận hành.
 
 ### 1.3.3. Phạm vi và ranh giới
 
@@ -54,8 +54,8 @@ Các tác nhân này mô tả mục tiêu sử dụng. Ứng dụng chưa có c�
 |---|---|---|
 | Nền tảng review | Tiki và Shopee | Lazada chưa tích hợp vào luồng crawl chính |
 | Lưu trữ | SQL Server; CSV/JSON phục vụ bảo toàn, trao đổi và snapshot | Kho dữ liệu cloud có quản trị truy cập production |
-| Giao diện | Streamlit dashboard | Hệ thống tài khoản, phân quyền và tenant |
-| Sentiment toàn review | LR, LinearSVC, MultinomialNB, TF-IDF và evaluation workflow | PhoBERT, BERT, LLM runtime |
+| Giao diện | Streamlit dashboard; khung authentication/RBAC tùy chọn | Cấu hình tài khoản, triển khai bắt buộc và nghiệm thu multi-user; tenant |
+| Sentiment toàn review | LR, LinearSVC, MultinomialNB, TF-IDF, BamiBERT `bami_v1` opt-in và evaluation workflow | PhoBERT, BERT, LLM runtime khác |
 | ABSA | Bảy khía cạnh, baseline TF-IDF + LR có nhãn | Phủ toàn bộ miền sản phẩm và mọi cách diễn đạt |
 | Đánh giá | CV, nested CV, holdout theo hồ sơ tương ứng | Khẳng định hiệu năng phổ quát trên người bán khác |
 
@@ -123,6 +123,7 @@ Bảng 1.2 chuyển các chức năng hiện có thành yêu cầu có thể tru
 | NFR-08 | Kết quả cần truy ngược về review và run model | Mở review kèm model/run identifier |
 | NFR-09 | Khi network/API/SQL lỗi, giao diện phải phản hồi trạng thái | Thử timeout, lỗi nguồn và lỗi DB |
 | NFR-10 | Màn hình hiển thị phù hợp cho lọc và đọc bảng nhiều dòng | Thử desktop/mobile, phân trang và xuất |
+| NFR-11 | Khi triển khai cho nhiều người dùng, phải xác thực danh tính và kiểm tra quyền theo role trước thao tác đọc/ghi/quản trị | Kiểm tra đăng nhập, ánh xạ tài khoản–role và test từ chối quyền; hiện trạng chưa triển khai |
 
 Các yêu cầu NFR là tiêu chí thiết kế và rà soát, không đồng nghĩa mọi yêu cầu đã được nghiệm thu bằng phép đo tải hoặc khảo sát người dùng. Các thuộc tính chưa có phép đo định lượng được đánh dấu là phạm vi kiểm chứng còn thiếu.
 

@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-15",
+  "status": "awaiting_user_acceptance",
+  "unittest": {
+    "seconds": 53.507,
+    "passed": 503,
+    "priority4": [
+      "test_no_scored_rows_has_no_rate",
+      "test_public_unique_full_keys_only",
+      "test_restored_and_referred_rows_in_both_scopes",
+      "test_vietnam_month_boundary_matches_single_day_and_chart",
+      "test_ambiguous_accentless_spelling_stays_separate",
+      "test_master_precedes_review_history_within_platform",
+      "test_only_complete_product_suffix_is_removed",
+      "test_product_filter_separates_same_titles_and_cross_platform_ids",
+      "test_typed_old_title_and_direct_fallback",
+      "test_absa_chart_excludes_unprocessed_pairs",
+      "test_attention_union_uses_overall_only_for_star_disagreement",
+      "test_category_chart_matches_evidence_and_csv_with_embedded_newline",
+      "test_keyword_whole_words_fallback_and_one_hit_per_review",
+      "test_sources_and_scored_denominators",
+      "test_stale_filter_never_opens_all_reviews"
+    ],
+    "sql_authentication": [
+      "test_incomplete_or_blank_sql_credentials_fail_before_network",
+      "test_legacy_positional_arguments_keep_windows_authentication",
+      "test_odbc_credentials_are_escaped_without_trimming_password",
+      "test_sql_credentials_are_used_for_bootstrap_and_database",
+      "test_windows_authentication_remains_default_for_bootstrap_and_database"
+    ],
+    "log_sha256": "1d33fd3a0d2103c2eaba74e5ef36eff9c8a845f73603e4e8b4f19af3013cf889"
+  },
+  "checks": {
+    "build_priority1_adjudication_queue": {
+      "exit_code": 0,
+      "seconds": 1.5
+    },
+    "check_priority1_adjudication": {
+      "exit_code": 0,
+      "seconds": 0.8
+    },
+    "build_priority1_inventory": {
+      "exit_code": 0,
+      "seconds": 1.9
+    },
+    "capture_priority1_baseline": {
+      "exit_code": 0,
+      "seconds": 10.6
+    },
+    "check_priority1_leakage": {
+      "exit_code": 0,
+      "seconds": 8.0
+    },
+    "evaluate_priority1": {
+      "exit_code": 0,
+      "seconds": 2.1
+    },
+    "build_priority1_review": {
+      "exit_code": 0,
+      "seconds": 1.9
+    },
+    "evaluate_priority2": {
+      "exit_code": 0,
+      "seconds": 18.8
+    },
+    "evaluate_priority3": {
+      "exit_code": 0,
+      "seconds": 56.4
+    },
+    "export_priority3_html": {
+      "exit_code": 0,
+      "seconds": 0.5
+    },
+    "check_priority4": {
+      "exit_code": 0,
+      "seconds": 150.6
+    }
+  },
+  "integrity": {
+    "manifest": "scratch/p4_protected.json",
+    "manifest_sha256": "c466f424bb099110ca8db20de52fe0d8a9de38aee0b10df5fb25db37d5bb1696",
+    "matched": 428,
+    "groups": {
+      "data": 149,
+      "docs": 237,
+      "models": 38,
+      "checkpoints": 4
+    },
+    "differences": []
+  },
+  "edge": {
+    "seller": {
+      "overview": 7,
+      "overview_widths": [
+        1440,
+        768,
+        375
+      ],
+      "category_csv": 42,
+      "evidence_csv": 3432,
+      "page_2_full_export": true,
+      "drawer_15131686": true,
+      "product_csv": 109,
+      "return_to_overview": true,
+      "all_reviews_csv": 8881,
+      "reviews_widths": [
+        1440,
+        768,
+        375
+      ],
+      "search_csv": 1679,
+      "search_reset": true,
+      "attention_csv": 3461,
+      "attention_widths": [
+        1440,
+        768,
+        375
+      ],
+      "attention_negative": 3432,
+      "attention_mismatch": 2110,
+      "attention_liked": 242,
+      "reset_attention": true,
+      "errors": []
+    },
+    "category_and_report_preselected": {
+      "eligible_category": 26,
+      "pairs": 36,
+      "admin_filtered": true,
+      "admin_unchecked": [
+        44,
+        26
+      ],
+      "admin_widths": [
+        1440,
+        768,
+        375
+      ],
+      "return_admin_overview": true,
+      "all_wide": 44,
+      "all_valid": 26,
+      "category_negatives": 12,
+      "product": 21,
+      "product_pairs": 29,
+      "product_widths": [
+        1440,
+        768,
+        375
+      ],
+      "product_overview": 21,
+      "errors": []
+    }
+  },
+  "sha256": {
+    "docs/full-check/2026-12-15-priority-4/by_aspect.csv": "f658359d15f0dc304621fe58679fbf14dcbe02478c7aa1ef3856ba3e894948e0",
+    "docs/full-check/2026-12-15-priority-4/by_category.csv": "a4b400b13367624e5122a77ed449ab4140f24b8e8828d42da525b5ffa78f9ff0",
+    "docs/full-check/2026-12-15-priority-4/by_product.csv": "cc16296a239731d87a738658a796624a5cf77fd44addff9a026a92051e78202f",
+    "docs/full-check/2026-12-15-priority-4/scenarios.csv": "ce4c2414d5ca7d7339d68962ecae9a95c14dd5aa33748fe3bd82637f433c021e",
+    "docs/full-check/2026-12-15-priority-4/summary.json": "ff5a4185084230cde3a0853f0a7206fd5c2e56a9f51d63c3c2729421d7388b9c",
+    "tests/test_priority4_reporting.py": "58c89460a09ca2e2036d8f19d9cf76bddff967d08e497c13b7f49c74cc2384ba",
+    "scripts/check_priority4.py": "c7d8dbf62527d50983baf09bc5aaab66fcb88be4a0e03f792ee31e212be01f8a",
+    "app.py": "cbb146b04e1664d6f52a5b3f1da4caa5838481fc2db0ae1016c153d92fa07717",
+    "ui/trained_absa.py": "511fa39f15fde2cabc6532c5780697c7330e0fe42e1c76f17a7816a1aa050726",
+    "ui/filters.py": "4ac23f62d9a8695ff69f21aa6acac7e620e3e094206711df251e66ed66da2481",
+    "ui/evidence.py": "8eef2de14ea380b44e7a358ab14f4364282f4323d5df388c3bc7d087ae5ba2e5",
+    "ui/reporting.py": "00eb4b11fd887ff6fc14bdfc99ef7f5400f6e1c479b2a1d894e878bac8b33064",
+    "ui/review_workflow.py": "d66f95a3733f2ec2c48ba6d8004b2400281b7badc18d71e1000aaabb25599aa3",
+    "src/review_scope.py": "ed1beedf35609926cb9420ca1885a23c3dc59a9dcdd6f2ea771d2dbad3537356",
+    "src/product_metadata.py": "19b2c8adf79c8e10c79fe3ab10b3573921550052ffc6246cb397da45417fc1d5"
+  }
+}

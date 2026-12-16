@@ -8,7 +8,7 @@ from typing import Any
 
 import pandas as pd
 
-from ui.reporting import public_review_rows
+from ui.reporting import public_review_rows, unique_review_rows, valid_review_mask
 
 
 ALL = ""
@@ -54,34 +54,35 @@ def product_catalog(frame: pd.DataFrame) -> dict[str, str]:
         platform = _text(row.get("platform", ""))
         label = f"{name} · {platform.capitalize()}" if platform else name
         catalog[row["_product_key"]] = label
-    duplicates = pd.Series(list(catalog.values())).duplicated(keep=False).tolist()
+    duplicates = pd.Series(list(catalog.values())).str.casefold().duplicated(keep=False).tolist()
     for (key, label), duplicate in zip(list(catalog.items()), duplicates):
         if duplicate:
             catalog[key] = f"{label} · mã {json.loads(key)[2]}"
     return dict(sorted(catalog.items(), key=lambda item: item[1].casefold()))
 
 
-def valid_review_mask(frame: pd.DataFrame) -> pd.Series:
-    if "is_valid_for_analysis" not in frame:
-        return pd.Series(True, index=frame.index)
-    return (
-        frame["is_valid_for_analysis"].astype("string").fillna("")
-        .str.strip().str.casefold().isin({"true", "1", "1.0"})
-    )
+def local_timestamps(series: pd.Series) -> pd.Series:
+    """SQL stores local clock time. Convert aware CSV values before grouping."""
+    if isinstance(series.dtype, pd.DatetimeTZDtype):
+        return series.dt.tz_convert("Asia/Ho_Chi_Minh").dt.tz_localize(None)
+    if pd.api.types.is_datetime64_any_dtype(series):
+        return series
+
+    def local_time(value):
+        timestamp = pd.to_datetime(value, errors="coerce")
+        if pd.isna(timestamp):
+            return pd.NaT
+        if timestamp.tzinfo is not None:
+            timestamp = timestamp.tz_convert("Asia/Ho_Chi_Minh").tz_localize(None)
+        return timestamp
+
+    return pd.to_datetime(series.map(local_time), errors="coerce")
 
 
 def review_dates(frame: pd.DataFrame) -> pd.Series:
-    def local_date(value):
-        timestamp = pd.to_datetime(value, errors="coerce")
-        if pd.isna(timestamp):
-            return None
-        if timestamp.tzinfo is not None:
-            timestamp = timestamp.tz_convert("Asia/Ho_Chi_Minh")
-        return timestamp.date()
-
     if "created_at" not in frame:
         return pd.Series(None, index=frame.index, dtype="object")
-    return frame["created_at"].map(local_date)
+    return local_timestamps(frame["created_at"]).dt.date
 
 
 def validate_dates(dates: tuple[date, ...]) -> str | None:
@@ -98,9 +99,11 @@ def filter_reviews(frame: pd.DataFrame, selection: dict[str, Any]) -> pd.DataFra
     """Empty options mean all; an explicit date range excludes undated reviews."""
     view = public_review_rows(frame)
     if selection.get("platform"):
-        view = view[view["platform"].astype(str).eq(selection["platform"])]
-    if selection.get("category") and "category" in view:
-        view = view[view["category"].astype(str).eq(selection["category"])]
+        platforms = view.get("platform", pd.Series("", index=view.index)).astype("string")
+        view = view[platforms.str.strip().str.casefold().eq(_text(selection["platform"]).casefold())]
+    if selection.get("category"):
+        categories = view.get("category", pd.Series("", index=view.index)).astype("string")
+        view = view[categories.eq(selection["category"])]
     if selection.get("product"):
         view = view[product_keys(view).eq(selection["product"])]
     dates = tuple(selection.get("dates", ()))
@@ -112,7 +115,8 @@ def filter_reviews(frame: pd.DataFrame, selection: dict[str, Any]) -> pd.DataFra
         in_range = local_dates.map(lambda value: pd.notna(value) and dates[0] <= value <= dates[1])
         view = view[in_range.astype(bool)]
     rating = pd.to_numeric(view["rating"], errors="coerce")
-    view = view[rating.between(*selection.get("ratings", (1, 5)))]
+    view["rating"] = rating
+    view = view[rating.isin([1, 2, 3, 4, 5]) & rating.between(*selection.get("ratings", (1, 5)))]
     if selection.get("valid_only", True):
         view = view[valid_review_mask(view)]
-    return view.copy()
+    return unique_review_rows(view).copy()

@@ -1,6 +1,6 @@
 # CHƯƠNG 3. PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG
 
-Chương này thiết kế các luồng tương tác từ thao tác của người dùng đến dữ liệu và đầu ra của Customer Voice Analytics. Bốn chức năng được mô tả thống nhất theo trình tự: luồng tự nhiên, use case, kịch bản, trạng thái, phân tích thực thể, thành phần thiết kế, rồi hoạt động và tuần tự. Vai trò trong use case chỉ mô tả nhiệm vụ nghiệp vụ; ứng dụng hiện chưa có cơ chế đăng nhập/phân quyền theo vai trò. Thiết kế SQL dưới đây bám các lệnh DDL và view được khởi tạo trong mã nguồn [7], [11].
+Chương này thiết kế các luồng tương tác từ thao tác của người dùng đến dữ liệu và đầu ra của Customer Voice Analytics. Bốn chức năng được mô tả thống nhất theo trình tự: luồng tự nhiên, use case, kịch bản, trạng thái, phân tích thực thể, thành phần thiết kế, rồi hoạt động và tuần tự. Vai trò trong use case mô tả nhiệm vụ nghiệp vụ. Mã nguồn đã có khung đăng nhập, lưu danh tính phiên và kiểm tra quyền theo role trong `src/auth.py`/`app.py`, nhưng cơ chế này là tùy chọn, phụ thuộc registry tài khoản ngoài repository và chưa được nghiệm thu trên host nhiều người dùng. Thiết kế SQL dưới đây bám các lệnh DDL và view được khởi tạo trong mã nguồn [7], [11].
 
 ## 3.1. Kiến trúc và ranh giới thành phần
 
@@ -90,7 +90,7 @@ Người dùng đi từ trang tổng quan sang khu vực thu thập, xem kết q
 
 | Danh từ | Quyết định | Lý do |
 |---|---|---|
-| Người vận hành | Vai trò ngoài mô hình dữ liệu | Thao tác qua giao diện; chưa lưu danh tính/đăng nhập |
+| Người vận hành | Vai trò ngoài mô hình dữ liệu | Thao tác qua giao diện; identity lấy từ phiên đăng nhập và role được kiểm tra trước thao tác |
 | Liên kết | Thuộc tính đầu vào của yêu cầu | Không có bảng URL crawl riêng trong DDL hiện tại |
 | Nền tảng | Thuộc tính/định danh khóa | `platform` tham gia khóa sản phẩm và review |
 | Sản phẩm | Thực thể `Product` | Tương ứng bảng vật lý `products` |
@@ -592,7 +592,7 @@ stateDiagram-v2
 | Revision | Thực thể `AnnotationDatasetRevision` | Snapshot JSON, lý do và thời điểm trước thay đổi |
 | Model run ABSA | Thực thể `AbsaModelRun` | Artifact bytes, hash, metadata/report và cờ runtime |
 | Model selection | Thực thể `AbsaModelSelection` | Lịch sử lựa chọn run trước/sau và lý do |
-| Người gán nhãn | Vai trò nghiệp vụ | Schema hiện chưa có bảng user/account |
+| Người gán nhãn | Vai trò nghiệp vụ | Tài khoản cấu hình ngoài repository; role được kiểm tra ở lớp ứng dụng |
 | View train/test | Góc nhìn truy vấn | View không sở hữu hàng và không thay thế bảng annotation gốc |
 
 **Quan hệ số lượng:** một dataset có nhiều sample; mỗi sample thuộc đúng một dataset qua FK. Một dataset có 0..N revisions nhưng bảng revisions hiện không khai báo FK. Một model run có thể được nhắc trong nhiều thao tác selection nhưng bảng selection không khai báo FK. Mỗi thời điểm tối đa một ABSA run có `runtime_enabled=1` do thao tác quản trị/index lọc bảo vệ invariant; candidate mới được lưu mặc định disabled.

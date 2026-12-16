@@ -32,7 +32,7 @@ Phiên bản hiện tại định nghĩa bảy khía cạnh: `quality`, `price`,
 
 Với mỗi review và mỗi khía cạnh, dữ liệu ABSA giữ trạng thái nhãn. `confirmed` xác nhận có một cặp khía cạnh–sắc thái; `not_present` chỉ ra không có cặp; `no_opinion` ghi nhận khía cạnh có thể được nhắc nhưng không có cực tính; `excluded_polarity` biểu thị trường hợp bị loại khỏi mục tiêu cực tính theo guideline; `needs_review` và `ambiguous` biểu thị thông tin chưa đủ chắc chắn. Các trạng thái biết được có thể giám sát đầu phát hiện cặp, nhưng trạng thái chưa giải quyết phải bị mask ở mục tiêu tương ứng.
 
-Phân biệt này ngăn hệ thống coi “chưa biết” như “negative”. Khi một ô đang `needs_review`, nó không được đưa vào loss hay phép chấm của mục tiêu ấy; các ô khác trong cùng review nếu đã rõ vẫn có thể sử dụng. Tập test cũng áp dụng mask đã khóa trước lúc fit/dự đoán; báo cáo ABSA ghi nhận 403 cặp đủ điều kiện chấm theo cặp và 268 review đủ điều kiện tính exact-match [11].
+Phân biệt này ngăn hệ thống coi “chưa biết” như “negative”. Khi một ô đang `needs_review`, nó không được đưa vào loss hay phép chấm của mục tiêu ấy; các ô khác trong cùng review nếu đã rõ vẫn có thể sử dụng. Tập test cũng áp dụng mask đã khóa trước lúc fit/dự đoán. Trong 300 review test ban đầu có 407 cặp `confirmed`; sau khi loại các ô chưa giải quyết còn 403 cặp đủ điều kiện chấm theo cặp và 268 review có đầy đủ mục tiêu để tính exact-match. Vì vậy, `112/268` là exact-match trên review hoàn chỉnh sau mask, còn 300 là mẫu số review ban đầu. Mask làm giảm mẫu số strict metric nhưng giữ cho đánh giá không biến nhãn chưa biết thành nhãn âm tính [11].
 
 ## 2.2. Tiền xử lý văn bản tiếng Việt
 
@@ -136,9 +136,11 @@ Multinomial Naive Bayes dùng tần suất/trọng số từ làm bằng chứng
 
 So sánh exploratory dùng repeated stratified CV. Nested CV riêng đánh giá quy trình chọn tham số Logistic Regression: outer folds ước lượng quy trình lựa chọn; inner folds chọn `C` và class weight. Metric từ một quy trình không nên bị nhập nhằng với metric của quy trình khác hoặc báo cáo như kết quả triển khai.
 
-### 2.4.6. PhoBERT và phạm vi mô hình
+### 2.4.6. BamiBERT, PhoBERT và phạm vi mô hình
 
-PhoBERT là mô hình ngôn ngữ tiền huấn luyện tiếng Việt được công bố trong nghiên cứu NLP [6]. Tuy nhiên, trong phiên bản hiện tại, code huấn luyện và chạy dashboard dùng TF-IDF cùng các bộ phân loại scikit-learn; requirements cũng không khai báo thư viện Transformers/PyTorch để nạp PhoBERT. PhoBERT vì vậy chỉ là hướng tham khảo/phát triển, không phải mô hình được benchmark hoặc dùng dự đoán trong sản phẩm [7].
+TF-IDF cùng các bộ phân loại scikit-learn là baseline dùng cho các bảng kết quả baseline và bundle SQL hiện hành. Bên cạnh đó, checkpoint BamiBERT `bami_v1` đã được tích hợp vào `src/modeling/bamibert_runtime.py` và được gọi qua `src/modeling/review_runtime.py` khi biến `BAMIBERT_ENABLED` bật. Manifest khóa base revision, checkpoint hash, cấu hình và rollback về baseline khi đặt biến này về `0`. P5 replay ghi nhận routing đúng 60/64 ca diagnostic, Overall đúng 47/56 ca được chấm và ABSA micro-F1 59,68%; hồ sơ vẫn đánh dấu `independent_acceptance=false` và `used_for_training=false`, nên các số này chỉ mô tả kiểm nghiệm artifact có kiểm soát.
+
+PhoBERT là mô hình ngôn ngữ tiền huấn luyện tiếng Việt được công bố trong nghiên cứu NLP [6]. PhoBERT không được gọi trong runtime hiện tại và chỉ là hướng tham khảo/phát triển [7].
 
 ## 2.5. Baseline ABSA được huấn luyện
 
@@ -158,7 +160,7 @@ GroupKFold chia theo sản phẩm thay vì random chia review. Cách này đưa 
 
 Một dự đoán pair chỉ đúng khi cả aspect và sentiment chính xác. Nếu mô hình dự đoán đúng `delivery` nhưng sai polarity, kết quả đó không tính là cặp đúng. Pair precision đo tỷ lệ cặp dự đoán đúng trong các cặp dự đoán; pair recall đo tỷ lệ cặp gold tìm được; pair F1 kết hợp hai đại lượng. Macro aspect pair-F1 tính F1 theo từng aspect rồi lấy trung bình để các khía cạnh có trọng số ngang nhau.
 
-Exact-match yêu cầu toàn bộ tập cặp của một review được dự đoán đúng. Metric này khắt khe hơn pair F1: chỉ cần thiếu hoặc thừa một cặp, review không exact-match. Một review không hoàn chỉnh hoặc có đích bị mask không được đưa vào exact-match theo cùng cách với một hàng hoàn chỉnh.
+Exact-match yêu cầu toàn bộ tập cặp của một review được dự đoán đúng. Metric này khắt khe hơn pair F1: chỉ cần thiếu hoặc thừa một cặp, review không exact-match. Một review không hoàn chỉnh hoặc có đích bị mask không được đưa vào exact-match theo cùng cách với một hàng hoàn chỉnh. Do đó, cần báo song song quy mô test ban đầu, số cặp sau mask và số review complete thay vì chỉ nêu `112/268`.
 
 ## 2.6. Audit nhãn và kiểm soát dữ liệu
 

@@ -65,6 +65,11 @@ def format_date(value: Any) -> str:
 
 
 STATUS_LABELS_VN = {
+    "NEEDS_REVIEW": "Cần người nhận định",
+    "EXCLUDED": "Đã loại khỏi phân tích",
+    "PREDICTED": "Đã dự đoán",
+    "NOT_ELIGIBLE": "Không đủ điều kiện phân tích",
+    "NO_VOCABULARY": "Nội dung ngoài vốn từ mô hình",
     "PENDING_PREPARATION": "Chờ chuẩn bị nội dung",
     "VALID": "Đủ điều kiện phân tích",
     "VALID_RATING": "Số sao hợp lệ",
@@ -96,6 +101,7 @@ def status_label_vn(value: Any) -> str:
 
 
 COLUMN_LABELS_VN = {
+    "session_assessment": "Nhận định của bạn trong phiên",
     "sentiment_display": "Cảm xúc mô hình dự đoán",
     "absa_sentiment_display": "Cảm xúc theo từng khía cạnh",
     "sentiment_status": "Trạng thái phân tích cảm xúc",
@@ -121,6 +127,8 @@ COLUMN_LABELS_VN = {
     "rating_validation_status": "Trạng thái số sao",
     "rating_text_contradiction": "Dấu hiệu số sao khác nội dung",
     "loai_tin_hieu": "Lý do nên xem trước",
+    "unfavorable_source": "Nguồn ý tiêu cực",
+    "followup_status": "Trạng thái theo dõi",
     "matched_keywords": "Từ khóa tìm thấy",
     "aspect_keywords": "Từ khóa của nội dung",
     "sentiment": "Cảm xúc",
@@ -136,6 +144,7 @@ COLUMN_LABELS_VN = {
     "annotation_status": "Trạng thái gán nhãn",
     "legacy_sentiment_manual": "Nhãn cũ cần đối chiếu",
     "review_reason": "Lý do cần xem lại",
+    "routing_reason_vn": "Lý do xử lý nội dung",
     "aspect": "Nội dung được nhắc",
     "word_count": "Số từ",
     "char_count": "Số ký tự",
@@ -159,6 +168,7 @@ _DATE_COLUMNS = frozenset({
     "created_at", "updated_at", "crawled_at", "labelled_at", "annotated_at",
 })
 _STATUS_COLUMNS = frozenset({
+    "sentiment_status",
     "filter_status", "spam_reason", "low_information_reason",
     "rating_validation_status", "rating_text_contradiction",
 })
@@ -177,6 +187,7 @@ _SENTIMENT_LABELS = {
     "chưa rõ cảm xúc": "Chưa rõ cảm xúc",
 }
 _SOURCE_LABELS = {
+    "review_routing": "Phân loại nội dung",
     "manual": "Người gán nhãn", "model": "Mô hình", "rating": "Theo số sao",
     "heuristic": "Quy tắc", "keyword": "Từ khóa",
 }

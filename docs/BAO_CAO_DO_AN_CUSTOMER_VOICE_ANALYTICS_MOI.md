@@ -144,7 +144,7 @@ Do giới hạn về thời gian, dữ liệu được gán nhãn và nguồn l�
 
 Nhóm em cam đoan báo cáo phản ánh trung thực phạm vi triển khai, cách thực hiện và kết quả đã được ghi nhận trong mã nguồn, cơ sở dữ liệu hoặc hồ sơ thực nghiệm của đề tài. Các số liệu mô hình được trình bày kèm nguồn dữ liệu, cách chia tập và giới hạn diễn giải tương ứng.
 
-Nhóm em phân biệt nhãn suy ra từ rating, nhãn do người gán, nhãn có trợ lý hỗ trợ, kết quả dự đoán và các cờ chất lượng dữ liệu. Nhóm em không trình bày PhoBERT, mô hình ngôn ngữ lớn hoặc kết quả của một hệ thống bên ngoài như thành phần đã triển khai trong phiên bản hiện tại. Những kết quả chưa có đủ bằng chứng độc lập được ghi rõ phạm vi sử dụng.
+Nhóm em phân biệt nhãn suy ra từ rating, nhãn do người gán, nhãn có trợ lý hỗ trợ, kết quả dự đoán và các cờ chất lượng dữ liệu. TF-IDF kết hợp các bộ phân loại tuyến tính vẫn là baseline và bundle SQL dùng cho các kết quả baseline. Bên cạnh đó, checkpoint BamiBERT `bami_v1` đã được tích hợp vào một đường runtime opt-in của dashboard, có manifest, hash và cơ chế rollback. Kết quả BamiBERT trong báo cáo là replay/kiểm nghiệm có kiểm soát, chưa phải nghiệm thu độc lập. Mã nguồn đã có đăng nhập và kiểm tra quyền theo role khi bật `CVA_AUTH_ENABLED` cùng registry tài khoản bên ngoài repository. Phiên server kiểm tra hiện tại bật BamiBERT, còn nghiệm thu nhiều người dùng vẫn cần thực hiện. PhoBERT chỉ được trình bày như hướng tham khảo. Những kết quả chưa có đủ bằng chứng độc lập được ghi rõ phạm vi sử dụng.
 
 **Xác nhận của sinh viên:**
 
@@ -153,9 +153,9 @@ Nhóm em phân biệt nhãn suy ra từ rating, nhãn do người gán, nhãn c�
 
 # TÓM TẮT
 
-Đồ án xây dựng Customer Voice Analytics, một hệ thống hỗ trợ thu thập, bảo toàn, xử lý, lưu trữ, phân tích và trực quan hóa đánh giá sản phẩm trên sàn thương mại điện tử. Hệ thống tích hợp crawler Tiki và Shopee, lưu dữ liệu vận hành trên SQL Server, tiền xử lý văn bản tiếng Việt và cung cấp dashboard Streamlit cho người bán hàng hoặc người phân tích. Lazada chưa được tích hợp vào luồng thu thập chính; hệ thống hiện chưa triển khai đăng nhập và phân quyền nhiều vai trò.
+Đồ án xây dựng Customer Voice Analytics, một hệ thống hỗ trợ thu thập, bảo toàn, xử lý, lưu trữ, phân tích và trực quan hóa đánh giá sản phẩm trên sàn thương mại điện tử. Hệ thống tích hợp crawler Tiki và Shopee, lưu dữ liệu vận hành trên SQL Server, tiền xử lý văn bản tiếng Việt và cung cấp dashboard Streamlit cho người bán hàng hoặc người phân tích. Lazada chưa được tích hợp vào luồng thu thập chính. Mã nguồn có khung đăng nhập và phân quyền theo ba role nghiệp vụ, được bật bằng registry tài khoản bên ngoài repository.
 
-Phiên bản hiện tại có hai nhánh phân tích. Nhánh sentiment toàn bình luận so sánh Majority Baseline, Logistic Regression, Linear SVM và Multinomial Naive Bayes trên TF-IDF. Tập train gồm 4.237 mẫu: 617 Tiêu cực, 580 Hỗn hợp và 3.040 Tích cực. Nested cross-validation của candidate Logistic Regression word ghi accuracy 88,81% và macro-F1 81,78%. Snapshot audit test ngày 10/12/2026 có 300 ID, gồm 283 nhãn và 17 mẫu loại, ghi accuracy 78,45%, macro-F1 76,88%. Một snapshot holdout cũ hơn ngày 09/12 có 284 mẫu được chấm, accuracy 79,23%, macro-F1 77,53% và bốn nhãn assistant-adjudicated được ủy quyền; kết quả này được giữ riêng theo ngày và nguồn nhãn.
+Phiên bản hiện tại có hai nhánh phân tích. Nhánh sentiment toàn bình luận so sánh Majority Baseline, Logistic Regression, Linear SVM và Multinomial Naive Bayes trên TF-IDF. Tập train gồm 4.237 mẫu: 617 Tiêu cực, 580 Hỗn hợp và 3.040 Tích cực. Nested cross-validation của candidate Logistic Regression word ghi accuracy 88,81% và macro-F1 81,78%. Snapshot audit test ngày 10/12/2026 có 300 ID, gồm 283 nhãn và 17 mẫu loại, ghi accuracy 78,45%, macro-F1 76,88%. Một snapshot holdout cũ hơn ngày 09/12 có 284 mẫu được chấm, accuracy 79,23%, macro-F1 77,53% và bốn nhãn assistant-adjudicated được ủy quyền; kết quả này được giữ riêng theo ngày và nguồn nhãn. Checkpoint BamiBERT `bami_v1` cũng đã được nạp trong runtime dashboard theo chế độ opt-in, với replay diagnostic đạt routing 60/64 và Overall 47/56 ca được chấm; hồ sơ vẫn ghi `independent_acceptance=false`. Khung authentication/RBAC đã có trong mã nguồn, còn việc bật trên host triển khai và nghiệm thu nhiều người dùng vẫn đang hoàn tất.
 
 Nhánh ABSA bổ sung nhãn cho chính các review train/test nói trên, không tạo thành một kho review thứ hai. Bảy nhóm khía cạnh được phân tích là chất lượng, giá, thiết kế, độ bền, đóng gói, giao hàng và dịch vụ. Baseline ABSA kết hợp TF-IDF từ 1–2 gram và ký tự 3–5 gram, dùng các đầu Logistic Regression riêng cho phát hiện cặp ý kiến và sắc thái có điều kiện. GroupKFold theo sản phẩm được dùng khi lựa chọn trọng số trên train. Ứng viên được chọn có CV macro pair-F1 70,41%. Sau khi mask các ô chưa đủ điều kiện, test có pair precision 59,82%, pair recall 65,76%, pair micro-F1 62,65%, macro-F1 theo khía cạnh 58,20% và exact-match 41,79% trên 112/268 review đủ điều kiện.
 
@@ -165,9 +165,9 @@ Nhánh ABSA bổ sung nhãn cho chính các review train/test nói trên, không
 
 # ABSTRACT
 
-This thesis presents Customer Voice Analytics, a system for collecting, preserving, processing, storing, analysing and visualising e-commerce product reviews. The system integrates Tiki and Shopee crawlers, stores operational data in SQL Server, preprocesses Vietnamese text, and provides a Streamlit dashboard. Lazada is not integrated into the main collection flow, and the current project does not provide authentication or multi-role authorization.
+This thesis presents Customer Voice Analytics, a system for collecting, preserving, processing, storing, analysing and visualising e-commerce product reviews. The system integrates Tiki and Shopee crawlers, stores operational data in SQL Server, preprocesses Vietnamese text, and provides a Streamlit dashboard. The TF-IDF and scikit-learn bundles remain the baseline, while checkpoint BamiBERT `bami_v1` is available through an opt-in dashboard runtime with manifest, hash and rollback. Lazada is not integrated into the main collection flow. The application provides account authentication and role-based checks for analyst, annotator and research-admin workflows through an external account registry. Independent multi-user acceptance remains pending.
 
-The training set contains 4,237 overall-sentiment samples: 617 negative, 580 mixed and 3,040 positive. The tuned word-level Logistic Regression candidate reports 88.81% mean accuracy and 81.78% macro-F1 in nested cross-validation. The website audit dated 10 December 2026 records 300 test IDs, with 283 labelled and 17 excluded items; its reported accuracy is 78.45% and macro-F1 is 76.88%. A separate archived evaluation from 9 December scored 284 items and reported 79.23% accuracy and 77.53% macro-F1, including four explicitly authorized assistant-adjudicated labels. Each result is kept with its annotation snapshot and provenance.
+The training set contains 4,237 overall-sentiment samples: 617 negative, 580 mixed and 3,040 positive. The tuned word-level Logistic Regression candidate reports 88.81% mean accuracy and 81.78% macro-F1 in nested cross-validation. The website audit dated 10 December 2026 records 300 test IDs, with 283 labelled and 17 excluded items; its reported accuracy is 78.45% and macro-F1 is 76.88%. A separate archived evaluation from 9 December scored 284 items and reported 79.23% accuracy and 77.53% macro-F1, including four explicitly authorized assistant-adjudicated labels. Checkpoint BamiBERT `bami_v1` is also available through an opt-in dashboard runtime. Its controlled replay recorded 60/64 correct routing cases and 47/56 scored overall cases. The artifact remains marked `independent_acceptance=false`. Each result is kept with its annotation snapshot and provenance.
 
 The ABSA branch adds labels to the same train and test reviews. It covers seven aspects: quality, price, design, durability, packaging, delivery and service. The baseline combines word 1–2 gram and character 3–5 gram TF-IDF with separate Logistic Regression heads for opinion-pair presence and conditional polarity. Product-grouped cross-validation selects the class weighting using training data only. The selected candidate reaches 70.41% cross-validation macro pair-F1. After masking unresolved scoring cells, the test result is 59.82% pair precision, 65.76% pair recall, 62.65% pair micro-F1, 58.20% aspect macro-F1 and 41.79% exact match on 112 of 268 eligible complete reviews.
 
@@ -323,7 +323,7 @@ Mục tiêu tổng quát là xây dựng một hệ thống hỗ trợ nhà bán
 
 ## III. Phạm vi và phương pháp
 
-Phạm vi triển khai gồm crawler Tiki/Shopee, pipeline preprocessing, SQL Server, dashboard Streamlit, gán nhãn dùng chung, sentiment tổng thể và ABSA. Lazada chưa đi vào luồng chính. PhoBERT, BERT, LSTM và API AI bên ngoài không được gọi trong mã chạy hiện tại.
+Phạm vi triển khai gồm crawler Tiki/Shopee, pipeline preprocessing, SQL Server, dashboard Streamlit, gán nhãn dùng chung, sentiment tổng thể và ABSA. TF-IDF + Logistic Regression và các baseline scikit-learn là nhánh kết quả baseline. Checkpoint BamiBERT `bami_v1` đã có đường runtime opt-in trong dashboard, được khóa bằng manifest/hash và có rollback bằng biến môi trường. Lazada chưa đi vào luồng chính. PhoBERT, BERT, LSTM và API AI bên ngoài không được gọi trong mã chạy hiện tại.
 
 Nhóm thực hiện theo trình tự phân tích yêu cầu, thiết kế luồng, thiết kế dữ liệu, hiện thực module, kiểm thử tự động, audit nhãn, kiểm định chéo và đánh giá trên tập giữ riêng. Phần sentiment tổng thể sử dụng repeated stratified CV cho so sánh và nested CV cho lựa chọn tham số Logistic Regression. Phần ABSA dùng GroupKFold theo sản phẩm, mask mục tiêu chưa giải quyết và pair metric.
 
@@ -347,7 +347,7 @@ Tên đầy đủ, mã sinh viên và sự phân chia chi tiết cần được 
 
 # CHƯƠNG 1. ĐẶT VẤN ĐỀ VÀ XÁC ĐỊNH YÊU CẦU
 
-Chương này xác định bối cảnh nghiệp vụ, phạm vi kỹ thuật và những yêu cầu mà Customer Voice Analytics cần đáp ứng. Phân tích bắt đầu từ tình huống người bán cần hiểu phản hồi phân tán ở nhiều review, sau đó chuyển thành quy trình, tác nhân, yêu cầu chức năng và điều kiện chất lượng. Các yêu cầu được viết dựa trên chức năng đang có; những phần chưa triển khai như đăng nhập, phân quyền và thu thập Lazada được giữ ở phạm vi phát triển.
+Chương này xác định bối cảnh nghiệp vụ, phạm vi kỹ thuật và những yêu cầu mà Customer Voice Analytics cần đáp ứng. Phân tích bắt đầu từ tình huống người bán cần hiểu phản hồi phân tán ở nhiều review, sau đó chuyển thành quy trình, tác nhân, yêu cầu chức năng và điều kiện chất lượng. Các yêu cầu được viết dựa trên chức năng đang có; thu thập Lazada vẫn được giữ ở phạm vi phát triển.
 
 ## 1.1. Bối cảnh và bài toán
 
@@ -371,9 +371,9 @@ Bảng 1.1 trình bày so sánh các cách tiếp cận phân tích review.
 | Đọc thủ công | Có thể hiểu sắc thái và hoàn cảnh cụ thể | Khó mở rộng khi số review lớn | Đọc bằng chứng và rà soát nhãn |
 | Từ khóa/heuristic ABSA | Dễ giải thích và kiểm tra luật | Phụ thuộc độ phủ từ điển, phạm vi mệnh đề và quy tắc | Dùng khám phá từ khóa và xử lý dữ liệu lịch sử |
 | TF-IDF và mô hình tuyến tính | Gọn nhẹ, phù hợp văn bản thưa, dễ tái lập | Không biểu diễn đầy đủ ngữ cảnh dài và mỉa mai | Sentiment và baseline ABSA đang chạy |
-| PhoBERT hoặc mô hình ngôn ngữ | Có thể biểu diễn ngữ cảnh sâu hơn | Cần cấu hình, tài nguyên và đánh giá độc lập | Hướng nghiên cứu; chưa tích hợp |
+| Mô hình ngôn ngữ tiền huấn luyện | Có thể biểu diễn ngữ cảnh sâu hơn | Cần cấu hình, tài nguyên và đánh giá độc lập | BamiBERT `bami_v1` đã có runtime opt-in; PhoBERT là hướng tham khảo |
 
-Trong phiên bản hiện tại, nhánh sentiment tổng thể so sánh TF-IDF với Logistic Regression, Linear SVM và Multinomial Naive Bayes. Nhánh ABSA được mở rộng thành baseline có giám sát từ các nhãn theo khía cạnh. PhoBERT được nhắc trong tài liệu định hướng nhưng không có trong luồng chạy hiện tại; do đó báo cáo không trình bày nó như mô hình đã triển khai [6], [7].
+Trong phiên bản hiện tại, nhánh sentiment tổng thể so sánh TF-IDF với Logistic Regression, Linear SVM và Multinomial Naive Bayes. Nhánh ABSA được mở rộng thành baseline có giám sát từ các nhãn theo khía cạnh. Ngoài các baseline này, checkpoint BamiBERT `bami_v1` đã được tích hợp vào runtime dashboard theo chế độ opt-in, có manifest và hash để kiểm tra artifact. Replay P5 là kiểm nghiệm có kiểm soát, chưa phải nghiệm thu độc lập. PhoBERT được nhắc trong tài liệu định hướng nhưng không có trong luồng chạy hiện tại [6], [7].
 
 ## 1.3. Mục tiêu, đối tượng và phạm vi
 
@@ -399,7 +399,7 @@ Bảng 1.2 trình bày đối tượng sử dụng.
 | Người gán nhãn | Tạo hoặc cập nhật nhãn có căn cứ | Đọc review nguồn, lưu sentiment/ABSA, xem phiên bản |
 | Quản trị viên nghiên cứu | Kiểm tra dữ liệu và model | Audit, đánh giá, huấn luyện, kiểm thử, chọn runtime |
 
-Các tác nhân này mô tả mục tiêu sử dụng. Ứng dụng chưa có cơ chế đăng nhập hay phân quyền theo tài khoản nên không đồng nhất các tác nhân nghiệp vụ với role bảo mật.
+Các tác nhân này mô tả mục tiêu sử dụng và luồng trách nhiệm trong UML. Mã nguồn triển khai đăng nhập, lưu identity phiên và kiểm tra quyền theo role khi cấu hình `CVA_AUTH_ENABLED` cùng registry tài khoản bên ngoài repository. Server kiểm thử hiện tại đã bật authentication và các trang quản trị được định tuyến theo quyền; nghiệm thu nhiều người dùng độc lập vẫn cần thực hiện trước khi mở rộng vận hành.
 
 ### 1.3.3. Phạm vi và ranh giới
 
@@ -411,8 +411,8 @@ Bảng 1.3 trình bày phạm vi và ranh giới.
 |---|---|---|
 | Nền tảng review | Tiki và Shopee | Lazada chưa tích hợp vào luồng crawl chính |
 | Lưu trữ | SQL Server; CSV/JSON phục vụ bảo toàn, trao đổi và snapshot | Kho dữ liệu cloud có quản trị truy cập production |
-| Giao diện | Streamlit dashboard | Hệ thống tài khoản, phân quyền và tenant |
-| Sentiment toàn review | LR, LinearSVC, MultinomialNB, TF-IDF và evaluation workflow | PhoBERT, BERT, LLM runtime |
+| Giao diện | Streamlit dashboard; khung authentication/RBAC tùy chọn | Cấu hình tài khoản, triển khai bắt buộc và nghiệm thu multi-user; tenant |
+| Sentiment toàn review | LR, LinearSVC, MultinomialNB, TF-IDF, BamiBERT `bami_v1` opt-in và evaluation workflow | PhoBERT, BERT, LLM runtime khác |
 | ABSA | Bảy khía cạnh, baseline TF-IDF + LR có nhãn | Phủ toàn bộ miền sản phẩm và mọi cách diễn đạt |
 | Đánh giá | CV, nested CV, holdout theo hồ sơ tương ứng | Khẳng định hiệu năng phổ quát trên người bán khác |
 
@@ -486,6 +486,7 @@ Bảng 1.5 trình bày yêu cầu phi chức năng và cách kiểm tra.
 | NFR-08 | Kết quả cần truy ngược về review và run model | Mở review kèm model/run identifier |
 | NFR-09 | Khi network/API/SQL lỗi, giao diện phải phản hồi trạng thái | Thử timeout, lỗi nguồn và lỗi DB |
 | NFR-10 | Màn hình hiển thị phù hợp cho lọc và đọc bảng nhiều dòng | Thử desktop/mobile, phân trang và xuất |
+| NFR-11 | Khi triển khai cho nhiều người dùng, phải xác thực danh tính và kiểm tra quyền theo role trước thao tác đọc/ghi/quản trị | Kiểm tra đăng nhập, ánh xạ tài khoản–role và test từ chối quyền; hiện trạng chưa triển khai |
 
 Các yêu cầu NFR là tiêu chí thiết kế và rà soát, không đồng nghĩa mọi yêu cầu đã được nghiệm thu bằng phép đo tải hoặc khảo sát người dùng. Các thuộc tính chưa có phép đo định lượng được đánh dấu là phạm vi kiểm chứng còn thiếu.
 
@@ -579,7 +580,7 @@ Phiên bản hiện tại định nghĩa bảy khía cạnh: `quality`, `price`,
 
 Với mỗi review và mỗi khía cạnh, dữ liệu ABSA giữ trạng thái nhãn. `confirmed` xác nhận có một cặp khía cạnh–sắc thái; `not_present` chỉ ra không có cặp; `no_opinion` ghi nhận khía cạnh có thể được nhắc nhưng không có cực tính; `excluded_polarity` biểu thị trường hợp bị loại khỏi mục tiêu cực tính theo guideline; `needs_review` và `ambiguous` biểu thị thông tin chưa đủ chắc chắn. Các trạng thái biết được có thể giám sát đầu phát hiện cặp, nhưng trạng thái chưa giải quyết phải bị mask ở mục tiêu tương ứng.
 
-Phân biệt này ngăn hệ thống coi “chưa biết” như “negative”. Khi một ô đang `needs_review`, nó không được đưa vào loss hay phép chấm của mục tiêu ấy; các ô khác trong cùng review nếu đã rõ vẫn có thể sử dụng. Tập test cũng áp dụng mask đã khóa trước lúc fit/dự đoán; báo cáo ABSA ghi nhận 403 cặp đủ điều kiện chấm theo cặp và 268 review đủ điều kiện tính exact-match [11].
+Phân biệt này ngăn hệ thống coi “chưa biết” như “negative”. Khi một ô đang `needs_review`, nó không được đưa vào loss hay phép chấm của mục tiêu ấy; các ô khác trong cùng review nếu đã rõ vẫn có thể sử dụng. Tập test cũng áp dụng mask đã khóa trước lúc fit/dự đoán. Trong 300 review test ban đầu có 407 cặp `confirmed`; sau khi loại các ô chưa giải quyết còn 403 cặp đủ điều kiện chấm theo cặp và 268 review có đầy đủ mục tiêu để tính exact-match. Vì vậy, `112/268` là exact-match trên review hoàn chỉnh sau mask, còn 300 là mẫu số review ban đầu. Mask làm giảm mẫu số strict metric nhưng giữ cho đánh giá không biến nhãn chưa biết thành nhãn âm tính [11].
 
 ## 2.2. Tiền xử lý văn bản tiếng Việt
 
@@ -687,9 +688,11 @@ Bảng 2.2 trình bày các cấu hình sentiment được so sánh trong Model 
 
 So sánh exploratory dùng repeated stratified CV. Nested CV riêng đánh giá quy trình chọn tham số Logistic Regression: outer folds ước lượng quy trình lựa chọn; inner folds chọn `C` và class weight. Metric từ một quy trình không nên bị nhập nhằng với metric của quy trình khác hoặc báo cáo như kết quả triển khai.
 
-### 2.4.6. PhoBERT và phạm vi mô hình
+### 2.4.6. BamiBERT, PhoBERT và phạm vi mô hình
 
-PhoBERT là mô hình ngôn ngữ tiền huấn luyện tiếng Việt được công bố trong nghiên cứu NLP [6]. Tuy nhiên, trong phiên bản hiện tại, code huấn luyện và chạy dashboard dùng TF-IDF cùng các bộ phân loại scikit-learn; requirements cũng không khai báo thư viện Transformers/PyTorch để nạp PhoBERT. PhoBERT vì vậy chỉ là hướng tham khảo/phát triển, không phải mô hình được benchmark hoặc dùng dự đoán trong sản phẩm [7].
+TF-IDF cùng các bộ phân loại scikit-learn là baseline dùng cho các bảng kết quả baseline và bundle SQL hiện hành. Bên cạnh đó, checkpoint BamiBERT `bami_v1` đã được tích hợp vào `src/modeling/bamibert_runtime.py` và được gọi qua `src/modeling/review_runtime.py` khi biến `BAMIBERT_ENABLED` bật. Manifest khóa base revision, checkpoint hash, cấu hình và rollback về baseline khi đặt biến này về `0`. P5 replay ghi nhận routing đúng 60/64 ca diagnostic, Overall đúng 47/56 ca được chấm và ABSA micro-F1 59,68%; hồ sơ vẫn đánh dấu `independent_acceptance=false` và `used_for_training=false`, nên các số này chỉ mô tả kiểm nghiệm artifact có kiểm soát.
+
+PhoBERT là mô hình ngôn ngữ tiền huấn luyện tiếng Việt được công bố trong nghiên cứu NLP [6]. PhoBERT không được gọi trong runtime hiện tại và chỉ là hướng tham khảo/phát triển [7].
 
 ## 2.5. Baseline ABSA được huấn luyện
 
@@ -709,7 +712,7 @@ GroupKFold chia theo sản phẩm thay vì random chia review. Cách này đưa 
 
 Một dự đoán pair chỉ đúng khi cả aspect và sentiment chính xác. Nếu mô hình dự đoán đúng `delivery` nhưng sai polarity, kết quả đó không tính là cặp đúng. Pair precision đo tỷ lệ cặp dự đoán đúng trong các cặp dự đoán; pair recall đo tỷ lệ cặp gold tìm được; pair F1 kết hợp hai đại lượng. Macro aspect pair-F1 tính F1 theo từng aspect rồi lấy trung bình để các khía cạnh có trọng số ngang nhau.
 
-Exact-match yêu cầu toàn bộ tập cặp của một review được dự đoán đúng. Metric này khắt khe hơn pair F1: chỉ cần thiếu hoặc thừa một cặp, review không exact-match. Một review không hoàn chỉnh hoặc có đích bị mask không được đưa vào exact-match theo cùng cách với một hàng hoàn chỉnh.
+Exact-match yêu cầu toàn bộ tập cặp của một review được dự đoán đúng. Metric này khắt khe hơn pair F1: chỉ cần thiếu hoặc thừa một cặp, review không exact-match. Một review không hoàn chỉnh hoặc có đích bị mask không được đưa vào exact-match theo cùng cách với một hàng hoàn chỉnh. Do đó, cần báo song song quy mô test ban đầu, số cặp sau mask và số review complete thay vì chỉ nêu `112/268`.
 
 ## 2.6. Audit nhãn và kiểm soát dữ liệu
 
@@ -786,7 +789,7 @@ Chương này đã phân biệt sentiment toàn bình luận với ABSA, mô t�
 
 # CHƯƠNG 3. PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG
 
-Chương này thiết kế các luồng tương tác từ thao tác của người dùng đến dữ liệu và đầu ra của Customer Voice Analytics. Bốn chức năng được mô tả thống nhất theo trình tự: luồng tự nhiên, use case, kịch bản, trạng thái, phân tích thực thể, thành phần thiết kế, rồi hoạt động và tuần tự. Vai trò trong use case chỉ mô tả nhiệm vụ nghiệp vụ; ứng dụng hiện chưa có cơ chế đăng nhập/phân quyền theo vai trò. Thiết kế SQL dưới đây bám các lệnh DDL và view được khởi tạo trong mã nguồn [7], [11].
+Chương này thiết kế các luồng tương tác từ thao tác của người dùng đến dữ liệu và đầu ra của Customer Voice Analytics. Bốn chức năng được mô tả thống nhất theo trình tự: luồng tự nhiên, use case, kịch bản, trạng thái, phân tích thực thể, thành phần thiết kế, rồi hoạt động và tuần tự. Vai trò trong use case mô tả nhiệm vụ nghiệp vụ. Mã nguồn đã có khung đăng nhập, lưu danh tính phiên và kiểm tra quyền theo role trong `src/auth.py`/`app.py`, nhưng cơ chế này là tùy chọn, phụ thuộc registry tài khoản ngoài repository và chưa được nghiệm thu trên host nhiều người dùng. Thiết kế SQL dưới đây bám các lệnh DDL và view được khởi tạo trong mã nguồn [7], [11].
 
 ## 3.1. Kiến trúc và ranh giới thành phần
 
@@ -892,7 +895,7 @@ Bảng 3.3 trình bày phân tích lớp thực thể theo danh từ.
 
 | Danh từ | Quyết định | Lý do |
 |---|---|---|
-| Người vận hành | Vai trò ngoài mô hình dữ liệu | Thao tác qua giao diện; chưa lưu danh tính/đăng nhập |
+| Người vận hành | Vai trò ngoài mô hình dữ liệu | Thao tác qua giao diện; identity lấy từ phiên đăng nhập và role được kiểm tra trước thao tác |
 | Liên kết | Thuộc tính đầu vào của yêu cầu | Không có bảng URL crawl riêng trong DDL hiện tại |
 | Nền tảng | Thuộc tính/định danh khóa | `platform` tham gia khóa sản phẩm và review |
 | Sản phẩm | Thực thể `Product` | Tương ứng bảng vật lý `products` |
@@ -1466,7 +1469,7 @@ Bảng 3.15 trình bày phân tích lớp thực thể theo danh từ.
 | Revision | Thực thể `AnnotationDatasetRevision` | Snapshot JSON, lý do và thời điểm trước thay đổi |
 | Model run ABSA | Thực thể `AbsaModelRun` | Artifact bytes, hash, metadata/report và cờ runtime |
 | Model selection | Thực thể `AbsaModelSelection` | Lịch sử lựa chọn run trước/sau và lý do |
-| Người gán nhãn | Vai trò nghiệp vụ | Schema hiện chưa có bảng user/account |
+| Người gán nhãn | Vai trò nghiệp vụ | Tài khoản cấu hình ngoài repository; role được kiểm tra ở lớp ứng dụng |
 | View train/test | Góc nhìn truy vấn | View không sở hữu hàng và không thay thế bảng annotation gốc |
 
 **Quan hệ số lượng:** một dataset có nhiều sample; mỗi sample thuộc đúng một dataset qua FK. Một dataset có 0..N revisions nhưng bảng revisions hiện không khai báo FK. Một model run có thể được nhắc trong nhiều thao tác selection nhưng bảng selection không khai báo FK. Mỗi thời điểm tối đa một ABSA run có `runtime_enabled=1` do thao tác quản trị/index lọc bảo vệ invariant; candidate mới được lưu mặc định disabled.
@@ -2116,6 +2119,8 @@ Bảng 4.1 trình bày môi trường và tổ chức cài đặt.
 
 **Thành phần và dữ liệu vào/ra.** Nhánh sentiment dùng `sentiment_runtime.py:apply_sentiment_model`, nạp bundle đã publish và áp lên văn bản review đủ điều kiện. Nhánh ABSA dùng `absa_runtime.py:load_active_absa` và `apply_absa_model`; mỗi review sinh trạng thái dự đoán theo khía cạnh. Input là review nguồn, không phải rating/nhãn/evidence. Output có nhãn hoặc trạng thái unavailable/not eligible; dashboard tổng hợp metrics/biểu đồ và cho mở review nguồn. Run ABSA mới chỉ được archive mặc định disabled; thao tác chọn trong phần quản trị mới bật run [7], [11].
 
+**BamiBERT trong runtime.** Checkpoint `bami_v1` được khóa trong `models/bamibert/deployment_manifest.json`, gồm base revision, checkpoint SHA-256, cấu hình chạy và trạng thái rollback. `src/modeling/review_runtime.py` gọi `bamibert_runtime.py` cho Overall và bảy khía cạnh khi `BAMIBERT_ENABLED` nhận giá trị bật; khi tắt biến môi trường, dashboard dùng lại bundle SQL baseline. Replay kiểm nghiệm P5 trên 64 ca ghi nhận routing đúng 60/64, Overall đúng 47/56 ca được chấm và ABSA micro-F1 59,68%. Audit trên 20.616 review có 3.790 dòng thay đổi so với baseline, nên đây là bằng chứng đường chạy và tác động của model, không phải nhãn vàng mới. Hồ sơ ghi `independent_acceptance=false` và `used_for_training=false` [14].
+
 **Kết quả huấn luyện ABSA.** Run `baseline_20261211_061436_5f1c089d` sử dụng 4.237 review train và 300 test review; các trường ABSA gắn vào cùng hàng train/test sentiment. View `absa_aspect_labels` khai triển mỗi review thành bảy aspect nên có 29.659 hàng train và 2.100 hàng test; đó không phải số review mới. Có 6.350 cặp `confirmed` trên train và 407 trên test trước mask chấm. Sau mask, 403 cặp đủ điều kiện đánh giá và 268 review đủ điều kiện exact-match. Trong product-grouped CV trên train, candidate `balanced` đạt macro pair-F1 70,41% (so với 57,83% không trọng số). Test ghi nhận pair precision 59,82%, recall 65,76%, pair micro-F1 62,65%, macro pair-F1 theo bảy aspect 58,20%, exact-match 41,79% (112/268) [11].
 
 Bảng 4.2 trình bày chức năng 3 — Phân tích sentiment/ABSA và dashboard.
@@ -2133,6 +2138,8 @@ Bảng 4.2 trình bày chức năng 3 — Phân tích sentiment/ABSA và dashboa
 | Exact-match | 41,79% (112/268) | Review đủ điều kiện phải khớp toàn bộ cặp |
 
 Phân bố lớp thưa làm hạn chế diễn giải: train không có durability-mixed, price-mixed chỉ có một mẫu, service-mixed có ba mẫu; test thiếu mixed ở durability/packaging/delivery/service và không có durability-positive. Vì vậy, các chỉ số tổng hợp cần đi cùng support theo lớp; việc thiếu một lớp không chứng minh mô hình nhận diện tốt lớp đó. Dashboard ABSA sau run ngày 11/12 cần được chụp ảnh thật trước khi nộp nếu nhóm muốn dùng ảnh chứng minh giao diện mới.
+
+Chuỗi mẫu số của phép đánh giá là `300 review test → 407 cặp confirmed trước mask → 403 cặp đủ điều kiện chấm → 268 review complete cho exact-match`. Mask chỉ loại ô `needs_review` hoặc `ambiguous` khỏi target tương ứng; các aspect đã rõ trong cùng review vẫn được giữ lại. Vì vậy, exact-match `112/268` phản ánh metric strict trên review complete, không phải tỷ lệ tính trên toàn bộ 300 review test.
 
 **Kiểm thử.** Nhánh ABSA có 53/53 kiểm thử đặc thù đạt trong hồ sơ test của nhóm, bao gồm validate/mask, training, artifact hash, runtime và xử lý trạng thái unavailable. Đây là kiểm thử code, không thay thế kiểm tra người dùng trên SQL host cuối cùng. Ảnh [CẦN BỔ SUNG: chụp dashboard sau khi bật run ABSA ngày 11/12/2026, gồm bộ lọc, biểu đồ bảy khía cạnh và review evidence].
 
@@ -2326,7 +2333,7 @@ Bảng 4.11 trình bày đối chiếu phạm vi yêu cầu phi chức năng.
 | Khả năng tái lập | Snapshot fingerprint, model hash, CV report, test mask | Có lưu artifact và metadata cho các lần chạy được dẫn |
 | Tính sẵn sàng | Model run ABSA phải được chọn; SQL Server là phụ thuộc runtime | Cần cấu hình host, credentials và trạng thái mô hình active đúng |
 | Khả năng bảo trì | Chia module UI/crawler/preprocessing/storage/modeling | Có ranh giới module; một số UI tests cần cập nhật theo luồng model mới |
-| Bảo mật/phân quyền | Chưa có đăng nhập/role-based access trong app | Chưa đáp ứng nếu chuyển sang nhiều người dùng ngoài nhóm; cần thiết kế riêng |
+| Bảo mật/phân quyền | Có `src/auth.py`, PBKDF2, session identity và kiểm tra quyền trong `app.py`; mặc định chưa bật và chưa có registry tài khoản của môi trường triển khai | Chưa nghiệm thu multi-user; cần cấu hình secret ngoài repository, bật authentication, kiểm tra quyền từng chức năng và kiểm thử host đích |
 | Tương thích nguồn | Tiki/Shopee adapters có trong code; live Tiki 403 | Chưa khẳng định truy cập live ổn định; nguồn có thể thay đổi/chặn |
 
 Các chỉ số nghiên cứu có giới hạn về đại diện và provenance. Train/test sentiment tập trung ở dữ liệu dự án; snapshot 09/12 gồm 4 nhãn assistant-adjudicated có ủy quyền, còn snapshot audit 10/12 có 17 mẫu loại và metric khác. Kết quả ABSA thiếu một số tổ hợp lớp nên chưa cho phép khái quát đầy đủ. CSV vận hành cũ và SQL có khác biệt cờ chất lượng cần đối soát theo khóa. Crawler có thể bị giới hạn bởi nền tảng. Những giới hạn này được gom ở đây để người đọc phân biệt kết quả code, snapshot thí nghiệm và mức sẵn sàng triển khai [8]–[13].
@@ -2341,11 +2348,13 @@ Chương 4 đã trình bày hiện trạng cài đặt bốn luồng trọng tâ
 
 Về sentiment toàn bình luận, nhóm đã so sánh Majority Baseline, Logistic Regression, Linear SVM và Multinomial Naive Bayes trên TF-IDF. Nested cross-validation trên 4.237 mẫu train ghi nhận candidate Logistic Regression word với accuracy 88,81% và macro-F1 81,78%. Holdout ngày 09/12/2026 có accuracy 79,23%, macro-F1 77,53% trên 284 mẫu, trong đó có bốn mẫu assistant-adjudicated được ủy quyền. Snapshot audit ngày 10/12 có 283 nhãn và 17 mẫu excluded trong 300 ID, ghi accuracy 78,45%, macro-F1 76,88%; mỗi kết quả phải đi kèm đúng phiên bản nhãn và model [9], [10], [12].
 
-Về ABSA, baseline được huấn luyện cho bảy khía cạnh bằng word/character TF-IDF và các đầu Logistic Regression tách theo mục tiêu. GroupKFold theo sản phẩm trên train chọn cấu hình balanced có macro pair-F1 70,41%; test có pair micro-F1 62,65%, macro pair-F1 58,20% và exact-match 41,79% trên 112/268 review đủ điều kiện. Kết quả cho thấy đã có cơ sở để thử nghiệm dự đoán theo khía cạnh, nhưng sự thưa của một số tổ hợp lớp và việc cần bổ sung ảnh dashboard sau khi bật model khiến kết luận triển khai phải giới hạn đúng phạm vi [11], [13].
+Checkpoint BamiBERT `bami_v1` đã được tích hợp vào dashboard bằng runtime opt-in. Manifest khóa revision và hash, còn biến `BAMIBERT_ENABLED=0` cho phép rollback về baseline SQL. Replay P5 đạt routing 60/64 ca diagnostic, Overall 47/56 ca được chấm và ABSA micro-F1 59,68%; hồ sơ vẫn ghi `independent_acceptance=false`, vì vậy kết quả này xác nhận đường tích hợp và kiểm nghiệm có kiểm soát, chưa xác nhận nghiệm thu độc lập [14].
 
-Đồ án cũng tạo một luồng cập nhật nhãn dùng chung có kiểm soát version. Việc này giải quyết tình huống một máy sửa CSV cục bộ còn máy khác chưa nhận cập nhật; tuy vậy, vận hành giữa hai máy vẫn phụ thuộc cùng trỏ tới đúng SQL Server, thông tin kết nối, schema tương thích và quyền truy cập. Các test lưu trữ mô phỏng và audit browser không thay việc nghiệm thu hai máy thật trên database đích [7], [12].
+Về ABSA, baseline được huấn luyện cho bảy khía cạnh bằng word/character TF-IDF và các đầu Logistic Regression tách theo mục tiêu. GroupKFold theo sản phẩm trên train chọn cấu hình balanced có macro pair-F1 70,41%; từ 300 review test ban đầu còn 403 cặp đủ điều kiện chấm sau mask và 268 review complete để tính exact-match. Test có pair micro-F1 62,65%, macro pair-F1 58,20% và exact-match 41,79% trên 112/268 review đủ điều kiện. Mask `needs_review`/`ambiguous` làm giảm mẫu số strict metric nhưng tránh đưa mục tiêu chưa giải quyết vào phép chấm. Kết quả cho thấy đã có cơ sở để thử nghiệm dự đoán theo khía cạnh, nhưng sự thưa của một số tổ hợp lớp và việc cần bổ sung ảnh dashboard sau khi bật model khiến kết luận triển khai phải giới hạn đúng phạm vi [11], [13].
 
-Hướng hoàn thiện gần nhất là chụp ảnh dashboard ABSA thực sau khi bật run đã chọn, cập nhật/chạy lại test suite để xử lý fixture và UI mocks, đóng băng snapshot test/model cuối cùng, và thực hiện đối soát khóa/nhãn giữa export CSV với các view SQL. Sau đó có thể mở rộng nhãn aspect trên nhiều sản phẩm, đánh giá đồng thuận người gán và tổ chức kiểm thử với người dùng. Khi nhu cầu sử dụng mở rộng ra ngoài nhóm, cần bổ sung đăng nhập, phân quyền, backup và quy trình thay đổi model được duyệt. PhoBERT hoặc mô hình ngôn ngữ khác chỉ nên được đánh giá như ứng viên mới trong cùng quy trình chia tập và báo cáo [6], [11], [12].
+Đồ án cũng tạo một luồng cập nhật nhãn dùng chung có kiểm soát version. Mã nguồn đã có khung đăng nhập và role permission với PBKDF2, nhưng authentication mặc định tắt và chưa có registry tài khoản được nghiệm thu trên host đích. Việc vận hành giữa hai máy vẫn phụ thuộc cùng trỏ tới đúng SQL Server, thông tin kết nối, schema tương thích và quyền truy cập. Các test lưu trữ mô phỏng và audit browser không thay việc nghiệm thu hai máy thật trên database đích [7], [12].
+
+Hướng hoàn thiện gần nhất là chụp ảnh dashboard ABSA thực sau khi bật run đã chọn, cập nhật/chạy lại test suite để xử lý fixture và UI mocks, đóng băng snapshot test/model cuối cùng, cấu hình registry tài khoản ngoài repository, bật authentication trên host đích, kiểm tra quyền từng role và thực hiện đối soát khóa/nhãn giữa export CSV với các view SQL. Sau đó có thể mở rộng nhãn aspect trên nhiều sản phẩm, đánh giá đồng thuận người gán và tổ chức kiểm thử với người dùng. PhoBERT hoặc mô hình ngôn ngữ khác chỉ nên được đánh giá như ứng viên mới trong cùng quy trình chia tập và báo cáo [6], [11], [12].
 
 # TÀI LIỆU THAM KHẢO
 
@@ -2375,6 +2384,8 @@ Hướng hoàn thiện gần nhất là chụp ảnh dashboard ABSA thực sau k
 
 [13] Nhóm thực hiện, *Quy tắc gán nhãn ABSA v3*, `docs/QUY_TAC_GAN_NHAN_ABSA_V3.md`, hướng dẫn annotation nội bộ, 2026. Truy cập ngày 11/12/2026.
 
+[14] Nhóm thực hiện, *Priority 5 — BamiBERT runtime và replay kiểm nghiệm*, `models/bamibert/deployment_manifest.json` và `docs/full-check/2026-12-16-priority-5-bamibert/summary.json`, 2026. Truy cập ngày 16/12/2026.
+
 # PHỤ LỤC A. DANH SÁCH TRẠNG THÁI CẦN HOÀN TẤT TRƯỚC KHI NỘP
 
 Bảng A.1 trình bày pHỤ LỤC A. DANH SÁCH TRẠNG THÁI CẦN HOÀN TẤT TRƯỚC KHI NỘP.
@@ -2385,6 +2396,7 @@ Bảng A.1 trình bày pHỤ LỤC A. DANH SÁCH TRẠNG THÁI CẦN HOÀN TẤT
 |---|---|---|
 | Tên sinh viên, MSSV, GVHD, khoa/lớp | Để trống theo yêu cầu | Điền thông tin bìa và biểu mẫu nhận xét trước khi in |
 | Ảnh dashboard ABSA sau lần chạy 11/12 | Chưa có ảnh xác thực trong hồ sơ audit 10/12 | Chụp từ ứng dụng thật sau khi chọn model run và thay placeholder ở Chương 4 |
+| BamiBERT `bami_v1` | Đã tích hợp runtime opt-in, có manifest/hash và rollback; replay P5 chưa phải nghiệm thu độc lập | Chạy acceptance độc lập trên host đích nếu muốn công bố là model sản phẩm mặc định |
 | Sentiment holdout | Archive 09/12: 284 mẫu, 79,23%/77,53%; audit 10/12: 283 nhãn+17 loại, 78,45%/76,88% | Chốt đúng snapshot/model dùng khi nộp; nếu có thay đổi thì chạy lại và ghi ngày/hash |
 | Kiểm thử toàn suite | Báo cáo ghi 350/353; ABSA 53/53; audit 10/12 riêng 289 đạt | Chạy lại suite sau khi giải quyết fixture và UI mocks; cập nhật đúng kết quả thay vì gộp các lần chạy |
 | Nghiệm thu kết nối hai máy | Có kiểm thử DB mô phỏng và tài liệu cấu hình | Xác nhận hai máy cùng dùng một SQL host/database và đối soát nhãn/version trên DB đích |
@@ -2398,6 +2410,7 @@ Bảng A.1 trình bày pHỤ LỤC A. DANH SÁCH TRẠNG THÁI CẦN HOÀN TẤT
 4. F1 theo khía cạnh, pair micro-F1, pair macro-F1 và exact-match có mẫu số khác nhau; cần giữ nguyên tên metric và mask khi trích dẫn.
 5. Nhãn nguồn, nhãn người gán, nhãn assistant-adjudicated, nhãn dự đoán và cờ lọc chất lượng là các loại dữ liệu khác nhau.
 6. Một run đã lưu không đồng nghĩa run đang hoạt động. Trạng thái ABSA runtime phụ thuộc thao tác chọn model rõ ràng.
+7. Với ABSA, chuỗi mẫu số cần đọc là `300 review test → 403 cặp đủ điều kiện sau mask → 268 review complete`; `112/268` là exact-match trên mẫu số cuối cùng.
 
 # PHỤ LỤC C. TỆP VÀ VAI TRÒ CHÍNH
 

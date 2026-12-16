@@ -4,11 +4,13 @@
 
 Về sentiment toàn bình luận, nhóm đã so sánh Majority Baseline, Logistic Regression, Linear SVM và Multinomial Naive Bayes trên TF-IDF. Nested cross-validation trên 4.237 mẫu train ghi nhận candidate Logistic Regression word với accuracy 88,81% và macro-F1 81,78%. Holdout ngày 09/12/2026 có accuracy 79,23%, macro-F1 77,53% trên 284 mẫu, trong đó có bốn mẫu assistant-adjudicated được ủy quyền. Snapshot audit ngày 10/12 có 283 nhãn và 17 mẫu excluded trong 300 ID, ghi accuracy 78,45%, macro-F1 76,88%; mỗi kết quả phải đi kèm đúng phiên bản nhãn và model [9], [10], [12].
 
-Về ABSA, baseline được huấn luyện cho bảy khía cạnh bằng word/character TF-IDF và các đầu Logistic Regression tách theo mục tiêu. GroupKFold theo sản phẩm trên train chọn cấu hình balanced có macro pair-F1 70,41%; test có pair micro-F1 62,65%, macro pair-F1 58,20% và exact-match 41,79% trên 112/268 review đủ điều kiện. Kết quả cho thấy đã có cơ sở để thử nghiệm dự đoán theo khía cạnh, nhưng sự thưa của một số tổ hợp lớp và việc cần bổ sung ảnh dashboard sau khi bật model khiến kết luận triển khai phải giới hạn đúng phạm vi [11], [13].
+Checkpoint BamiBERT `bami_v1` đã được tích hợp vào dashboard bằng runtime opt-in. Manifest khóa revision và hash, còn biến `BAMIBERT_ENABLED=0` cho phép rollback về baseline SQL. Replay P5 đạt routing 60/64 ca diagnostic, Overall 47/56 ca được chấm và ABSA micro-F1 59,68%; hồ sơ vẫn ghi `independent_acceptance=false`, vì vậy kết quả này xác nhận đường tích hợp và kiểm nghiệm có kiểm soát, chưa xác nhận nghiệm thu độc lập [14].
 
-Đồ án cũng tạo một luồng cập nhật nhãn dùng chung có kiểm soát version. Việc này giải quyết tình huống một máy sửa CSV cục bộ còn máy khác chưa nhận cập nhật; tuy vậy, vận hành giữa hai máy vẫn phụ thuộc cùng trỏ tới đúng SQL Server, thông tin kết nối, schema tương thích và quyền truy cập. Các test lưu trữ mô phỏng và audit browser không thay việc nghiệm thu hai máy thật trên database đích [7], [12].
+Về ABSA, baseline được huấn luyện cho bảy khía cạnh bằng word/character TF-IDF và các đầu Logistic Regression tách theo mục tiêu. GroupKFold theo sản phẩm trên train chọn cấu hình balanced có macro pair-F1 70,41%; từ 300 review test ban đầu còn 403 cặp đủ điều kiện chấm sau mask và 268 review complete để tính exact-match. Test có pair micro-F1 62,65%, macro pair-F1 58,20% và exact-match 41,79% trên 112/268 review đủ điều kiện. Mask `needs_review`/`ambiguous` làm giảm mẫu số strict metric nhưng tránh đưa mục tiêu chưa giải quyết vào phép chấm. Kết quả cho thấy đã có cơ sở để thử nghiệm dự đoán theo khía cạnh, nhưng sự thưa của một số tổ hợp lớp và việc cần bổ sung ảnh dashboard sau khi bật model khiến kết luận triển khai phải giới hạn đúng phạm vi [11], [13].
 
-Hướng hoàn thiện gần nhất là chụp ảnh dashboard ABSA thực sau khi bật run đã chọn, cập nhật/chạy lại test suite để xử lý fixture và UI mocks, đóng băng snapshot test/model cuối cùng, và thực hiện đối soát khóa/nhãn giữa export CSV với các view SQL. Sau đó có thể mở rộng nhãn aspect trên nhiều sản phẩm, đánh giá đồng thuận người gán và tổ chức kiểm thử với người dùng. Khi nhu cầu sử dụng mở rộng ra ngoài nhóm, cần bổ sung đăng nhập, phân quyền, backup và quy trình thay đổi model được duyệt. PhoBERT hoặc mô hình ngôn ngữ khác chỉ nên được đánh giá như ứng viên mới trong cùng quy trình chia tập và báo cáo [6], [11], [12].
+Đồ án cũng tạo một luồng cập nhật nhãn dùng chung có kiểm soát version. Mã nguồn đã có khung đăng nhập và role permission với PBKDF2, nhưng authentication mặc định tắt và chưa có registry tài khoản được nghiệm thu trên host đích. Việc vận hành giữa hai máy vẫn phụ thuộc cùng trỏ tới đúng SQL Server, thông tin kết nối, schema tương thích và quyền truy cập. Các test lưu trữ mô phỏng và audit browser không thay việc nghiệm thu hai máy thật trên database đích [7], [12].
+
+Hướng hoàn thiện gần nhất là chụp ảnh dashboard ABSA thực sau khi bật run đã chọn, cập nhật/chạy lại test suite để xử lý fixture và UI mocks, đóng băng snapshot test/model cuối cùng, cấu hình registry tài khoản ngoài repository, bật authentication trên host đích, kiểm tra quyền từng role và thực hiện đối soát khóa/nhãn giữa export CSV với các view SQL. Sau đó có thể mở rộng nhãn aspect trên nhiều sản phẩm, đánh giá đồng thuận người gán và tổ chức kiểm thử với người dùng. PhoBERT hoặc mô hình ngôn ngữ khác chỉ nên được đánh giá như ứng viên mới trong cùng quy trình chia tập và báo cáo [6], [11], [12].
 
 # TÀI LIỆU THAM KHẢO
 
@@ -38,12 +40,15 @@ Hướng hoàn thiện gần nhất là chụp ảnh dashboard ABSA thực sau k
 
 [13] Nhóm thực hiện, *Quy tắc gán nhãn ABSA v3*, `docs/QUY_TAC_GAN_NHAN_ABSA_V3.md`, hướng dẫn annotation nội bộ, 2026. Truy cập ngày 11/12/2026.
 
+[14] Nhóm thực hiện, *Priority 5 — BamiBERT runtime và replay kiểm nghiệm*, `models/bamibert/deployment_manifest.json` và `docs/full-check/2026-12-16-priority-5-bamibert/summary.json`, 2026. Truy cập ngày 16/12/2026.
+
 # PHỤ LỤC A. DANH SÁCH TRẠNG THÁI CẦN HOÀN TẤT TRƯỚC KHI NỘP
 
 | Hạng mục | Trạng thái trong bản này | Việc nhóm cần xác nhận |
 |---|---|---|
 | Tên sinh viên, MSSV, GVHD, khoa/lớp | Để trống theo yêu cầu | Điền thông tin bìa và biểu mẫu nhận xét trước khi in |
 | Ảnh dashboard ABSA sau lần chạy 11/12 | Chưa có ảnh xác thực trong hồ sơ audit 10/12 | Chụp từ ứng dụng thật sau khi chọn model run và thay placeholder ở Chương 4 |
+| BamiBERT `bami_v1` | Đã tích hợp runtime opt-in, có manifest/hash và rollback; replay P5 chưa phải nghiệm thu độc lập | Chạy acceptance độc lập trên host đích nếu muốn công bố là model sản phẩm mặc định |
 | Sentiment holdout | Archive 09/12: 284 mẫu, 79,23%/77,53%; audit 10/12: 283 nhãn+17 loại, 78,45%/76,88% | Chốt đúng snapshot/model dùng khi nộp; nếu có thay đổi thì chạy lại và ghi ngày/hash |
 | Kiểm thử toàn suite | Báo cáo ghi 350/353; ABSA 53/53; audit 10/12 riêng 289 đạt | Chạy lại suite sau khi giải quyết fixture và UI mocks; cập nhật đúng kết quả thay vì gộp các lần chạy |
 | Nghiệm thu kết nối hai máy | Có kiểm thử DB mô phỏng và tài liệu cấu hình | Xác nhận hai máy cùng dùng một SQL host/database và đối soát nhãn/version trên DB đích |
@@ -57,6 +62,7 @@ Hướng hoàn thiện gần nhất là chụp ảnh dashboard ABSA thực sau k
 4. F1 theo khía cạnh, pair micro-F1, pair macro-F1 và exact-match có mẫu số khác nhau; cần giữ nguyên tên metric và mask khi trích dẫn.
 5. Nhãn nguồn, nhãn người gán, nhãn assistant-adjudicated, nhãn dự đoán và cờ lọc chất lượng là các loại dữ liệu khác nhau.
 6. Một run đã lưu không đồng nghĩa run đang hoạt động. Trạng thái ABSA runtime phụ thuộc thao tác chọn model rõ ràng.
+7. Với ABSA, chuỗi mẫu số cần đọc là `300 review test → 403 cặp đủ điều kiện sau mask → 268 review complete`; `112/268` là exact-match trên mẫu số cuối cùng.
 
 # PHỤ LỤC C. TỆP VÀ VAI TRÒ CHÍNH
 

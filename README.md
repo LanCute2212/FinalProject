@@ -22,6 +22,22 @@ Cập nhật 12/12/2026: hoàn thiện giao diện từ Tổng quan, Sản phẩ
 
 Xem [bàn giao giao diện cuối](docs/ui-audit/2026-12-12-final/REVIEW.md), gồm ảnh 375/768/1440 px, diff theo tệp, lệnh chạy và kết quả kiểm thử. Lệnh chạy ứng dụng: `python -m streamlit run app.py`.
 
+## Xác thực và phân quyền ứng dụng
+
+Khi triển khai thật, bật `CVA_AUTH_ENABLED=1` và cấu hình `CVA_USERS_FILE` trỏ tới một tệp JSON nằm ngoài repository. Tệp có dạng sau, trong đó `password_hash` được tạo bằng `src.auth.hash_password`.
+
+```json
+{
+  "users": [
+    {"username": "analyst", "role": "analyst", "password_hash": "pbkdf2_sha256$..."},
+    {"username": "annotator", "role": "annotator", "password_hash": "pbkdf2_sha256$..."},
+    {"username": "research-admin", "role": "research_admin", "password_hash": "pbkdf2_sha256$..."}
+  ]
+}
+```
+
+Mật khẩu được kiểm tra bằng PBKDF2-SHA256. Người phân tích được xem và xuất báo cáo, người gán nhãn được sửa nhãn, quản trị viên nghiên cứu được quản lý mô hình, dữ liệu thu thập và nhật ký. Việc ẩn nút trên giao diện đi kèm kiểm tra quyền trước khi định tuyến tới từng chức năng quản trị.
+
 ## 1. Cấu trúc thư mục
 
 ```
@@ -187,6 +203,25 @@ Trên máy Windows x64 mới có `.venv` Python 3.11, chạy các lệnh sau m�
 ```
 
 Tùy chọn `--download` tải đúng phiên bản `Qualcomm-AI-Research/BamiBERT` được cố định trong script vào `models/bamibert/` (khoảng 413 MB, Git bỏ qua). Xem hướng dẫn sử dụng, giấy phép và cách trích dẫn tại `models/bamibert/README.md` sau khi tải.
+
+### 2.9. Bật BamiBERT cho dashboard sau Priority 5
+
+Checkpoint `bami_v1` đã có manifest kiểm tra tại `models/bamibert/deployment_manifest.json`. Kiểm tra manifest và hash trước khi khởi động dashboard.
+
+```powershell
+& ".\.venv\Scripts\python.exe" scripts\deploy_bamibert.py
+```
+
+Bật model cho một tiến trình dashboard bằng biến môi trường rồi khởi động Streamlit.
+
+```powershell
+$env:BAMIBERT_ENABLED = "1"
+& ".\.venv\Scripts\python.exe" -m streamlit run app.py
+```
+
+Runtime kiểm tra manifest, hash encoder và hash checkpoint trước lần suy luận đầu tiên. Xóa biến môi trường hoặc đặt `$env:BAMIBERT_ENABLED = "0"` rồi khởi động lại để quay về bundle SQL đang được chọn.
+
+Hồ sơ replay và kiểm nghiệm sau deploy nằm trong `docs/full-check/2026-12-16-priority-5-bamibert/`. Kết quả hiện còn trạng thái `independent_acceptance: false`, vì vậy dashboard đã có đường chạy BamiBERT và rollback nhưng hồ sơ chưa xác nhận dùng tự động không cần người rà soát.
 
 ## 3. Các quy tắc nghiệp vụ (Business Rules) được đảm bảo trong Pipeline
 * **BR10:** Kiểm soát điểm rating nằm nghiêm ngặt trong thang `[1..5]`.

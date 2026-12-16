@@ -214,7 +214,7 @@ class SQLServerStore:
         self.connection = connection
 
         if self.connection is None:
-            self._ensure_database()
+            self._ensure_database(create_if_missing=initialize)
             self.connection = pyodbc.connect(
                 self._connection_string(self.database_name),
                 timeout=5,
@@ -241,7 +241,7 @@ class SQLServerStore:
             "TrustServerCertificate=yes;"
         )
 
-    def _ensure_database(self) -> None:
+    def _ensure_database(self, *, create_if_missing: bool = True) -> None:
         connection = pyodbc.connect(
             self._connection_string("master"),
             timeout=5,
@@ -252,6 +252,8 @@ class SQLServerStore:
             cursor = connection.cursor()
             cursor.execute("SELECT DB_ID(?)", self.database_name)
             if cursor.fetchone()[0] is None:
+                if not create_if_missing:
+                    raise RuntimeError("Không tìm thấy cơ sở dữ liệu đã cấu hình hoặc chưa có quyền xem.")
                 cursor.execute(f"CREATE DATABASE {_quoted_identifier(self.database_name)}")
         finally:
             connection.close()
@@ -777,6 +779,13 @@ class SQLServerStore:
         except Exception:
             self.connection.rollback()
             raise
+
+    def load_product_catalog(self) -> pd.DataFrame:
+        """Small read-only projection used to reconcile historical review metadata."""
+        columns = ["platform", "product_id", "product_name", "category"]
+        cursor = self.connection.cursor()
+        cursor.execute("SELECT [platform], [product_id], [product_name], [category] FROM dbo.products")
+        return pd.DataFrame.from_records([tuple(row) for row in cursor.fetchall()], columns=columns)
 
     def load_reviews_dataframe(self, *, include_raw_payload: bool = True) -> pd.DataFrame:
         """Read reviews, optionally leaving crawler JSON on the server.

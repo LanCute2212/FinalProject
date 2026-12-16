@@ -1,0 +1,92 @@
+﻿uid,verdict,prior_proposal,audit_rows,before,after,technical_rows,reasons,predictions
+64,Đề xuất có lỗi,Không có ý kiến hợp lệ,67,no_vocabulary,excluded,0,noise,
+85,Đề xuất có lỗi,Không có ý kiến hợp lệ,89,predicted,excluded,0,seller_reply,
+104,Đề xuất có lỗi,Không có ý kiến hợp lệ,110,predicted,predicted,0,,negative
+151,Đề xuất có lỗi,Không có ý kiến hợp lệ,271,no_vocabulary,needs_review,0,missing_context,
+152,Đề xuất có lỗi,Không có ý kiến hợp lệ,279,predicted,needs_review,0,missing_context,
+172,Đề xuất có lỗi,Không có ý kiến hợp lệ,425,no_vocabulary,needs_review,0,missing_context,
+214,Đề xuất có lỗi,Không có ý kiến hợp lệ,539,predicted,needs_review,0,missing_context,
+305,Đề xuất có lỗi,Không có ý kiến hợp lệ,754 | 2099 | 4729 | 5264 | 8190 | 8202 | 8542 | 8666 | 16360 | 18952,no_vocabulary|not_eligible,excluded,2,noise,
+335,Đề xuất có lỗi,Không có ý kiến hợp lệ,863,predicted,predicted,0,,negative
+349,Đề xuất có lỗi,Không có ý kiến hợp lệ,929 | 964 | 4121 | 5177 | 8480 | 10134 | 11011 | 11017 | 18011,not_eligible|predicted,predicted,2,,positive
+370,Đề xuất có lỗi,Không có ý kiến hợp lệ,979,predicted,predicted,0,,positive
+373,Đề xuất có lỗi,Không có ý kiến hợp lệ,982,predicted,predicted,0,,mixed
+379,Đề xuất có lỗi,Không có ý kiến hợp lệ,997,predicted,predicted,0,,positive
+382,Đề xuất có lỗi,Không có ý kiến hợp lệ,1020 | 4177,predicted,predicted,0,,negative
+388,Đề xuất có lỗi,Không có ý kiến hợp lệ,1046 | 11125 | 12781,predicted,excluded,0,no_opinion,
+517,Đề xuất có lỗi,Không có ý kiến hợp lệ,1236,predicted,predicted,0,,negative
+551,Đề xuất có lỗi,Không có ý kiến hợp lệ,1320,predicted,needs_review,0,missing_context,
+577,Đề xuất có lỗi,Không có ý kiến hợp lệ,1369,predicted,needs_review,0,missing_context,
+772,Đề xuất có lỗi,Không có ý kiến hợp lệ,1612 | 4735 | 6389,predicted,needs_review,0,missing_context,
+818,Đề xuất có lỗi,Không có ý kiến hợp lệ,1723,no_vocabulary,needs_review,0,unrecognized,
+827,Cần phân xử,Cần phân xử,1747,no_vocabulary,needs_review,0,unrecognized,
+847,Đề xuất có lỗi,Không có ý kiến hợp lệ,1802,predicted,predicted,0,,positive
+883,Đề xuất có lỗi,Không có ý kiến hợp lệ,1908,predicted,predicted,0,,positive
+893,Đề xuất có lỗi,Không có ý kiến hợp lệ,1924,predicted,needs_review,0,missing_context,
+901,Cần phân xử,Không có ý kiến hợp lệ,1940,predicted,predicted,0,,positive
+907,Đề xuất có lỗi,Không có ý kiến hợp lệ,1961,predicted,predicted,0,,positive
+958,Đề xuất có lỗi,Không có ý kiến hợp lệ,2052,predicted,predicted,0,,negative
+964,Đề xuất có lỗi,Không có ý kiến hợp lệ,2066,predicted,predicted,0,,positive
+1003,Đề xuất có lỗi,Không có ý kiến hợp lệ,2156 | 2732 | 3611 | 14925 | 17723,predicted,predicted,0,,positive
+1054,Đề xuất có lỗi,Không có ý kiến hợp lệ,2252,predicted,predicted,0,,positive
+1057,Đề xuất có lỗi,Không có ý kiến hợp lệ,2257,predicted,needs_review,0,missing_context,
+1117,Đề xuất có lỗi,Không có ý kiến hợp lệ,2432,predicted,predicted,0,,positive
+1141,Đề xuất có lỗi,Không có ý kiến hợp lệ,2469,predicted,predicted,0,,negative
+1411,Đề xuất có lỗi,Không có ý kiến hợp lệ,2865,predicted,predicted,0,,positive
+1462,Đề xuất có lỗi,Không có ý kiến hợp lệ,3013 | 9301,no_vocabulary,needs_review,0,missing_context,
+1465,Đề xuất có lỗi,Không có ý kiến hợp lệ,3021,no_vocabulary,excluded,0,noise,
+1480,Đề xuất có lỗi,Không có ý kiến hợp lệ,3059,predicted,predicted,0,,positive
+1499,Đề xuất có lỗi,Không có ý kiến hợp lệ,3122,no_vocabulary,excluded,0,noise,
+1513,Đề xuất có lỗi,Không có ý kiến hợp lệ,3171,predicted,predicted,0,,negative
+1516,Đề xuất có lỗi,Không có ý kiến hợp lệ,3214,predicted,predicted,0,,positive
+1540,Đề xuất có lỗi,Không có ý kiến hợp lệ,3308 | 4605,predicted,predicted,0,,positive
+1564,Đề xuất có lỗi,Không có ý kiến hợp lệ,3384,predicted,predicted,0,,negative
+1699,Đề xuất có lỗi,Không có ý kiến hợp lệ,3567,predicted,predicted,0,,negative
+1714,Đề xuất có lỗi,Không có ý kiến hợp lệ,3602,no_vocabulary,needs_review,0,unrecognized,
+1720,Đề xuất có lỗi,Không có ý kiến hợp lệ,3625,predicted,predicted,0,,negative
+1786,Đề xuất có lỗi,Không có ý kiến hợp lệ,3896,no_vocabulary,needs_review,0,unrecognized,
+1864,Đề xuất có lỗi,Không có ý kiến hợp lệ,4087,predicted,predicted,0,,positive
+2113,Đề xuất có lỗi,Không có ý kiến hợp lệ,4654,predicted,predicted,0,,positive
+2140,Đề xuất có lỗi,Không có ý kiến hợp lệ,4751,predicted,excluded,0,no_opinion,
+2167,Đề xuất có lỗi,Không có ý kiến hợp lệ,4840,predicted,predicted,0,,negative
+2242,Đề xuất có lỗi,Không có ý kiến hợp lệ,5029,predicted,excluded,0,no_opinion,
+2245,Đề xuất có lỗi,Không có ý kiến hợp lệ,5042 | 18419,predicted,predicted,0,,positive
+2257,Cần phân xử,Không có ý kiến hợp lệ,5113,predicted,predicted,0,,negative
+2293,Đề xuất có lỗi,Không có ý kiến hợp lệ,5174,predicted,predicted,0,,positive
+2308,Đề xuất có lỗi,Không có ý kiến hợp lệ,5222,predicted,predicted,0,,positive
+2336,Đề xuất có lỗi,Không có ý kiến hợp lệ,5302,predicted,predicted,0,,negative
+2464,Đề xuất có lỗi,Không có ý kiến hợp lệ,5718,predicted,predicted,0,,positive
+2467,Đề xuất có lỗi,Không có ý kiến hợp lệ,5727,no_vocabulary,needs_review,0,unrecognized,
+2539,Đề xuất có lỗi,Không có ý kiến hợp lệ,6009,predicted,predicted,0,,positive
+2636,Đề xuất có lỗi,Không có ý kiến hợp lệ,6249,predicted,needs_review,0,fragment,
+2713,Đề xuất có lỗi,Không có ý kiến hợp lệ,6551,predicted,predicted,0,,positive
+2798,Đề xuất có lỗi,Không có ý kiến hợp lệ,6940,no_vocabulary,needs_review,0,unrecognized,
+2804,Đề xuất có lỗi,Không có ý kiến hợp lệ,6969,no_vocabulary,excluded,0,noise,
+2810,Đề xuất có lỗi,Không có ý kiến hợp lệ,7000,predicted,predicted,0,,positive
+2830,Đề xuất có lỗi,Không có ý kiến hợp lệ,7066 | 7657,predicted,needs_review,0,missing_context,
+2851,Đề xuất có lỗi,Không có ý kiến hợp lệ,7155,no_vocabulary,excluded,0,noise,
+2953,Đề xuất có lỗi,Không có ý kiến hợp lệ,7443,predicted,needs_review,0,missing_context,
+3290,Đề xuất có lỗi,Không có ý kiến hợp lệ,8101,no_vocabulary,excluded,0,noise,
+3292,Cần phân xử,Tích cực,8109,predicted,predicted,0,,positive
+3377,Đề xuất có lỗi,Không có ý kiến hợp lệ,8408,predicted,needs_review,0,missing_context,
+3416,Đề xuất có lỗi,Không có ý kiến hợp lệ,8464,no_vocabulary,excluded,0,noise,
+3652,Đề xuất có lỗi,Không có ý kiến hợp lệ,9072 | 12384,no_vocabulary,excluded,0,noise,
+3790,Đề xuất có lỗi,Không có ý kiến hợp lệ,9604,no_vocabulary,needs_review,0,missing_context,
+3913,Đề xuất có lỗi,Không có ý kiến hợp lệ,9928,predicted,predicted,0,,positive
+4003,Đề xuất có lỗi,Không có ý kiến hợp lệ,10300,no_vocabulary,excluded,0,noise,
+4018,Đề xuất có lỗi,Tích cực,10351,not_eligible,predicted,0,,positive
+4490,Đề xuất có lỗi,Tích cực,11269,not_eligible,predicted,0,,positive
+4498,Đề xuất có lỗi,Không có ý kiến hợp lệ,11277,predicted,excluded,0,off_topic,
+4657,Đề xuất có lỗi,Không có ý kiến hợp lệ,11676,predicted,predicted,0,,positive
+5705,Cần phân xử,Tích cực,14179,not_eligible,predicted,0,,positive
+6356,Đề xuất có lỗi,Không có ý kiến hợp lệ,15479,predicted,needs_review,0,missing_context,
+6487,Đề xuất có lỗi,Tích cực,15660,not_eligible,predicted,0,,positive
+6812,Đề xuất có lỗi,Không có ý kiến hợp lệ,16242,predicted,needs_review,0,missing_context,
+6862,Đề xuất có lỗi,Không có ý kiến hợp lệ,16417,predicted,predicted,0,,mixed
+6959,Đề xuất có lỗi,Không có ý kiến hợp lệ,16605,no_vocabulary,excluded,0,noise,
+7226,Cần phân xử,Tích cực,17166,not_eligible,predicted,0,,positive
+7334,Đề xuất có lỗi,Không có ý kiến hợp lệ,17351,predicted,predicted,0,,positive
+7349,Đề xuất có lỗi,Không có ý kiến hợp lệ,17408,no_vocabulary,excluded,0,noise,
+8254,Đề xuất có lỗi,Không có ý kiến hợp lệ,19179,predicted,excluded,0,advertising,
+8255,Đề xuất có lỗi,Không có ý kiến hợp lệ,19180,predicted,excluded,0,advertising,
+8531,Đề xuất có lỗi,Không có ý kiến hợp lệ,19963,predicted,predicted,0,,positive
