@@ -27,10 +27,12 @@ def shared_absa_bundle(server: str, database: str):
 
 
 @st.cache_data(show_spinner=False, max_entries=6)
-def _predict_inputs(inputs, model_sha256, _bundle, bamibert_max_rows=None):
+def _predict_inputs(inputs, model_sha256, _bundle, bamibert_max_rows=None, use_bamibert=True):
     # model_sha256 participates in the key; the loaded estimator is not hashed.
     del model_sha256
-    return predict_review_aspects(inputs, _bundle, bamibert_max_rows=bamibert_max_rows)
+    return predict_review_aspects(
+        inputs, _bundle, bamibert_max_rows=bamibert_max_rows, use_bamibert=use_bamibert,
+    )
 
 
 def aspect_prediction_display(row) -> str:
@@ -51,17 +53,18 @@ def aspect_prediction_display(row) -> str:
 
 def attach_absa_predictions(
     frame: pd.DataFrame, *, server=None, database=None, bamibert_max_rows: int | None = None,
+    use_bamibert: bool = True,
 ) -> pd.DataFrame:
     """Attach by position; source and overall labels remain independent."""
     bundle = shared_absa_bundle(server or os.getenv("SQLSERVER_SERVER") or "localhost",
                                 database or os.getenv("SQLSERVER_DATABASE") or DEFAULT_DATABASE_NAME)
     inputs = frame.loc[:, [c for c in INPUT_COLUMNS if c in frame]].reset_index(drop=True)
     digest = bundle["model_sha256"] if bundle else "unavailable"
-    if bamibert_max_rows is None:
+    if bamibert_max_rows is None and use_bamibert is True:
         # Keep the small public helper compatible with existing integrations.
         predictions = _predict_inputs(inputs, digest, bundle)
     else:
-        predictions = _predict_inputs(inputs, digest, bundle, bamibert_max_rows)
+        predictions = _predict_inputs(inputs, digest, bundle, bamibert_max_rows, use_bamibert)
     result = frame.copy(deep=True)
     output_columns = [c for c in predictions if c not in INPUT_COLUMNS]
     for column in output_columns:

@@ -132,7 +132,10 @@ def classify_reviews(frame: pd.DataFrame, paths: dict, *, use_bamibert: bool = T
     return _restore_columns(result, frame)
 
 
-def predict_review_aspects(frame: pd.DataFrame, bundle, *, bamibert_max_rows: int | None = None) -> pd.DataFrame:
+def predict_review_aspects(
+    frame: pd.DataFrame, bundle, *, bamibert_max_rows: int | None = None,
+    use_bamibert: bool = True,
+) -> pd.DataFrame:
     """Route before ABSA. On a referral only clear spans may emit an aspect."""
     inputs, raw, decisions, _ = _inputs(frame)
     # A model vocabulary miss is also a referral. Only a stricter restriction
@@ -144,7 +147,7 @@ def predict_review_aspects(frame: pd.DataFrame, bundle, *, bamibert_max_rows: in
                 inputs.at[i, 'is_valid_for_text_analysis'] = False
     result = apply_absa_model(inputs, bundle)
     from src.modeling.bamibert_runtime import apply_aspects, enabled
-    if enabled():
+    if use_bamibert and enabled():
         result = apply_aspects(result, max_rows=bamibert_max_rows)
     result['review_evidence_json'] = ''
     for i, decision in enumerate(decisions):

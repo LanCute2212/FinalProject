@@ -229,8 +229,9 @@ def _positions(eligible: pd.Series, *, max_rows: int | None = None) -> list[int]
         return positions
     if isinstance(max_rows, bool) or not isinstance(max_rows, int) or max_rows < 0:
         raise ValueError("max_rows phải là số nguyên không âm hoặc None.")
-    # A broad dashboard scope must stay responsive. The caller can retry with
-    # a product/date filter instead of silently returning a partial model view.
+    # A broad dashboard scope must stay responsive. Product scopes below the
+    # configured threshold are still processed in full. The caller can retry
+    # with a narrower scope instead of receiving a partial model view.
     return positions if len(positions) <= max_rows else []
 
 

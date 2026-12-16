@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "model": "bamibert_v1",
+  "purpose": "Independent holdout evaluation for the deployed BamiBERT checkpoint",
+  "independent_from_training": true,
+  "used_for_training": false,
+  "independent_acceptance": false,
+  "dataset": {
+    "source": "SQL dbo.test_data / frozen P3 test snapshot",
+    "source_sha256": "ef7ed7bd6a6bc980ec0f3285fdaaaffb65609f77a62e87580a491713766179d7",
+    "rows": 300,
+    "overall_scored": 283,
+    "overall_unlabelled_or_excluded": 17,
+    "complete_absa_rows": 268,
+    "known_absa_cells": 2015
+  },
+  "metrics": {
+    "overall_accuracy": 0.8515901060070671,
+    "overall_macro_f1": 0.8330717351287702,
+    "overall_correct": 241,
+    "absa_pair_micro_f1": 0.7564102564102564,
+    "absa_pair_support": 403,
+    "absa_exact_match_correct": 155,
+    "absa_exact_match_denominator": 268,
+    "full_review_correct": 138,
+    "full_review_scored": 261
+  },
+  "artifacts": {
+    "predictions_file": "independent_test_predictions.csv",
+    "predictions_sha256": "49b1e3bcbeca4deb6c4abd591a0167f1372683d3576d98160922f12e9c9e9afb",
+    "p3_summary_sha256": "8ca3625cc3c68f3e983c438f9961ff392b2a2c3967732045910eb6465ac29298",
+    "checkpoint_sha256": "0831fd6cbbf0d4071ac4716d873d492543d4035fb9bfaf09a7cf1f5464841bd1",
+    "run_sha256": "768b1b66c6e76d1f99a955f39add88c0635b8767d9e937fae38dfae802e8c14b"
+  },
+  "interpretation": "Independent holdout predictions are frozen and scored against the test labels. External acceptance remains pending because no separate reviewer sign-off is attached."
+}

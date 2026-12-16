@@ -221,9 +221,9 @@ $env:BAMIBERT_ENABLED = "1"
 
 Runtime kiểm tra manifest, hash encoder và hash checkpoint trước lần suy luận đầu tiên. Xóa biến môi trường hoặc đặt `$env:BAMIBERT_ENABLED = "0"` rồi khởi động lại để quay về bundle SQL đang được chọn.
 
-Dashboard tải nhanh bằng cách chạy bundle SQL baseline cho toàn bộ phạm vi ban đầu. Khi đã lọc phạm vi còn tối đa 128 đánh giá, dashboard sẽ chạy BamiBERT cho Overall và bảy khía cạnh. Có thể đổi giới hạn bằng `$env:BAMIBERT_DASHBOARD_MAX_ROWS`, tối đa 2000. Lý do là encoder CPU cần nhiều thời gian khi chạy trên toàn bộ khoảng 20 nghìn đánh giá cùng lúc.
+Dashboard có công tắc **Dùng BamiBERT cho phạm vi đang xem** ở sidebar. Khi bật, BamiBERT chạy toàn bộ phạm vi sản phẩm đã lọc, nên một sản phẩm có hơn 200 bình luận vẫn được xử lý đầy đủ. Phạm vi tổng quan rất lớn được giữ ở baseline SQL để tránh khóa giao diện trong thời gian dài trên CPU. Ngưỡng mặc định là 2.000 đánh giá và có thể đổi bằng `$env:BAMIBERT_DASHBOARD_MAX_ROWS`, tối đa 20.000.
 
-Hồ sơ replay và kiểm nghiệm sau deploy nằm trong `docs/full-check/2026-12-16-priority-5-bamibert/`. Kết quả hiện còn trạng thái `independent_acceptance: false`, vì vậy dashboard đã có đường chạy BamiBERT và rollback nhưng hồ sơ chưa xác nhận dùng tự động không cần người rà soát.
+Hồ sơ replay và kiểm nghiệm sau deploy nằm trong `docs/full-check/2026-12-16-priority-5-bamibert/`. Tệp `independent_test_predictions.csv` và `independent_test_report.json` ghi lại 300 mẫu holdout độc lập, 283 mẫu có nhãn Overall để chấm điểm và 268 mẫu complete cho exact-match ABSA. `independent_acceptance: false` ghi nhận việc chưa có người đánh giá độc lập ký nghiệm thu, không phải trạng thái thiếu tập test.
 
 ## 3. Các quy tắc nghiệp vụ (Business Rules) được đảm bảo trong Pipeline
 * **BR10:** Kiểm soát điểm rating nằm nghiêm ngặt trong thang `[1..5]`.

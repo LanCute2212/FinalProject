@@ -384,13 +384,13 @@ def _shared_model_paths():
 
 
 def _dashboard_bamibert_limit() -> int:
-    """Keep CPU inference bounded until a user narrows the dashboard scope."""
-    raw = os.getenv("BAMIBERT_DASHBOARD_MAX_ROWS", "128").strip()
+    """Bound only very broad scopes while processing normal product scopes fully."""
+    raw = os.getenv("BAMIBERT_DASHBOARD_MAX_ROWS", "2000").strip()
     try:
         value = int(raw)
     except ValueError:
-        value = 128
-    return max(1, min(value, 2000))
+        value = 2000
+    return max(1, min(value, 20000))
 
 
 def _classify_dashboard_reviews(frame):
@@ -400,7 +400,7 @@ def _classify_dashboard_reviews(frame):
     return classify_reviews(frame, _shared_model_paths(), use_bamibert=False)
 
 
-def _analyze_scope(view, server, database):
+def _analyze_scope(view, server, database, *, use_bamibert: bool | None = None):
     """Attach bounded BamiBERT and ABSA before product suggestions/evidence."""
     if view.empty:
         return view
@@ -408,7 +408,9 @@ def _analyze_scope(view, server, database):
     bamibert_skipped = False
     try:
         from src.modeling.bamibert_runtime import enabled as bamibert_enabled
-        if bamibert_enabled():
+        if use_bamibert is None:
+            use_bamibert = bamibert_enabled()
+        if use_bamibert and bamibert_enabled():
             bamibert_skipped = len(view) > bamibert_limit
             with st.spinner("Đang phân tích cảm xúc bằng BamiBERT trong phạm vi đang xem…"):
                 view = apply_bamibert_overall(view, max_rows=bamibert_limit)
@@ -418,6 +420,7 @@ def _analyze_scope(view, server, database):
         with st.spinner("Đang phân tích cảm xúc theo từng khía cạnh…"):
             view = attach_absa_predictions(
                 view, server=server, database=database, bamibert_max_rows=bamibert_limit,
+                use_bamibert=bool(use_bamibert),
             )
     except Exception:
         logger.exception("Không thể tải hoặc áp dụng mô hình ABSA.")
@@ -429,8 +432,7 @@ def _analyze_scope(view, server, database):
     if bamibert_skipped:
         st.info(
             f"BamiBERT đang bật nhưng tạm dùng baseline cho phạm vi {format_number(len(view))} đánh giá. "
-            f"Hãy lọc theo sản phẩm, sàn hoặc thời gian xuống tối đa {format_number(bamibert_limit)} đánh giá "
-            "để chạy BamiBERT đầy đủ trên CPU."
+            f"Hãy lọc hẹp hơn {format_number(bamibert_limit)} đánh giá để chạy BamiBERT đầy đủ trên CPU."
         )
     view["unfavorable_source"] = review_signals(view)["unfavorable_source"]
     if "sentiment_predicted" in view:
@@ -2167,7 +2169,11 @@ def render_research_labeling(view: pd.DataFrame, aspects: dict) -> None:
 def render_filtered_research_report(frame: pd.DataFrame, aspects: dict, server: str, database: str) -> None:
     st.caption("Báo cáo dùng chung bộ lọc với các trang người bán. Bạn có thể thay đổi phạm vi ngay tại đây.")
     view, _ = render_review_filters(frame, report_only=True)
-    render_research_report(_analyze_scope(view, server, database), aspects)
+    render_research_report(
+        _analyze_scope(view, server, database,
+                       use_bamibert=st.session_state.get("bamibert_dashboard_enabled")),
+        aspects,
+    )
 
 
 def render_research_report(view: pd.DataFrame, aspects: dict) -> None:
@@ -2918,19 +2924,40 @@ def render_sidebar_data_status(placeholder, *, loaded: bool = False, failed: boo
     )
 
 
-def render_bamibert_status() -> None:
+def render_bamibert_status() -> bool:
     """Show whether the approved BamiBERT runtime is available for this server."""
     from src.modeling.bamibert_runtime import status
 
     info = status()
     if not info["available"]:
         st.caption(f"BamiBERT · chưa sẵn sàng · {info['reason']}")
-    elif info["enabled"]:
+        return False
+    if "bamibert_dashboard_enabled" not in st.session_state:
+        st.session_state["bamibert_dashboard_enabled"] = bool(info["enabled"])
+    can_toggle = bool(info["enabled"])
+    st.checkbox(
+        "Dùng BamiBERT cho phạm vi đang xem",
+        key="bamibert_dashboard_enabled",
+        disabled=not can_toggle,
+        help="Tắt để dùng baseline SQL. Bật lại để chạy BamiBERT khi đã lọc phạm vi.",
+    )
+    if info["enabled"]:
         st.caption(
-            f"BamiBERT · đang bật · {info['run']} · tối đa {_dashboard_bamibert_limit()} đánh giá/lần"
+            f"BamiBERT · sẵn sàng · {info['run']} · tối đa {_dashboard_bamibert_limit()} đánh giá/lần"
         )
     else:
         st.caption(f"BamiBERT · đã tắt · {info['reason']}")
+    report_path = ROOT / "docs" / "full-check" / "2026-12-16-priority-5-bamibert" / "independent_test_report.json"
+    if report_path.is_file():
+        try:
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            st.caption(
+                f"Test độc lập · {format_number(report['dataset']['rows'])} mẫu · "
+                f"{format_number(report['dataset']['overall_scored'])} mẫu có nhãn Overall"
+            )
+        except (OSError, ValueError, KeyError, TypeError):
+            logger.warning("Không đọc được hồ sơ test độc lập BamiBERT.", exc_info=True)
+    return bool(st.session_state.get("bamibert_dashboard_enabled", False))
 
 
 def render_admin_workspace(page, renderer, *args, **kwargs) -> None:
@@ -3034,6 +3061,7 @@ def main() -> None:
         render_login()
         return
 
+    bamibert_for_session = None
     with st.sidebar:
         with st.container(key="sidebar_shell"):
             st.markdown(
@@ -3060,7 +3088,7 @@ def main() -> None:
                     st.rerun()
                 data_status = st.empty()
                 render_sidebar_data_status(data_status)
-                render_bamibert_status()
+                bamibert_for_session = render_bamibert_status()
             with st.container(key="sidebar_help"):
                 with st.expander("Hướng dẫn sử dụng", expanded=False):
                     st.markdown(
@@ -3213,7 +3241,7 @@ def main() -> None:
             view, applied = render_review_filters(df)
     else:
         view, applied = render_review_filters(df)
-    view = _analyze_scope(view, sql_server, database_name)
+    view = _analyze_scope(view, sql_server, database_name, use_bamibert=bamibert_for_session)
     if nav_page == "Tất cả đánh giá" and st.session_state.get("review_evidence"):
         context = st.session_state["review_evidence"]
         st.info("Đang đọc đánh giá liên quan · " + str(context["label"]))
