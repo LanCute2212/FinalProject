@@ -237,7 +237,11 @@ def _positions(eligible: pd.Series, *, max_rows: int | None = None) -> list[int]
 
 def apply_overall(frame: pd.DataFrame, *, max_rows: int | None = None) -> pd.DataFrame:
     result = frame.copy(deep=True)
-    for name, default in (("bamibert_model_run_id", ""), ("bamibert_truncated", False)):
+    for name, default in (
+        ("bamibert_model_run_id", ""),
+        ("bamibert_truncated", False),
+        ("bamibert_changed_from_baseline", False),
+    ):
         if name not in result:
             result[name] = default
     eligible, raw = _predicted_positions(result)
@@ -248,11 +252,13 @@ def apply_overall(frame: pd.DataFrame, *, max_rows: int | None = None) -> pd.Dat
     predictions = predict_texts(raw.iloc[positions].tolist())
     digest = manifest["checkpoint_sha256"]
     for position, (overall, _, truncated) in zip(positions, predictions, strict=True):
+        previous = result.iloc[position]["sentiment_predicted"]
         result.iloc[position, result.columns.get_loc("sentiment_predicted")] = overall
         result.iloc[position, result.columns.get_loc("sentiment_source")] = MODEL_SOURCE
         result.iloc[position, result.columns.get_loc("sentiment_model_sha256")] = digest
         result.iloc[position, result.columns.get_loc("bamibert_model_run_id")] = RUN_ID
         result.iloc[position, result.columns.get_loc("bamibert_truncated")] = truncated
+        result.iloc[position, result.columns.get_loc("bamibert_changed_from_baseline")] = previous != overall
     result["sentiment_display"] = result["sentiment_predicted"].map({
         "negative": "Tiêu cực", "mixed": "Hỗn hợp", "positive": "Tích cực",
     }).fillna(result.get("sentiment_display", "Chưa có dự đoán"))
@@ -261,7 +267,11 @@ def apply_overall(frame: pd.DataFrame, *, max_rows: int | None = None) -> pd.Dat
 
 def apply_aspects(frame: pd.DataFrame, *, max_rows: int | None = None) -> pd.DataFrame:
     result = frame.copy(deep=True)
-    for name, default in (("bamibert_model_run_id", ""), ("bamibert_truncated", False)):
+    for name, default in (
+        ("bamibert_model_run_id", ""),
+        ("bamibert_truncated", False),
+        ("bamibert_aspects_changed_from_baseline", False),
+    ):
         if name not in result:
             result[name] = default
     eligible, raw = _predicted_positions(result)
@@ -271,7 +281,19 @@ def apply_aspects(frame: pd.DataFrame, *, max_rows: int | None = None) -> pd.Dat
     manifest = _validated_manifest()
     predictions = predict_texts(raw.iloc[positions].tolist())
     digest = manifest["checkpoint_sha256"]
+    # Historical CSVs may materialize empty aspect columns as float64 because
+    # they contain only blanks. Cast writable prediction fields before adding
+    # string labels so old data remains supported.
+    writable = [
+        "aspect_sentiment_predicted", "absa_prediction_status", "absa_prediction_source",
+        "absa_model_sha256", "absa_model_run_id",
+        *(f"pred_{aspect}_sentiment" for aspect in ASPECTS),
+    ]
+    for name in writable:
+        if name in result:
+            result[name] = result[name].astype(object)
     for position, (_, signs, truncated) in zip(positions, predictions, strict=True):
+        previous = tuple(result.iloc[position].get(f"pred_{aspect}_sentiment", "") for aspect in ASPECTS)
         for aspect in ASPECTS:
             result.iloc[position, result.columns.get_loc(f"pred_{aspect}_sentiment")] = signs.get(aspect, "")
         result.iloc[position, result.columns.get_loc("aspect_sentiment_predicted")] = "; ".join(
@@ -282,6 +304,8 @@ def apply_aspects(frame: pd.DataFrame, *, max_rows: int | None = None) -> pd.Dat
         result.iloc[position, result.columns.get_loc("absa_model_sha256")] = digest
         result.iloc[position, result.columns.get_loc("absa_model_run_id")] = RUN_ID
         result.iloc[position, result.columns.get_loc("bamibert_truncated")] = truncated
+        current = tuple(signs.get(aspect, "") for aspect in ASPECTS)
+        result.iloc[position, result.columns.get_loc("bamibert_aspects_changed_from_baseline")] = previous != current
     return result
 
 

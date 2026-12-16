@@ -70,6 +70,7 @@ from ui.reporting import (
     SIGNAL_HELP, category_summary, overall_labels, reporting_status, review_signals,
     ScopeMetrics, scope_metrics, signal_summary, unique_review_rows,
     aspect_label_vn,
+    model_provenance,
     attention_summary,
     public_review_rows,
     review_attention_rows,
@@ -710,7 +711,26 @@ def render_signal_link(metrics: ScopeMetrics, key: str) -> None:
                   on_click=open_review_evidence, disabled=not negative,
                   args=({"kind": "sentiment", "value": "unfavorable"}, criterion_label("sentiment", "unfavorable")))
         st.caption(f"{format_number(extra)} đánh giá chỉ có tín hiệu tiêu cực ở khía cạnh. "
-                   "Biểu đồ cảm xúc chung giữ nguyên dự đoán của mô hình.")
+                   "Các dòng này không đổi nhãn cảm xúc chung.")
+
+
+def render_model_provenance(frame: pd.DataFrame) -> None:
+    """Make the active model and changed-row count visible beside each report."""
+    info = model_provenance(frame)
+    bami_overall = info["overall_bamibert"]
+    bami_absa = info["absa_bamibert"]
+    if bami_overall or bami_absa:
+        parts = [f"BamiBERT · bami_v1 · {format_number(bami_overall)} dòng Overall"]
+        if bami_overall:
+            parts.append(f"{format_number(info['overall_changed'])} dòng đổi nhãn so với baseline")
+        if bami_absa:
+            parts.append(f"{format_number(bami_absa)} dòng ABSA · {format_number(info['absa_changed'])} dòng đổi cặp")
+        st.caption("Nguồn kết quả đang xem: " + " · ".join(parts) + ".")
+    elif info["overall_baseline"] or info["absa_baseline"]:
+        st.caption(
+            f"Nguồn kết quả đang xem: baseline TF-IDF + Logistic Regression · "
+            f"{format_number(info['overall_baseline'])} dòng Overall · {format_number(info['absa_baseline'])} dòng ABSA."
+        )
 
 
 # ==============================================================================
@@ -1023,8 +1043,9 @@ def render_absa_product(
     if 'sentiment_status' in selected and selected['sentiment_status'].eq('needs_review').any():
         from ui.review_decisions import SESSION, with_session_decisions
         prod_reviews = with_session_decisions(selected, st.session_state.get(SESSION, {}))
-    columns = ["created_at", "reviewer_name", "rating", "sentiment_display", "session_assessment",
-               "absa_sentiment_display", "like_count", "comment_text_raw"]
+    columns = ["created_at", "reviewer_name", "rating", "sentiment_display", "sentiment_source",
+               "session_assessment", "absa_sentiment_display", "absa_prediction_source",
+               "like_count", "comment_text_raw"]
     if 'routing_reason_vn' in prod_reviews and prod_reviews['routing_reason_vn'].fillna('').ne('').any():
         columns.append('routing_reason_vn')
     display_cols = [c for c in columns if c in prod_reviews.columns]
@@ -1362,7 +1383,9 @@ def render_risk_attention(
         render_empty_state("Chưa có đánh giá cần xem trước", "Không có đánh giá đáp ứng lý do đã chọn trong phạm vi hiện tại.")
         return
 
-    columns = ["loai_tin_hieu", "unfavorable_source", "sentiment_display", "absa_sentiment_display", "created_at", "platform", "category", "product_name", "reviewer_name", "rating", "like_count", "comment_text_raw"]
+    columns = ["loai_tin_hieu", "unfavorable_source", "sentiment_display", "sentiment_source",
+               "absa_sentiment_display", "absa_prediction_source", "created_at", "platform",
+               "category", "product_name", "reviewer_name", "rating", "like_count", "comment_text_raw"]
     attention_columns = [column for column in columns if column in attention]
     visible_reviews = render_review_browser(attention, attention_columns, key="attention_reviews")
     if not visible_reviews.empty:
@@ -1540,7 +1563,9 @@ def render_risk_explorer(view: pd.DataFrame, *, show_header: bool = True) -> Non
             key=local_timestamps,
         )
 
-    columns = ["sentiment_display", "session_assessment", "absa_sentiment_display", "created_at", "platform", "category", "product_name", "reviewer_name", "rating", "like_count", "filter_status", "comment_text_raw"]
+    columns = ["sentiment_display", "sentiment_source", "session_assessment", "absa_sentiment_display",
+               "absa_prediction_source", "created_at", "platform", "category", "product_name",
+               "reviewer_name", "rating", "like_count", "filter_status", "comment_text_raw"]
     if 'routing_reason_vn' in table and table['routing_reason_vn'].fillna('').ne('').any():
         columns.append('routing_reason_vn')
     visible_columns = [column for column in columns if column in table]
@@ -1734,6 +1759,7 @@ def _render_training_model_section(paths, *, experiment=None):
                 max_value=5,
                 value=5,
                 step=1,
+                key="training_cv_splits",
                 help="Tự động giảm nếu lớp ít mẫu nhất không đủ cho số phần đã chọn.",
             )
         with c2:
@@ -1743,6 +1769,7 @@ def _render_training_model_section(paths, *, experiment=None):
                 max_value=5,
                 value=3,
                 step=1,
+                key="training_cv_repeats",
             )
 
     training_ready = bool(counts.ge(3).all())
@@ -1807,8 +1834,17 @@ def _render_training_model_section(paths, *, experiment=None):
     if evaluation and previous_summary.get("training_dataset_fingerprint") != audit_summary["training_dataset_fingerprint"]:
         st.info("Tập nhãn đã thay đổi kể từ lần so sánh trước; hãy chạy lại đánh giá để xem chỉ số mới nhất.")
         evaluation = None
+    if evaluation and (
+        int(evaluation.get("n_splits", 0)) != int(n_splits)
+        or int(evaluation.get("n_repeats", 0)) != int(n_repeats)
+    ):
+        st.info(
+            "Cấu hình kiểm định chéo đã thay đổi. Hãy bấm «Đánh giá và huấn luyện mô hình tốt nhất» "
+            "để cập nhật các chỉ số bên dưới."
+        )
+        evaluation = None
     if not evaluation:
-        st.caption("Nhấn nút trên để đánh giá và huấn luyện lại theo cùng cấu hình, giúp đối chiếu kết quả giữa các lần chạy.")
+        st.caption("Nhấn nút trên để đánh giá và huấn luyện lại theo cấu hình hiện tại.")
         return
 
     nested_metrics = evaluation.get("nested_selection", {}).get("outer_reporting_metrics")
@@ -3242,6 +3278,7 @@ def main() -> None:
     else:
         view, applied = render_review_filters(df)
     view = _analyze_scope(view, sql_server, database_name, use_bamibert=bamibert_for_session)
+    render_model_provenance(view)
     if nav_page == "Tất cả đánh giá" and st.session_state.get("review_evidence"):
         context = st.session_state["review_evidence"]
         st.info("Đang đọc đánh giá liên quan · " + str(context["label"]))

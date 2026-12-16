@@ -139,6 +139,7 @@ COLUMN_LABELS_VN = {
     "sentiment_actual": "Cảm xúc đã xác nhận",
     "sentiment_predicted": "Cảm xúc mô hình dự đoán",
     "sentiment_source": "Nguồn gán nhãn",
+    "absa_prediction_source": "Nguồn mô hình khía cạnh",
     "label": "Cảm xúc đã xác nhận",
     "prediction": "Cảm xúc mô hình dự đoán",
     "aspects": "Nội dung được nhắc",
@@ -164,7 +165,8 @@ COLUMN_LABELS_VN = {
 }
 _INTERNAL_COLUMNS = frozenset({
     "raw_payload", "comment_text_clean", "comment_text_segmented", "text_model",
-    "label_history", "label_schema",
+    "label_history", "label_schema", "bamibert_changed_from_baseline",
+    "bamibert_aspects_changed_from_baseline",
 })
 _DATE_COLUMNS = frozenset({
     "created_at", "updated_at", "crawled_at", "labelled_at", "annotated_at",
@@ -193,6 +195,7 @@ _SOURCE_LABELS = {
     "manual": "Người gán nhãn", "model": "Mô hình", "rating": "Theo số sao",
     "heuristic": "Quy tắc", "keyword": "Từ khóa",
     "trained_bamibert": "BamiBERT",
+    "trained_absa_baseline": "ABSA TF-IDF + Logistic Regression",
 }
 
 

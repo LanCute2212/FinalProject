@@ -41,6 +41,22 @@ def aspect_label_vn(value: Any) -> str:
     )
 
 
+def model_provenance(frame: pd.DataFrame) -> dict[str, int | str]:
+    """Summarize which runtime produced the visible Overall and ABSA rows."""
+    overall_source = frame.get("sentiment_source", pd.Series("", index=frame.index)).astype("string").fillna("")
+    overall_predicted = frame.get("sentiment_predicted", pd.Series("", index=frame.index)).astype("string").fillna("")
+    absa_source = frame.get("absa_prediction_source", pd.Series("", index=frame.index)).astype("string").fillna("")
+    return {
+        "overall_bamibert": int(overall_source.eq("trained_bamibert").sum()),
+        "overall_baseline": int(overall_source.eq("trained_model").sum()),
+        "overall_changed": int(frame.get("bamibert_changed_from_baseline", pd.Series(False, index=frame.index)).astype(bool).sum()),
+        "overall_predicted": int(overall_predicted.isin(LABELS).sum()),
+        "absa_bamibert": int(absa_source.eq("trained_bamibert").sum()),
+        "absa_baseline": int(absa_source.eq("trained_absa_baseline").sum()),
+        "absa_changed": int(frame.get("bamibert_aspects_changed_from_baseline", pd.Series(False, index=frame.index)).astype(bool).sum()),
+    }
+
+
 def public_review_rows(frame: pd.DataFrame) -> pd.DataFrame:
     """Return a copy excluding simulated platforms, including legacy variants."""
     if "platform" not in frame:
