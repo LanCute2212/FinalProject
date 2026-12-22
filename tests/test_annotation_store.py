@@ -45,6 +45,29 @@ class AnnotationStoreTests(unittest.TestCase):
         self.assertEqual(parameters[-3:], ("train", old["_annotation_key"], 4))
         self.assertFalse(any("DELETE" in query for query, _ in connection.calls))
 
+    def test_editing_the_overall_label_keeps_the_aspect_labels(self):
+        old = {**record(), "absa_guideline_version": "v3", "aspect_sentiment": "quality=negative",
+               "absa_quality_status": "confirmed", "absa_quality_sentiment": "negative", "sentiment": "positive"}
+        store, _ = instance(bundle(train=pd.DataFrame([old, record("r2")])))
+        saved = store.save_annotation("train", {**record(), "sentiment_manual": "Tiêu cực"}, expected_version=1)
+        self.assertEqual(saved["aspect_sentiment"], "quality=negative")
+        self.assertEqual(saved["absa_quality_sentiment"], "negative")
+        self.assertEqual(saved["label_history"][-1]["aspect_sentiment"], "quality=negative")
+        # A label derived from the old choice must not survive next to the new one.
+        self.assertNotIn("sentiment", saved)
+
+    def test_new_aspect_labels_replace_the_stored_ones(self):
+        old = {**record(), "absa_guideline_version": "v3", "aspect_sentiment": "quality=negative"}
+        store, _ = instance(bundle(train=pd.DataFrame([old])))
+        saved = store.save_annotation("train", {**record(), "aspect_sentiment": "", "absa_guideline_version": "v3"}, expected_version=1)
+        self.assertEqual(saved["aspect_sentiment"], "")
+
+    def test_review_without_aspect_labels_gains_none(self):
+        labelled = {**record("r2"), "absa_guideline_version": "v3", "aspect_sentiment": "price=positive"}
+        store, _ = instance(bundle(train=pd.DataFrame([record(), labelled])))
+        saved = store.save_annotation("train", record(), expected_version=1)
+        self.assertFalse([name for name in saved if name.startswith("absa_")])
+
     def test_stale_save_preserves_teammates_label_and_rolls_back(self):
         store, connection = instance(bundle(train=pd.DataFrame([record(version=2)])))
         with self.assertRaises(AnnotationConflictError):

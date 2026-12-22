@@ -61,6 +61,13 @@ def product_catalog(frame: pd.DataFrame) -> dict[str, str]:
     return dict(sorted(catalog.items(), key=lambda item: item[1].casefold()))
 
 
+def product_label_parts(key: str, label: str) -> tuple[str, str]:
+    """Split a catalog label so the platform can be shown once, as its own chip."""
+    platform = json.loads(key)[0].capitalize()
+    name, separator, suffix = label.rpartition(f" · {platform}") if platform else ("", "", "")
+    return (name + suffix if separator else label), platform
+
+
 def local_timestamps(series: pd.Series) -> pd.Series:
     """SQL stores local clock time. Convert aware CSV values before grouping."""
     if isinstance(series.dtype, pd.DatetimeTZDtype):

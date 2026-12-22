@@ -20,6 +20,8 @@ Cập nhật ABSA 11/12/2026: đã nhập nhãn theo khía cạnh của **4.237 
 
 Cập nhật 12/12/2026: hoàn thiện giao diện từ Tổng quan, Sản phẩm, Đánh giá cần chú ý, Tất cả đánh giá đến Thêm đánh giá và Khu quản trị. Giao diện dùng chữ thay icon, màu navy/cobalt, thẻ nhận xét và ngăn đọc đầy đủ; CSV vẫn tải toàn bộ kết quả sau lọc. Trang Thêm đánh giá có bốn bước, thẻ xác nhận, tiến trình và lịch sử; tệp gốc/nhật ký nằm tại **Công cụ quản trị → Tệp thu thập**. Mở trang quản trị không tự huấn luyện hoặc bật mô hình.
 
+Cập nhật 22/12/2026: đổi mô hình cảm xúc chung tại **Công cụ quản trị → Huấn luyện / kiểm thử → Chọn mô hình đang dùng**. Mô hình mới huấn luyện phải được chấm điểm và xác nhận trước khi vào báo cáo; các bản cũ được giữ trong `dbo.sentiment_model_bundles` để quay lại. Tệp CSV tải từ các danh sách đánh giá chỉ có tên khách viết tắt và không chạy công thức khi mở bằng Excel.
+
 Xem [bàn giao giao diện cuối](docs/ui-audit/2026-12-12-final/REVIEW.md), gồm ảnh 375/768/1440 px, diff theo tệp, lệnh chạy và kết quả kiểm thử. Lệnh chạy ứng dụng: `python -m streamlit run app.py`.
 
 ## Xác thực và phân quyền ứng dụng
@@ -29,14 +31,17 @@ Khi triển khai thật, bật `CVA_AUTH_ENABLED=1` và cấu hình `CVA_USERS_F
 ```json
 {
   "users": [
-    {"username": "analyst", "role": "analyst", "password_hash": "pbkdf2_sha256$..."},
-    {"username": "annotator", "role": "annotator", "password_hash": "pbkdf2_sha256$..."},
-    {"username": "research-admin", "role": "research_admin", "password_hash": "pbkdf2_sha256$..."}
+    {"username": "user", "role": "user", "password_hash": "pbkdf2_sha256$..."},
+    {"username": "admin", "role": "admin", "password_hash": "pbkdf2_sha256$..."}
   ]
 }
 ```
 
-Mật khẩu được kiểm tra bằng PBKDF2-SHA256. Người phân tích được xem và xuất báo cáo, người gán nhãn được sửa nhãn, quản trị viên nghiên cứu được quản lý mô hình, dữ liệu thu thập và nhật ký. Việc ẩn nút trên giao diện đi kèm kiểm tra quyền trước khi định tuyến tới từng chức năng quản trị.
+Đổi mật khẩu của một tài khoản bằng `.\.venv\Scripts\python.exe scripts\set_password.py <tên tài khoản>`; web đang chạy nhận mật khẩu mới ngay.
+
+Mặc định web chỉ mở được trên chính máy đang chạy (`address = "localhost"` trong `.streamlit/config.toml`). Muốn mở từ máy khác, hãy cấu hình tài khoản trước rồi chạy thêm `--server.address 0.0.0.0`. Khi đã đặt `CVA_AUTH_ENABLED`, chỉ các giá trị `0`, `false`, `no`, `off` mới tắt đăng nhập; mọi giá trị khác, kể cả gõ nhầm, đều giữ trang đăng nhập.
+
+Mật khẩu được kiểm tra bằng PBKDF2-SHA256. Nhập sai 5 lần liên tiếp thì tên tài khoản đó phải đợi 5 phút (`MAX_LOGIN_ATTEMPTS`, `LOGIN_LOCK_SECONDS` trong `src/auth.py`); khởi động lại web sẽ xóa bộ đếm. Tải lại trang (F5) không làm mất đăng nhập: trình duyệt giữ một mã ngẫu nhiên, máy chủ giữ danh sách mã còn hiệu lực. Mã hết hiệu lực khi đăng xuất, đóng trình duyệt, đổi mật khẩu, không dùng trong 8 giờ (`LOGIN_IDLE_SECONDS`) hoặc khởi động lại web. Nhiều người, hoặc một người trên nhiều máy, đăng nhập cùng lúc được mà không đẩy nhau ra. Hệ thống có hai vai trò. **Người dùng** (`user`) xem tổng quan, sản phẩm, đánh giá cần chú ý, tra cứu và xuất đánh giá, thêm đánh giá, ghi trạng thái và ghi chú theo dõi. **Admin** (`admin`) làm được mọi việc của Người dùng và có thêm Công cụ quản trị: gán nhãn, huấn luyện và chọn mô hình, từ khóa khía cạnh, báo cáo đề tài, tệp thu thập. Khi hai người sửa cùng một đánh giá, người lưu sau được báo và không ghi đè bản của người trước. Việc ẩn nút trên giao diện đi kèm kiểm tra quyền trước khi định tuyến tới từng chức năng quản trị.
 
 ## 1. Cấu trúc thư mục
 
@@ -204,24 +209,25 @@ Trên máy Windows x64 mới có `.venv` Python 3.11, chạy các lệnh sau m�
 
 Tùy chọn `--download` tải đúng phiên bản `Qualcomm-AI-Research/BamiBERT` được cố định trong script vào `models/bamibert/` (khoảng 413 MB, Git bỏ qua). Xem hướng dẫn sử dụng, giấy phép và cách trích dẫn tại `models/bamibert/README.md` sau khi tải.
 
-### 2.9. Bật BamiBERT cho dashboard sau Priority 5
+### 2.9. Dùng BamiBERT trên website (tùy chọn)
 
-Checkpoint `bami_v1` đã có manifest kiểm tra tại `models/bamibert/deployment_manifest.json`. Kiểm tra manifest và hash trước khi khởi động dashboard.
+Mặc định mọi trang dùng mô hình tiêu chuẩn (TF-IDF + Logistic Regression). BamiBERT chỉ được dùng khi quản trị viên cho phép và từng người tự bật.
+
+1. Đăng nhập tài khoản quản trị, mở **Công cụ quản trị → Mô hình BamiBERT**. Trang này báo rõ nếu máy còn thiếu tệp hoặc thư viện ở mục 2.8.
+2. **Bước 1. Tính sẵn kết quả.** BamiBERT đọc từng đánh giá một lần ở tiến trình riêng, khoảng 15–20 phút cho gần 9.000 đánh giá trên CPU. Có thể tạm dừng, rời trang hoặc khởi động lại website, phần đã tính vẫn còn.
+3. **Bước 2. Cho phép người dùng bật.** Bật công tắc, không cần khởi động lại. Trang cũng cho xem trước điểm kiểm thử và các số liệu sẽ thay đổi.
+4. Mỗi người thấy ô **Dùng mô hình BamiBERT** ở thanh bên trái, mặc định tắt. Khi bật, mọi trang của người đó cùng dùng BamiBERT; người khác không bị ảnh hưởng.
+
+Đánh giá mới thu thập được tính bổ sung ở nền khi có người đang bật BamiBERT. Trong lúc chờ, các đánh giá đó tạm dùng mô hình tiêu chuẩn và trang ghi rõ còn bao nhiêu nội dung.
+
+Kết quả và công tắc nằm trong `models/bamibert/prepared_results.sqlite` trên máy chủ, Git bỏ qua và không ghi vào SQL Server. Tệp này gắn với đúng checkpoint đang cài: đổi checkpoint thì phải tính lại. Có thể tính trước bằng lệnh thay cho nút bấm.
 
 ```powershell
 & ".\.venv\Scripts\python.exe" scripts\deploy_bamibert.py
+& ".\.venv\Scripts\python.exe" scripts\prepare_bamibert.py --all
 ```
 
-Bật model cho một tiến trình dashboard bằng biến môi trường rồi khởi động Streamlit.
-
-```powershell
-$env:BAMIBERT_ENABLED = "1"
-& ".\.venv\Scripts\python.exe" -m streamlit run app.py
-```
-
-Runtime kiểm tra manifest, hash encoder và hash checkpoint trước lần suy luận đầu tiên. Xóa biến môi trường hoặc đặt `$env:BAMIBERT_ENABLED = "0"` rồi khởi động lại để quay về bundle SQL đang được chọn.
-
-Dashboard có công tắc **Dùng BamiBERT cho phạm vi đang xem** ở sidebar. Khi bật, BamiBERT chạy toàn bộ phạm vi sản phẩm đã lọc, nên một sản phẩm có hơn 200 bình luận vẫn được xử lý đầy đủ. Phạm vi tổng quan rất lớn được giữ ở baseline SQL để tránh khóa giao diện trong thời gian dài trên CPU. Ngưỡng mặc định là 2.000 đánh giá và có thể đổi bằng `$env:BAMIBERT_DASHBOARD_MAX_ROWS`, tối đa 20.000.
+Biến môi trường `BAMIBERT_ENABLED` là tùy chọn và được ưu tiên hơn công tắc trên website: `0` khóa BamiBERT ở trạng thái tắt, `1` luôn cho phép (vẫn cần tính xong kết quả). Các script kiểm nghiệm Priority 5 dùng giá trị `1` để chạy trực tiếp mô hình. Tiến trình chuẩn bị kiểm tra hash encoder và checkpoint trước khi chạy.
 
 Hồ sơ replay và kiểm nghiệm sau deploy nằm trong `docs/full-check/2026-12-16-priority-5-bamibert/`. Tệp `independent_test_predictions.csv` và `independent_test_report.json` ghi lại 300 mẫu holdout độc lập, 283 mẫu có nhãn Overall để chấm điểm và 268 mẫu complete cho exact-match ABSA. `independent_acceptance: false` ghi nhận việc chưa có người đánh giá độc lập ký nghiệm thu, không phải trạng thái thiếu tập test.
 

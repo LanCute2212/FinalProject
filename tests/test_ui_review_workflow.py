@@ -56,7 +56,8 @@ def opened(platform, product_id):
     st.session_state.opened=(platform,product_id)
 
 if st.session_state.get("show_browser", True):
-    matched=render_review_browser(frame, key="audit", store_factory=Store, on_open_product=opened)
+    matched=render_review_browser(frame, key="audit", store_factory=Store, on_open_product=opened,
+                                  can_edit=st.session_state.get("can_edit", True))
     st.session_state.matched_ids=matched.review_id.tolist()
 '''
 
@@ -131,7 +132,7 @@ class ReviewBrowserInteractionTests(unittest.TestCase):
         self.assertEqual(app.text_area(key="audit_followup_note").value, "Bản nháp của tôi")
         self.assertEqual(app.session_state["audit_editor"]["followup_version"], 0)
         self.assertEqual(app.session_state.saved["tiki|123|r0"]["followup_note"], "Bản của bạn khác")
-        button(app, "Nạp trạng thái đã lưu").click().run()
+        button(app, "Tải lại bản đã lưu").click().run()
         self.assertEqual(app.text_area(key="audit_followup_note").value, "Bản của bạn khác")
         self.assertEqual(app.session_state["audit_editor"]["followup_version"], 1)
 
@@ -146,7 +147,7 @@ class ReviewBrowserInteractionTests(unittest.TestCase):
         self.assertTrue(button(app, "Lưu theo dõi").disabled)
         self.assertFalse(app.success)
         app.session_state.db_down = False
-        button(app, "Nạp trạng thái đã lưu").click().run()
+        button(app, "Tải lại bản đã lưu").click().run()
         self.assertFalse(app.exception)
         self.assertFalse(button(app, "Lưu theo dõi").disabled)
 
@@ -161,6 +162,81 @@ class ReviewBrowserInteractionTests(unittest.TestCase):
         self.assertTrue(any("Chưa xác nhận được" in item.value for item in app.error))
         self.assertEqual(app.text_area(key="audit_followup_note").value, "Ghi chú cần giữ")
         self.assertEqual(app.session_state["audit_editor"]["followup_version"], 0)
+
+    def test_unsaved_note_returns_when_the_review_is_opened_again(self):
+        self.open_first()
+        app = self.app
+        app.selectbox(key="audit_followup_status").select("following")
+        app.text_area(key="audit_followup_note").input("Gọi lại sau")
+        button(app, "Đóng chi tiết").click().run()
+        self.assertTrue(any("chưa được lưu" in item.value for item in app.toast))
+        self.assertNotIn("saved", app.session_state)
+        # Another review does not receive this text.
+        app.selectbox(key="audit_selected_review").select(json.dumps(["tiki", "123", "r1"])).run()
+        self.assertEqual(app.text_area(key="audit_followup_note").value, "")
+        self.open_first()
+        self.assertEqual(app.text_area(key="audit_followup_note").value, "Gọi lại sau")
+        self.assertEqual(app.selectbox(key="audit_followup_status").value, "following")
+        self.assertTrue(any("nhập dở" in item.value for item in app.info))
+        button(app, "Lưu theo dõi").click().run()
+        self.assertEqual(app.session_state.saved["tiki|123|r0"]["followup_note"], "Gọi lại sau")
+        button(app, "Đóng chi tiết").click().run()
+        self.assertFalse(app.toast)
+        self.open_first()
+        self.assertFalse(any("nhập dở" in item.value for item in app.info))
+
+    def test_kept_note_still_detects_a_change_made_by_somebody_else(self):
+        self.open_first()
+        app = self.app
+        app.text_area(key="audit_followup_note").input("Bản nháp của tôi").run()
+        button(app, "Đóng chi tiết").click().run()
+        app.session_state.saved = {"tiki|123|r0": {
+            "platform": "tiki", "product_id": "123", "review_id": "r0",
+            "followup_status": "reviewed", "followup_note": "Bản của bạn khác", "followup_version": 1,
+        }}
+        self.open_first()
+        button(app, "Lưu theo dõi").click().run()
+        self.assertTrue(any("Chưa lưu" in item.value for item in app.warning))
+        self.assertEqual(app.session_state.saved["tiki|123|r0"]["followup_note"], "Bản của bạn khác")
+        self.assertEqual(app.text_area(key="audit_followup_note").value, "Bản nháp của tôi")
+
+    def test_unsaved_note_survives_leaving_the_screen(self):
+        self.open_first()
+        app = self.app
+        app.text_area(key="audit_followup_note").input("Đang viết dở").run()
+        app.session_state.show_browser = False
+        app.run()
+        app.session_state.show_browser = True
+        app.run()
+        self.assertFalse(app.exception)
+        self.assertEqual(app.text_area(key="audit_followup_note").value, "Đang viết dở")
+
+    def test_view_only_account_reads_followups_without_any_way_to_change_them(self):
+        app = self.app
+        app.session_state.can_edit = False
+        app.session_state.saved = {"tiki|123|r0": {
+            "platform": "tiki", "product_id": "123", "review_id": "r0",
+            "followup_status": "following", "followup_note": "Chờ kiểm tra lô hàng", "followup_version": 1,
+        }}
+        app.run()
+        self.open_first()
+        self.assertTrue(any("Cần theo dõi" in item.value for item in app.caption))
+        self.assertTrue(any("Chờ kiểm tra lô hàng" in item.value for item in app.text))
+        self.assertFalse(app.text_area)
+        self.assertFalse(any(item.label in ("Lưu theo dõi", "Theo dõi", "Tải lại bản đã lưu") for item in app.button))
+
+    def test_changing_page_scrolls_to_the_list_once(self):
+        app = self.app
+
+        def scripts():
+            return [item for item in app.main if "scrollIntoView" in str(getattr(item, "proto", ""))]
+        self.assertFalse(scripts())
+        button(app, "Trang sau").click().run()
+        self.assertTrue(scripts())
+        app.run()
+        self.assertFalse(scripts())
+        app.number_input(key="audit_page").set_value(3).run()
+        self.assertTrue(scripts())
 
     def test_returned_download_scope_is_all_pages_and_obeys_status_filter(self):
         app = self.app

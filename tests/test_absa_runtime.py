@@ -157,6 +157,25 @@ class AbsaRuntimeTests(unittest.TestCase):
         self.assertEqual(rows.sentiment_label_VN.tolist(), ["Tích cực", "Tích cực"])
         self.assertNotIn("evidence", rows)
 
+    def test_pairs_keep_review_then_aspect_order_and_their_own_scores(self):
+        first, second = ASPECTS[0], ASPECTS[1]
+        frame = pd.DataFrame({
+            "text": ["a", "b", "c"], "review_id": ["1", "2", "3"], "product_id": [7, 8, 9],
+            "absa_prediction_status": ["predicted", "needs_review", "predicted"],
+            f"pred_{second}_sentiment": ["negative", "negative", "mixed"],
+            f"pred_{first}_sentiment": ["positive", "positive", None],
+            f"pred_{first}_presence_probability": [0.9, 0.8, 0.7],
+            f"pred_{second}_negative_conditional_probability": [0.6, 0.5, 0.4],
+        }, index=[5, 5, 5])
+        rows = absa_prediction_rows(frame)
+        self.assertEqual(list(zip(rows.source_position, rows.aspect, rows.sentiment)),
+                         [(0, first, "positive"), (0, second, "negative"), (2, second, "mixed")])
+        self.assertEqual(rows.source_index.tolist(), [5, 5, 5])
+        self.assertEqual(rows.product_id.tolist(), [7, 7, 9])
+        self.assertEqual(rows.platform.tolist(), ["", "", ""])
+        self.assertEqual(rows.presence_probability.fillna(-1).tolist(), [0.9, -1, -1])
+        self.assertEqual(rows.sentiment_probability.fillna(-1).tolist(), [-1, 0.6, -1])
+
     def test_unavailable_empty_and_predicted_no_pairs_are_distinct(self):
         frame = pd.DataFrame({"text": ["excellent useful", ""]}, index=[1, 1])
         missing = apply_absa_model(frame, None)

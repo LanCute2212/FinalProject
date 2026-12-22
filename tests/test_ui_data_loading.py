@@ -1,9 +1,18 @@
 """Exercise the visible recovery flow without connecting to a database."""
 
+import os
+from unittest.mock import patch
 import unittest
 
 import pandas as pd
 from streamlit.testing.v1 import AppTest
+
+
+def setUpModule():
+    """These screens are tested without accounts, also on a computer where login is on."""
+    login_off = patch.dict(os.environ, {"CVA_AUTH_ENABLED": "0"})
+    login_off.start()
+    unittest.addModuleCleanup(login_off.stop)
 
 
 class DataLoadingUiTests(unittest.TestCase):
@@ -57,7 +66,7 @@ with patch.object(app, "cached_build_report", return_value=(frame, {})), \\
 ''', default_timeout=20).run()
         self.assertFalse(app_test.exception)
         self.assertTrue(any("Nhận xét cũ cần được hiển thị" in item.value for item in app_test.markdown))
-        app_test.checkbox(key="attention_reviews_show_table").check().run()
+        app_test.toggle(key="attention_reviews_show_table").set_value(True).run()
         self.assertFalse(app_test.exception)
         self.assertEqual(len(app_test.dataframe), 1)
         self.assertEqual(
@@ -100,7 +109,7 @@ with patch.object(app, "cached_build_report", return_value=(frame, {})), patch("
     app.render_risk_attention(frame, {})
 ''', default_timeout=20).run()
         self.assertFalse(app_test.exception)
-        app_test.checkbox(key="attention_reviews_show_table").check().run()
+        app_test.toggle(key="attention_reviews_show_table").set_value(True).run()
         self.assertFalse(app_test.exception)
         self.assertEqual(len(app_test.dataframe[0].value), 3)
         self.assertTrue(pd.api.types.is_numeric_dtype(app_test.dataframe[0].value["Số sao"]))

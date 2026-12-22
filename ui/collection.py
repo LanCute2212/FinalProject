@@ -198,7 +198,12 @@ def _render_result(result: dict, open_product: Callable) -> None:
     if result.get("source_warning"):
         st.warning(result["source_warning"])
     if status == "failed":
-        st.error("Chưa hoàn tất lượt thu thập. Thông tin đã nhập được giữ lại để bạn thử lại.")
+        if result.get("source_warning"):
+            st.error("Chưa hoàn tất lượt thu thập vì sàn không trả về đánh giá. Hãy đợi khoảng 10–15 phút rồi thử lại, "
+                     "hoặc thử bằng mạng khác. Thông tin đã nhập được giữ lại.")
+        else:
+            st.error("Chưa hoàn tất lượt thu thập vì có lỗi khi lấy hoặc lưu đánh giá. Hãy thử lại; nếu vẫn lỗi, nhờ quản trị viên "
+                     "xem chi tiết ở Công cụ quản trị, mục Tệp thu thập. Thông tin đã nhập được giữ lại.")
     elif status == "partial":
         if result.get("source_warning") and result.get("analysis_ready"):
             st.warning("Đã lưu và phân tích phần đánh giá nhận được; nguồn bị gián đoạn trước khi hoàn tất.")
@@ -231,8 +236,11 @@ def _render_result(result: dict, open_product: Callable) -> None:
     st.caption("Đã có nghĩa là trùng mã đánh giá trong cùng sản phẩm/sàn, có thể có nội dung được cập nhật. "
                f"Trùng mã trong lượt nhận: {format_number(result.get('duplicates_in_batch', 0))}.")
     if result.get("analysis_ready"):
-        st.button("Mở sản phẩm vừa thêm", type="primary", key="collection_open_product",
-                  on_click=open_product, args=(result["platform"], result["product_id"]))
+        # This result is drawn inside a fragment: without an app-wide rerun the
+        # click only redraws the result and never leaves this page.
+        if st.button("Mở sản phẩm vừa thêm", type="primary", key="collection_open_product",
+                     on_click=open_product, args=(result["platform"], result["product_id"])):
+            st.rerun(scope="app")
     elif result.get("collected", 0) and status != "failed":
         st.info("Chưa mở báo cáo mới vì nội dung chưa được chuẩn bị hoặc chưa xác nhận lưu thành công.")
 

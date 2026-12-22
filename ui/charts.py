@@ -45,7 +45,7 @@ def _horizontal_labels(fig: go.Figure, labels, height: int) -> go.Figure:
     """Reserve readable rows and axis space for product/category names."""
     labels = list(labels)
     wrapped = [_wrapped_label(label) for label in labels]
-    row_heights = [max(38, 17 * (label.count("<br>") + 1) + 14) for label in wrapped]
+    row_heights = [max(38, 18 * (label.count("<br>") + 1) + 14) for label in wrapped]
     fig.update_yaxes(tickmode="array", tickvals=labels, ticktext=wrapped, automargin=True)
     fig.update_layout(height=max(height, sum(row_heights) + 100), margin=dict(l=122, r=65))
     return fig
@@ -88,15 +88,15 @@ def apply_saas_theme(fig: go.Figure, height: int = 300) -> go.Figure:
             xanchor="left",
             x=0,
             title_text="",
-            font=dict(size=13, color=LABEL_COLOR),
+            font=dict(size=14, color=LABEL_COLOR),
         ),
     )
     fig.update_xaxes(
         showline=False,
         zeroline=False,
         gridcolor="#E8EEF6",
-        tickfont=dict(size=13, color="#475569"),
-        title_font=dict(size=13, color=LABEL_COLOR),
+        tickfont=dict(size=14, color="#475569"),
+        title_font=dict(size=14, color=LABEL_COLOR),
         separatethousands=True,
         automargin=True,
     )
@@ -104,8 +104,8 @@ def apply_saas_theme(fig: go.Figure, height: int = 300) -> go.Figure:
         showline=False,
         zeroline=False,
         gridcolor="#E8EEF6",
-        tickfont=dict(size=13, color="#475569"),
-        title_font=dict(size=13, color=LABEL_COLOR),
+        tickfont=dict(size=14, color="#475569"),
+        title_font=dict(size=14, color=LABEL_COLOR),
         separatethousands=True,
         automargin=True,
     )
@@ -157,7 +157,7 @@ def chart_sentiment_distribution(
                 text=[f"{format_number(v)} ({format_number(p, 1)}%)" if v > 0 else "0" for v, p in zip(values, pcts)],
                 texttemplate="%{y:,.0f}<br>(%{customdata:.1f}%)",
                 textposition="outside",
-                textfont=dict(size=13, color=LABEL_COLOR),
+                textfont=dict(size=14, color=LABEL_COLOR),
                 cliponaxis=False,
             )
         ]
@@ -175,14 +175,15 @@ def chart_sentiment_donut(summary_df: pd.DataFrame, height: int = 340) -> go.Fig
     fig = go.Figure(go.Pie(
         labels=labels,
         values=values,
-        hole=0.72,
+        hole=0.62,
         sort=False,
         direction="clockwise",
         marker=dict(colors=[SENTIMENT_COLORS[label] for label in labels], line=dict(color="#ffffff", width=3)),
-        textinfo="percent",
+        # A fixed decimal keeps 20,0% consistent beside 16,6%.
+        texttemplate="%{percent:.1%}",
         textposition="inside",
         insidetextorientation="horizontal",
-        textfont=dict(size=13, color="#ffffff"),
+        textfont=dict(size=14, color="#ffffff"),
         hovertemplate="<b>%{label}</b><br>Số đánh giá: %{value:,.0f}<br>Tỷ lệ: %{percent:.1%}<extra></extra>",
     ))
     fig = apply_saas_theme(fig, height=height)
@@ -193,7 +194,7 @@ def chart_sentiment_donut(summary_df: pd.DataFrame, height: int = 340) -> go.Fig
             dict(text=f"<b>{format_number(total)}</b>", x=0.5, y=0.54, showarrow=False,
                  font=dict(size=30, color="#142B4B")),
             dict(text="đánh giá có kết quả", x=0.5, y=0.39, showarrow=False,
-                 font=dict(size=12, color="#526580")),
+                 font=dict(size=14, color="#526580")),
         ],
     )
     return fig
@@ -218,13 +219,13 @@ def chart_data_health(status_counts: pd.Series, height: int = 280) -> go.Figure:
                 hovertemplate="<b>%{hovertext}</b><br>Số lượng: %{x:,.0f} dòng<br>Tỷ lệ: %{customdata:.1f}%<extra></extra>",
                 text=[f"{format_number(v)} ({format_number(p, 1)}%)" for v, p in zip(values, pcts)],
                 textposition="outside",
-                textfont=dict(size=13, color=LABEL_COLOR),
+                textfont=dict(size=14, color=LABEL_COLOR),
                 cliponaxis=False,
             )
         ]
     )
     fig.update_layout(xaxis_title="Số dòng dữ liệu", yaxis_title="", yaxis=dict(autorange="reversed"))
-    fig.update_xaxes(tickformat=",.0f", range=_count_range(values, 1.5), **_count_ticks(values))
+    fig.update_xaxes(tickformat=",.0f", nticks=3, tickangle=0, range=_count_range(values, 1.5), **_count_ticks(values))
     return _horizontal_labels(apply_saas_theme(fig, height=height), labels, height)
 
 
@@ -233,6 +234,8 @@ def chart_sentiment_trend(
 ) -> go.Figure:
     """Display the source of the three groups in both legend and tooltip."""
     fig = go.Figure()
+    # Markers on every month merge into a thick band once the series is long.
+    long_series = len(trend_df.index) > 24
     rating_labels = {"Tiêu cực": "1–2 sao", "Trung tính": "3 sao", "Tích cực": "4–5 sao"}
     labels = ["Tiêu cực", "Trung tính", "Tích cực"] if rating_groups else ["Tiêu cực", "Hỗn hợp", "Tích cực"]
     for sentiment in labels:
@@ -244,8 +247,8 @@ def chart_sentiment_trend(
                     x=trend_df.index,
                     y=trend_df[sentiment],
                     name=label,
-                    mode="lines+markers",
-                    line=dict(color=color, width=2.5),
+                    mode="lines" if long_series else "lines+markers",
+                    line=dict(color=color, width=1.8 if long_series else 2.5),
                     marker=dict(size=5, color=color),
                     hovertext=[escape(str(month)) for month in trend_df.index],
                     hovertemplate=f"<b>{escape(label)}</b> (%{{hovertext}})<br>Số đánh giá: %{{y:,.0f}}<extra></extra>",
@@ -256,14 +259,24 @@ def chart_sentiment_trend(
     fig = apply_saas_theme(fig, height=max(height, 340))
     fig.update_layout(margin=dict(b=100), legend=dict(y=-0.32))
     if len(trend_df.index):
-        step = max(1, (len(trend_df.index) + 3) // 4)
-        ticks = list(trend_df.index[::step])
-        tick_text = []
-        for value in ticks:
-            month = pd.to_datetime(str(value), errors="coerce")
-            tick_text.append(escape(str(value)) if pd.isna(month) else month.strftime("%m/%Y"))
+        ticks, tick_text = _month_ticks(trend_df.index)
         fig.update_xaxes(tickmode="array", tickvals=ticks, ticktext=tick_text)
     return fig
+
+
+def _month_ticks(index) -> tuple[list[str], list[str]]:
+    """Use regular year or quarter marks instead of every n-th available month."""
+    labels = [str(value) for value in index]
+    months = pd.to_datetime(pd.Series(labels), format="%Y-%m", errors="coerce")
+    if months.isna().any():
+        step = max(1, (len(labels) + 3) // 4)
+        return labels[::step], [escape(label) for label in labels[::step]]
+    span = pd.period_range(months.min(), months.max(), freq="M")
+    if len(span) > 24:
+        marks = [month for month in span if month.month == 1]
+        return [str(month) for month in marks], [str(month.year) for month in marks]
+    marks = list(span) if len(span) <= 4 else [month for month in span if month.month in (1, 4, 7, 10)]
+    return [str(month) for month in marks], [month.strftime("%m/%Y") for month in marks]
 
 
 def chart_category_volume(cat_counts: pd.Series, height: int = 280) -> go.Figure:
@@ -279,13 +292,13 @@ def chart_category_volume(cat_counts: pd.Series, height: int = 280) -> go.Figure
                 hovertemplate="<b>%{hovertext}</b><br>Số đánh giá: %{x:,.0f}<extra></extra>",
                 text=[format_number(v) for v in cat_counts.values],
                 textposition="outside",
-                textfont=dict(size=13, color=LABEL_COLOR),
+                textfont=dict(size=14, color=LABEL_COLOR),
                 cliponaxis=False,
             )
         ]
     )
     fig.update_layout(xaxis_title="Số đánh giá hợp lệ", yaxis_title="", yaxis=dict(autorange="reversed"))
-    fig.update_xaxes(tickformat=",.0f", range=_count_range(cat_counts.values), **_count_ticks(cat_counts.values))
+    fig.update_xaxes(tickformat=",.0f", nticks=3, tickangle=0, range=_count_range(cat_counts.values), **_count_ticks(cat_counts.values))
     return _horizontal_labels(apply_saas_theme(fig, height=height), cat_counts.index, height)
 
 
@@ -302,7 +315,7 @@ def chart_category_rating(cat_rating: pd.Series, height: int = 280) -> go.Figure
                 hovertemplate="<b>%{hovertext}</b><br>Điểm trung bình: %{x:.2f} / 5 sao<extra></extra>",
                 text=[f"{format_number(v, 2)} sao" for v in cat_rating.values],
                 textposition="outside",
-                textfont=dict(size=13, color=LABEL_COLOR),
+                textfont=dict(size=14, color=LABEL_COLOR),
                 cliponaxis=False,
             )
         ]
@@ -313,41 +326,51 @@ def chart_category_rating(cat_rating: pd.Series, height: int = 280) -> go.Figure
     return _horizontal_labels(apply_saas_theme(fig, height=height), cat_rating.index, height)
 
 
-def chart_category_scatter(cat_stats: pd.DataFrame, height: int = 360) -> go.Figure:
-    """Plot already aggregated category values without changing their scope."""
-    labels = cat_stats["category"].tolist()
+def chart_category_dots(cat_stats: pd.DataFrame, height: int = 360) -> go.Figure:
+    """One named row per category: position is the score, size the 1-2 star rate."""
+    labels = cat_stats["category"].astype(str).tolist()
     totals = cat_stats["total_reviews"].tolist()
     ratings = cat_stats["avg_rating"].tolist()
     rates = cat_stats["negative_rate"].tolist()
     maximum_rate = max(rates, default=0)
     fig = go.Figure(go.Scatter(
-        x=totals,
-        y=ratings,
-        mode="markers",
+        x=ratings,
+        y=labels,
+        mode="markers+text",
         marker=dict(
             color=BRAND_PRIMARY,
             # Zero rates still need a visible location; hover retains their exact 0%.
             size=[max(float(rate), 1e-6) for rate in rates],
             sizemode="area",
-            sizeref=2 * maximum_rate / (48 ** 2) if maximum_rate > 0 else 1,
-            sizemin=6,
-            opacity=0.75,
+            sizeref=2 * maximum_rate / (26 ** 2) if maximum_rate > 0 else 1,
+            sizemin=5,
+            opacity=0.85,
             line=dict(color="#183B80", width=1),
         ),
-        customdata=[[escape(str(label)), rate] for label, rate in zip(labels, rates)],
-        hovertemplate="<b>%{customdata[0]}</b><br>Số đánh giá: %{x:,.0f}"
-                      "<br>Điểm trung bình: %{y:.2f} / 5"
+        text=[format_number(value, 2) for value in ratings],
+        textposition="middle right",
+        textfont=dict(size=14, color=LABEL_COLOR),
+        customdata=[[escape(label), rate, total] for label, rate, total in zip(labels, rates, totals)],
+        hovertemplate="<b>%{customdata[0]}</b><br>Số đánh giá: %{customdata[2]:,.0f}"
+                      "<br>Điểm trung bình: %{x:.2f} / 5"
                       "<br>Tỷ lệ 1–2 sao: %{customdata[1]:.1f}%<extra></extra>",
+        cliponaxis=False,
     ))
-    fig = apply_saas_theme(fig, height=height)
     # A point chart may magnify the upper band, but must not crop a lower score.
     finite_ratings = [float(value) for value in ratings if pd.notna(value)]
     lower_bound = 3 if finite_ratings and min(finite_ratings) >= 3 else 0
-    fig.update_xaxes(title="Số đánh giá hợp lệ", tickformat=",.0f",
-                     range=_count_range(totals, 1.15), **_count_ticks(totals))
-    fig.update_yaxes(title="Điểm trung bình / 5", range=[lower_bound, 5.15], dtick=0.5 if lower_bound else 1)
-    fig.add_hline(y=4, line_dash="dot", line_color="#A9BEDB")
-    fig.update_layout(showlegend=False, margin=dict(t=20, b=55))
+    wrapped = [_wrapped_label(label, width=26) for label in labels]
+    tick_text = [f'{name}<br><span style="color:#526580;font-size:14px">{format_number(total)} đánh giá</span>'
+                 for name, total in zip(wrapped, totals)]
+    row_heights = [18 * (label.count("<br>") + 2) + 12 for label in wrapped]
+    fig = apply_saas_theme(fig, height=max(height, sum(row_heights) + 110))
+    fig.update_xaxes(title_text="Điểm trung bình (sao)", range=[lower_bound, 5.25],
+                     dtick=0.5 if lower_bound else 1)
+    fig.update_yaxes(tickmode="array", tickvals=labels, ticktext=tick_text, autorange="reversed")
+    fig.add_vline(x=4, line_dash="dot", line_color="#7F98BC",
+                  annotation_text="Mốc 4 sao", annotation_position="top",
+                  annotation_font=dict(size=14, color="#526580"))
+    fig.update_layout(showlegend=False, margin=dict(t=34, b=55, l=135, r=30))
     return fig
 
 
@@ -364,13 +387,15 @@ def chart_rating_dots(ratings: pd.Series, height: int = 280) -> go.Figure:
         hovertemplate="<b>%{hovertext}</b><br>Điểm trung bình: %{x:.2f} / 5 sao<extra></extra>",
         text=[format_number(value, 2) for value in values],
         textposition="middle right",
-        textfont=dict(size=13, color=LABEL_COLOR),
+        textfont=dict(size=14, color=LABEL_COLOR),
         cliponaxis=False,
     ))
     fig = _horizontal_labels(apply_saas_theme(fig, height=height), labels, height)
-    fig.update_xaxes(title="Điểm trung bình / 5", range=[0, 5.5], tickvals=[0, 1, 2, 3, 4, 5])
-    fig.update_yaxes(title="", autorange="reversed")
-    fig.add_vline(x=4, line_dash="dot", line_color="#A9BEDB")
+    fig.update_xaxes(title_text="Điểm trung bình (sao)", range=[0, 5.5], tickvals=[0, 1, 2, 3, 4, 5])
+    fig.update_yaxes(title_text="", autorange="reversed")
+    fig.add_vline(x=4, line_dash="dot", line_color="#7F98BC",
+                  annotation_text="Mốc 4 sao", annotation_position="top",
+                  annotation_font=dict(size=14, color="#526580"))
     fig.update_layout(showlegend=False)
     return fig
 
@@ -410,7 +435,7 @@ def chart_platform_bar(plat_rating: pd.Series, height: int = 270) -> go.Figure:
                 hovertemplate="<b>%{hovertext}</b><br>Điểm trung bình: %{y:.2f} / 5 sao<extra></extra>",
                 text=[f"{format_number(v, 2)} sao" for v in plat_rating.values],
                 textposition="outside",
-                textfont=dict(size=13, color=LABEL_COLOR),
+                textfont=dict(size=14, color=LABEL_COLOR),
                 cliponaxis=False,
             )
         ]
@@ -421,17 +446,22 @@ def chart_platform_bar(plat_rating: pd.Series, height: int = 270) -> go.Figure:
     return apply_saas_theme(fig, height=height)
 
 
+def negative_share_order(counts_df: pd.DataFrame, negative: str = "Tiêu cực") -> list:
+    """Row positions from the highest negative share, shared by chart and table."""
+    totals = counts_df.sum(axis=1)
+    share = counts_df.get(negative, pd.Series(0, index=counts_df.index)).div(totals.where(totals.gt(0))).fillna(0)
+    return share.reset_index(drop=True).sort_values(ascending=False, kind="stable").index.tolist()
+
+
 def chart_absa_stacked_matrix(counts_df: pd.DataFrame, height: int = 340) -> go.Figure:
     """Keep aspect pair counts while sorting their displayed negative shares."""
     fig = go.Figure()
     sentiments = ["Tiêu cực", "Chưa rõ cảm xúc", "Hỗn hợp", "Tích cực"]
     row_totals = counts_df.sum(axis=1)
-    negative = counts_df.get("Tiêu cực", pd.Series(0, index=counts_df.index))
-    negative_share = negative.div(row_totals.where(row_totals.gt(0))).fillna(0)
-    positions = negative_share.reset_index(drop=True).sort_values(ascending=False, kind="stable").index
+    positions = negative_share_order(counts_df)
     displayed = counts_df.iloc[positions]
     row_totals = row_totals.iloc[positions]
-    row_opacity = [0.45 if total < 10 else 1 for total in row_totals]
+    row_opacity = [0.35 if total < 10 else 1 for total in row_totals]
 
     for sentiment in sentiments:
         if sentiment in displayed.columns:
@@ -452,25 +482,44 @@ def chart_absa_stacked_matrix(counts_df: pd.DataFrame, height: int = 340) -> go.
                     textposition="inside",
                     textangle=0,
                     insidetextanchor="middle",
-                    textfont=dict(size=13, color=[LABEL_COLOR if total < 10 else "#ffffff" for total in row_totals]),
-                    hovertemplate=f"<b>%{{hovertext}}</b> - {escape(sentiment)}<br>Số lượng: %{{customdata[0]:,.0f}} nhận xét<br>Tỷ trọng: %{{customdata[1]:.1f}}%<br>Tổng theo khía cạnh: %{{customdata[2]:,.0f}}<extra></extra>",
+                    textfont=dict(size=14, color=["#142b4b" if total < 10 else "#ffffff" for total in row_totals]),
+                    # One line fits the gap between rows, so it hides no figures.
+                    hovertemplate=f"<b>%{{hovertext}}</b> · {escape(sentiment)}: %{{customdata[0]:,.0f}}/%{{customdata[2]:,.0f}} (%{{customdata[1]:.1f}}%)<extra></extra>",
                 )
             )
 
     fig.update_layout(
         barmode="stack",
+        bargap=0.4,
         xaxis=dict(title="Tỷ trọng phản hồi (%)", range=[0, 100], ticksuffix="%"),
         yaxis=dict(title="", autorange="reversed"),
     )
     fig = apply_saas_theme(fig, height=max(height, 400))
     fig = _horizontal_labels(fig, displayed.index, max(height, 400))
-    wrapped = [_wrapped_label(label) for label in displayed.index]
-    tick_text = [
-        f'<span style="color:{"#526580" if total < 10 else LABEL_COLOR}">{label}'
-        f'<br>n = {format_number(total)}</span>'
-        for label, total in zip(wrapped, row_totals)
+    # Built-in aspect names are short enough to stay on one line.  Wrapping
+    # them at the generic category width makes Plotly's copied SVG text join
+    # words across ``<br>`` (for example, ``kháchhàng``), which is both hard
+    # to read and confusing for screen readers.
+    wrapped = [_wrapped_label(label, width=24) for label in displayed.index]
+    # Keep the sample size separated from the aspect name. Plotly renders a
+    # line-break suffix as adjacent text in copied SVG text, which made labels
+    # such as ``Đóng góin`` look like spelling errors.
+    # A segment too narrow for its own text is written under the aspect name.
+    narrow = [
+        " · ".join(
+            f"{sentiment}: {format_number(row[sentiment])} ({format_number(row[sentiment] / total * 100, 1)}%)"
+            for sentiment in sentiments
+            if sentiment in displayed.columns and 0 < row[sentiment] < 0.08 * total
+        )
+        for (_, row), total in zip(displayed.iterrows(), row_totals)
     ]
-    row_heights = [max(50, 17 * (label.count("<br>") + 2) + 14) for label in wrapped]
+    tick_text = [
+        f'<span style="color:{"#526580" if total < 10 else LABEL_COLOR}">{label} '
+        f'(n = {format_number(total)})</span>'
+        + (f' <br><span style="color:#526580;font-size:14px">{note}</span>' if note else "")
+        for label, total, note in zip(wrapped, row_totals, narrow)
+    ]
+    row_heights = [max(68, 18 * (label.count("<br>") + 2) + 14) for label in wrapped]
     fig.update_yaxes(ticktext=tick_text)
     fig.update_layout(
         height=max(height, sum(row_heights) + 150, 400),
@@ -491,14 +540,23 @@ def chart_aspect_frequency(aspect_counts: pd.DataFrame, height: int = 270) -> go
                 orientation="h",
                 marker=dict(color=BRAND_PRIMARY, line=dict(width=0)),
                 hovertext=[escape(str(label)) for label in aspect_counts["Khía cạnh"]],
-                hovertemplate="<b>%{hovertext}</b><br>Số lượt nhắc: %{x:,.0f}<extra></extra>",
+                hovertemplate="<b>%{hovertext}</b><br>%{x:,.0f} đánh giá có nhắc tới<extra></extra>",
                 text=[format_number(value) for value in aspect_counts["Số lượt nhắc"]],
                 textposition="outside",
-                textfont=dict(size=13, color=LABEL_COLOR),
+                textfont=dict(size=14, color=LABEL_COLOR),
                 cliponaxis=False,
             )
         ]
     )
-    fig.update_layout(xaxis_title="Số lần được đề cập", yaxis_title="", yaxis=dict(autorange="reversed"))
-    fig.update_xaxes(tickformat=",.0f", range=_count_range(aspect_counts["Số lượt nhắc"]), **_count_ticks(aspect_counts["Số lượt nhắc"]))
-    return _horizontal_labels(apply_saas_theme(fig, height=height), aspect_counts["Khía cạnh"], height)
+    fig.update_layout(xaxis_title="Số đánh giá có nhắc tới", yaxis_title="", yaxis=dict(autorange="reversed"))
+    fig.update_xaxes(tickformat=",.0f", nticks=3, tickangle=0, range=_count_range(aspect_counts["Số lượt nhắc"]), **_count_ticks(aspect_counts["Số lượt nhắc"]))
+    # Keep Vietnamese aspect names intact in the axis labels.  The generic
+    # category wrapping width splits ``Chăm sóc khách hàng`` between words,
+    # and Plotly then exposes it as ``Chăm sóc kháchhàng`` in copied text.
+    labels = list(aspect_counts["Khía cạnh"])
+    wrapped = [_wrapped_label(label, width=24) for label in labels]
+    row_heights = [max(38, 18 * (label.count("<br>") + 1) + 14) for label in wrapped]
+    figure = apply_saas_theme(fig, height=height)
+    figure.update_yaxes(tickmode="array", tickvals=labels, ticktext=wrapped, automargin=True)
+    figure.update_layout(height=max(height, sum(row_heights) + 100), margin=dict(l=122, r=65))
+    return figure

@@ -118,6 +118,9 @@ def run():
         record(page, "20-pagination-next")
         assert page.get_by_role("spinbutton", name="Trang", exact=True).input_value() == "2"
         page.get_by_role("button", name="Trang trước", exact=True).click()
+        page.get_by_text("Xem dạng bảng", exact=True).click()
+        settle(page)
+        page.get_by_text("Chọn đánh giá từ danh sách", exact=True).click()
         page.get_by_role("combobox", name="Chọn đánh giá để đọc đầy đủ và theo dõi").click()
         page.get_by_role("option").nth(1).click()
         record(page, "21-review-detail")

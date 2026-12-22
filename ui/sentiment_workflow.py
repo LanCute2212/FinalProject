@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -19,10 +20,14 @@ from src.modeling.sentiment_holdout import evaluate_holdout, predict_holdout
 from src.modeling.experimental_holdout import (
     evaluate_experimental_holdout, predict_experimental_holdout,
 )
-from ui.presentation import format_number
+from ui.messages import reader_message
+from ui.presentation import format_number, spreadsheet_safe
 from ui.components import render_kpi
 from src.storage.annotation_store import clean_annotations
 from src.sentiment_schema import LABEL_NAMES, EXCLUDE_CHOICE, SCHEMA_ID, compatible_model
+
+
+logger = logging.getLogger(__name__)
 
 
 def _signature(paths) -> str:
@@ -85,7 +90,8 @@ def render_independent_test(*, training_path: Path, test_path: Path, processed_p
     try:
         reserved = repository.load_bundle()["test"] if repository else load_reserved_test(test_path)
     except (OSError, ValueError) as exc:
-        st.error(f"Chưa đọc được tập kiểm thử: {exc}")
+        logger.exception("Could not read the independent test set")
+        st.error("Chưa đọc được tập kiểm thử. " + reader_message(exc, "Hãy kiểm tra kết nối dữ liệu rồi tải lại trang."))
         return
     if reserved.empty:
         st.info("Tạo tập kiểm thử trước khi gán thêm nhãn huấn luyện. Các sản phẩm được giữ riêng sẽ không xuất hiện trong danh sách gán nhãn huấn luyện.")
@@ -103,12 +109,13 @@ def render_independent_test(*, training_path: Path, test_path: Path, processed_p
                         selected.to_csv(test_path, encoding="utf-8-sig", index=False, mode="x")
                 st.rerun()
             except (OSError, ValueError) as exc:
-                st.error(f"Chưa tạo được tập kiểm thử: {exc}")
+                logger.exception("Could not create the independent test set")
+                st.error("Chưa tạo được tập kiểm thử. " + reader_message(exc, "Hãy kiểm tra kết nối dữ liệu rồi thử lại."))
         return
 
     progress = annotation_progress(reserved)
     if repository:
-        st.caption("Tập kiểm thử và nhãn chuẩn được lưu trên SQL Server dùng chung.")
+        st.caption("Tập kiểm thử và nhãn chuẩn được lưu trong dữ liệu dùng chung.")
         st.button("Tải lại nhãn kiểm thử", key="refresh_holdout_labels")
     products = reserved[["platform", "product_id"]].drop_duplicates().shape[0] if "product_id" in reserved else 0
     with st.container(key="admin_holdout_summary"):
@@ -180,7 +187,8 @@ def render_independent_test(*, training_path: Path, test_path: Path, processed_p
                         )
                     st.rerun()
                 except Exception as exc:
-                    st.error(f"Chưa lưu được nhãn: {exc}")
+                    logger.exception("Could not save a test label")
+                    st.error("Chưa lưu được nhãn, phần bạn chọn vẫn được giữ. " + reader_message(exc, "Hãy kiểm tra kết nối rồi thử lại."))
 
     with st.container(key="admin_holdout_actions"):
         st.markdown("### Chạy kiểm thử")
@@ -201,7 +209,7 @@ def render_independent_test(*, training_path: Path, test_path: Path, processed_p
     experimental = metadata.get("label_source") == "ai_assisted"
     if experimental:
         with quality:
-            st.caption(f"Mô hình đã học từ {format_number(metadata.get('training_samples', 0))} mẫu (nguồn gốc AI hỗ trợ); dùng test riêng để đối chiếu.")
+            st.caption(f"Mô hình đã học từ {format_number(metadata.get('training_samples', 0))} mẫu, nhãn có AI hỗ trợ. Tập kiểm thử riêng dùng để đối chiếu.")
     with quality:
         st.caption("Tập kiểm thử được giữ riêng với dữ liệu huấn luyện. Dự đoán và kết quả chấm điểm được lưu riêng với nhãn chuẩn.")
     if not ready:
@@ -226,7 +234,8 @@ def render_independent_test(*, training_path: Path, test_path: Path, processed_p
             st.session_state["holdout_result"] = (signature, report, outcomes)
         except Exception as exc:
             st.session_state.pop("holdout_result", None)
-            st.error(f"Chưa chạy được kiểm thử: {exc}")
+            logger.exception("The independent test did not finish")
+            st.error("Chưa chạy được kiểm thử. " + reader_message(exc, "Chi tiết nằm trong nhật ký máy chủ."))
     result = st.session_state.get("holdout_result")
     if ready and (not result or result[0] != signature):
         persisted = _saved_result(output_dir, reserved, model_path, metadata_path, metadata)
@@ -241,16 +250,16 @@ def render_independent_test(*, training_path: Path, test_path: Path, processed_p
             if report["scored"]:
                 accuracy_col, f1_col = st.columns(2)
                 with accuracy_col:
-                    render_kpi("Độ chính xác", f"{report['accuracy']:.1%}", delta="Trên tập kiểm thử độc lập")
+                    render_kpi("Độ chính xác", f"{format_number(report['accuracy'] * 100, 1)}%", delta="Trên tập kiểm thử độc lập")
                 with f1_col:
-                    render_kpi("F1 trung bình các lớp", f"{report['macro_f1']:.3f}", delta="Trung bình ba lớp cảm xúc")
+                    render_kpi("F1 trung bình các lớp", f"{format_number(report['macro_f1'] * 100, 1)}%", delta="Trung bình ba lớp cảm xúc")
                 classes = LABEL_NAMES
                 with st.expander("Chỉ số từng lớp và ma trận nhầm lẫn"):
                     metrics = pd.DataFrame(report["per_class"]).T.rename(index=classes, columns={"precision": "Độ chuẩn xác", "recall": "Tỷ lệ tìm đúng", "f1": "F1", "support": "Số mẫu"})
                     st.dataframe(metrics.style.format({"Số mẫu": format_number}))
                     st.caption("Ma trận nhầm lẫn: hàng là nhãn chuẩn, cột là dự đoán.")
                     st.dataframe(pd.DataFrame(report["confusion_matrix"], index=list(classes.values()), columns=list(classes.values())).style.format(format_number))
-            st.download_button("Tải kết quả máy dự đoán (.csv)", outcomes.to_csv(index=False).encode("utf-8-sig"),
+            st.download_button("Tải kết quả máy dự đoán (.csv)", spreadsheet_safe(outcomes).to_csv(index=False).encode("utf-8-sig"),
                                "ket_qua_kiem_thu.csv", "text/csv", key="download_holdout_predictions")
             with st.expander("Xem dự đoán của máy"):
                 shown = outcomes[["review_id", "text", "sentiment_predicted"]].copy()

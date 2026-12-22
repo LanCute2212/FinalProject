@@ -78,6 +78,7 @@ class AdminActionTests(unittest.TestCase):
         self.assertEqual(app.session_state["writes"], [("activate","candidate-two")])
         self.assertEqual(app.session_state["active"], "candidate-two")
         self.assertTrue(app.button(key="activate_absa").disabled)
+        self.assertTrue(any("Đã bật bản 11/12/2026" in item.value for item in app.success))
 
     def test_disable_retains_saved_runs_and_does_not_start_training(self):
         app = self.new_app()
@@ -86,6 +87,7 @@ class AdminActionTests(unittest.TestCase):
         self.assertEqual(app.session_state["writes"], [("disable","active-version-one")])
         self.assertEqual(len(app.session_state["runs"]), 2)
         self.assertIsNone(app.session_state["active"])
+        self.assertTrue(any("Đã tắt" in item.value for item in app.success))
         self.assertFalse(any(button.key == "disable_absa" for button in app.button))
 
     def test_training_saves_candidate_without_replacing_active_model(self):
@@ -96,6 +98,9 @@ class AdminActionTests(unittest.TestCase):
         self.assertEqual(app.session_state["active"], "active-version-one")
         self.assertEqual(app.selectbox(key="absa_selected_run").value, "active-version-one")
         self.assertEqual(app.session_state["absa_train_result"]["run_id"], "new-version-three")
+        self.assertFalse(app.button(key="train_absa_shared").disabled)
+        app.run()
+        self.assertEqual(len(app.session_state["writes"]), 1)
 
     def test_failed_read_shows_error_without_write_controls_or_mutation(self):
         app = self.new_app()
@@ -103,6 +108,7 @@ class AdminActionTests(unittest.TestCase):
         app.run()
         self.assertFalse(app.exception)
         self.assertTrue(app.error)
+        self.assertNotIn("fixture", app.error[0].value)
         self.assertEqual(app.session_state["writes"], [])
         self.assertFalse(any(button.key in ("activate_absa","train_absa_shared","disable_absa") for button in app.button))
 

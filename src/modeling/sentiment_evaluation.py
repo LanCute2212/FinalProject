@@ -315,6 +315,7 @@ def evaluate_nested_logistic(
     data: pd.DataFrame,
     *,
     outer_splits: int = 5,
+    outer_repeats: int = 1,
     inner_splits: int = 3,
     random_state: int = 42,
 ) -> dict[str, Any]:
@@ -335,8 +336,22 @@ def evaluate_nested_logistic(
     if set(labels) != set(LABELS):
         raise ValueError("Dữ liệu chứa nhãn ngoài bộ Tiêu cực, Hỗn hợp, Tích cực.")
 
-    outer_count = min(max(2, int(outer_splits)), int(counts.min()))
-    outer_cv = StratifiedKFold(n_splits=outer_count, shuffle=True, random_state=random_state)
+    # Each outer training fold must retain at least two samples per class so
+    # the inner stratified search can run. With only two outer splits and the
+    # project's minimum of three rows per class, one class could otherwise
+    # leave a one-row training fold. Use three folds as the safe lower bound.
+    outer_count = min(max(3, int(outer_splits)), int(counts.min()))
+    repeat_count = max(1, int(outer_repeats))
+    if repeat_count == 1:
+        outer_cv = StratifiedKFold(
+            n_splits=outer_count, shuffle=True, random_state=random_state
+        )
+    else:
+        outer_cv = RepeatedStratifiedKFold(
+            n_splits=outer_count,
+            n_repeats=repeat_count,
+            random_state=random_state,
+        )
     scorer = make_scorer(
         f1_score, average="macro", labels=list(LABELS), zero_division=0
     )
@@ -380,7 +395,8 @@ def evaluate_nested_logistic(
             class_recalls[label].append(float(recall[index]))
         outer_rows.append(
             {
-                "outer_fold": fold_number,
+                "outer_repeat": int((fold_number - 1) // outer_count + 1),
+                "outer_fold": int((fold_number - 1) % outer_count + 1),
                 "training_rows": int(len(train_index)),
                 "test_rows": int(len(test_index)),
                 **metrics,
@@ -440,7 +456,7 @@ def evaluate_nested_logistic(
     return {
         "protocol": "nested_stratified_cv",
         "outer_splits": int(outer_count),
-        "outer_repeats": 1,
+        "outer_repeats": int(repeat_count),
         "inner_splits": int(full_inner_count),
         "inner_selection_metric": "macro_f1",
         "outer_reporting_metrics": _summarize(outer_metric_rows),
@@ -459,7 +475,7 @@ def evaluate_models(
     *,
     n_splits: int = 5,
     n_repeats: int = 3,
-    nested_outer_splits: int = 5,
+    nested_outer_splits: int | None = None,
     nested_inner_splits: int = 3,
     random_state: int = 42,
 ) -> dict[str, Any]:
@@ -488,7 +504,8 @@ def evaluate_models(
     best = max(candidates, key=lambda result: (result["metrics"]["macro_f1_mean"], result["metrics"]["macro_recall_mean"]))
     nested_selection = evaluate_nested_logistic(
         data,
-        outer_splits=nested_outer_splits,
+        outer_splits=n_splits if nested_outer_splits is None else nested_outer_splits,
+        outer_repeats=n_repeats,
         inner_splits=nested_inner_splits,
         random_state=random_state,
     )
