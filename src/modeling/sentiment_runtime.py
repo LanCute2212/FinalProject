@@ -23,6 +23,20 @@ def load_shared_runtime_paths(root, *, server=None, database=None):
     return materialize_bundle(Path(root), bundle)
 
 
+def check_bundle(files: dict, manifest: dict) -> None:
+    """Prove that a bundle loads and predicts before anyone switches to it."""
+    from tempfile import TemporaryDirectory
+
+    from src.storage.sentiment_bundle_store import materialize_bundle, pack_bundle
+    payload, complete = pack_bundle(files, {**manifest, "runtime_enabled": True})
+    digest = hashlib.sha256(payload).hexdigest()
+    with TemporaryDirectory(prefix="sentiment_bundle_check_") as directory:
+        paths = materialize_bundle(Path(directory), (digest, digest, payload, complete))
+        model, _ = _load_model.__wrapped__(str(paths["model"]), str(paths["metadata"]), str(paths["approval"]), ())
+        if not set(model.predict(["sản_phẩm tốt", "hàng bị lỗi"])).issubset(LABELS):
+            raise ValueError("Mô hình trả về nhãn không hợp lệ.")
+
+
 def _truth(values):
     return values.astype("string").fillna("").str.strip().str.casefold().isin({"true", "1", "1.0"})
 

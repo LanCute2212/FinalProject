@@ -28,6 +28,7 @@ class Repository:
             raise AnnotationConflictError("Nhãn đã được người khác cập nhật")
         st.session_state.server_version += 1
         st.session_state.server_label = record["sentiment_manual"]
+        st.session_state.saved_record = record
 class Pipeline:
     def process_single_text(self, text): return {"comment_text_segmented":text}
 with patch.object(app, "SharedAnnotations", Repository), patch.object(app, "PreprocessingPipeline", Pipeline):
@@ -64,6 +65,26 @@ class SharedAnnotationUiTests(unittest.TestCase):
         self.assertFalse(app.exception)
         self.assertEqual(app.session_state.server_label, "Tiêu cực")
         self.assertEqual(app.session_state.server_version, 2)
+
+    def test_aspect_choices_are_saved_with_their_sentiment(self):
+        app = self.open_editor()
+        next(item for item in app.selectbox if item.label == "Giao hàng").select("positive")
+        next(item for item in app.button if item.label == "Cập nhật nhãn").click().run()
+        self.assertFalse(app.exception)
+        saved = app.session_state.saved_record
+        self.assertEqual((saved["aspect_sentiment"], saved["aspects_manual"]), ("delivery=positive", "delivery"))
+        self.assertEqual(saved["absa_delivery_evidence_positive"], "Giao hàng nhanh")
+
+    def test_overall_only_label_creates_no_aspect_label(self):
+        app = self.open_editor()
+        next(item for item in app.selectbox if item.label == "Cảm xúc trong nội dung:").select("Tiêu cực")
+        next(item for item in app.button if item.label == "Cập nhật nhãn").click().run()
+        self.assertNotIn("absa_guideline_version", app.session_state.saved_record)
+
+    def test_progress_separates_unlabelled_reviews_from_labels_to_check(self):
+        app = AppTest.from_string(SCRIPT, default_timeout=20).run()
+        self.assertTrue(any("Đã gán **1** trên 1" in item.value and "**0** nhận xét chưa ai gán" in item.value
+                            for item in app.caption), [item.value for item in app.caption])
 
 
 TEST_SCRIPT = '''

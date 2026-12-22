@@ -1,3 +1,5 @@
+import sys
+
 from src.utils.logger import get_logger
 
 logger = get_logger("tokenizer")
@@ -6,8 +8,24 @@ logger = get_logger("tokenizer")
 USE_UNDERTHESEA = False
 USE_PYVI = False
 
+# underthesea also loads its translator and parser, and with them transformers and torch.
+# Only word splitting is used here; loading the rest slows down the first page by a minute.
+_UNUSED_UNDERTHESEA = ("underthesea.pipeline.translate", "underthesea.pipeline.dependency_parse")
+
+
+def _import_word_tokenize():
+    skipped = [name for name in _UNUSED_UNDERTHESEA if name not in sys.modules]
+    sys.modules.update(dict.fromkeys(skipped))
+    try:
+        from underthesea import word_tokenize
+    finally:
+        for name in skipped:
+            sys.modules.pop(name, None)
+    return word_tokenize
+
+
 try:
-    from underthesea import word_tokenize
+    word_tokenize = _import_word_tokenize()
     USE_UNDERTHESEA = True
     logger.info("Sử dụng engine tách từ tiếng Việt: underthesea")
 except ImportError:

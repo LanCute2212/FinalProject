@@ -9,9 +9,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
+import numpy as np
 import pandas as pd
 
-from src.review_scope import CONTRADICTION_CODES, overall_labels, valid_review_mask
+from src.review_scope import CONTRADICTION_CODES, matches, overall_labels, valid_review_mask
 from src.sentiment_schema import LABELS
 
 
@@ -26,9 +27,9 @@ ASPECT_LABELS_VN = {
 }
 REVIEW_IDENTITY_COLUMNS = ("platform", "product_id", "review_id")
 NEGATIVE_LABELS = ("negative", "mixed")
-SIGNAL_HELP = ("Mỗi đánh giá hợp lệ được tính một lần nếu cảm xúc chung hoặc ít nhất một khía cạnh "
-               "là Tiêu cực hay Hỗn hợp. Mẫu số gồm các đánh giá hợp lệ có kết quả cảm xúc chung "
-               "hoặc có ý kiến theo khía cạnh. Hãy đọc nguyên văn để xác nhận dự đoán.")
+SIGNAL_HELP = ("Một đánh giá được tính là có ý tiêu cực khi mô hình đoán khách chê, hoặc vừa khen vừa chê, "
+               "ở nội dung chung hay ở ít nhất một khía cạnh. Tỷ lệ chỉ tính trên các đánh giá mô hình đọc được ý kiến. "
+               "Đây là dự đoán, hãy đọc nguyên văn để xác nhận.")
 
 
 def aspect_label_vn(value: Any) -> str:
@@ -108,11 +109,12 @@ def reporting_status(frame: pd.DataFrame) -> pd.Series:
 def _opinion_columns(frame: pd.DataFrame):
     yield "Cảm xúc chung", overall_labels(frame)
     if "absa_prediction_status" in frame:
-        ready = frame["absa_prediction_status"].eq("predicted")
+        ready = matches(frame["absa_prediction_status"], frozenset({"predicted"})).to_numpy()
         for aspect, label in ASPECT_LABELS_VN.items():
             key = f"pred_{aspect}_sentiment"
             if key in frame:
-                yield label, frame[key].where(ready, "")
+                yield label, pd.Series(np.where(ready, frame[key].to_numpy(dtype=object), ""),
+                                       index=frame.index, dtype=object)
 
 
 def review_signals(frame: pd.DataFrame) -> pd.DataFrame:
@@ -123,8 +125,8 @@ def review_signals(frame: pd.DataFrame) -> pd.DataFrame:
     scored = pd.Series(False, index=frame.index)
     sources = pd.Series("", index=frame.index, dtype=object)
     for label, values in _opinion_columns(frame):
-        scored |= values.isin(LABELS)
-        hit = valid & values.isin(NEGATIVE_LABELS)
+        scored |= matches(values, frozenset(LABELS))
+        hit = valid & matches(values, frozenset(NEGATIVE_LABELS))
         sources.loc[hit] = sources.loc[hit] + label + " · "
     return pd.DataFrame({"scored": valid & scored, "unfavorable": sources.ne(""),
                          "unfavorable_source": sources.str.rstrip(" ·")}, index=frame.index)
@@ -161,7 +163,7 @@ def scope_metrics(view: pd.DataFrame) -> ScopeMetrics:
     labels = overall_labels(valid)
     aspect_counts = pd.Series(0, index=valid.index, dtype=int)
     for _, values in list(_opinion_columns(valid))[1:]:
-        aspect_counts += values.isin(LABELS).astype(int)
+        aspect_counts += matches(values, frozenset(LABELS)).astype(int)
     absa_status = valid.get("absa_prediction_status", pd.Series("", index=valid.index))
     return ScopeMetrics(
         total=len(view), valid=len(valid), mean_rating=float(ratings.mean()) if len(view) else None,
@@ -178,6 +180,22 @@ def signal_summary(frame: pd.DataFrame, group: str) -> pd.DataFrame:
     signals = review_signals(frame)
     grouped = signals.groupby(frame[group], dropna=False)[["scored", "unfavorable"]].sum()
     grouped["unfavorable_rate"] = grouped["unfavorable"] * 100 / grouped["scored"].replace(0, float("nan"))
+    return grouped
+
+
+def product_reading_rates(frame: pd.DataFrame, group: str) -> pd.DataFrame:
+    """Per product: criticism, only-praise and star mismatch, over the same scored reviews."""
+    signals = review_signals(frame)
+    scored = signals["scored"]
+    flags = pd.DataFrame({
+        "scored": scored,
+        "unfavorable": signals["unfavorable"],
+        "praised": scored & overall_labels(frame).eq("positive") & ~signals["unfavorable"],
+        "mismatch": scored & _attention_flags(frame)[1],
+    }, index=frame.index)
+    grouped = flags.groupby(frame[group], dropna=False).sum()
+    for name in ("unfavorable", "praised", "mismatch"):
+        grouped[f"{name}_rate"] = grouped[name] * 100 / grouped["scored"].replace(0, float("nan"))
     return grouped
 
 

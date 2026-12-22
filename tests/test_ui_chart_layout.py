@@ -9,6 +9,7 @@ from ui.charts import (
     BRAND_PRIMARY,
     chart_absa_stacked_matrix,
     chart_aspect_frequency,
+    chart_category_dots,
     chart_category_rating,
     chart_category_volume,
     chart_data_health,
@@ -97,6 +98,27 @@ class ChartReadabilityTests(unittest.TestCase):
         self.assertGreaterEqual(figure.layout.margin.b, 100)
         self.assertEqual(figure.layout.xaxis.ticktext[0], "01/2026")
         self.assertLessEqual(len(figure.layout.xaxis.tickvals), 4)
+
+    def test_long_trend_uses_year_marks_and_plain_lines(self):
+        months = pd.period_range("2017-06", "2026-06", freq="M").astype(str)
+        figure = chart_sentiment_trend(pd.DataFrame({"Tích cực": range(len(months))}, index=months))
+        self.assertEqual(list(figure.layout.xaxis.ticktext), [str(year) for year in range(2018, 2027)])
+        self.assertEqual(figure.data[0].mode, "lines")
+
+    def test_category_rows_name_every_point_and_keep_low_scores_visible(self):
+        frame = pd.DataFrame({"category": ["Bình đun", "Sách"], "total_reviews": [1973, 5],
+                              "avg_rating": [4.04, 2.5], "negative_rate": [18.3, 0.0]})
+        figure = chart_category_dots(frame)
+        self.assertEqual(list(figure.data[0].x), [4.04, 2.5])
+        self.assertEqual(list(figure.data[0].y), ["Bình đun", "Sách"])
+        self.assertIn("Bình đun", figure.layout.yaxis.ticktext[0])
+        self.assertIn("1.973 đánh giá", figure.layout.yaxis.ticktext[0])
+        self.assertEqual(figure.layout.xaxis.range[0], 0)
+
+    def test_narrow_segments_are_written_beside_the_aspect_name(self):
+        counts = pd.DataFrame({"Tiêu cực": [453], "Hỗn hợp": [6], "Tích cực": [1202]}, index=["Đóng gói"])
+        figure = chart_absa_stacked_matrix(counts)
+        self.assertIn("Hỗn hợp: 6 (0,4%)", figure.layout.yaxis.ticktext[0])
 
     def test_stacked_aspects_preserve_counts_and_percentages(self):
         counts = pd.DataFrame({"Tiêu cực": [2, 0], "Tích cực": [3, 0]}, index=["Chất lượng", "Giao hàng"])

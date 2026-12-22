@@ -82,7 +82,11 @@ def discover_aspect_candidates(
                     known_subphrases.add(" ".join(keyword_tokens[start:start + size]))
     occurrences = defaultdict(dict)
 
-    for row_index, row in frame.iterrows():
+    used = [column for column in (
+        text_column, "review_id", "platform", "product_id", "product_name",
+        "comment_text_raw", "comment_text_clean", "rating",
+    ) if column in frame]
+    for row_index, row in zip(frame.index, frame[list(dict.fromkeys(used))].to_dict("records")):
         text = normalize_phrase(row.get(text_column, ""))
         text = re.sub(r"\b(?:pos|neg|neu)\s+emoji\b", " ", text)
         tokens = TOKEN_PATTERN.findall(text)

@@ -57,6 +57,21 @@ class SentimentEvaluationTests(unittest.TestCase):
         self.assertEqual(result["final_model_name"], "logistic_word_nested_tuned")
         self.assertFalse(result["independent_test_available"])
 
+    def test_repeated_nested_cv_reports_each_requested_repeat(self):
+        rows = []
+        for label, texts in {
+            "negative": ["hàng lỗi", "rất tệ", "giao chậm", "không hài lòng", "sản phẩm hỏng", "đóng gói kém"],
+            "mixed": ["tốt nhưng đắt", "đẹp nhưng lỗi", "rẻ nhưng kém", "nhanh nhưng móp", "dùng ổn nhưng nóng", "giao nhanh nhưng trễ"],
+            "positive": ["rất tốt", "hài lòng", "đáng mua", "dùng tốt", "giao nhanh", "sản phẩm đẹp"],
+        }.items():
+            rows.extend({"text": text, "label": label} for text in texts)
+        result = evaluate_nested_logistic(
+            pd.DataFrame(rows), outer_splits=3, outer_repeats=2, inner_splits=2, random_state=17
+        )
+        self.assertEqual(result["outer_repeats"], 2)
+        self.assertEqual(len(result["outer_folds"]), 6)
+        self.assertEqual({row["outer_repeat"] for row in result["outer_folds"]}, {1, 2})
+
     def test_project_labels_are_audited_before_training(self):
         root = Path(__file__).resolve().parents[1]
         data, issues, summary = load_audited_training_data(

@@ -25,17 +25,27 @@ from src.modeling.shared_annotations import SharedAnnotations
 from src.storage.sentiment_bundle_store import SentimentBundleStore, materialize_bundle
 
 
-def prepare(root: Path, *, output: Path):
-    """Use current SQL decisions; retain the model's original training snapshot."""
+def prepare(root: Path, *, output: Path, candidate: dict | None = None):
+    """Use current SQL decisions; retain the model's original training snapshot.
+
+    ``candidate`` holds the files of a newly trained model. Without it the
+    shared model is exported again, together with its earlier approval.
+    """
     previous = {}
-    with SentimentBundleStore() as store:
+    with SentimentBundleStore(initialize=False) if candidate else SentimentBundleStore() as store:
         try:
             stored = store.active_bundle()
         except ValueError:
-            paths = ai_experiment_paths(root)
+            paths = candidate or ai_experiment_paths(root)
         else:
-            paths = materialize_bundle(root, stored)
-            previous = stored[3]
+            if candidate:
+                paths = candidate
+                # Label confirmation covers the shared labels; scores and
+                # approval belong to the old model and are not carried over.
+                previous = {key: value for key, value in stored[3].items() if key == "confirmation_note"}
+            else:
+                paths = materialize_bundle(root, stored)
+                previous = stored[3]
     if not paths:
         raise ValueError("Chưa có model và snapshot huấn luyện để chia sẻ.")
     output.mkdir(parents=True, exist_ok=True)
@@ -45,7 +55,7 @@ def prepare(root: Path, *, output: Path):
     _, _, audit = load_audited_training_data(output / "training_data.csv", holdout_path=output / "test_data.csv")
     metadata = json.loads(paths["metadata"].read_text(encoding="utf-8-sig"))
     if audit["training_dataset_fingerprint"] != metadata["training_dataset_fingerprint"]:
-        raise ValueError("Nhãn train hiện tại đã thay đổi; model chưa khớp, không xuất kết quả cũ.")
+        raise ValueError("Nhãn huấn luyện đã thay đổi sau khi mô hình này được huấn luyện. Hãy huấn luyện lại rồi thử tiếp.")
     snapshot = paths.get("model_training", paths["training"])
     if metadata["label_source"] == "ai_assisted":
         report, outcomes = evaluate_experimental_holdout(snapshot, output / "test_data.csv", paths["model"], paths["metadata"])

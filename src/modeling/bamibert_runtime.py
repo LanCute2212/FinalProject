@@ -1,8 +1,8 @@
 """Production adapter for the reviewed BamiBERT P3 checkpoint.
 
 The deployment is deliberately separate from the SQL baseline bundle.  The
-manifest is the local approval record, while the environment variable gives
-operators an immediate rollback switch without changing data or labels.
+manifest is the local approval record.  The website reads answers prepared by
+``bamibert_store``; scripts that set BAMIBERT_ENABLED=1 run the model directly.
 """
 from __future__ import annotations
 
@@ -105,32 +105,6 @@ def enabled() -> bool:
     return True
 
 
-def status() -> dict[str, object]:
-    """Return a safe status object for the dashboard's model indicator."""
-    value = load_manifest()
-    if value is None:
-        return {"available": False, "enabled": False, "run": "", "reason": "Thiếu manifest BamiBERT."}
-    flag = os.getenv(ENVIRONMENT_FLAG, "").strip().casefold()
-    if flag not in {"1", "true", "on", "yes"}:
-        return {
-            "available": bool(value.get("deployment_ready") is True),
-            "enabled": False,
-            "run": value.get("run", RUN_ID),
-            "reason": "Chưa bật trong tiến trình hiện tại",
-        }
-    try:
-        _validated_manifest()
-    except (OSError, ValueError) as exc:
-        return {"available": False, "enabled": False, "run": value.get("run", ""), "reason": str(exc)}
-    active = flag in {"1", "true", "on", "yes"} and value.get("runtime_enabled") is True
-    return {
-        "available": True,
-        "enabled": active,
-        "run": value.get("run", RUN_ID),
-        "reason": "Đang sử dụng" if active else "Chưa bật trong tiến trình hiện tại",
-    }
-
-
 def _raw_texts(frame: pd.DataFrame) -> pd.Series:
     raw = pd.Series("", index=frame.index, dtype="string")
     for name in ("comment_text_raw", "comment_text", "text"):
@@ -213,6 +187,16 @@ def predict_texts(texts: list[str] | tuple[str, ...]) -> list[tuple[str, dict[st
         return result
 
 
+def compute_texts(texts: list[str]) -> dict[str, tuple[str, dict[str, str], bool]]:
+    """Answers for the preparing process, which runs before anyone may use the model."""
+    with _LOCK:
+        return _predict_missing(list(dict.fromkeys(texts)), _validated_manifest())
+
+
+def text_key(text: str) -> str:
+    return hashlib.sha256(str(text).encode("utf-8", "surrogatepass")).hexdigest()
+
+
 def _predicted_positions(frame: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
     eligible = pd.Series(True, index=frame.index)
     if "sentiment_status" in frame:
@@ -235,7 +219,31 @@ def _positions(eligible: pd.Series, *, max_rows: int | None = None) -> list[int]
     return positions if len(positions) <= max_rows else []
 
 
-def apply_overall(frame: pd.DataFrame, *, max_rows: int | None = None) -> pd.DataFrame:
+def eligible_texts(frame: pd.DataFrame) -> list[str]:
+    """The distinct original texts this model may answer in a classified frame."""
+    eligible, raw = _predicted_positions(frame)
+    return list(dict.fromkeys(raw[eligible.to_numpy()].tolist()))
+
+
+def _answers(frame: pd.DataFrame, max_rows: int | None, prepared: dict | None):
+    """Positions with an answer, and those answers. ``prepared`` never runs the model."""
+    eligible, raw = _predicted_positions(frame)
+    positions = _positions(eligible, max_rows=max_rows)
+    texts = raw.iloc[positions].tolist()
+    if prepared is None:
+        return positions, predict_texts(texts) if positions else []
+    found = [(position, prepared[key]) for position, key in zip(positions, map(text_key, texts), strict=True)
+             if key in prepared]
+    return [position for position, _ in found], [answer for _, answer in found]
+
+
+def _put(frame: pd.DataFrame, positions: list[int], name: str, values) -> None:
+    if not isinstance(values, list):
+        values = [values] * len(positions)
+    frame.iloc[positions, frame.columns.get_loc(name)] = values
+
+
+def apply_overall(frame: pd.DataFrame, *, max_rows: int | None = None, prepared: dict | None = None) -> pd.DataFrame:
     result = frame.copy(deep=True)
     for name, default in (
         ("bamibert_model_run_id", ""),
@@ -244,28 +252,25 @@ def apply_overall(frame: pd.DataFrame, *, max_rows: int | None = None) -> pd.Dat
     ):
         if name not in result:
             result[name] = default
-    eligible, raw = _predicted_positions(result)
-    positions = _positions(eligible, max_rows=max_rows)
+    positions, answers = _answers(result, max_rows, prepared)
     if not positions:
         return result
-    manifest = _validated_manifest()
-    predictions = predict_texts(raw.iloc[positions].tolist())
-    digest = manifest["checkpoint_sha256"]
-    for position, (overall, _, truncated) in zip(positions, predictions, strict=True):
-        previous = result.iloc[position]["sentiment_predicted"]
-        result.iloc[position, result.columns.get_loc("sentiment_predicted")] = overall
-        result.iloc[position, result.columns.get_loc("sentiment_source")] = MODEL_SOURCE
-        result.iloc[position, result.columns.get_loc("sentiment_model_sha256")] = digest
-        result.iloc[position, result.columns.get_loc("bamibert_model_run_id")] = RUN_ID
-        result.iloc[position, result.columns.get_loc("bamibert_truncated")] = truncated
-        result.iloc[position, result.columns.get_loc("bamibert_changed_from_baseline")] = previous != overall
+    labels = [overall for overall, _, _ in answers]
+    previous = result["sentiment_predicted"].iloc[positions].tolist()
+    _put(result, positions, "sentiment_predicted", labels)
+    _put(result, positions, "sentiment_source", MODEL_SOURCE)
+    _put(result, positions, "sentiment_model_sha256", load_manifest()["checkpoint_sha256"])
+    _put(result, positions, "bamibert_model_run_id", RUN_ID)
+    _put(result, positions, "bamibert_truncated", [truncated for _, _, truncated in answers])
+    _put(result, positions, "bamibert_changed_from_baseline",
+         [before != after for before, after in zip(previous, labels, strict=True)])
     result["sentiment_display"] = result["sentiment_predicted"].map({
         "negative": "Tiêu cực", "mixed": "Hỗn hợp", "positive": "Tích cực",
     }).fillna(result.get("sentiment_display", "Chưa có dự đoán"))
     return result
 
 
-def apply_aspects(frame: pd.DataFrame, *, max_rows: int | None = None) -> pd.DataFrame:
+def apply_aspects(frame: pd.DataFrame, *, max_rows: int | None = None, prepared: dict | None = None) -> pd.DataFrame:
     result = frame.copy(deep=True)
     for name, default in (
         ("bamibert_model_run_id", ""),
@@ -274,13 +279,9 @@ def apply_aspects(frame: pd.DataFrame, *, max_rows: int | None = None) -> pd.Dat
     ):
         if name not in result:
             result[name] = default
-    eligible, raw = _predicted_positions(result)
-    positions = _positions(eligible, max_rows=max_rows)
+    positions, answers = _answers(result, max_rows, prepared)
     if not positions:
         return result
-    manifest = _validated_manifest()
-    predictions = predict_texts(raw.iloc[positions].tolist())
-    digest = manifest["checkpoint_sha256"]
     # Historical CSVs may materialize empty aspect columns as float64 because
     # they contain only blanks. Cast writable prediction fields before adding
     # string labels so old data remains supported.
@@ -292,20 +293,21 @@ def apply_aspects(frame: pd.DataFrame, *, max_rows: int | None = None) -> pd.Dat
     for name in writable:
         if name in result:
             result[name] = result[name].astype(object)
-    for position, (_, signs, truncated) in zip(positions, predictions, strict=True):
-        previous = tuple(result.iloc[position].get(f"pred_{aspect}_sentiment", "") for aspect in ASPECTS)
-        for aspect in ASPECTS:
-            result.iloc[position, result.columns.get_loc(f"pred_{aspect}_sentiment")] = signs.get(aspect, "")
-        result.iloc[position, result.columns.get_loc("aspect_sentiment_predicted")] = "; ".join(
-            f"{aspect}={signs[aspect]}" for aspect in ASPECTS if aspect in signs
-        )
-        result.iloc[position, result.columns.get_loc("absa_prediction_status")] = "predicted"
-        result.iloc[position, result.columns.get_loc("absa_prediction_source")] = MODEL_SOURCE
-        result.iloc[position, result.columns.get_loc("absa_model_sha256")] = digest
-        result.iloc[position, result.columns.get_loc("absa_model_run_id")] = RUN_ID
-        result.iloc[position, result.columns.get_loc("bamibert_truncated")] = truncated
-        current = tuple(signs.get(aspect, "") for aspect in ASPECTS)
-        result.iloc[position, result.columns.get_loc("bamibert_aspects_changed_from_baseline")] = previous != current
+    changed = [False] * len(positions)
+    for aspect in ASPECTS:
+        name = f"pred_{aspect}_sentiment"
+        signs = [found.get(aspect, "") for _, found, _ in answers]
+        previous = result[name].iloc[positions].tolist()
+        changed = [flag or before != after for flag, before, after in zip(changed, previous, signs, strict=True)]
+        _put(result, positions, name, signs)
+    _put(result, positions, "aspect_sentiment_predicted",
+         ["; ".join(f"{aspect}={found[aspect]}" for aspect in ASPECTS if aspect in found) for _, found, _ in answers])
+    _put(result, positions, "absa_prediction_status", "predicted")
+    _put(result, positions, "absa_prediction_source", MODEL_SOURCE)
+    _put(result, positions, "absa_model_sha256", load_manifest()["checkpoint_sha256"])
+    _put(result, positions, "absa_model_run_id", RUN_ID)
+    _put(result, positions, "bamibert_truncated", [truncated for _, _, truncated in answers])
+    _put(result, positions, "bamibert_aspects_changed_from_baseline", changed)
     return result
 
 

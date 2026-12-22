@@ -1,9 +1,11 @@
 import queue
 import unittest
+from unittest.mock import patch
 
 from streamlit.testing.v1 import AppTest
 
 import pandas as pd
+import ui.collection as collection
 from ui.collection import collection_running, drain_collection_events, start_collection_job, product_preparation_context
 
 
@@ -131,6 +133,18 @@ class CollectionInteractionTests(unittest.TestCase):
         self.assertEqual(self.app.session_state["clear_calls"], 1)
         self.app.button(key="collection_open_product").click().run()
         self.assertEqual(self.app.session_state["opened_product"], ("tiki", "123"))
+
+    def test_open_product_leaves_the_fragment_with_an_app_wide_rerun(self):
+        # AppTest always reruns the whole script, so it cannot show this by itself.
+        result = {"status": "completed", "analysis_ready": True, "platform": "tiki", "product_id": "123"}
+        with patch.object(collection, "st") as fake, patch.object(collection, "render_kpi"):
+            fake.columns.return_value = [fake.container()] * 3
+            fake.button.return_value = False
+            collection._render_result(result, lambda *args: None)
+            fake.rerun.assert_not_called()
+            fake.button.return_value = True
+            collection._render_result(result, lambda *args: None)
+            fake.rerun.assert_called_once_with(scope="app")
 
     def test_change_after_confirmation_requires_recheck(self):
         self.set_link()

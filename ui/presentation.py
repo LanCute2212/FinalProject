@@ -46,6 +46,13 @@ def format_number(value: Any, decimals: int = 0) -> str:
     return formatted.replace(",", "\x00").replace(".", ",").replace("\x00", ".")
 
 
+def platform_label_vn(value: Any) -> str:
+    """Write a marketplace name the same way in cards, charts and tables."""
+    if _is_missing(value):
+        return "Chưa rõ sàn"
+    return str(value).strip().casefold().capitalize() or "Chưa rõ sàn"
+
+
 def format_date(value: Any) -> str:
     """Format an available date without inventing one for a missing timestamp."""
     if _is_missing(value) or not str(value).strip():
@@ -62,6 +69,32 @@ def format_date(value: Any) -> str:
         return timestamp.strftime("%d/%m/%Y")
     except (TypeError, ValueError, OverflowError):
         return "Chưa có ngày"
+
+
+def format_time(value: Any) -> str:
+    """Show a stored moment in Vietnam time; stored moments without a zone are UTC."""
+    text = "" if _is_missing(value) else str(value).strip()
+    if not text:
+        return "chưa rõ thời gian"
+    timestamp = pd.to_datetime(text, errors="coerce")
+    if pd.isna(timestamp):
+        return "chưa rõ thời gian"
+    if len(text) <= 10:
+        return timestamp.strftime("%d/%m/%Y")
+    if timestamp.tzinfo is None:
+        timestamp = timestamp.tz_localize("UTC")
+    return timestamp.tz_convert("Asia/Ho_Chi_Minh").strftime("%H:%M %d/%m/%Y")
+
+
+def version_label(created_at: Any, score: Any, code: str, active: bool, *, measure: str) -> str:
+    """Name a saved model by when it was made and how it scored, not by its hash."""
+    parts = [f"Bản {format_time(created_at)}"]
+    if score is not None:
+        parts.append(f"{measure} {format_number(float(score) * 100, 1)}%")
+    parts.append(f"mã {code[:8]}")
+    if active:
+        parts.append("đang dùng")
+    return " · ".join(parts)
 
 
 STATUS_LABELS_VN = {
@@ -195,6 +228,7 @@ _SOURCE_LABELS = {
     "manual": "Người gán nhãn", "model": "Mô hình", "rating": "Theo số sao",
     "heuristic": "Quy tắc", "keyword": "Từ khóa",
     "trained_bamibert": "BamiBERT",
+    "trained_model": "Mô hình tiêu chuẩn",
     "trained_absa_baseline": "ABSA TF-IDF + Logistic Regression",
 }
 
@@ -286,7 +320,7 @@ def _review_table_copy(frame: pd.DataFrame, *, preserve_sort_types: bool) -> pd.
             result[column] = series.map(
                 lambda value: rating_groups.get(str(value).strip().casefold(), "Chưa có số sao")
             )
-        elif column in {"sentiment_source", "source"}:
+        elif column in {"sentiment_source", "absa_prediction_source", "source"}:
             result[column] = series.map(
                 lambda value: "Chưa xác định" if _is_missing(value) else
                 _SOURCE_LABELS.get(str(value).strip().casefold(), "Nguồn khác")
@@ -326,6 +360,15 @@ def review_table_data(frame: pd.DataFrame) -> pd.DataFrame:
     return _review_table_copy(frame, preserve_sort_types=True)
 
 
+OVERALL_COLUMN = "Cảm xúc chung (dự đoán)"
+REASON_COLUMN = "Vì sao cần chú ý"
+_SENTIMENT_CELL_STYLES = {
+    "Tiêu cực": "color: #9f2435; background-color: #fdecee; font-weight: 600",
+    "Hỗn hợp": "color: #7a4a04; background-color: #fff4df; font-weight: 600",
+    "Tích cực": "color: #06603f; background-color: #e5f6ee; font-weight: 600",
+}
+
+
 def review_table_style(data: pd.DataFrame):
     """Apply Vietnamese number display without converting numeric sort values."""
     formatters = {}
@@ -337,7 +380,10 @@ def review_table_style(data: pd.DataFrame):
         available = series.dropna()
         decimals = 0 if available.empty or available.mod(1).eq(0).all() else 2
         formatters[column] = lambda value, digits=decimals: format_number(value, digits)
-    return data.style.format(formatters)
+    style = data.style.format(formatters)
+    if OVERALL_COLUMN in data:
+        style = style.map(lambda value: _SENTIMENT_CELL_STYLES.get(value, ""), subset=[OVERALL_COLUMN])
+    return style
 
 
 def review_table_columns(data: pd.DataFrame) -> dict[str, Any]:
@@ -366,11 +412,34 @@ def review_table_columns(data: pd.DataFrame) -> dict[str, Any]:
             config[column] = st.column_config.TextColumn(
                 column, width="large", help="Nhấp đúp vào ô để đọc đầy đủ nhận xét.",
             )
-        elif column in {"Sản phẩm", "Ngành hàng", "Lý do nên xem trước"}:
-            config[column] = st.column_config.TextColumn(column, width="medium")
+        elif column == OVERALL_COLUMN:
+            config[column] = st.column_config.TextColumn(column, width=175)
+        elif column in {"Sản phẩm", "Ngành hàng", "Lý do nên xem trước", REASON_COLUMN,
+                        "Cảm xúc theo từng khía cạnh", "Sản phẩm / Ngành hàng"}:
+            config[column] = st.column_config.TextColumn(column, width=240)
     return config
+
+
+# A plain signed number is not a formula, so it stays usable in a spreadsheet.
+_FORMULA_START = re.compile(r"^(?![+-]?[\d.,]+%?$)[=+\-@\t\r\n]")
+
+
+def spreadsheet_safe(frame: pd.DataFrame) -> pd.DataFrame:
+    """Copy a table for download so no customer text runs as a spreadsheet formula.
+
+    Excel and similar programs execute a cell starting with ``=``, ``+``, ``-``
+    or ``@``. A leading apostrophe makes them show the text instead.
+    """
+    result = frame.copy()
+    for position, column in enumerate(frame.columns):
+        series = frame.iloc[:, position]
+        if pd.api.types.is_numeric_dtype(series.dtype) or pd.api.types.is_datetime64_any_dtype(series.dtype):
+            continue
+        result.isetitem(position, series.map(
+            lambda value: "'" + value if isinstance(value, str) and _FORMULA_START.match(value) else value))
+    return result
 
 
 def review_csv_bytes(frame: pd.DataFrame) -> bytes:
     """Download the same Vietnamese headings and values that the user reads."""
-    return display_review_table(frame).to_csv(index=False).encode("utf-8-sig")
+    return spreadsheet_safe(display_review_table(frame)).to_csv(index=False).encode("utf-8-sig")

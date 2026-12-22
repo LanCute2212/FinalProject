@@ -7,6 +7,10 @@ textColor = "#142b4b"
 font = "sans serif"
 
 [server]
+# Only this computer can open the site. To demo from another device, set up
+# accounts first (README, "Xác thực và phân quyền"), then run with
+# --server.address 0.0.0.0
+address = "localhost"
 port = 8501
 headless = true
 runOnSave = true

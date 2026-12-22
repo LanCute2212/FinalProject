@@ -22,6 +22,16 @@ def render_page_header(title: str, description: str, action_label: str = "", act
     )
 
 
+def clamp_typed_page(key: str, pages: int) -> None:
+    """Callback for a typed page number: open the nearest page that exists and say so."""
+    typed = st.session_state.get(key)
+    page = min(max(1, int(typed or 1)), pages)
+    if page != typed:
+        st.session_state[key] = page
+        last = f"{pages:,}".replace(",", ".")
+        st.toast(f"Danh sách có {last} trang. Đang mở trang {page:,}.".replace(",", "."))
+
+
 def render_kpi(
     label: str,
     value: str,

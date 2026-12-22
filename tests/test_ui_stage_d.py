@@ -1,9 +1,18 @@
 """Complete navigation from charts to evidence and back, without external I/O."""
 
+import os
+from unittest.mock import patch
 import json
 import unittest
 
 from streamlit.testing.v1 import AppTest
+
+
+def setUpModule():
+    """These screens are tested without accounts, also on a computer where login is on."""
+    login_off = patch.dict(os.environ, {"CVA_AUTH_ENABLED": "0"})
+    login_off.start()
+    unittest.addModuleCleanup(login_off.stop)
 
 
 SCRIPT = '''

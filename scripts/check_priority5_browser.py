@@ -173,6 +173,10 @@ class Edge:
             opener.first.click()
         return widths
 
+    def close_drawer(self):
+        self.page.locator('[role=dialog]').get_by_role('button', name='Close', exact=True).click()
+        self.settled()
+
     def advanced(self):
         self.page.locator('.st-key-filters_popover button').first.click()
         field = self.page.locator('.st-key-scope_category input').first
@@ -262,9 +266,11 @@ def run_seller(ui):
     key = next(k for k in as_only if 18 <= len(texts[k]) <= 90 and '\n' not in texts[k] and
                sum(texts[k].lower() in v.lower() for v in texts.values()) == 1)
     ui.search(texts[key])
-    require(visible.count() == 1 and 'Có ý tiêu cực' in visible.first.inner_text(), 'Missing ABSA-only chip')
-    ui.click('Xem thêm và theo dõi')
+    require(visible.count() == 1 and 'có lời chê về' in visible.first.inner_text(), 'Missing ABSA-only reason')
+    ui.click('Đọc đầy đủ')
     dialog = page.locator('[role=dialog]')
+    dialog.locator('summary').filter(has_text='Mã tra cứu').click()
+    page.wait_for_timeout(400)
     require(key[-1] in dialog.inner_text(), 'Incorrect detail')
     widths['detail'] = ui.resize()
     ui.click('Xem báo cáo sản phẩm')
@@ -272,7 +278,7 @@ def run_seller(ui):
     require(key in product and {k[:2] for k in product} == {key[:2]}, 'Product scope')
     ui.click('Quay lại danh sách đánh giá')
     if dialog.is_visible():
-        ui.click('Đóng chi tiết')
+        ui.close_drawer()
     require(visible.count() == 1, 'Search not restored')
     ui.click('Quay lại màn hình trước')
     require(page.locator('.st-key-metrics_overview').count() == 1, 'Return to overview')
@@ -405,13 +411,13 @@ def run_admin(ui):
     pending = queue('Cần người nhận định')
     require(len(pending) == data['routing']['needs_review'] and all(not r[column] for r in pending.values()),
             'Unexpected initial session decisions')
-    ui.click('Xem thêm và theo dõi')
+    ui.click('Đọc đầy đủ')
     pane = page.locator('[role=dialog]')
     pane.get_by_role('combobox', name='Nhận định của bạn').click()
     page.get_by_role('option', name='Tích cực', exact=True).click()
     ui.click('Ghi nhận trong phiên')
     if pane.is_visible():
-        ui.click('Đóng chi tiết')
+        ui.close_drawer()
     saved = ui.reviews()
     require([r[column] for r in saved.values() if r[column]] == ['Tích cực'] and
             pending == {k: {**r, column: ''} for k, r in saved.items()}, 'Decision changed prediction or key')
@@ -445,7 +451,8 @@ def run_admin(ui):
     require(n, 'No history loaded')
     widths = ui.resize()
     admin_pages = {'Gán nhãn': 'Gán nhãn đánh giá', 'Huấn luyện / kiểm thử': 'Mô hình cảm xúc',
-                   'Huấn luyện ABSA': 'Huấn luyện ABSA', 'Từ khóa khía cạnh': 'Duyệt từ khóa khía cạnh',
+                   'Huấn luyện ABSA': 'Huấn luyện ABSA', 'Mô hình BamiBERT': 'Mô hình BamiBERT',
+                   'Từ khóa khía cạnh': 'Duyệt từ khóa khía cạnh',
                    'Tệp thu thập': 'Tệp và nhật ký thu thập', 'Báo cáo đề tài': 'Báo cáo tổng hợp đề tài',
                    'Thử phân tích': 'Thử phân tích'}
     for name, heading in admin_pages.items():

@@ -37,8 +37,8 @@ class TrainedAbsaUiTests(unittest.TestCase):
         self.assertIn("Chất lượng: Tích cực", aspect_prediction_display(frame.iloc[0]))
         self.assertIn("Đóng gói: Tiêu cực", aspect_prediction_display(frame.iloc[0]))
         self.assertIn("Chưa phát hiện", aspect_prediction_display(frame.iloc[2]))
-        self.assertIn("ngoài vốn từ", aspect_prediction_display(frame.iloc[3]))
-        self.assertIn("Chưa có mô hình", aspect_prediction_display({"absa_prediction_status": "unavailable"}))
+        self.assertIn("chưa từng gặp", aspect_prediction_display(frame.iloc[3]))
+        self.assertIn("Chưa bật mô hình", aspect_prediction_display({"absa_prediction_status": "unavailable"}))
 
     def test_attach_excludes_gold_and_keeps_duplicate_source_indices(self):
         source = predicted_frame().iloc[:2].drop(columns=["absa_prediction_status", "absa_model_sha256"])

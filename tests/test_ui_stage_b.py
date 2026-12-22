@@ -1,10 +1,19 @@
 """Seller navigation and shared filter interactions, with isolated in-memory data."""
 
+import os
+from unittest.mock import patch
 import json
 import unittest
 from datetime import date
 
 from streamlit.testing.v1 import AppTest
+
+
+def setUpModule():
+    """These screens are tested without accounts, also on a computer where login is on."""
+    login_off = patch.dict(os.environ, {"CVA_AUTH_ENABLED": "0"})
+    login_off.start()
+    unittest.addModuleCleanup(login_off.stop)
 
 
 SCRIPT = '''
@@ -93,6 +102,19 @@ class SellerScopeInteractionTests(unittest.TestCase):
         self.assertEqual(app_test.session_state["rendered"], ["a", "b"])
         self.assertTrue(any("thiếu ngày" in caption.value for caption in app_test.caption))
 
+    def test_new_dates_apply_without_changing_period_and_all_time_clears_them(self):
+        app_test = self.app
+        app_test.date_input(key="scope_dates").set_value((date(2026, 1, 1), date(2026, 1, 2)))
+        submit(app_test)
+        self.assertFalse(app_test.exception)
+        self.assertEqual(app_test.session_state["rendered"], ["a", "b"])
+        self.assertEqual(app_test.selectbox(key="scope_period").value, "Chọn khoảng ngày")
+        app_test.selectbox(key="scope_period").select("Tất cả thời gian")
+        submit(app_test)
+        self.assertFalse(app_test.exception)
+        self.assertEqual(app_test.session_state["rendered"], ["a", "b", "c", "d"])
+        self.assertFalse(app_test.date_input(key="scope_dates").value)
+
     def test_conflicting_product_and_platform_can_be_reset(self):
         app_test = self.app
         key = json.dumps(["tiki", "id", "p1"], ensure_ascii=False)
@@ -104,6 +126,28 @@ class SellerScopeInteractionTests(unittest.TestCase):
         submit(app_test, "Đặt lại")
         self.assertFalse(app_test.exception)
         self.assertEqual(app_test.session_state["rendered"], ["a", "b", "c", "d"])
+
+    def test_filter_values_are_sent_on_every_run_for_a_form_drawn_later(self):
+        app_test = self.app
+        app_test.radio(key="seller_page").set_value("Đánh giá cần chú ý").run()
+        self.assertFalse(app_test.exception)
+        # The closed filter has not been drawn yet. Without the resend it opens unticked.
+        for _ in range(2):
+            box = app_test.checkbox(key="scope_valid_only")
+            self.assertTrue(box.proto.set_value)
+            self.assertTrue(box.proto.value)
+            app_test.run()
+
+    def test_scope_chips_always_name_product_platform_time_and_content(self):
+        app_test = self.app
+        chips = lambda: next(item.value for item in app_test.markdown if "scope-chips" in item.value)
+        for text in ("Tất cả sản phẩm", "Tất cả sàn", "Tất cả thời gian", "Đủ nội dung phân tích"):
+            self.assertIn(f">{text}<", chips())
+        app_test.selectbox(key="scope_product").select(json.dumps(["tiki", "id", "p2"], ensure_ascii=False))
+        submit(app_test)
+        self.assertFalse(app_test.exception)
+        self.assertEqual(chips().count('class="scope-chip"'), 4)
+        self.assertIn(">Tiki<", chips())
 
     def test_management_is_separate_and_seller_navigation_closes_it(self):
         app_test = self.app

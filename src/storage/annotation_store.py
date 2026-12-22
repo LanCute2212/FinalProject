@@ -374,7 +374,15 @@ class AnnotationStore(SQLServerStore):
             if current:
                 previous = _payload(current)
                 history = list(previous.get("label_history") or [])
-                history.append({**{key: previous.get(key) for key in ("sentiment_manual", "sentiment_source", "annotation_status", "label_schema", "labelled_at")}, "annotation_version": version})
+                entry = {**{key: previous.get(key) for key in ("sentiment_manual", "sentiment_source", "annotation_status", "label_schema", "labelled_at")}, "annotation_version": version}
+                # An editor of the overall label sends no aspect fields. Dropping them
+                # would silently remove this review from the aspect training data.
+                aspects = {name: value for name, value in previous.items()
+                           if (name == "aspect_sentiment" or name.startswith("absa_")) and value is not None}
+                if aspects.get("absa_guideline_version"):
+                    entry["aspect_sentiment"] = aspects.get("aspect_sentiment", "")
+                    record = {**aspects, **record}
+                history.append(entry)
                 record["label_history"] = history
                 if previous.get("legacy_sentiment_manual"):
                     record["legacy_sentiment_manual"] = previous["legacy_sentiment_manual"]

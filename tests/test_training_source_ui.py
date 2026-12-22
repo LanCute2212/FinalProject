@@ -1,5 +1,6 @@
 """The selected training source must also determine which model is tested."""
 
+import os
 import json
 import tempfile
 import unittest
@@ -10,6 +11,13 @@ import pandas as pd
 from streamlit.testing.v1 import AppTest
 
 from src.modeling.ai_experiment import ai_experiment_paths, save_ai_training_run
+
+
+def setUpModule():
+    """These screens are tested without accounts, also on a computer where login is on."""
+    login_off = patch.dict(os.environ, {"CVA_AUTH_ENABLED": "0"})
+    login_off.start()
+    unittest.addModuleCleanup(login_off.stop)
 
 
 SOURCE_SCRIPT = '''

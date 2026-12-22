@@ -204,25 +204,40 @@ def absa_prediction_rows(frame: pd.DataFrame):
     """
     if frame.empty or "absa_prediction_status" not in frame:
         return pd.DataFrame(columns=LONG_COLUMNS)
-    text = _raw_inputs(frame)
-    rows = []
-    for position, (_, record) in enumerate(frame.iterrows()):
-        state = record.get("absa_prediction_status")
-        if not isinstance(state, str) or state != "predicted":
-            continue
-        for aspect in ASPECTS:
-            sentiment = record.get(f"pred_{aspect}_sentiment", "")
-            if not isinstance(sentiment, str) or sentiment not in POLARITIES:
-                continue
-            rows.append({
-                "source_position": position, "source_index": frame.index[position],
-                **{name: record.get(name, "") for name in ("platform", "product_id", "review_id", "product_name")},
-                "text": text[position], "aspect": aspect, "sentiment": sentiment,
-                "sentiment_label": LABEL_NAMES[sentiment], "sentiment_label_VN": LABEL_NAMES[sentiment],
-                "absa_model_sha256": record.get("absa_model_sha256", ""),
-                "absa_model_run_id": record.get("absa_model_run_id", ""),
-                "prediction_source": record.get("absa_prediction_source", "trained_absa_baseline"),
-                "presence_probability": record.get(f"pred_{aspect}_presence_probability", np.nan),
-                "sentiment_probability": record.get(f"pred_{aspect}_{sentiment}_conditional_probability", np.nan),
-            })
-    return pd.DataFrame(rows, columns=LONG_COLUMNS)
+    # Read whole columns: building one Series per review took most of the time
+    # needed to draw the overview.
+    def column(name, default):
+        return frame[name].tolist() if name in frame else [default] * len(frame)
+
+    predicted = [position for position, state in enumerate(column("absa_prediction_status", ""))
+                 if isinstance(state, str) and state == "predicted"]
+    sentiments = {aspect: column(f"pred_{aspect}_sentiment", "") for aspect in ASPECTS}
+    pairs = [
+        (position, aspect, sentiments[aspect][position])
+        for position in predicted for aspect in ASPECTS
+        if isinstance(sentiments[aspect][position], str) and sentiments[aspect][position] in POLARITIES
+    ]
+    if not pairs:
+        return pd.DataFrame(columns=LONG_COLUMNS)
+    positions = [position for position, _, _ in pairs]
+    labels = [LABEL_NAMES[sentiment] for _, _, sentiment in pairs]
+    presence = {a: column(f"pred_{a}_presence_probability", np.nan) for a in ASPECTS}
+    conditional = {(a, s): column(f"pred_{a}_{s}_conditional_probability", np.nan)
+                   for a in ASPECTS for s in POLARITIES}
+
+    def take(name, default=""):
+        values = column(name, default)
+        return [values[position] for position in positions]
+
+    text, index = _raw_inputs(frame), frame.index
+    return pd.DataFrame({
+        "source_position": positions, "source_index": [index[position] for position in positions],
+        **{name: take(name) for name in ("platform", "product_id", "review_id", "product_name")},
+        "text": [text[position] for position in positions],
+        "aspect": [aspect for _, aspect, _ in pairs], "sentiment": [sentiment for _, _, sentiment in pairs],
+        "sentiment_label": labels, "sentiment_label_VN": labels,
+        "absa_model_sha256": take("absa_model_sha256"), "absa_model_run_id": take("absa_model_run_id"),
+        "prediction_source": take("absa_prediction_source", "trained_absa_baseline"),
+        "presence_probability": [presence[a][position] for position, a, _ in pairs],
+        "sentiment_probability": [conditional[a, s][position] for position, a, s in pairs],
+    }, columns=LONG_COLUMNS)

@@ -48,6 +48,43 @@ class SentimentBundleStore(SQLServerStore):
             raise
         return bundle_id
 
+    def list_bundles(self, limit: int = 20) -> list[dict]:
+        """List shared versions, newest first, without loading their files."""
+        try:
+            rows = self.connection.cursor().execute(
+                """SELECT TOP (?) bundle_id, manifest_json, is_active, published_at
+                   FROM dbo.sentiment_model_bundles ORDER BY published_at DESC, bundle_id""", int(limit)).fetchall()
+            self.connection.commit()
+        except Exception:
+            self.connection.rollback()
+            raise
+        return [{"bundle_id": str(row[0]), "manifest": json.loads(row[1]), "active": bool(row[2]),
+                 "published_at": str(row[3])} for row in rows]
+
+    def activate_bundle(self, bundle_id: str) -> None:
+        """Switch reports to a stored version; the previous one stays available."""
+        cursor = self.connection.cursor()
+        try:
+            cursor.execute("SELECT bundle_id FROM dbo.sentiment_model_bundles WITH (UPDLOCK,HOLDLOCK)").fetchall()
+            row = cursor.execute(
+                "SELECT archive_sha256,archive_bytes,manifest_json FROM dbo.sentiment_model_bundles WHERE bundle_id=?",
+                bundle_id).fetchone()
+            if row is None:
+                raise ValueError("Bản mô hình đã chọn không còn được lưu.")
+            manifest = json.loads(row[2])
+            if hashlib.sha256(bytes(row[1])).hexdigest() != str(row[0]) or str(row[0]) != bundle_id:
+                raise ValueError("Bản mô hình đã chọn bị hỏng nên không thể dùng.")
+            if manifest.get("runtime_enabled") is not True or manifest.get("runtime_scope") != "project_dashboard":
+                raise ValueError("Bản mô hình đã chọn chưa được duyệt để dùng cho báo cáo.")
+            cursor.execute("UPDATE dbo.sentiment_model_bundles SET is_active=0 WHERE is_active=1")
+            cursor.execute("UPDATE dbo.sentiment_model_bundles SET is_active=1 WHERE bundle_id=?", bundle_id)
+            if cursor.rowcount != 1:
+                raise ValueError("Bản mô hình đã chọn vừa thay đổi. Hãy tải lại trang.")
+            self.connection.commit()
+        except Exception:
+            self.connection.rollback()
+            raise
+
     def active_bundle(self):
         try:
             row = self.connection.cursor().execute(
