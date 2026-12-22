@@ -142,6 +142,7 @@ def load_data(
             server=sql_server,
             database_name=database_name,
             initialize=False,
+            check_database=False,
         ) as store:
             logger.info("Kết nối và kiểm tra DB hoàn tất sau %.2f giây.", time.perf_counter() - started)
             store.ping()

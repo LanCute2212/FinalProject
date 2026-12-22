@@ -16,7 +16,9 @@ from src.sentiment_schema import LABELS, LABEL_NAMES, compatible_model
 def load_shared_runtime_paths(root, *, server=None, database=None):
     """Synchronize model artifacts without requiring a Streamlit session."""
     from src.storage.sentiment_bundle_store import SentimentBundleStore, materialize_bundle
-    with SentimentBundleStore(server=server, database_name=database, initialize=False) as store:
+    with SentimentBundleStore(
+        server=server, database_name=database, initialize=False, check_database=False
+    ) as store:
         bundle = store.active_bundle()
     return materialize_bundle(Path(root), bundle)
 

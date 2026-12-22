@@ -180,6 +180,7 @@ class SQLServerStore:
         driver: Optional[str] = None,
         connection=None,
         initialize: bool = True,
+        check_database: bool = True,
     ) -> None:
         self.server = (
             server if server is not None
@@ -214,7 +215,14 @@ class SQLServerStore:
         self.connection = connection
 
         if self.connection is None:
-            self._ensure_database(create_if_missing=initialize)
+            # Read-only callers pass ``initialize=False``. They already know
+            # which database they need and should connect to it directly.
+            # Opening a second connection to ``master`` for a DB existence
+            # probe adds a long network/login timeout on remote SQL Server
+            # instances before every dashboard read. Database creation and
+            # schema setup remain restricted to initialization callers.
+            if initialize or check_database:
+                self._ensure_database(create_if_missing=True)
             self.connection = pyodbc.connect(
                 self._connection_string(self.database_name),
                 timeout=5,

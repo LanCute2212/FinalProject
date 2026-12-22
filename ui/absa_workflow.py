@@ -17,7 +17,10 @@ from ui.reporting import aspect_label_vn
 
 
 def _store(server, database):
-    return AbsaAnnotationStore(server=server or "localhost", database_name=database or DEFAULT_DATABASE_NAME, initialize=False)
+    return AbsaAnnotationStore(
+        server=server or "localhost", database_name=database or DEFAULT_DATABASE_NAME,
+        initialize=False, check_database=False,
+    )
 
 
 def _metric_text(report):

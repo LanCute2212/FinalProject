@@ -67,7 +67,9 @@ def load_active_absa(*, server=None, database=None):
     fetched/deserialized once per SHA-256. There is no local/latest fallback.
     Absent active selection returns None; connection/corruption errors raise.
     """
-    with AbsaAnnotationStore(server=server, database_name=database, initialize=False) as store:
+    with AbsaAnnotationStore(
+        server=server, database_name=database, initialize=False, check_database=False
+    ) as store:
         selected = store.active_model_run(include_model=False)
         if selected is None:
             return None
